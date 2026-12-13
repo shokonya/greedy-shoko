@@ -1,0 +1,80 @@
+<html>
+<head><meta charset="UTF-8"><center><title>shoko's profile</title>
+<script language="JavaScript">
+<!--
+
+function makearray(n) {
+    this.length = n;
+    for(var i = 1; i <= n; i++)
+        this[i] = 0;
+    return this;
+}
+
+hexa = new makearray(16);
+for(var i = 0; i < 10; i++)
+    hexa[i] = i;
+hexa[10]="a"; hexa[11]="b"; hexa[12]="c";
+hexa[13]="d"; hexa[14]="e"; hexa[15]="f";
+
+function hex(i) {
+    if (i < 0)
+        return "00";
+    else if (i > 255)
+        return "ff";
+    else
+        return "" + hexa[Math.floor(i/16)] + hexa[i%16];
+}
+
+function setbgColor(r, g, b) {
+    var hr = hex(r); var hg = hex(g); var hb = hex(b);
+    document.bgColor = "#"+hr+hg+hb;
+}
+
+function fade(sr, sg, sb, er, eg, eb, step) {
+    for(var i = 0; i <= step; i++) {
+        setbgColor(
+        Math.floor(sr * ((step-i)/step) + er * (i/step)),
+        Math.floor(sg * ((step-i)/step) + eg * (i/step)),
+        Math.floor(sb * ((step-i)/step) + eb * (i/step)));
+    }
+}
+
+function fadein() {
+    fade(0,0,0, 0x99,0xee,0xcc, 64);
+}
+
+function fadeout() {
+    fade(0x99,0xee,0xcc, 0,0,0, 64);
+}
+
+/* do fadein */
+ fadein(); 
+
+// -->
+</script>
+</head>
+
+<body background="BACK171.GIF" text="#ffffff" link="#c71585" Vlink="#ff4500">
+<p><p>
+<H2>About myself(^^)v</H2><BR>
+<IMG SRC="LINE121.GIF"><P><P>
+<HR><IMG SRC="shoko.GIF"><HR>
+<i>NAME：</i>Shoko Matsushige<P>
+<i>ADDRESS：</i>KOBE<P>
+<i>BIRTH DAY：</i>1975.8.18<P>
+<i>BLOOD TYPE：</i>B<P>
+<i>UNIVERSITY'S MAJOR：</i>English<P>
+<i>HOBBY：</i>Playing Drums、Play with animals,Personal Computer,<br>
+、、、the rest are secret(^^)<P>
+<i>FAVORITE THINGS：</i>Music、The man I love、Blue color、<BR>
+animals、Macintosh、accessories、、、etc<P>
+<i>COMPUTER：</i>Macintosh　Performa5420<P>
+<i>EDEN'S ROOM：</i><a href="http://www.digitaleden.com/h7/a686.htm">Come Here</a><P>
+<i>MAIL：</i><a href="mailto:moja@ja2.so-net.or.jp">moja@ja2.so-net.or.jp</a><P>
+<P>
+<IMG SRC="LINE121.GIF"><P>
+<P>
+</center>
+
+Go back to<a href="indexe.html">main page</a><BR>
+</body></html>
