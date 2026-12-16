@@ -1905,10 +1905,26 @@
         }
       },
       {
+        label: "▶ コムガーをたべる 🍗",
+        onClick: function() {
+          playBeep(900, 0.09); gainExp(30); heal(80, 40); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nホイアン名物チキンライス『コムガー』を ぱくっ！\nほぐした鶏肉と 青パパイヤのなますが さっぱり絶品！ HP +80！");
+          renderAfterVietnam("hoian");
+        }
+      },
+      {
+        label: "▶ エッグコーヒーを飲む ☕",
+        onClick: function() {
+          playBeep(920, 0.09); gainExp(30); heal(40, 75); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\n屋上テラスで『HOI AN』アート入りの 甘〜いエッグコーヒーをごくっ！\n古い瓦屋根の 夜景を ながめながら 至福のひととき… MP +75！");
+          renderAfterVietnam("hoian");
+        }
+      },
+      {
         label: "▶ ランタンつくる 🏮",
         onClick: function() {
           playBeep(880, 0.09); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
-          setDialog(partyText() + "\n竹ひごに シルクを貼って じぶんだけの ランタン完成！\n色とりどりの光に うっとりして MPが ぜんかい！ けいけんち +35！");
+          setDialog(partyText() + "\n竹ひごに アオザイと蓮の花のシルクを貼って じぶんだけの ランタン完成！\n色とりどりの光に うっとりして MPが ぜんかい！ けいけんち +35！");
           renderAfterVietnam("hoian");
         }
       },
