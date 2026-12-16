@@ -1039,6 +1039,16 @@
         { label: "▶ みずをのむ", act: function() { heal(50, 50); return "わき水をごくごく！ まろやかで おいしい〜！ HP・MP +50！"; } }
       ]
     },
+    mandara: {
+      badge: "てしごとの アトリエ",
+      emoji: "🧶",
+      text: "いとかけまんだらの アトリエに ついた！\nいろとりどりの 糸が ならんでいる。",
+      choices: [
+        { label: "▶ いとかけまんだらつくる", act: function() { gainExp(35); heal(30, 60); return "ピンと張った 糸を 1本ずつ 丁寧に かけていく…。\nきれいな 幾何学もようが 浮かびあがった！ けいけんち +35！"; } },
+        { label: "▶ 糸のいろをえらぶ", act: function() { heal(20, 45); return "今日は むらさきと 金色と ピンクにしよう！\n色の組み合わせを 考えるだけで わくわくする。MP +45！"; } },
+        { label: "▶ できあがりをながめる", act: function() { state.hp = state.maxHp; return "光にすける 糸の重なりが うっとりするほど 美しい！\n心が 満たされて HPが ぜんかいした！"; } }
+      ]
+    },
     bali: {
       badge: "南の楽園・バリ島",
       emoji: "🏝️",
@@ -1263,7 +1273,7 @@
     ["mitsumine", "arima", "G", "shrine", "P", "temple", "G", "radium", "koyasan"],
     ["T", "G", "P", "P", "P", "P", "G", "cajon", "T"],
     ["G", "sento", "P", "wolf", "P", "pasta", "P", "naraken", "G"],
-    ["G", "P", "P", "P", "P", "P", "curry", "P", "G"],
+    ["G", "P", "mandara", "P", "P", "P", "curry", "P", "G"],
     ["P", "P", "kuroneko", "P", "P", "P", "P", "incense", "P"],
     ["W", "W", "harborland", "P", "P", "porttower", "W", "W", "bali"],
     ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
@@ -1275,6 +1285,7 @@
     "P": { cls: "path", icon: "", block: false },
     "W": { cls: "water", icon: "🌊", block: true },
     "bali": { cls: "spot", icon: "🏝️", block: true, event: "bali", name: "バリ島" },
+    "mandara": { cls: "spot", icon: "🧶", block: true, event: "mandara", name: "糸掛曼荼羅" },
     "mitsumine": { cls: "spot", icon: "🐾", block: true, event: "mitsumine", name: "三峯神社" },
     "arima": { cls: "spot", icon: "♨️", block: true, event: "arima", name: "ふつうの温泉" },
     "radium": { cls: "spot", icon: "💎", block: true, event: "radium", name: "ラジウム温泉" },
