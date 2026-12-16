@@ -1156,6 +1156,16 @@
         { label: "▶ できあがりをながめる", act: function() { state.hp = state.maxHp; return "光にすける 糸の重なりが うっとりするほど 美しい！\n心が 満たされて HPが ぜんかいした！"; } }
       ]
     },
+    taiwan: {
+      badge: "旅情あふれる・台湾",
+      emoji: "🏮",
+      text: "台湾に とうちゃく！\nあたたかい お茶と スパイスの においが するぞ。",
+      choices: [
+        { label: "▶ 九份（キューフン）へいく", act: function() { gainExp(30); heal(60, 70); return "赤い提灯が ならぶ 石段の まち並み！\nお茶屋さんで ひとやすみして HP +60、MP +70！ けいけんち +30！"; } },
+        { label: "▶ 十分（ジュップン）でランタン飛ばす", act: function() { gainExp(35); state.mp = state.maxMp; return "願いごとを 筆でかいて 夜空へ ふわ〜っ！\nランタンが どんどん 昇っていって MPが ぜんかい！ けいけんち +35！"; } },
+        { label: "▶ 漢方薬局でくすりつくる", act: function() { state.hp = state.maxHp; gainExp(30); return "じぶんの 体調にあわせて 生薬を ブレンド！\nなんだかしっくりきて HPが ぜんかい！ けいけんち +30！"; } }
+      ]
+    },
     bali: {
       badge: "南の楽園・バリ島",
       emoji: "🏝️",
@@ -1415,7 +1425,8 @@
 
   function renderAfterFlight() {
     renderCommands([
-      { label: "▶ そのまま バリ島へ おりる 🏝️", full: true, onClick: function() { runEventByKey("bali", false); } },
+      { label: "▶ バリ島へ おりる 🏝️", onClick: function() { runEventByKey("bali", false); } },
+      { label: "▶ 台湾へ おりる 🏮", onClick: function() { runEventByKey("taiwan", false); } },
       { label: "▶ トラックにもどる", full: true, onClick: showIdle }
     ]);
   }
@@ -1444,6 +1455,7 @@
     setDialog(partyText() + "どこへ とんでいこうかな？\n（行きたい場所を えらんでね！）");
     renderCommands([
       { label: "▶ バリ島 🏝️", onClick: function() { playBeep(1046, 0.1); runEventByKey("bali", false); } },
+      { label: "▶ 台湾 🏮", onClick: function() { playBeep(1046, 0.1); runEventByKey("taiwan", false); } },
       { label: "▶ こうやさん ⛰️", onClick: function() { playBeep(1046, 0.1); runEventByKey("koyasan", false); } },
       { label: "▶ 三峯神社 🐾", onClick: function() { playBeep(1046, 0.1); runEventByKey("mitsumine", false); } },
       { label: "▶ ならけん 🛌", onClick: function() { playBeep(1046, 0.1); runEventByKey("naraken", false); } },
