@@ -1619,7 +1619,10 @@
     ]);
   }
 
+  var currentBaliArea = "ubud";
+
   function openBaliSub(area) {
+    currentBaliArea = (area === "negara_move") ? "negara" : area;
     playBeep(820, 0.08);
     showScreen(screenAdv);
     updateAdvHeader();
@@ -2029,11 +2032,29 @@
   }
 
   function renderAfterBali() {
-    renderCommands([
-      { label: "▶ バリの別の場所へいく 🏝️", full: true, onClick: function() { runEventByKey("bali", false); } },
-      { label: "▶ 日本にかえる ✈️", onClick: function() { openFlightMenu(true); } },
-      { label: "▶ まちの地図へ", onClick: openMapScreen }
-    ]);
+    var cmds = [];
+    if (currentBaliArea === "negara") {
+      cmds.push({ label: "▶ アニキのところ（ヌガラ）にもどる 🕶️", full: true, onClick: function() { openBaliSub("negara"); } });
+      cmds.push({ label: "▶ バリ本島の別の場所へいく 🏝️", full: true, onClick: function() { runEventByKey("bali", false); } });
+    } else if (currentBaliArea === "trawangan") {
+      cmds.push({ label: "▶ トラワンガンをもっと楽しむ 🐢", full: true, onClick: function() { openBaliSub("trawangan"); } });
+      cmds.push({ label: "▶ バリ本島に帰る 🚤", full: true, onClick: function() { runEventByKey("bali", false); } });
+    } else if (currentBaliArea === "ubud") {
+      cmds.push({ label: "▶ ウブドをもっと楽しむ 🌿", full: true, onClick: function() { openBaliSub("ubud"); } });
+      cmds.push({ label: "▶ バリの別の場所へいく 🏝️", full: true, onClick: function() { runEventByKey("bali", false); } });
+    } else if (currentBaliArea === "villa") {
+      cmds.push({ label: "▶ ヴィラでのんびりする 🏨", full: true, onClick: function() { openBaliSub("villa"); } });
+      cmds.push({ label: "▶ バリの別の場所へいく 🏝️", full: true, onClick: function() { runEventByKey("bali", false); } });
+    } else if (currentBaliArea === "mixwell") {
+      cmds.push({ label: "▶ MIXWELLをもっと楽しむ 🪩", full: true, onClick: function() { openBaliSub("mixwell"); } });
+      cmds.push({ label: "▶ バリの別の場所へいく 🏝️", full: true, onClick: function() { runEventByKey("bali", false); } });
+    } else {
+      cmds.push({ label: "▶ この場所をもっと楽しむ 🌅", full: true, onClick: function() { openBaliSub(currentBaliArea); } });
+      cmds.push({ label: "▶ バリの別の場所へいく 🏝️", full: true, onClick: function() { runEventByKey("bali", false); } });
+    }
+    cmds.push({ label: "▶ 日本にかえる ✈️", onClick: function() { openFlightMenu(true); } });
+    cmds.push({ label: "▶ まちの地図へ", onClick: openMapScreen });
+    renderCommands(cmds);
   }
 
   function openHoian() {
