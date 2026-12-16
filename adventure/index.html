@@ -1935,27 +1935,43 @@
     playBeep(820, 0.08);
     showScreen(screenAdv);
     updateAdvHeader();
-    setStage("ベトナム・ダナン", "🏖️", null);
+    setStage("ベトナム・ダナン", "🏖️", null, "danang_bg.png");
     setDialog(partyText() + "きらきら 海とリゾートのまち・ダナンに ついた！\nなにを しようかな？");
     renderCommands([
       {
-        label: "▶ きれいな海でおよぐ",
+        label: "▶ きれいな海でおよぐ 🌊",
         onClick: function() {
           playBeep(880, 0.09); gainExp(35); state.hp = state.maxHp; saveState(); updateAdvHeader();
-          setDialog(partyText() + "\nミーケービーチの 透きとおる海で スイスイ！\n白い砂浜が 気持ちよくて HPが ぜんかい！ けいけんち +35！");
+          setDialog(partyText() + "\nホテルから見えた ミーケービーチの 海で スイスイ！\n白い砂浜が 気持ちよくて HPが ぜんかい！ けいけんち +35！");
           renderAfterVietnam("danang");
         }
       },
       {
-        label: "▶ まちを歩く",
+        label: "▶ ピンクのダナン大聖堂へ ⛪",
         onClick: function() {
           playBeep(880, 0.09); gainExp(25); heal(40, 60); saveState(); updateAdvHeader();
-          setDialog(partyText() + "\nドラゴン橋や ピンクのダナン大聖堂を てくてく！\n南国の風が 心地よくて HP +40、MP +60！");
+          setDialog(partyText() + "\n夕焼けに映える ピンク色の ダナン大聖堂を おさんぽ！\n南国の風が 心地よくて HP +40、MP +60！");
           renderAfterVietnam("danang");
         }
       },
       {
-        label: "▶ マーケットにいく",
+        label: "▶ 軍事博物館で戦車をみる 🪖",
+        onClick: function() {
+          playBeep(860, 0.09); gainExp(35); heal(30, 60); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nM48パットン戦車や 戦闘機、古いトラックが ずらり！\n歴史の 迫力に 圧倒された！ けいけんち +35！");
+          renderAfterVietnam("danang");
+        }
+      },
+      {
+        label: "▶ レトロなカラオケ看板をみる 🎤",
+        onClick: function() {
+          playBeep(920, 0.09); gainExp(20); heal(30, 50); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\n『KARAOKE HAI LONG MINH』の 看板を 見つけた！\nなんだか 1曲 歌いたくなってきた♪ MP +50！");
+          renderAfterVietnam("danang");
+        }
+      },
+      {
+        label: "▶ マーケットにいく 🛍️",
         full: true,
         onClick: function() {
           playBeep(880, 0.09);
