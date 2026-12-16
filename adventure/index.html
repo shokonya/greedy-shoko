@@ -637,7 +637,7 @@
         </div>
         <div class="action-col">
           <button class="cmd-btn full" id="btn-map-talk">▶ はいる ／ しらべる</button>
-          <div class="map-legend">♨️温泉 💎ラジウム 🛌ならけん 🧖‍♀️スパ銭<br>⛩️神社 🛕お寺 🎡ハーバー 🗼タワー</div>
+          <div class="map-legend">🐾三峯神社 ⛰️高野山 ♨️温泉 💎ラジウム 🛌ならけん<br>⛩️神社 🛕お寺 🧖‍♀️スパ銭 🎡ハーバー 🗼タワー</div>
         </div>
       </div>
     </section>
@@ -1039,6 +1039,27 @@
         { label: "▶ みずをのむ", act: function() { heal(50, 50); return "わき水をごくごく！ まろやかで おいしい〜！ HP・MP +50！"; } }
       ]
     },
+    mitsumine: {
+      badge: "奥秩父・三峯神社",
+      emoji: "🐾",
+      text: "みつみねじんじゃに ついた！\nきりっと した 山の空気の なか、お犬さまが みまもっている。",
+      choices: [
+        { label: "▶ オオカミを連れて帰る", act: function() { gainExp(35); state.hp = state.maxHp; return "ご眷属（お犬さま）の 気配を 胸にきざんだ！\nなんだか 心づよくて HPが ぜんかい！ けいけんち +35！"; } },
+        { label: "▶ お守りをかう", act: function() { gainExp(25); heal(50, 50); return "三峯の お守りを てにいれた！\n「これで どんな道も へっちゃらだ！」 HP・MP +50！"; } },
+        { label: "▶ とまる", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "山の宿坊で 朝まで ぐっすり！\n朝もやの ご祈祷で HP・MPが ぜんかい！ けいけんち +30！"; } }
+      ]
+    },
+    koyasan: {
+      badge: "聖地・高野山",
+      emoji: "⛰️",
+      text: "こうやさんに とうちゃく！\nすんだ 空気と 杉木立が どこまでも つづいている。",
+      choices: [
+        { label: "▶ くうかいさんにあいさつする", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "おくのいんへ むかって「ただいま！」と あいさつした。\nなんだか 見守られている 気がして HP・MPが ぜんかい！ けいけんち +30！"; } },
+        { label: "▶ 先祖供養する", act: function() { heal(60, 90); gainExp(25); return "静かに 手をあわせて 感謝を つたえた。\n心の おくが じんわり あたたかくなった。MP +90！"; } },
+        { label: "▶ おいのりする", act: function() { heal(70, 70); gainExp(20); return "みんなの 幸せと 無事を おいのりした。\nすーっと 澄んだ 気持ちに なった。HP・MP +70！"; } },
+        { label: "▶ 写経をする", act: function() { gainExp(35); state.mp = state.maxMp; return "一文字ずつ ていねいに 筆をはこんだ。\n頭の中が シーンと 澄みわたって MPが ぜんかい！ けいけんち +35！"; } }
+      ]
+    },
     naraken: {
       badge: "ならけん（奈良健康ランド）",
       emoji: "🛌",
@@ -1229,7 +1250,7 @@
   // まち全体マップ（9x7）
   // T=木, G=草, P=道, W=海, スポット=イベントキー対応
   var worldMap = [
-    ["T", "arima", "G", "shrine", "P", "temple", "G", "radium", "T"],
+    ["mitsumine", "arima", "G", "shrine", "P", "temple", "G", "radium", "koyasan"],
     ["T", "G", "P", "P", "P", "P", "G", "cajon", "T"],
     ["G", "sento", "P", "wolf", "P", "pasta", "P", "naraken", "G"],
     ["G", "P", "P", "P", "P", "P", "curry", "P", "G"],
@@ -1243,8 +1264,10 @@
     "G": { cls: "grass", icon: "", block: false },
     "P": { cls: "path", icon: "", block: false },
     "W": { cls: "water", icon: "🌊", block: true },
+    "mitsumine": { cls: "spot", icon: "🐾", block: true, event: "mitsumine", name: "三峯神社" },
     "arima": { cls: "spot", icon: "♨️", block: true, event: "arima", name: "ふつうの温泉" },
     "radium": { cls: "spot", icon: "💎", block: true, event: "radium", name: "ラジウム温泉" },
+    "koyasan": { cls: "spot", icon: "⛰️", block: true, event: "koyasan", name: "高野山" },
     "naraken": { cls: "spot", icon: "🛌", block: true, event: "naraken", name: "ならけん(泊)" },
     "shrine": { cls: "spot", icon: "⛩️", block: true, event: "shrine", name: "山の神社" },
     "temple": { cls: "spot", icon: "🛕", block: true, event: "temple", name: "こもれびの山寺" },
