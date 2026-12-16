@@ -466,6 +466,36 @@
   .cmd-btn:active { transform: scale(0.97); border-color: var(--gold); background: #21305c; }
   .cmd-btn.full { grid-column: 1 / -1; text-align: center; color: var(--gold); border-color: var(--gold); }
 
+  .custom-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: rgba(8, 12, 24, 0.94);
+    border: 2.5px solid var(--cyan);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .custom-form label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+
+  .custom-input {
+    width: 100%;
+    background: #0d142b;
+    border: 1.5px solid #394b7d;
+    border-radius: 6px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 8px 10px;
+    outline: none;
+  }
+
+  .custom-input:focus { border-color: var(--gold); }
+
   /* まち全体マップ画面 */
   .map-grid {
     display: grid;
@@ -706,10 +736,15 @@
   var savedHp = parseInt(localStorage.getItem("shokonya_adv_hp") || "680", 10);
   var savedMp = parseInt(localStorage.getItem("shokonya_adv_mp") || "520", 10);
   var savedPlayerName = localStorage.getItem("shokonya_player_name") || "";
+  var savedCustomSpots = [];
+  try {
+    savedCustomSpots = JSON.parse(localStorage.getItem("shokonya_custom_spots") || "[]");
+  } catch (e) { savedCustomSpots = []; }
 
   var state = {
     charIdx: 0,
     playerName: savedPlayerName,
+    customSpots: savedCustomSpots,
     lv: savedLv,
     exp: savedExp,
     km: savedKm,
@@ -1281,6 +1316,25 @@
 
   var eventKeys = Object.keys(events);
 
+  function registerCustomSpot(spot) {
+    var c1 = spot.c1 || "のんびりする";
+    var c2 = spot.c2 || "おいしいもの食べる";
+    var c3 = spot.c3 || "おさんぽする";
+    events[spot.key] = {
+      badge: "マイスポット・" + spot.name,
+      emoji: "📍",
+      text: spot.name + " に とうちゃく！\nきょうは ここで なにを しようかな？",
+      choices: [
+        { label: "▶ " + c1, act: function() { gainExp(30); heal(40, 40); return spot.name + " で「" + c1 + "」を まんきつした！\nたのしくて HP・MP +40！ けいけんち +30！"; } },
+        { label: "▶ " + c2, act: function() { gainExp(25); heal(50, 30); return spot.name + " で「" + c2 + "」をした！\nいい 気分転換になった！ HP +50！"; } },
+        { label: "▶ " + c3, act: function() { gainExp(25); state.hp = state.maxHp; return spot.name + " で「" + c3 + "」をして リフレッシュ！\nHPが ぜんかいした！"; } }
+      ]
+    };
+    if (eventKeys.indexOf(spot.key) < 0) eventKeys.push(spot.key);
+  }
+
+  state.customSpots.forEach(registerCustomSpot);
+
   function updateAdvHeader() {
     document.getElementById("gm-lv").textContent = state.lv;
     document.getElementById("gm-hp").textContent = state.hp;
@@ -1535,13 +1589,58 @@
     ]);
   }
 
+  function openAddSpotScreen() {
+    playBeep(784, 0.08);
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage("じぶんだけの行き先を追加", "📍", null);
+    setDialog(partyText() + "あたらしく 行く場所を ついかしよう！\n入力したら「どこかへ行きたい」や「すすむ」に出てくるよ。");
+
+    var grid = document.getElementById("cmd-grid");
+    grid.innerHTML =
+      '<div class="custom-form" style="grid-column:1/-1;">' +
+        '<label>行きたい場所のなまえ（例：沖縄・京都のカフェ）</label>' +
+        '<input class="custom-input" id="cs-name" type="text" maxlength="16" placeholder="例：京都のカフェ">' +
+        '<label>そこでやりたいこと①</label>' +
+        '<input class="custom-input" id="cs-c1" type="text" maxlength="16" placeholder="例：抹茶パフェたべる">' +
+        '<label>そこでやりたいこと②（空欄でもOK）</label>' +
+        '<input class="custom-input" id="cs-c2" type="text" maxlength="16" placeholder="例：鴨川をさんぽする">' +
+        '<label>そこでやりたいこと③（空欄でもOK）</label>' +
+        '<input class="custom-input" id="cs-c3" type="text" maxlength="16" placeholder="例：ぼーっとする">' +
+        '<button class="cmd-btn full" id="cs-save" type="button">▶ この場所をついかする！</button>' +
+        '<button class="cmd-btn full" id="cs-cancel" type="button" style="border-color:#6a7db5;color:#fff;">▶ もどる</button>' +
+      '</div>';
+
+    document.getElementById("cs-save").addEventListener("click", function() {
+      var nm = (document.getElementById("cs-name").value || "").trim();
+      if (!nm) {
+        setDialog("場所のなまえを 入れてみてね！");
+        return;
+      }
+      var spot = {
+        key: "custom_" + Date.now(),
+        name: nm,
+        c1: (document.getElementById("cs-c1").value || "").trim(),
+        c2: (document.getElementById("cs-c2").value || "").trim(),
+        c3: (document.getElementById("cs-c3").value || "").trim()
+      };
+      state.customSpots.push(spot);
+      localStorage.setItem("shokonya_custom_spots", JSON.stringify(state.customSpots));
+      registerCustomSpot(spot);
+      playBeep(1046, 0.12);
+      runEventByKey(spot.key, false);
+    });
+
+    document.getElementById("cs-cancel").addEventListener("click", showIdle);
+  }
+
   function openWarpMenu() {
     playBeep(880, 0.08);
     showScreen(screenAdv);
     updateAdvHeader();
     setStage("ピンクのトラック・ワープ", "✈️", null);
     setDialog(partyText() + "どこへ とんでいこうかな？\n（行きたい場所を えらんでね！）");
-    renderCommands([
+    var cmds = [
       { label: "▶ バリ島 🏝️", onClick: function() { playBeep(1046, 0.1); runEventByKey("bali", false); } },
       { label: "▶ 台湾 🏮", onClick: function() { playBeep(1046, 0.1); runEventByKey("taiwan", false); } },
       { label: "▶ 香港 🥟", onClick: function() { playBeep(1046, 0.1); runEventByKey("hongkong", false); } },
@@ -1551,9 +1650,17 @@
       { label: "▶ ラジウム温泉 💎", onClick: function() { playBeep(1046, 0.1); runEventByKey("radium", false); } },
       { label: "▶ 有馬温泉 ♨️", onClick: function() { playBeep(1046, 0.1); runEventByKey("arima", false); } },
       { label: "▶ ハーバーランド 🎡", onClick: function() { playBeep(1046, 0.1); runEventByKey("harborland", false); } },
-      { label: "▶ ポートタワー 🗼", onClick: function() { playBeep(1046, 0.1); runEventByKey("porttower", false); } },
-      { label: "▶ もどる", full: true, onClick: showIdle }
-    ]);
+      { label: "▶ ポートタワー 🗼", onClick: function() { playBeep(1046, 0.1); runEventByKey("porttower", false); } }
+    ];
+    state.customSpots.forEach(function(sp) {
+      cmds.push({
+        label: "▶ " + sp.name + " 📍",
+        onClick: function() { playBeep(1046, 0.1); runEventByKey(sp.key, false); }
+      });
+    });
+    cmds.push({ label: "▶ 行く場所をついかする ➕", full: true, onClick: openAddSpotScreen });
+    cmds.push({ label: "▶ もどる", full: true, onClick: showIdle });
+    renderCommands(cmds);
   }
 
   function showIdle() {
@@ -1567,6 +1674,7 @@
       { label: "▶ どこかへ行きたい", onClick: openWarpMenu },
       { label: "▶ 疲れた（温泉えらぶ）", onClick: openOnsenMenu },
       { label: "▶ ひこうきにのりたい ✈️", onClick: function() { openFlightMenu(false); } },
+      { label: "▶ 行く場所をついかする ➕", onClick: openAddSpotScreen },
       {
         label: "▶ オオカミをなでる",
         onClick: function() {
