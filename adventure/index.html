@@ -1636,10 +1636,27 @@
           }
         },
         {
-          label: "▶ お猿とヤモリに会う 🐒",
+          label: "▶ お猿とヤモリとカワウソに会う 🦦",
           onClick: function() {
-            playBeep(880, 0.09); gainExp(25); heal(40, 60); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n貫禄たっぷりの お猿さんと、手のひらサイズの 可愛いヤモリに 出会った！\n南国の 生きものたちに 癒やされた〜！ MP +60！");
+            playBeep(880, 0.09); gainExp(30); heal(50, 70); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nお猿さんに 手のひらサイズのヤモリ、水辺のカワウソちゃんまで大集合！\n南国の 生きものたちに 癒やされまくった！ MP +70！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ まちで FUSOトラック発見 🚚",
+          onClick: function() {
+            playBeep(960, 0.09); gainExp(30); heal(40, 60); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nバリの細い道で 黄色い三菱『FUSO』トラックと すれ違った！\n思わず 親近感わいて ニヤリ！ HP +40、MP +60！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ スーパー＆ローカル飯めぐり 🍜",
+          full: true,
+          onClick: function() {
+            playBeep(920, 0.09); gainExp(35); state.hp = state.maxHp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nミーアヤム・バクソに バビグリン、スーパーで『ジャポタ』と 青い塩漬け卵も ゲット！\nおなかいっぱいで HP ぜんかい！");
             renderAfterBali();
           }
         }
@@ -1760,8 +1777,15 @@
           }
         },
         {
+          label: "▶ 海で泳ぐお馬さんをみる 🐴",
+          onClick: function() {
+            playBeep(900, 0.09); gainExp(30); state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nエメラルドの海で お馬さんが ちゃぷちゃぷ 泳いでる！！\nのどかすぎて MPが ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
           label: "▶ ウミガメのブレスを買う ✨",
-          full: true,
           onClick: function() {
             playBeep(1046, 0.12); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nターコイズブルーの 可愛い ウミガメブレスを ゲット！\nお守りみたいに 輝いて MPが ぜんかい！ けいけんち +35！");
@@ -1786,6 +1810,14 @@
           onClick: function() {
             playBeep(880, 0.09); gainExp(25); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n木かげの ビーチベッドで のんびり ぷかぷか！\n南国の 空に いやされて MP ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ プールサイドでミーゴレン 🍳",
+          onClick: function() {
+            playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n青いプールを ながめながら 目玉焼きのせ ミーゴレンを ぱくっ！\n南国リゾート気分 まんきつで HP ぜんかい！");
             renderAfterBali();
           }
         },
