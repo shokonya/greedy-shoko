@@ -1943,6 +1943,16 @@
     setStage("じぶんだけの行き先を追加", "📍", null);
     setDialog(partyText() + "あたらしく 行く場所を ついかしよう！\n場所の名前だけ入れて「おまかせ」もできるよ。");
 
+    var customListHtml = "";
+    if (state.customSpots.length > 0) {
+      customListHtml = '<div style="margin-top:6px;border-top:1px solid #2b3863;padding-top:8px;display:flex;flex-direction:column;gap:6px;">' +
+        '<label>いま追加してある場所（タップで削除できます）</label>';
+      state.customSpots.forEach(function(sp, idx) {
+        customListHtml += '<button class="cmd-btn full cs-del-btn" data-idx="' + idx + '" type="button" style="border-color:#ff7b7b;color:#ffb4b4;font-size:13px;padding:8px 10px;">🗑️ 「' + sp.name + '」を消す</button>';
+      });
+      customListHtml += '</div>';
+    }
+
     var grid = document.getElementById("cmd-grid");
     grid.innerHTML =
       '<div class="custom-form" style="grid-column:1/-1;">' +
@@ -1954,8 +1964,24 @@
         '<input class="custom-input" id="cs-c2" type="text" maxlength="16" placeholder="やりたいこと②">' +
         '<input class="custom-input" id="cs-c3" type="text" maxlength="16" placeholder="やりたいこと③">' +
         '<button class="cmd-btn full" id="cs-save" type="button">▶ この内容でついかする！</button>' +
+        customListHtml +
         '<button class="cmd-btn full" id="cs-cancel" type="button" style="border-color:#6a7db5;color:#fff;">▶ もどる</button>' +
       '</div>';
+
+    grid.querySelectorAll(".cs-del-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var idx = parseInt(btn.getAttribute("data-idx"), 10);
+        var removed = state.customSpots.splice(idx, 1)[0];
+        localStorage.setItem("shokonya_custom_spots", JSON.stringify(state.customSpots));
+        if (removed) {
+          delete events[removed.key];
+          eventKeys = Object.keys(events);
+        }
+        playBeep(440, 0.08);
+        openAddSpotScreen();
+        if (removed) setDialog("「" + removed.name + "」を けしたよ！");
+      });
+    });
 
     function saveAndGo(nm, c1, c2, c3) {
       var spot = { key: "custom_" + Date.now(), name: nm, c1: c1, c2: c2, c3: c3 };
