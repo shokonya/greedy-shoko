@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>神戸電鉄・有馬温泉 消えた時刻の謎</title>
+<style>
+  :root {
+    --bg: #070913;
+    --win: #0b1124;
+    --border: #3a68c9;
+    --gold: #ffd447;
+    --cyan: #5eead4;
+    --pink: #ff85b3;
+    --text: #f3f6ff;
+    --muted: #8a99bd;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", monospace, sans-serif;
+    min-height: 100vh;
+    padding: 10px 10px calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .win {
+    background: var(--win);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px #050814, 0 4px 16px rgba(0,0,0,0.6);
+    padding: 10px 12px;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-main {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .title-sub {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .bgm-btn {
+    background: #141e3d;
+    color: var(--cyan);
+    border: 1.5px solid var(--cyan);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .scene-box {
+    position: relative;
+    height: 168px;
+    padding: 0;
+    overflow: hidden;
+    background: #040710;
+  }
+  .scene-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .place-tag {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    background: rgba(5, 8, 20, 0.85);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .ev-count {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    background: rgba(5, 8, 20, 0.85);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .dialog-box {
+    min-height: 112px;
+    cursor: pointer;
+    position: relative;
+  }
+  .speaker {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .dialog-text {
+    font-size: 14px;
+    line-height: 1.62;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .cmd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .cmd-btn {
+    background: #101936;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.06s, background 0.1s;
+  }
+  .cmd-btn:active {
+    transform: scale(0.98);
+    background: #1c2c5c;
+  }
+  .cmd-btn.full {
+    grid-column: 1 / -1;
+  }
+  .cmd-btn.accent {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .cmd-btn.solve {
+    border-color: var(--pink);
+    color: var(--pink);
+  }
+  .footer-links {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 2px 4px;
+  }
+  .footer-links a {
+    color: var(--cyan);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="win header">
+    <div>
+      <div class="title-main">🕵️‍♀️ 神戸電鉄・有馬温泉 消えた時刻の謎</div>
+      <div class="title-sub">〜 ポートピア風 本格推理アドベンチャー（お試し版）〜</div>
+    </div>
+    <button class="bgm-btn" id="btn-bgm">🔇 BGM: OFF</button>
+  </div>
+
+  <div class="win scene-box">
+    <div id="scene-art" class="scene-svg"></div>
+    <div class="place-tag" id="place-tag">📍 新開地・喫茶『月光』</div>
+    <div class="ev-count" id="ev-count">証拠 0 / 3</div>
+  </div>
+
+  <div class="win dialog-box" id="dialog-box">
+    <div class="speaker" id="speaker">探偵 しょこにゃ ＆ 相棒 ちょろ</div>
+    <div class="dialog-text" id="dialog-text"></div>
+  </div>
+
+  <div class="win">
+    <div class="cmd-grid" id="cmd-grid"></div>
+  </div>
+
+  <div class="footer-links">
+    <span><a href="../">← GREEDY SHOKO へ</a></span>
+    <span><a href="../adventure/">🎮 しょこにゃのぼうけん</a></span>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ===== ポートピア風 8-bit サスペンスBGM (Web Audio) =====
+  var audioCtx = null;
+  var bgmOn = false;
+  var bgmTimer = null;
+  var stepIdx = 0;
+
+  // 不穏で切ないAm系ファミコン風ループ
+  var melody = [
+    440, 0, 523.25, 0, 493.88, 440, 392, 0,
+    349.23, 0, 392, 0, 329.63, 0, 0, 0,
+    440, 0, 587.33, 0, 523.25, 493.88, 440, 0,
+    392, 349.23, 329.63, 293.66, 329.63, 0, 0, 0
+  ];
+  var bass = [
+    110, 110, 164.81, 110, 110, 110, 164.81, 110,
+    87.31, 87.31, 130.81, 87.31, 82.41, 82.41, 123.47, 82.41,
+    110, 110, 164.81, 110, 110, 110, 164.81, 110,
+    98, 98, 87.31, 87.31, 82.41, 82.41, 82.41, 0
+  ];
+
+  function ensureAudio() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(freq, dur, type, vol) {
+    if (!audioCtx || !freq) return;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type || "square";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol || 0.03, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  }
+
+  function playBlip() {
+    if (!bgmOn) return;
+    ensureAudio();
+    playTone(980, 0.035, "square", 0.018);
+  }
+
+  function startBgm() {
+    ensureAudio();
+    if (bgmTimer) clearInterval(bgmTimer);
+    bgmOn = true;
+    document.getElementById("btn-bgm").textContent = "🔊 BGM: ON";
+    bgmTimer = setInterval(function() {
+      if (!bgmOn) return;
+      var m = melody[stepIdx % melody.length];
+      var b = bass[stepIdx % bass.length];
+      if (m) playTone(m, 0.19, "square", 0.022);
+      if (b) playTone(b, 0.21, "triangle", 0.038);
+      stepIdx++;
+    }, 230);
+  }
+
+  function stopBgm() {
+    bgmOn = false;
+    if (bgmTimer) clearInterval(bgmTimer);
+    bgmTimer = null;
+    document.getElementById("btn-bgm").textContent = "🔇 BGM: OFF";
+  }
+
+  document.getElementById("btn-bgm").addEventListener("click", function() {
+    if (bgmOn) stopBgm();
+    else startBgm();
+  });
+
+  // ===== テキストタイプライター =====
+  var typeTimer = null;
+  var fullMsg = "";
+  function setDialog(sp, msg) {
+    if (typeTimer) clearInterval(typeTimer);
+    document.getElementById("speaker").textContent = sp;
+    fullMsg = msg;
+    var el = document.getElementById("dialog-text");
+    el.textContent = "";
+    var i = 0;
+    typeTimer = setInterval(function() {
+      if (i >= fullMsg.length) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+        return;
+      }
+      el.textContent += fullMsg[i];
+      if (i % 3 === 0) playBlip();
+      i++;
+    }, 18);
+  }
+  document.getElementById("dialog-box").addEventListener("click", function() {
+    if (typeTimer) {
+      clearInterval(typeTimer);
+      typeTimer = null;
+      document.getElementById("dialog-text").textContent = fullMsg;
+    }
+  });
+
+  // ===== ゲーム状態 =====
+  var state = {
+    place: "arima_river",
+    evReceipt: false,
+    evTicket: false,
+    evWatch: false,
+    evUmbrella: false,
+    talkedMaster: false,
+    talkedStation: false,
+    talkedKenta: false,
+    solved: false
+  };
+
+  function evidenceCount() {
+    var c = 0;
+    if (state.evReceipt) c++;
+    if (state.evTicket) c++;
+    if (state.evWatch) c++;
+    return c;
+  }
+
+  // ===== レトロドット風SVG背景 =====
+  function renderArt(place) {
+    var art = document.getElementById("scene-art");
+    if (place === "shinkaichi") {
+      art.innerHTML = '<svg viewBox="0 0 320 140" class="scene-svg"><rect width="320" height="140" fill="#18121e"/><rect x="20" y="18" width="90" height="58" fill="#2c1d2e" stroke="#ffd447" stroke-width="2"/><text x="65" y="52" fill="#ffd447" font-size="14" text-anchor="middle" font-weight="bold">喫茶 月光</text><rect x="140" y="70" width="160" height="12" fill="#5c3a21"/><rect x="165" y="46" width="18" height="24" fill="#d9e4ff"/><rect x="205" y="54" width="22" height="16" fill="#fff"/><rect x="240" y="58" width="24" height="12" fill="#ffd447"/><circle cx="70" cy="108" r="16" fill="#3a68c9"/><rect x="52" y="122" width="36" height="18" fill="#23407d"/></svg>';
+    } else if (place === "suzurandai") {
+      art.innerHTML = '<svg viewBox="0 0 320 140" class="scene-svg"><rect width="320" height="140" fill="#0b152b"/><rect y="95" width="320" height="45" fill="#1e293b"/><rect x="14" y="20" width="120" height="30" fill="#fff" stroke="#d9383a" stroke-width="3"/><text x="74" y="40" fill="#0b152b" font-size="14" text-anchor="middle" font-weight="bold">鈴蘭台 駅</text><rect x="155" y="34" width="150" height="60" rx="6" fill="#d9383a"/><rect x="165" y="44" width="40" height="22" fill="#93c5fd"/><rect x="215" y="44" width="40" height="22" fill="#93c5fd"/><rect x="265" y="44" width="30" height="22" fill="#93c5fd"/><rect x="155" y="72" width="150" height="10" fill="#fef08a"/><rect x="45" y="88" width="34" height="24" fill="#334155" stroke="#5eead4"/></svg>';
+    } else if (place === "arima_ryokan") {
+      art.innerHTML = '<svg viewBox="0 0 320 140" class="scene-svg"><rect width="320" height="140" fill="#151019"/><rect x="30" y="24" width="260" height="96" fill="#2c1e16" stroke="#85583a" stroke-width="2"/><rect x="120" y="52" width="80" height="68" fill="#473022"/><rect x="60" y="30" width="200" height="20" fill="#7c2d12"/><text x="160" y="44" fill="#ffd447" font-size="12" text-anchor="middle" font-weight="bold">有馬温泉 松風閣</text><circle cx="65" cy="75" r="10" fill="#fb923c" opacity="0.8"/><circle cx="255" cy="75" r="10" fill="#fb923c" opacity="0.8"/><rect x="220" y="85" width="28" height="35" fill="#1e293b" stroke="#5eead4"/></svg>';
+    } else {
+      art.innerHTML = '<svg viewBox="0 0 320 140" class="scene-svg"><rect width="320" height="140" fill="#060c1f"/><circle cx="270" cy="28" r="14" fill="#fef08a"/><rect y="94" width="320" height="46" fill="#0f294a"/><rect y="82" width="320" height="14" fill="#334155"/><path d="M0 82 L320 82" stroke="#94a3b8" stroke-width="3"/><circle cx="105" cy="112" r="12" fill="#ffd447" stroke="#b45309" stroke-width="2"/><text x="105" y="116" fill="#060c1f" font-size="9" text-anchor="middle" font-weight="bold">19:10</text><rect x="20" y="40" width="4" height="50" fill="#64748b"/><circle cx="22" cy="38" r="6" fill="#fef08a"/></svg>';
+    }
+  }
+
+  var places = {
+    arima_river: { name: "📍 有馬川親水公園（現場）" },
+    shinkaichi:  { name: "📍 新開地・喫茶『月光』" },
+    suzurandai:  { name: "📍 神戸電鉄・鈴蘭台駅" },
+    arima_ryokan:{ name: "📍 有馬温泉・老舗旅館『松風閣』" }
+  };
+
+  function updateHeader() {
+    document.getElementById("place-tag").textContent = places[state.place].name;
+    document.getElementById("ev-count").textContent = "証拠 " + evidenceCount() + " / 3";
+    renderArt(state.place);
+  }
+
+  function renderCmds(list) {
+    var grid = document.getElementById("cmd-grid");
+    grid.innerHTML = "";
+    list.forEach(function(item) {
+      var b = document.createElement("button");
+      b.className = "cmd-btn" + (item.full ? " full" : "") + (item.cls ? " " + item.cls : "");
+      b.textContent = item.label;
+      b.addEventListener("click", function() {
+        if (bgmOn) playTone(740, 0.05, "square", 0.02);
+        item.fn();
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  // ===== メインメニュー =====
+  function showMainCmds() {
+    updateHeader();
+    var cmds = [
+      { label: "▶ ききこみ", fn: doTalk },
+      { label: "▶ しらべる", fn: doSearch },
+      { label: "▶ ばしょいどう", fn: showMoveMenu },
+      { label: "▶ もちもの／メモ", fn: showMemo }
+    ];
+    if (evidenceCount() >= 3 && !state.solved) {
+      cmds.push({ label: "▶ 🔍 推理をまとめる（解決編へ）", full: true, cls: "solve", fn: startSolve });
+    }
+    if (state.solved) {
+      cmds.push({ label: "▶ 🔄 最初から遊びなおす", full: true, cls: "accent", fn: resetGame });
+    }
+    renderCmds(cmds);
+  }
+
+  function showMoveMenu() {
+    setDialog("相棒 ちょろ", "どこへ 移動しますか？ 神戸電鉄で すぐ 向かえますよ！");
+    renderCmds([
+      { label: "▶ 新開地・喫茶『月光』", fn: function() { moveTo("shinkaichi"); } },
+      { label: "▶ 神戸電鉄・鈴蘭台駅", fn: function() { moveTo("suzurandai"); } },
+      { label: "▶ 有馬温泉『松風閣』", fn: function() { moveTo("arima_ryokan"); } },
+      { label: "▶ 有馬川親水公園（現場）", fn: function() { moveTo("arima_river"); } },
+      { label: "▶ もどる", full: true, fn: showMainCmds }
+    ]);
+  }
+
+  function moveTo(p) {
+    state.place = p;
+    updateHeader();
+    if (p === "arima_river") {
+      setDialog("相棒 ちょろ", "冷たい川風が 吹いています…。\n元時計職人・佐伯さんが 倒れていた 現場です。");
+    } else if (p === "shinkaichi") {
+      setDialog("相棒 ちょろ", "新開地の 古い喫茶店『月光』です。\nコーヒーの いい香りと 昭和の空気が 残っています。");
+    } else if (p === "suzurandai") {
+      setDialog("相棒 ちょろ", "神戸電鉄・鈴蘭台駅の ホームです！\n有馬温泉方面と 新開地方面が ここで 分岐します。");
+    } else if (p === "arima_ryokan") {
+      setDialog("相棒 ちょろ", "有馬温泉の 老舗旅館『松風閣』です。\n湯けむりの向こうに 甥の健太さんが います。");
+    }
+    showMainCmds();
+  }
+
+  function doTalk() {
+    if (state.place === "arima_river") {
+      setDialog("相棒 ちょろ", "「佐伯さんは 19:10ごろ ここで 欄干から 落ちたようです。\nただ、手に 古い桐箱を ぎゅっと 握りしめていました。」");
+    } else if (state.place === "shinkaichi") {
+      state.talkedMaster = true;
+      setDialog("喫茶『月光』マスター", "「佐伯さんなら 夕方17:45ごろ 来て、誰かと 待ち合わせてたよ。\n暗い顔をした 若い男（健太）が 18:10ごろ 店を 飛び出してね。\n佐伯さんも すぐ 後を 追っていったんだ。」");
+    } else if (state.place === "suzurandai") {
+      state.talkedStation = true;
+      setDialog("鈴蘭台駅 駅員", "「ああ、黒っぽいコートの 若い男性なら おぼえていますよ！\nたしか 19:12に 鈴蘭台駅の ホームで 顔を 見ましたから。\nええ、間違いなく 19:12 です！」");
+    } else if (state.place === "arima_ryokan") {
+      state.talkedKenta = true;
+      setDialog("甥・健太", "「伯父さんが 亡くなったなんて…信じられません！\nでも 僕には アリバイが あります。\n19:12に 鈴蘭台駅の ホームに いたんです。\n鈴蘭台から 有馬温泉までは 電車で30分近く かかりますからね！」");
+    }
+    showMainCmds();
+  }
+
+  function doSearch() {
+    if (state.place === "arima_river") {
+      if (!state.evWatch) {
+        state.evWatch = true;
+        setDialog("探偵 しょこにゃ", "佐伯さんの 懐中時計が 落ちている…。\n針は『19:10』で 止まっているが……ん？\n裏蓋の 竜頭（リューズ）に 新しい 引っかき傷が ある！\n誰かが 落ちた後に わざと 針を 回したのか！？\n【証拠①：裏蓋に傷のある懐中時計 を手に入れた！】");
+      } else {
+        setDialog("相棒 ちょろ", "「19:10で 止まった 懐中時計…。\nもし 誰かが 時間を 偽装したとしたら、なぜ 19:10 に？」");
+      }
+    } else if (state.place === "shinkaichi") {
+      if (!state.evReceipt) {
+        state.evReceipt = true;
+        setDialog("探偵 しょこにゃ", "カウンターの 伝票を みつけた！\n『17:45 コーヒー×2』…。\n健太は 18:10に 店を 出ている。\nもし 18:15の 神戸電鉄（有馬温泉行き）に 乗っていたら、\n18:45には 有馬温泉に 着いていたはずだ！\n【証拠②：17:45発行の喫茶店レシート を手に入れた！】");
+      } else {
+        setDialog("相棒 ちょろ", "「18:10に 新開地を 出ていたら、19:12まで 1時間も 何を していたんでしょう…？」");
+      }
+    } else if (state.place === "suzurandai") {
+      if (!state.evTicket) {
+        state.evTicket = true;
+        setDialog("探偵 しょこにゃ", "改札横の ゴミ箱に 乗り越し精算の レシートが ある！\n『入場：有馬温泉 18:52発 → 精算：鈴蘭台 19:12着』！！\nしかも 印字の 名前は『ケンタ』の IC定期と 連動している…！\n【証拠③：19:12鈴蘭台着の精算履歴 を手に入れた！】");
+      } else {
+        setDialog("相棒 ちょろ", "「しょこさん！ 駅員さんが 19:12に 見たのは『これから有馬へ行く姿』じゃなく…！？」");
+      }
+    } else if (state.place === "arima_ryokan") {
+      state.evUmbrella = true;
+      setDialog("相棒 ちょろ", "「玄関の 傘立てに、鈴蘭台駅前の コンビニ傘が 濡れたまま 刺さっています。\nしかも 宿泊客が『18:45ごろ 川の方から 走ってくる男を見た』と…！」");
+    }
+    showMainCmds();
+  }
+
+  function showMemo() {
+    var txt = "【そうさメモ】\n";
+    txt += "・事件現場：有馬川親水公園（時計は19:10で停止）\n";
+    txt += "・健太の主張：「19:12に鈴蘭台にいたから19:10の有馬は不可能」\n\n【集めた証拠】\n";
+    txt += (state.evWatch ? "✔ 裏蓋に新しい傷のある懐中時計（針を回した跡）\n" : "？ 現場の時計をまだよく調べていない\n");
+    txt += (state.evReceipt ? "✔ 喫茶『月光』17:45のレシート（18:10退店）\n" : "？ 喫茶『月光』をまだ調べていない\n");
+    txt += (state.evTicket ? "✔ 有馬温泉18:52発→鈴蘭台19:12着の精算履歴\n" : "？ 鈴蘭台駅をまだ調べていない\n");
+    if (evidenceCount() >= 3) {
+      txt += "\n💡 すべての証拠が そろった！『推理をまとめる』へ進もう！";
+    }
+    setDialog("そうさメモ", txt);
+  }
+
+  // ===== 解決編（推理バトル） =====
+  function startSolve() {
+    setDialog("探偵 しょこにゃ", "「健太さん。あなたの『19:12 鈴蘭台のアリバイ』は 崩れましたよ。\n駅員が 19:12に 鈴蘭台で あなたを見たのは、本当は どういうことですか？」");
+    renderCmds([
+      { label: "▶ これから有馬温泉へ行く途中だった", full: true, fn: function() {
+        setDialog("相棒 ちょろ", "「それだと 健太さんの 言い分どおりに なっちゃいますよ！\n鈴蘭台駅の ゴミ箱で 見つけた『精算履歴』を 思い出して！」");
+      } },
+      { label: "▶ 有馬温泉から『帰ってきた』ところだった！", full: true, cls: "accent", fn: solveStep2 },
+      { label: "▶ やっぱり もどる", full: true, fn: showMainCmds }
+    ]);
+  }
+
+  function solveStep2() {
+    setDialog("探偵 しょこにゃ", "「あなたは 18:15の 電車で 先に 有馬温泉へ 入り、18:45ごろ 伯父さんと もみ合った！\nそして 18:52発の 神戸電鉄に 飛び乗り、19:12に 鈴蘭台駅へ 戻ったんです！」\n\n健太「くっ…！ でも 伯父さんの 懐中時計は 19:10で 止まっていたはずだ！」");
+    renderCmds([
+      { label: "▶ あなたが裏蓋を開けて 針を25分進めたからだ！", full: true, cls: "accent", fn: solveEnding },
+      { label: "▶ 伯父さんの時計が 勝手に狂っていた", full: true, fn: function() {
+        setDialog("相棒 ちょろ", "「偶然にしては 都合が よすぎます！ 現場の 懐中時計の『傷』を 突きつけましょう！」");
+      } }
+    ]);
+  }
+
+  function solveEnding() {
+    state.solved = true;
+    setDialog("健太 ＆ 探偵しょこにゃ", "「……その通りだ。20年前、父の会社を見捨てた 伯父さんが 許せなくて、呼び出して 突き飛ばしてしまった…！」\n\nしかし ちょろが 佐伯さんの 握っていた 桐箱を 開けると、そこには 20年前に 健太の父が 預けた『健太への20歳の誕生日プレゼントの腕時計』と、伯父が 会社を救うため 秘密で 支払っていた 借金の領収書が 入っていた。\n\n健太「…伯父さんは…ずっと 俺たちのことを……！」\n有馬の 静かな 川音だけが、冷たい夜に 響いていた。\n\n🎉【事件解決！ お試し版クリア おめでとうございます！】");
+    showMainCmds();
+  }
+
+  function resetGame() {
+    state = {
+      place: "arima_river",
+      evReceipt: false,
+      evTicket: false,
+      evWatch: false,
+      evUmbrella: false,
+      talkedMaster: false,
+      talkedStation: false,
+      talkedKenta: false,
+      solved: false
+    };
+    moveTo("arima_river");
+    setDialog("相棒 ちょろ", "「しょこさん！ 有馬温泉の 川沿いで 人が 倒れているそうです。\nまずは『ききこみ』や『しらべる』から 始めましょう！」");
+  }
+
+  resetGame();
+})();
+</script>
+</body>
+</html>
