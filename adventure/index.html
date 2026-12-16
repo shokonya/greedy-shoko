@@ -394,6 +394,12 @@
     background: radial-gradient(circle at 50% 45%, rgba(44, 64, 124, 0.45) 0%, rgba(8, 12, 24, 0.96) 75%);
     padding: 16px;
     gap: 8px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .stage-window.has-bg .stage-stars {
+    background-image: linear-gradient(180deg, rgba(6,10,22,0.18) 0%, rgba(6,10,22,0.52) 100%);
   }
 
   .stage-stars {
@@ -1140,6 +1146,16 @@
         { label: "▶ みずをのむ", act: function() { heal(50, 50); return "わき水をごくごく！ まろやかで おいしい〜！ HP・MP +50！"; } }
       ]
     },
+    cold_cavi: {
+      badge: "旅の ハプニング",
+      emoji: "💊",
+      text: "ちょっと 風邪っぽいかも…！？\nカバンの中に 見なれない お薬や ドリンクがあるぞ。",
+      choices: [
+        { label: "▶ よくわかんない『CAVIPLEX』のむ", act: function() { gainExp(25); state.hp = state.maxHp; return "黄色いシートの ビタミンC＆マルチビタミン『CAVIPLEX』を ごっくん！\nなんだか よくわかんないけど 元気出た！ HP ぜんかい！"; } },
+        { label: "▶ 『KIRANTI』をのむ", act: function() { gainExp(25); heal(70, 70); return "インドネシアの ウコンドリンク『キランティ』を ぐびっ！\nじわっと あたたまって 回復した！ HP・MP +70！"; } },
+        { label: "▶ とりあえず寝る", act: function() { heal(60, 60); return "無理せず ぐっすり ひと眠り！\n起きたら スッキリしていた！ HP・MP +60！"; } }
+      ]
+    },
     tired: {
       badge: "ちょっと おつかれモード",
       emoji: "😮‍💨",
@@ -1233,12 +1249,14 @@
     bali: {
       badge: "南の楽園・バリ島",
       emoji: "🏝️",
+      bg: "bali_bg.png",
       text: "バリとうに とうちゃく！\nエメラルドグリーンの 海と プルメリアの かおり！ どこへ いく？",
       choices: [
         { label: "▶ ウブドにいく 🌿", act: function() { setTimeout(function() { openBaliSub("ubud"); }, 0); return ""; } },
         { label: "▶ 兄貴にあいにいく(ヌガラ) 🏍️", act: function() { setTimeout(function() { openBaliSub("negara_move"); }, 0); return ""; } },
         { label: "▶ トラワンガンに行く 🐢", act: function() { setTimeout(function() { openBaliSub("trawangan"); }, 0); return ""; } },
-        { label: "▶ ウルワツの夕日を見る 🌅", act: function() { setTimeout(function() { openBaliSub("uluwatu"); }, 0); return ""; } }
+        { label: "▶ ウルワツの夕日を見る 🌅", act: function() { setTimeout(function() { openBaliSub("uluwatu"); }, 0); return ""; } },
+        { label: "▶ ヴィラ・ホテルにとまる 🏨", act: function() { setTimeout(function() { openBaliSub("villa"); }, 0); return ""; } }
       ]
     },
     mitsumine: {
@@ -1362,7 +1380,17 @@
     document.getElementById("gm-km").textContent = state.km;
   }
 
-  function setStage(badge, emoji, imgSrc) {
+  function setStage(badge, emoji, imgSrc, bgSrc) {
+    var win = document.querySelector(".stage-window");
+    if (win) {
+      if (bgSrc) {
+        win.style.backgroundImage = "url('" + bgSrc + "')";
+        win.classList.add("has-bg");
+      } else {
+        win.style.backgroundImage = "";
+        win.classList.remove("has-bg");
+      }
+    }
     document.getElementById("stage-badge").textContent = badge;
     var visual = document.getElementById("stage-visual");
     if (imgSrc) {
@@ -1575,7 +1603,7 @@
     showScreen(screenAdv);
     updateAdvHeader();
     if (area === "ubud") {
-      setStage("バリ島・ウブドの森", "🌿", null);
+      setStage("バリ島・ウブドの森", "🌿", null, "bali_bg.png");
       setDialog(partyText() + "みどり豊かな ウブドに やってきた！\nなにをして すごそうかな？");
       renderCommands([
         {
@@ -1601,16 +1629,23 @@
         },
         {
           label: "▶ フラワーバス＆スパ",
-          full: true,
           onClick: function() {
             playBeep(880, 0.09); gainExp(30); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nお花たっぷりの バリニーズスパで とろけた〜！\nHP・MPが ぜんかいした！");
             renderAfterBali();
           }
+        },
+        {
+          label: "▶ お猿とヤモリに会う 🐒",
+          onClick: function() {
+            playBeep(880, 0.09); gainExp(25); heal(40, 60); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n貫禄たっぷりの お猿さんと、手のひらサイズの 可愛いヤモリに 出会った！\n南国の 生きものたちに 癒やされた〜！ MP +60！");
+            renderAfterBali();
+          }
         }
       ]);
     } else if (area === "negara_move") {
-      setStage("ヌガラへの なが〜い道", "🚙", null);
+      setStage("ヌガラへの なが〜い道", "🚙", null, "bali_bg.png");
       setDialog(partyText() + "兄貴のいる ヌガラまでは 3時間半も かかるぞ！\nどうやって いこうかな？");
       renderCommands([
         {
@@ -1651,7 +1686,7 @@
         }
       ]);
     } else if (area === "negara") {
-      setStage("バリ島・ヌガラ（兄貴のおうち）", "🏍️", null);
+      setStage("バリ島・ヌガラ（兄貴のおうち）", "🏍️", null, "bali_bg.png");
       setDialog(partyText() + "西のまち・ヌガラで 兄貴に 会いにきた！\n兄貴「おー！ よく来たな！」");
       renderCommands([
         {
@@ -1681,44 +1716,91 @@
         }
       ]);
     } else if (area === "trawangan") {
-      setStage("ギリ・トラワンガン島", "🐢", null);
-      setDialog(partyText() + "車もガソリンバイクも ない 楽園・トラワンガンに 到着！\nエメラルドグリーンの 海が まぶしい！ どう すごそう？");
+      setStage("ギリ・トラワンガン島", "🐢", null, "trawangan_bg.png");
+      setDialog(partyText() + "犬は いない！ 猫がいっぱいの 楽園・トラワンガン！\nエメラルドグリーンの 海が まぶしい！ どう すごそう？");
       renderCommands([
         {
-          label: "▶ あるく",
+          label: "▶ 浜辺で朝食をたべる 🥐",
+          onClick: function() {
+            playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n海を 目の前にして 浜辺の 朝ごはん！\n波の音と 焼きたてパンが 最高すぎて HP ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 猫の島をあるく 🐈",
           onClick: function() {
             playBeep(880, 0.09); gainExp(25); heal(50, 60); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n白い砂浜ぞいを のんびり おさんぽ！\n潮風が きもちよくて HP +50、MP +60！");
+            setDialog(partyText() + "\n白い砂浜ぞいを おさんぽ！ 猫ちゃんがいっぱい寄ってくる♪\n海辺で お茶を飲んで HP +50、MP +60！");
             renderAfterBali();
           }
         },
         {
-          label: "▶ 馬車（チドモ）にのる",
+          label: "▶ 馬車・電動バイクで走る",
           onClick: function() {
-            playBeep(920, 0.09); gainExp(30); heal(40, 70); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nチリンチリン♪ 可愛い 馬車に ゆられて 島のなかへ！\nのどかな 気分で MP +70！ けいけんち +30！");
+            playBeep(940, 0.09); gainExp(35); heal(60, 50); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nチドモ（馬車）や 静かな電動バイクで スイスイ 島一周！\n風を切って 最高に 爽快！ けいけんち +35！");
             renderAfterBali();
           }
         },
         {
-          label: "▶ 電動バイクで走る",
-          onClick: function() {
-            playBeep(960, 0.09); gainExp(35); heal(60, 50); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n静かな 電動バイクで スイスイ 島を一周！\n風を切って 最高に 爽快！ けいけんち +35！");
-            renderAfterBali();
-          }
-        },
-        {
-          label: "▶ ウミガメとおよぐ",
+          label: "▶ ウミガメとおよぐ 🐢",
           onClick: function() {
             playBeep(1046, 0.1); gainExp(40); state.hp = state.maxHp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nシュノーケルで すぐそこに 大きな ウミガメが！！\nならんで スイスイ泳いで HPが ぜんかい！ けいけんち +40！");
+            setDialog(partyText() + "\nサンゴ礁のなか 大きな ウミガメと スイスイ！\n透きとおる海に 大感激で HPが ぜんかい！ けいけんち +40！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ フランチェスコズ・ピザ 🍕",
+          onClick: function() {
+            playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n『Francesco's PIZZA』で 焼きたて ピザを ぱくっ！\nトラワンガンいちばんの 美味しさで HPが ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ ウミガメのブレスを買う ✨",
+          full: true,
+          onClick: function() {
+            playBeep(1046, 0.12); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nターコイズブルーの 可愛い ウミガメブレスを ゲット！\nお守りみたいに 輝いて MPが ぜんかい！ けいけんち +35！");
+            renderAfterBali();
+          }
+        }
+      ]);
+    } else if (area === "villa") {
+      setStage("バリ島・ヴィラ＆ホテル", "🏨", null, "bali_bg.png");
+      setDialog(partyText() + "すてきな ヴィラ・ホテルに とまった！\n朝が きたぞ！ なにを しよう？");
+      renderCommands([
+        {
+          label: "▶ バイキングの朝食を食べる 🥐",
+          onClick: function() {
+            playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n南国フルーツに ナシゴレン、オムレツまで バイキング食べ放題！\nおなかいっぱいで HP ぜんかい！ けいけんち +30！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ プールサイドでのんびり 🏊",
+          onClick: function() {
+            playBeep(880, 0.09); gainExp(25); state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n木かげの ビーチベッドで のんびり ぷかぷか！\n南国の 空に いやされて MP ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ お部屋でゴロゴロする",
+          full: true,
+          onClick: function() {
+            playBeep(784, 0.08); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nなにも しない 贅沢…！\nHP・MPが ぜんかいした！");
             renderAfterBali();
           }
         }
       ]);
     } else {
-      setStage("バリ島・ウルワツの崖", "🌅", null);
+      setStage("バリ島・ウルワツの崖", "🌅", null, "bali_bg.png");
       setDialog(partyText() + "インド洋を みおろす ウルワツに やってきた！\n夕日が まぶしいぞ！");
       renderCommands([
         {
@@ -2098,7 +2180,7 @@
     var ev = events[key];
     showScreen(screenAdv);
     updateAdvHeader();
-    setStage(ev.badge, ev.emoji || null, ev.img || null);
+    setStage(ev.badge, ev.emoji || null, ev.img || null, ev.bg || null);
     setDialog(ev.text);
 
     var cmds = ev.choices.map(function(ch) {
