@@ -1589,27 +1589,77 @@
     ]);
   }
 
+  function pickOmakaseChoices(placeName) {
+    var p = placeName || "";
+    if (/温泉|おんせん|湯|銭湯|サウナ/.test(p)) {
+      return ["ゆっくりお湯につかる", "サウナでととのう", "湯あがりに一杯のむ"];
+    }
+    if (/神社|寺|神宮|大社|山|森|滝/.test(p)) {
+      return ["手をあわせておいのりする", "深呼吸して空気をあじわう", "おまもりをさがす"];
+    }
+    if (/海|島|ビーチ|港|川|湖/.test(p)) {
+      return ["波の音をききながら歩く", "きれいな貝がらや石をさがす", "海辺でのんびりする"];
+    }
+    if (/カフェ|喫茶|店|パン|ラーメン|カレー|ごはん|屋/.test(p)) {
+      return ["いちばん人気をたのむ", "あたたかい飲みものでひといき", "おみやげを見てみる"];
+    }
+    if (/ライブ|フェス|音楽|ホール|ドーム/.test(p)) {
+      return ["音楽にのってノリノリになる", "グッズ売り場をのぞく", "余韻にひたる"];
+    }
+    var pool = [
+      "ご当地の名物をたべる",
+      "あたりをのんびりさんぽする",
+      "記念に写真をとる",
+      "しろいオオカミと一休みする",
+      "穴場スポットをさがす",
+      "いい香りのものをみつける"
+    ];
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    return [pool[0], pool[1], pool[2]];
+  }
+
   function openAddSpotScreen() {
     playBeep(784, 0.08);
     showScreen(screenAdv);
     updateAdvHeader();
     setStage("じぶんだけの行き先を追加", "📍", null);
-    setDialog(partyText() + "あたらしく 行く場所を ついかしよう！\n入力したら「どこかへ行きたい」や「すすむ」に出てくるよ。");
+    setDialog(partyText() + "あたらしく 行く場所を ついかしよう！\n場所の名前だけ入れて「おまかせ」もできるよ。");
 
     var grid = document.getElementById("cmd-grid");
     grid.innerHTML =
       '<div class="custom-form" style="grid-column:1/-1;">' +
         '<label>行きたい場所のなまえ（例：沖縄・京都のカフェ）</label>' +
         '<input class="custom-input" id="cs-name" type="text" maxlength="16" placeholder="例：京都のカフェ">' +
-        '<label>そこでやりたいこと①</label>' +
-        '<input class="custom-input" id="cs-c1" type="text" maxlength="16" placeholder="例：抹茶パフェたべる">' +
-        '<label>そこでやりたいこと②（空欄でもOK）</label>' +
-        '<input class="custom-input" id="cs-c2" type="text" maxlength="16" placeholder="例：鴨川をさんぽする">' +
-        '<label>そこでやりたいこと③（空欄でもOK）</label>' +
-        '<input class="custom-input" id="cs-c3" type="text" maxlength="16" placeholder="例：ぼーっとする">' +
-        '<button class="cmd-btn full" id="cs-save" type="button">▶ この場所をついかする！</button>' +
+        '<button class="cmd-btn full" id="cs-omakase" type="button" style="border-color:var(--cyan);color:var(--cyan);">▶ コマンドおまかせで作る ✨</button>' +
+        '<label>自分で決めるなら下に入力（空欄でもOK）</label>' +
+        '<input class="custom-input" id="cs-c1" type="text" maxlength="16" placeholder="やりたいこと①">' +
+        '<input class="custom-input" id="cs-c2" type="text" maxlength="16" placeholder="やりたいこと②">' +
+        '<input class="custom-input" id="cs-c3" type="text" maxlength="16" placeholder="やりたいこと③">' +
+        '<button class="cmd-btn full" id="cs-save" type="button">▶ この内容でついかする！</button>' +
         '<button class="cmd-btn full" id="cs-cancel" type="button" style="border-color:#6a7db5;color:#fff;">▶ もどる</button>' +
       '</div>';
+
+    function saveAndGo(nm, c1, c2, c3) {
+      var spot = { key: "custom_" + Date.now(), name: nm, c1: c1, c2: c2, c3: c3 };
+      state.customSpots.push(spot);
+      localStorage.setItem("shokonya_custom_spots", JSON.stringify(state.customSpots));
+      registerCustomSpot(spot);
+      playBeep(1046, 0.12);
+      runEventByKey(spot.key, false);
+    }
+
+    document.getElementById("cs-omakase").addEventListener("click", function() {
+      var nm = (document.getElementById("cs-name").value || "").trim();
+      if (!nm) {
+        setDialog("まずは 場所のなまえを 入れてみてね！");
+        return;
+      }
+      var picks = pickOmakaseChoices(nm);
+      saveAndGo(nm, picks[0], picks[1], picks[2]);
+    });
 
     document.getElementById("cs-save").addEventListener("click", function() {
       var nm = (document.getElementById("cs-name").value || "").trim();
@@ -1617,18 +1667,12 @@
         setDialog("場所のなまえを 入れてみてね！");
         return;
       }
-      var spot = {
-        key: "custom_" + Date.now(),
-        name: nm,
-        c1: (document.getElementById("cs-c1").value || "").trim(),
-        c2: (document.getElementById("cs-c2").value || "").trim(),
-        c3: (document.getElementById("cs-c3").value || "").trim()
-      };
-      state.customSpots.push(spot);
-      localStorage.setItem("shokonya_custom_spots", JSON.stringify(state.customSpots));
-      registerCustomSpot(spot);
-      playBeep(1046, 0.12);
-      runEventByKey(spot.key, false);
+      saveAndGo(
+        nm,
+        (document.getElementById("cs-c1").value || "").trim(),
+        (document.getElementById("cs-c2").value || "").trim(),
+        (document.getElementById("cs-c3").value || "").trim()
+      );
     });
 
     document.getElementById("cs-cancel").addEventListener("click", showIdle);
