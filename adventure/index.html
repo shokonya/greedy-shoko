@@ -1701,10 +1701,25 @@
         },
         {
           label: "▶ キンタマーニ高原の絶景へ 🌋",
-          full: true,
           onClick: function() {
             playBeep(900, 0.09); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nバトゥール山と バトゥール湖を みおろす キンタマーニ高原へ！\n雄大な 景色に 感動して MP ぜんかい！ けいけんち +35！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ スタバの銅鑼（ドラ）を見にいく ☕",
+          onClick: function() {
+            playBeep(940, 0.1); gainExp(25); heal(30, 60); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n『STARBUCKS COFFEE』と 彫られた バリ風の 銅鑼（ドラ）を発見！\nなんだか ご利益ありそうで MP +60！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 『MAN-MARU』で和食をたべる 🏮",
+          onClick: function() {
+            playBeep(880, 0.09); gainExp(30); heal(80, 50); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nニコニコ黄金像と 看板ヤモリが お出迎えの『MAN-MARU』へ！\nやさしい 和食で HP +80、MP +50！");
             renderAfterBali();
           }
         }
@@ -1752,30 +1767,37 @@
       ]);
     } else if (area === "negara") {
       setStage("バリ島・ヌガラ（兄貴のおうち）", "🏍️", null, "bali_bg.png");
-      setDialog(partyText() + "西のまち・ヌガラで 兄貴に 会いにきた！\n兄貴「おー！ よく来たな！」");
+      setDialog(partyText() + "西のまち・ヌガラで 兄貴に 会いにきた！\n兄貴「おー！ 爽やかMAXで よく来たな！」");
       renderCommands([
         {
-          label: "▶ 兄貴と語りあう",
+          label: "▶ 兄貴とアロワナの前で語る 🐠",
           onClick: function() {
             playBeep(980, 0.1); gainExp(45); state.mp = state.maxMp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n兄貴「いいか、人生は 笑って 楽しんだもん勝ちだぞ！」\n豪快な 笑顔に 勇気をもらった！ けいけんち +45！");
+            setDialog(partyText() + "\n大きな アロワナが 泳ぐ 水槽の前で 兄貴と ツーショット！\n『和僑兄貴 爽やかMAX』の 笑顔に 勇気をもらった！ けいけんち +45！");
             renderAfterBali();
           }
         },
         {
-          label: "▶ ヌガラの海辺を走る",
+          label: "▶ 三浦襄翁（バリの父）のお墓へ 🙏",
           onClick: function() {
-            playBeep(880, 0.09); gainExp(35); state.hp = state.maxHp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n観光地じゃない 素顔の バリを 走るのが 気持ちいい〜！\nHPが ぜんかいした！");
+            playBeep(880, 0.09); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nバリの父と呼ばれた 日本人・三浦襄翁の お墓に 手を合わせた。\n歴史の あたたかさに 触れて MP ぜんかい！");
             renderAfterBali();
           }
         },
         {
-          label: "▶ 地元のごはんを食べる",
-          full: true,
+          label: "▶ ヌガラの海辺とバリ牛 🐄",
           onClick: function() {
-            playBeep(880, 0.09); gainExp(30); heal(80, 50); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nナシチャンプルを みんなで ワイワイ！\nあたたかい 時間に HP +80、MP +50！");
+            playBeep(880, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nヤシの木かげで のんびり休む 茶色い バリ牛に 出会った！\n観光地じゃない 素顔の バリに 癒やされて HP ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ ボカシラブオイルをぬる 🌿",
+          onClick: function() {
+            playBeep(900, 0.09); gainExp(25); heal(60, 60); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n薬草とEM菌の 万能オイル『BOKASHI RUB OIL』を ぬりぬり！\nいい香りで 疲れが すーっと 引いた！ HP・MP +60！");
             renderAfterBali();
           }
         }
