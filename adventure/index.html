@@ -1631,9 +1631,41 @@
         label: "▶ マーケットにいく",
         full: true,
         onClick: function() {
-          playBeep(880, 0.09); gainExp(30); heal(50, 50); saveState(); updateAdvHeader();
-          setDialog(partyText() + "\nハン市場で カラフルな雑貨や フルーツを 見つけた！\n活気いっぱいで パワーもらった！ HP・MP +50！");
-          renderAfterVietnam("danang");
+          playBeep(880, 0.09);
+          setStage("ベトナム・ハン市場", "🛍️", null);
+          setDialog("ハン市場に やってきた！\nかわいい雑貨や フルーツが ずらり。どう しよう？");
+          renderCommands([
+            {
+              label: "▶ ねぎる",
+              onClick: function() {
+                if (Math.random() < 0.65) {
+                  playBeep(1046, 0.1); gainExp(35); heal(50, 50); saveState(); updateAdvHeader();
+                  setDialog(partyText() + "\nねばりの 交渉で なんと 半額に！！\n店主も 笑顔で おまけしてくれた！ けいけんち +35！");
+                } else {
+                  playBeep(320, 0.12); gainExp(15); saveState(); updateAdvHeader();
+                  setDialog(partyText() + "\n「ノー！ ダメダメ！」 ねぎりに 失敗してしまった…！\nまあ、そんな日もあるよね！ けいけんち +15！");
+                }
+                renderAfterVietnam("danang");
+              }
+            },
+            {
+              label: "▶ そのままかう",
+              onClick: function() {
+                playBeep(880, 0.09); gainExp(25); heal(70, 50); saveState(); updateAdvHeader();
+                setDialog(partyText() + "\nそのままの お値段で さっと お買いあげ！\n店主「サンキュー！ めっちゃ ありがとう！」 おまけの フルーツも もらった！ HP +70！");
+                renderAfterVietnam("danang");
+              }
+            },
+            {
+              label: "▶ みてまわるだけ",
+              full: true,
+              onClick: function() {
+                playBeep(784, 0.08); gainExp(15); heal(20, 45); saveState(); updateAdvHeader();
+                setDialog(partyText() + "\n色とりどりの お店を ぶらぶら みてまわった。\n活気が すごくて 元気もらった！ MP +45！");
+                renderAfterVietnam("danang");
+              }
+            }
+          ]);
         }
       }
     ]);
