@@ -2230,10 +2230,14 @@
   function renderAfterVietnam(here) {
     renderCommands([
       here === "hoian"
+        ? { label: "▶ ホイアンをもっと楽しむ 🏮", full: true, onClick: openHoian }
+        : { label: "▶ ダナンをもっと楽しむ 🏖️", full: true, onClick: openDanang },
+      here === "hoian"
         ? { label: "▶ ダナンへ移動する 🏖️", onClick: openDanang }
         : { label: "▶ ホイアンへ移動する 🏮", onClick: openHoian },
       { label: "▶ 日本にかえる ✈️", onClick: function() { openFlightMenu(true); } },
-      { label: "▶ 別の海外へワープ", full: true, onClick: openWarpMenu }
+      { label: "▶ 別の海外へワープ", onClick: openWarpMenu },
+      { label: "▶ まちの地図へ", onClick: openMapScreen }
     ]);
   }
 
@@ -2534,21 +2538,25 @@
           saveState();
           updateAdvHeader();
           setDialog(msg);
+          var stayBtn = { label: "▶ まだここにいる（つづけて楽しむ）", full: true, onClick: function() { runEventByKey(key, state.fromMap); } };
           if (["bali", "taiwan", "hongkong", "thailand"].indexOf(key) >= 0) {
             renderCommands([
-              { label: "▶ 日本にかえる ✈️", full: true, onClick: function() { openFlightMenu(true); } },
+              stayBtn,
+              { label: "▶ 日本にかえる ✈️", onClick: function() { openFlightMenu(true); } },
               { label: "▶ 別の海外へワープ", onClick: openWarpMenu },
-              { label: "▶ まちの地図へ", onClick: openMapScreen }
+              { label: "▶ まちの地図へ", full: true, onClick: openMapScreen }
             ]);
           } else if (state.fromMap) {
             renderCommands([
-              { label: "▶ まちの地図にもどる", full: true, onClick: openMapScreen },
-              { label: "▶ トラックですすむ", full: true, onClick: triggerRandomEvent }
+              stayBtn,
+              { label: "▶ まちの地図にもどる", onClick: openMapScreen },
+              { label: "▶ トラックですすむ", onClick: triggerRandomEvent }
             ]);
           } else {
             renderCommands([
-              { label: "▶ さらに すすむ", full: true, onClick: triggerRandomEvent },
-              { label: "▶ まちにいく（全体図）", full: true, onClick: openMapScreen }
+              stayBtn,
+              { label: "▶ さらに すすむ", onClick: triggerRandomEvent },
+              { label: "▶ まちにいく（全体図）", onClick: openMapScreen }
             ]);
           }
         }
