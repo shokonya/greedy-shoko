@@ -1722,6 +1722,39 @@
             setDialog(partyText() + "\nニコニコ黄金像と 看板ヤモリが お出迎えの『MAN-MARU』へ！\nやさしい 和食で HP +80、MP +50！");
             renderAfterBali();
           }
+        },
+        {
+          label: "▶ ゴア・ガジャ遺跡（象の洞窟）へ 🗿",
+          onClick: function() {
+            playBeep(860, 0.09); gainExp(35); heal(30, 70); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n大きな 口をあけた 魔除けの 石彫り『ゴア・ガジャ』を くぐる！\nひんやり 神秘的な 空気に けいけんち +35、MP +70！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ バリ・バードパークへいく 🦜",
+          onClick: function() {
+            playBeep(940, 0.09); gainExp(30); state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n『BALI BIRD PARK』で 真っ白なクジャクや 青いクジャク、南国の鳥たちに 囲まれた！\n美しい 羽根に うっとりして MP ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 『コンフィチュール・ミシェル』でクレープ 🥞",
+          onClick: function() {
+            playBeep(920, 0.09); gainExp(30); heal(75, 55); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nマンゴーや パパイヤの 自家製ジャムを ぜんぶ 試食して、焼き立てフレンチクレープを ぱくっ！\n甘くて 幸せすぎて HP +75、MP +55！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 虹色ヒヨコ＆ローフードカフェ 🐥",
+          full: true,
+          onClick: function() {
+            playBeep(900, 0.09); gainExp(25); heal(60, 60); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n市場の カラフルな ヒヨコたちに びっくりしたあと、ドラゴンフルーツ＆パパイヤヨーグルトを ごくっ！\n体じゅう きれいになって HP・MP +60！");
+            renderAfterBali();
+          }
         }
       ]);
     } else if (area === "negara_move") {
