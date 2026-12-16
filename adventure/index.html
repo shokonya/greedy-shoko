@@ -692,7 +692,7 @@
     <section id="screen-map" class="screen">
       <div class="dq-window adv-top-bar">
         <div class="adv-stats">
-          <div>🗺️ こうべ全体マップ</div>
+          <div id="map-area-title">🗺️ こうべ全体マップ</div>
           <div>Lv <span id="mp-lv">51</span></div>
           <div>HP <span id="mp-hp">680</span></div>
         </div>
@@ -719,8 +719,9 @@
         </div>
         <div class="action-col">
           <button class="cmd-btn full" id="btn-map-talk">▶ はいる ／ しらべる</button>
+          <button class="cmd-btn full" id="btn-map-area" style="border-color:var(--gold);color:var(--gold);">▶ 街をかえる（アジア・聖地へ） 🗺️</button>
           <button class="cmd-btn full" id="btn-map-warp" style="border-color:var(--cyan);color:var(--cyan);">▶ どこかへ行きたい</button>
-          <div class="map-legend">🐾三峯 ⛰️高野山 ♨️温泉 💎ラジウム 🛌ならけん<br>⛩️神社 🛕お寺 🧖‍♀️スパ銭 🎡ハーバー 🗼タワー 🏝️バリ島</div>
+          <div class="map-legend" id="map-legend">🐾三峯 ⛰️高野山 ♨️温泉 💎ラジウム 🛌ならけん<br>⛩️神社 🛕お寺 🧖‍♀️スパ銭 🎡ハーバー 🗼タワー 🏝️バリ島</div>
         </div>
       </div>
     </section>
@@ -1149,10 +1150,11 @@
     cold_cavi: {
       badge: "旅の ハプニング",
       emoji: "💊",
+      bg: "px_cavi.png",
       text: "ちょっと 風邪っぽいかも…！？\nカバンの中に 見なれない お薬や ドリンクがあるぞ。",
       choices: [
-        { label: "▶ よくわかんない『CAVIPLEX』のむ", act: function() { gainExp(25); state.hp = state.maxHp; return "黄色いシートの ビタミンC＆マルチビタミン『CAVIPLEX』を ごっくん！\nなんだか よくわかんないけど 元気出た！ HP ぜんかい！"; } },
-        { label: "▶ 『KIRANTI』をのむ", act: function() { gainExp(25); heal(70, 70); return "インドネシアの ウコンドリンク『キランティ』を ぐびっ！\nじわっと あたたまって 回復した！ HP・MP +70！"; } },
+        { label: "▶ よくわかんない『CAVIPLEX』のむ", act: function() { setStage("旅のお薬・CAVIPLEX", "💊", null, "px_cavi.png"); gainExp(25); state.hp = state.maxHp; return "黄色いシートの ビタミンC＆マルチビタミン『CAVIPLEX』を ごっくん！\nなんだか よくわかんないけど 元気出た！ HP ぜんかい！"; } },
+        { label: "▶ 『KIRANTI』をのむ", act: function() { setStage("ウコン飲料・KIRANTI", "🍾", null, "px_kiranti.png"); gainExp(25); heal(70, 70); return "インドネシアの ウコンドリンク『キランティ』を ぐびっ！\nじわっと あたたまって 回復した！ HP・MP +70！"; } },
         { label: "▶ とりあえず寝る", act: function() { heal(60, 60); return "無理せず ぐっすり ひと眠り！\n起きたら スッキリしていた！ HP・MP +60！"; } }
       ]
     },
@@ -1213,14 +1215,17 @@
       bg: "bangkok_bg.png",
       text: "バンコクに とうちゃく！\n外を あるいてたら めっちゃ暑いし 人だらけで にぎやか！ どうする？",
       choices: [
-        { label: "▶ トゥクトゥクにのる 🛺", act: function() { gainExp(35); heal(40, 60); return "あの有名な三輪タクシー『トゥクトゥク』に のりこんだ！\n夜のネオンのなか 風を切って ぶっ飛ばすのが 爽快すぎる！ けいけんち +35！"; } },
-        { label: "▶ クーラーのタクシーにのる 🚕", act: function() { heal(70, 50); gainExp(20); return "クーラーが ガンガン効いた タクシーに 避難！\n「あ〜、すずしくて 天国だ〜！」 HP +70！"; } },
-        { label: "▶ タイ古式マッサージうける 💆", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "涼しいお店で 本場の マッサージ！\nあちこち 伸びて 完全に 生きかえった〜！ HP・MP ぜんかい！"; } },
-        { label: "▶ ソンブーンでプーパッポンカリー 🦀", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(40); return "元祖『ソンブーン』で ふわとろの蟹カレーと ブラックタイガー塩蒸しを ぱくっ！\n絶品すぎて HP・MP ぜんかい！ けいけんち +40！"; } },
-        { label: "▶ ピンク＆緑のカオマンガイ食べ比べ 🐔", act: function() { heal(90, 50); gainExp(35); return "ピンクの『ガイトーン』と 緑の『クワンヘン』、両方たべ比べ！\n鶏のだしが しみたご飯が 最高！ HP +90！"; } },
-        { label: "▶ 夜のガネーシャ像におまいり 🙏", act: function() { state.mp = state.maxMp; gainExp(35); return "きらめく夜の バンコクで 金色の ガネーシャ像に おまいり！\nすごい熱気の なか 願いが かないそう！ MP ぜんかい！"; } },
-        { label: "▶ 公園で巨大トカゲに遭遇 🦎", act: function() { gainExp(30); heal(30, 60); return "ルンピニ公園の 芝生で 巨大な ミズオオトカゲと ばったり！！\nびっくりしたけど なんだか 縁起よさそう！ けいけんち +30！"; } },
-        { label: "▶ 合掌ドナルドと記念撮影 🤡", act: function() { gainExp(20); heal(30, 50); return "『サワディーカー！』ポーズで 合掌する ドナルドを発見！\n一緒に 手をあわせて パシャリ！ MP +50！"; } }
+        { label: "▶ トゥクトゥクにのる 🛺", act: function() { setStage("バンコク・夜のトゥクトゥク", "🛺", null, "px_thai_tuktuk.png"); gainExp(35); heal(40, 60); return "あの有名な三輪タクシー『トゥクトゥク』に のりこんだ！\n夜のネオンのなか 風を切って ぶっ飛ばすのが 爽快すぎる！ けいけんち +35！"; } },
+        { label: "▶ クーラーのタクシーにのる 🚕", act: function() { setStage("バンコク・街並みドライブ", "🚕", null, "px_thai_taxi.png"); heal(70, 50); gainExp(20); return "クーラーが ガンガン効いた タクシーに 避難！\n「あ〜、すずしくて 天国だ〜！」 HP +70！"; } },
+        { label: "▶ タイ古式マッサージうける 💆", act: function() { setStage("バンコク・タイ古式マッサージ", "💆", null, "bangkok_bg.png"); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "涼しいお店で 本場の マッサージ！\nあちこち 伸びて 完全に 生きかえった〜！ HP・MP ぜんかい！"; } },
+        { label: "▶ ソンブーンでプーパッポンカリー 🦀", act: function() { setStage("ソンブーン・プーパッポンカリー", "🦀", null, "px_thai_puuphat.png"); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(40); return "元祖『ソンブーン』で ふわとろの蟹カレーと ブラックタイガー塩蒸しを ぱくっ！\n絶品すぎて HP・MP ぜんかい！ けいけんち +40！"; } },
+        { label: "▶ ピンク＆緑のカオマンガイ食べ比べ 🐔", act: function() { setStage("バンコク・カオマンガイ食べ比べ", "🐔", null, "px_thai_kaomangai.png"); heal(90, 50); gainExp(35); return "ピンクの『ガイトーン』と 緑の『クワンヘン』、両方たべ比べ！\n鶏のだしが しみたご飯が 最高！ HP +90！"; } },
+        { label: "▶ 夜のガネーシャ像におまいり 🙏", act: function() { setStage("バンコク・夜のガネーシャ像", "🙏", null, "px_thai_ganesha.png"); state.mp = state.maxMp; gainExp(35); return "きらめく夜の バンコクで 金色の ガネーシャ像に おまいり！\nすごい熱気の なか 願いが かないそう！ MP ぜんかい！"; } },
+        { label: "▶ 公園で巨大トカゲに遭遇 🦎", act: function() { setStage("ルンピニ公園・巨大トカゲ", "🦎", null, "px_thai_lizard.png"); gainExp(30); heal(30, 60); return "ルンピニ公園の 芝生で 巨大な ミズオオトカゲと ばったり！！\nびっくりしたけど なんだか 縁起よさそう！ けいけんち +30！"; } },
+        { label: "▶ 合掌ドナルドと記念撮影 🤡", act: function() { setStage("バンコク・合掌ドナルド", "🤡", null, "px_thai_donald.png"); gainExp(20); heal(30, 50); return "『サワディーカー！』ポーズで 合掌する ドナルドを発見！\n一緒に 手をあわせて パシャリ！ MP +50！"; } },
+        { label: "▶ ワット・ポーの寝釈迦仏をみる 🙏", act: function() { setStage("バンコク・ワット・ポー", "🙏", null, "px_thai_watpho.png"); state.mp = state.maxMp; gainExp(35); return "金ぴかで 巨大な 寝釈迦仏と 美しい仏塔を みあげた！\nおだやかな ほほえみに 癒やされて MP ぜんかい！"; } },
+        { label: "▶ 8バーツの路線バスにのる 🚌", act: function() { setStage("バンコク・8バーツ路線バス", "🚌", null, "px_thai_bus.png"); gainExp(30); heal(40, 50); return "木の床に 鉄板張りの レトロな バンコク路線バスに ゆられた！\nローカル感 まんてんで 冒険気分！ けいけんち +30！"; } },
+        { label: "▶ カオソーイをたべる 🍜", act: function() { setStage("クルア・クン・プック・カオソーイ", "🍜", null, "px_thai_khaosoi.png"); state.hp = state.maxHp; gainExp(35); return "『クルア・クン・プック』で 揚げ麺パリパリの カレー麺『カオソーイ』を ずるっ！\n濃厚で 美味しすぎて HP ぜんかい！"; } }
       ]
     },
     vietnam: {
@@ -1273,12 +1278,12 @@
       bg: "mitsumine_bg.png",
       text: "みつみねじんじゃに ついた！\nきりっと した 霧の山の空気の なか、お犬さまが みまもっている。",
       choices: [
-        { label: "▶ 白いお犬様にひょっこり会う 🐕", act: function() { setStage("奥秩父・三峯神社", "🐕", null, "mitsumine_bg.png"); gainExp(35); heal(50, 70); return "雪の残る 玉垣のよこから 白いお犬様が ひょっこり顔を出した！\nつぶらな 瞳に 心がつかまれて MP +70！ けいけんち +35！"; } },
+        { label: "▶ 白いお犬様にひょっこり会う 🐕", act: function() { setStage("三峯神社・白いお犬様", "🐕", null, "px_mitsumine_dog.png"); gainExp(35); heal(50, 70); return "雪の残る 玉垣のよこから 白いお犬様が ひょっこり顔を出した！\nつぶらな 瞳に 心がつかまれて MP +70！ けいけんち +35！"; } },
         { label: "▶ 三ツ鳥居をくぐる ⛩️", act: function() { setStage("三峯神社・三ツ鳥居", "⛩️", null, "mitsumine_torii_bg.png"); gainExp(30); heal(40, 60); return "左右に オオカミ像が 鎮座する 堂々とした 三ツ鳥居を くぐった！\n背筋が シャンと 伸びて MP +60！"; } },
-        { label: "▶ 霧のご神木・オオカミ像におまいり 🌲", act: function() { setStage("三峯神社・ご神木", "🌲", null, "mitsumine_bg.png"); gainExp(35); state.mp = state.maxMp; return "赤い前掛けの 苔むしたオオカミ像と 霧のご神木に 手を合わせた。\nすごいパワーを もらって MP ぜんかい！"; } },
-        { label: "▶ 駐車場の長い階段をのぼる ⛰️", act: function() { setStage("三峯神社・参道", "⛰️", null, "mitsumine_torii_bg.png"); gainExp(30); heal(60, 40); return "なが〜い 階段を 一歩ずつ のぼりきった！\n達成感で いっぱい！ けいけんち +30！"; } },
+        { label: "▶ 霧のご神木・オオカミ像におまいり 🌲", act: function() { setStage("三峯神社・赤い前掛けのお犬様", "🌲", null, "px_mitsumine_wolf.png"); gainExp(35); state.mp = state.maxMp; return "赤い前掛けの 苔むしたオオカミ像と 霧のご神木に 手を合わせた。\nすごいパワーを もらって MP ぜんかい！"; } },
+        { label: "▶ 駐車場の長い階段をのぼる ⛰️", act: function() { setStage("三峯神社・長い階段", "⛰️", null, "px_mitsumine_stairs.png"); gainExp(30); heal(60, 40); return "なが〜い 階段を 一歩ずつ のぼりきった！\n達成感で いっぱい！ けいけんち +30！"; } },
         { label: "▶ 白狼の絵馬・お守りをかう ✨", act: function() { setStage("三峯神社・白狼の絵馬", "🐺", null, "mitsumine_ema_bg.png"); gainExp(30); heal(50, 50); return "赤い紐を くわえた 白いオオカミの 絵馬と お守りを てにいれた！\n「これで どんな道も へっちゃらだ！」 HP・MP +50！"; } },
-        { label: "▶ 興雲閣にとまる 🛌", act: function() { setStage("三峯神社・興雲閣", "🛌", null, "mitsumine_bg.png"); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "山の宿坊『興雲閣』で 朝まで ぐっすり！\n朝もやの ご祈祷で HP・MPが ぜんかい！ けいけんち +30！"; } }
+        { label: "▶ 興雲閣にとまる 🛌", act: function() { setStage("三峯神社・雪の宿坊", "🛌", null, "px_mitsumine_kounkaku.png"); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "山の宿坊『興雲閣』で 朝まで ぐっすり！\n朝もやの ご祈祷で HP・MPが ぜんかい！ けいけんち +30！"; } }
       ]
     },
     koyasan: {
@@ -1625,6 +1630,7 @@
         {
           label: "▶ ライステラスをながめる",
           onClick: function() {
+            setStage("ウブド・ライステラス", "🌾", null, "px_bali_rice.png");
             playBeep(880, 0.09); gainExp(30); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n段々の 田んぼと ヤシの木を ぼーっと ながめた。\n心が すーっと 洗われて MPが ぜんかい！");
             renderAfterBali();
@@ -1654,6 +1660,7 @@
         {
           label: "▶ お猿とヤモリとカワウソに会う 🦦",
           onClick: function() {
+            setStage("ウブド・カワウソちゃん", "🦦", null, "px_bali_otter.png");
             playBeep(880, 0.09); gainExp(30); heal(50, 70); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nお猿さんに 手のひらサイズのヤモリ、水辺のカワウソちゃんまで大集合！\n南国の 生きものたちに 癒やされまくった！ MP +70！");
             renderAfterBali();
@@ -1662,6 +1669,7 @@
         {
           label: "▶ まちで FUSOトラック発見 🚚",
           onClick: function() {
+            setStage("バリ・黄色いFUSOトラック", "🚚", null, "px_bali_fuso.png");
             playBeep(960, 0.09); gainExp(30); heal(40, 60); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nバリの細い道で 黄色い三菱『FUSO』トラックと すれ違った！\n思わず 親近感わいて ニヤリ！ HP +40、MP +60！");
             renderAfterBali();
@@ -1670,6 +1678,7 @@
         {
           label: "▶ スーパー＆ローカル飯めぐり 🍜",
           onClick: function() {
+            setStage("バリ・ミーアヤムバクソ", "🍜", null, "px_bali_bakso.png");
             playBeep(920, 0.09); gainExp(35); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nミーアヤム・バクソに バビグリン、スーパーで『ジャポタ』と 青い塩漬け卵も ゲット！\nおなかいっぱいで HP ぜんかい！");
             renderAfterBali();
@@ -1678,6 +1687,7 @@
         {
           label: "▶ テグヌンガンの滝と吊り橋 💦",
           onClick: function() {
+            setStage("ウブド・テグヌンガンの滝", "💦", null, "px_bali_waterfall.png");
             playBeep(920, 0.09); gainExp(35); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nジャングルの 奥に どどーん！ テグヌンガンの滝と 吊り橋を みあげた！\nマイナスイオンたっぷりで HP・MP ぜんかい！");
             renderAfterBali();
@@ -1686,6 +1696,7 @@
         {
           label: "▶ バリのファミマで『おでん』🍢",
           onClick: function() {
+            setStage("バリ・ファミマのODEN", "🍢", null, "px_bali_oden.png");
             playBeep(880, 0.09); gainExp(25); heal(70, 50); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nバリの ファミリーマート（向かいに吉野家！）で『ODEN おでん』を ぱくっ！\nちくわや つみれに 辛口スープが 染みて ほっとする♪ HP +70！");
             renderAfterBali();
@@ -1694,6 +1705,7 @@
         {
           label: "▶ 山積みドリアンに挑戦！？ 🍈",
           onClick: function() {
+            setStage("バリ・山積みドリアン", "🍈", null, "px_bali_durian.png");
             playBeep(784, 0.09); gainExp(30); heal(60, 40); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nトゲトゲの ドリアンが 山積みだ！！\nすごい 匂いに びっくりしたけど 濃厚で クセになる！？ けいけんち +30！");
             renderAfterBali();
@@ -1702,6 +1714,7 @@
         {
           label: "▶ 赤いバギーで滝に突っ込む 💦",
           onClick: function() {
+            setStage("ウブド・滝つぼバギー", "💦", null, "px_bali_buggy.png");
             playBeep(980, 0.1); gainExp(40); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nオレンジヘルメットで 赤い四輪バギーを ぶっ飛ばし、滝へ 突撃！！\n頭から ずぶ濡れだけど 最高に 爽快！ HP・MP ぜんかい！");
             renderAfterBali();
@@ -1710,6 +1723,7 @@
         {
           label: "▶ キンタマーニ高原の絶景へ 🌋",
           onClick: function() {
+            setStage("キンタマーニ高原の絶景", "🌋", null, "px_bali_kintamani.png");
             playBeep(900, 0.09); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nバトゥール山と バトゥール湖を みおろす キンタマーニ高原へ！\n雄大な 景色に 感動して MP ぜんかい！ けいけんち +35！");
             renderAfterBali();
@@ -1734,6 +1748,7 @@
         {
           label: "▶ ゴア・ガジャ遺跡（象の洞窟）へ 🗿",
           onClick: function() {
+            setStage("ウブド・ゴア・ガジャ遺跡", "🗿", null, "px_bali_goagajah.png");
             playBeep(860, 0.09); gainExp(35); heal(30, 70); saveState(); updateAdvHeader();
             setDialog(partyText() + "\n大きな 口をあけた 魔除けの 石彫り『ゴア・ガジャ』を くぐる！\nひんやり 神秘的な 空気に けいけんち +35、MP +70！");
             renderAfterBali();
@@ -1742,6 +1757,7 @@
         {
           label: "▶ バリ・バードパークへいく 🦜",
           onClick: function() {
+            setStage("バリ・バードパーク", "🦜", null, "px_bali_peacock.png");
             playBeep(940, 0.09); gainExp(30); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n『BALI BIRD PARK』で 真っ白なクジャクや 青いクジャク、南国の鳥たちに 囲まれた！\n美しい 羽根に うっとりして MP ぜんかい！");
             renderAfterBali();
@@ -1750,6 +1766,7 @@
         {
           label: "▶ 『コンフィチュール・ミシェル』でクレープ 🥞",
           onClick: function() {
+            setStage("ウブド・焼き立てクレープ", "🥞", null, "px_bali_crepe.png");
             playBeep(920, 0.09); gainExp(30); heal(75, 55); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nマンゴーや パパイヤの 自家製ジャムを ぜんぶ 試食して、焼き立てフレンチクレープを ぱくっ！\n甘くて 幸せすぎて HP +75、MP +55！");
             renderAfterBali();
@@ -1759,6 +1776,7 @@
           label: "▶ 虹色ヒヨコ＆ローフードカフェ 🐥",
           full: true,
           onClick: function() {
+            setStage("ウブド・虹色ヒヨコ", "🐥", null, "px_bali_chicks.png");
             playBeep(900, 0.09); gainExp(25); heal(60, 60); saveState(); updateAdvHeader();
             setDialog(partyText() + "\n市場の カラフルな ヒヨコたちに びっくりしたあと、ドラゴンフルーツ＆パパイヤヨーグルトを ごくっ！\n体じゅう きれいになって HP・MP +60！");
             renderAfterBali();
@@ -1854,7 +1872,7 @@
         {
           label: "▶ 浜辺で朝食をたべる 🥐",
           onClick: function() {
-            setStage("トラワンガン・浜辺の朝食", "🥐", null, "trawangan_bg.png");
+            setStage("トラワンガン・浜辺の朝食", "🥐", null, "px_trawangan_breakfast.png");
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n海を 目の前にして 浜辺の 朝ごはん！\n波の音と 焼きたてパンが 最高すぎて HP ぜんかい！");
             renderAfterBali();
@@ -1863,7 +1881,7 @@
         {
           label: "▶ 猫の島をあるく 🐈",
           onClick: function() {
-            setStage("トラワンガン・猫の島さんぽ", "🐈", null, "bali_palm_bg.png");
+            setStage("トラワンガン・猫の島", "🐈", null, "px_trawangan_cat.png");
             playBeep(880, 0.09); gainExp(25); heal(50, 60); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nヤシの木と 白い砂浜ぞいを おさんぽ！ 猫ちゃんがいっぱい寄ってくる♪\n海辺で お茶を飲んで HP +50、MP +60！");
             renderAfterBali();
@@ -1881,7 +1899,7 @@
         {
           label: "▶ ウミガメとおよぐ 🐢",
           onClick: function() {
-            setStage("トラワンガン・ウミガメの海", "🐢", null, "trawangan_bg.png");
+            setStage("トラワンガン・ウミガメと遊泳", "🐢", null, "px_trawangan_turtle.png");
             playBeep(1046, 0.1); gainExp(40); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nサンゴ礁のなか 大きな ウミガメと スイスイ！\n透きとおる海に 大感激で HPが ぜんかい！ けいけんち +40！");
             renderAfterBali();
@@ -1890,7 +1908,7 @@
         {
           label: "▶ フランチェスコズ・ピザ 🍕",
           onClick: function() {
-            setStage("トラワンガン・Francesco's PIZZA", "🍕", null, "bali_palm_bg.png");
+            setStage("トラワンガン・Francesco's PIZZA", "🍕", null, "px_trawangan_pizza.png");
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n『Francesco's PIZZA』で 焼きたて ピザを ぱくっ！\nトラワンガンいちばんの 美味しさで HPが ぜんかい！");
             renderAfterBali();
@@ -1899,7 +1917,7 @@
         {
           label: "▶ 海で泳ぐお馬さんをみる 🐴",
           onClick: function() {
-            setStage("トラワンガン・海で泳ぐお馬さん", "🐴", null, "trawangan_bg.png");
+            setStage("トラワンガン・海で泳ぐお馬さん", "🐴", null, "px_trawangan_horse.png");
             playBeep(900, 0.09); gainExp(30); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nエメラルドの海で お馬さんが ちゃぷちゃぷ 泳いでる！！\nのどかすぎて MPが ぜんかい！");
             renderAfterBali();
@@ -1908,7 +1926,7 @@
         {
           label: "▶ ウミガメのブレスを買う ✨",
           onClick: function() {
-            setStage("トラワンガン・ウミガメのブレス", "✨", null, "trawangan_bg.png");
+            setStage("トラワンガン・ウミガメブレス", "✨", null, "px_trawangan_bracelet.png");
             playBeep(1046, 0.12); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nターコイズブルーの 可愛い ウミガメブレスを ゲット！\nお守りみたいに 輝いて MPが ぜんかい！ けいけんち +35！");
             renderAfterBali();
@@ -1938,6 +1956,7 @@
         {
           label: "▶ プールサイドでミーゴレン 🍳",
           onClick: function() {
+            setStage("ヴィラ・プールサイドでミーゴレン", "🍳", null, "px_bali_migoreng.png");
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n青いプールを ながめながら 目玉焼きのせ ミーゴレンを ぱくっ！\n南国リゾート気分 まんきつで HP ぜんかい！");
             renderAfterBali();
@@ -1954,12 +1973,13 @@
         }
       ]);
     } else if (area === "mixwell") {
-      setStage("スミニャック・MIXWELL", "🪩", null, "bali_bg.png");
+      setStage("スミニャック・MIXWELL", "🪩", null, "px_bali_mixwell.png");
       setDialog(partyText() + "星がたの ギラギラネオンを くぐって、バリの有名オカマバー『MIXWELL』へ！\nミラーボールが 回っているぞ！ なにする？");
       renderCommands([
         {
           label: "▶ キャバレーショーで盛り上がる 💃",
           onClick: function() {
+            setStage("MIXWELL・キャバレーショー", "💃", null, "px_bali_mixwell.png");
             playBeep(1046, 0.1); gainExp(40); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n大迫力の ダンスと ユーモアに お腹かかえて 大笑い！！\n夜の ストレスも ぜんぶ 吹きとんで MP ぜんかい！");
             renderAfterBali();
@@ -1968,6 +1988,7 @@
         {
           label: "▶ お隣の『BALIJOE』もハシゴ 🍹",
           onClick: function() {
+            setStage("スミニャック・BALIJOE", "🍹", null, "px_bali_balijoe.png");
             playBeep(960, 0.09); gainExp(35); heal(60, 80); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nミラーボールの 下で 乾杯して、お隣の『BALIJOE』も ハシゴ！\nバリの 夜は まだまだ 長い♪ けいけんち +35！");
             renderAfterBali();
@@ -2025,6 +2046,7 @@
       {
         label: "▶ バインミーたべる 🥖",
         onClick: function() {
+          setStage("ホイアン・バインミー・フーン", "🥖", null, "px_hoian_banhmi.png");
           playBeep(880, 0.09); gainExp(30); heal(75, 40); saveState(); updateAdvHeader();
           setDialog(partyText() + "\n名店『バインミー・フーン』の パリッパリな バインミーを がぶり！ HP +75！\n💡【バインミーとは】フランスパンにチャーシュー・甘酸っぱいなます・パクチーを挟んだベトナムの絶品サンドイッチだよ。");
           renderAfterVietnam("hoian");
@@ -2033,6 +2055,7 @@
       {
         label: "▶ カオラウたべる 🍜",
         onClick: function() {
+          setStage("ホイアン・カオラウ・バーレ", "🍜", null, "px_hoian_caolau.png");
           playBeep(880, 0.09); gainExp(30); heal(80, 45); saveState(); updateAdvHeader();
           setDialog(partyText() + "\n『カオラウ・バーレ』のもちもち麺に ライムをぎゅっ！ HP +80！\n💡【カオラウとは】ホイアン限定の汁なし混ぜ麺！日本の『伊勢うどん』がルーツとも言われていて、甘辛いタレと香草・揚げせんべいが絶品だよ。");
           renderAfterVietnam("hoian");
@@ -2041,6 +2064,7 @@
       {
         label: "▶ ホワイトローズたべる 🥟",
         onClick: function() {
+          setStage("ホイアン・ホワイトローズ", "🥟", null, "px_hoian_whiterose.png");
           playBeep(900, 0.09); gainExp(30); heal(70, 50); saveState(); updateAdvHeader();
           setDialog(partyText() + "\n白いバラみたいな もっちり蒸し餃子『ホワイトローズ』を ぱくっ！\n揚げエシャロットの 香ばしさが 最高！ HP +70！");
           renderAfterVietnam("hoian");
@@ -2049,6 +2073,7 @@
       {
         label: "▶ コムガーをたべる 🍗",
         onClick: function() {
+          setStage("ホイアン・コムガー", "🍗", null, "px_hoian_comga.png");
           playBeep(900, 0.09); gainExp(30); heal(80, 40); saveState(); updateAdvHeader();
           setDialog(partyText() + "\nホイアン名物チキンライス『コムガー』を ぱくっ！\nほぐした鶏肉と 青パパイヤのなますが さっぱり絶品！ HP +80！");
           renderAfterVietnam("hoian");
@@ -2057,6 +2082,7 @@
       {
         label: "▶ エッグコーヒーを飲む ☕",
         onClick: function() {
+          setStage("ホイアン・エッグコーヒー", "☕", null, "px_hoian_eggcoffee.png");
           playBeep(920, 0.09); gainExp(30); heal(40, 75); saveState(); updateAdvHeader();
           setDialog(partyText() + "\n屋上テラスで『HOI AN』アート入りの 甘〜いエッグコーヒーをごくっ！\n古い瓦屋根の 夜景を ながめながら 至福のひととき… MP +75！");
           renderAfterVietnam("hoian");
@@ -2065,6 +2091,7 @@
       {
         label: "▶ ランタンつくる 🏮",
         onClick: function() {
+          setStage("ホイアン・ランタンづくり", "🏮", null, "px_hoian_lantern.png");
           playBeep(880, 0.09); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
           setDialog(partyText() + "\n竹ひごに アオザイと蓮の花のシルクを貼って じぶんだけの ランタン完成！\n色とりどりの光に うっとりして MPが ぜんかい！ けいけんち +35！");
           renderAfterVietnam("hoian");
@@ -2073,6 +2100,7 @@
       {
         label: "▶ 日本橋と旧市街をあるく 🌉",
         onClick: function() {
+          setStage("ホイアン・日本橋と旧市街", "🌉", null, "px_hoian_bridge.png");
           playBeep(860, 0.09); gainExp(25); heal(40, 65); saveState(); updateAdvHeader();
           setDialog(partyText() + "\n『ベトナムー日本 文化空間』の 日本橋や 貿易陶磁博物館をおさんぽ！\n花柄の ノンラー（三角帽子）が 似合いそう♪ MP +65！");
           renderAfterVietnam("hoian");
@@ -2081,6 +2109,7 @@
       {
         label: "▶ 谷弥次郎兵衛のお墓と水牛 🐃",
         onClick: function() {
+          setStage("ホイアン・谷弥次郎兵衛のお墓", "🐃", null, "px_hoian_tani.png");
           playBeep(880, 0.09); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
           setDialog(partyText() + "\n田んぼのなか、1647年に眠る日本人商人・谷弥次郎兵衛さんのお墓に 手を合わせた。\nすぐ横で 水牛さんが のんびり こっちを見ている！ MPが ぜんかい！");
           renderAfterVietnam("hoian");
@@ -2099,6 +2128,7 @@
       {
         label: "▶ きれいな海でおよぐ 🌊",
         onClick: function() {
+          setStage("ダナン・ミーケービーチ", "🌊", null, "px_danang_beach.png");
           playBeep(880, 0.09); gainExp(35); state.hp = state.maxHp; saveState(); updateAdvHeader();
           setDialog(partyText() + "\nホテルから見えた ミーケービーチの 海で スイスイ！\n白い砂浜が 気持ちよくて HPが ぜんかい！ けいけんち +35！");
           renderAfterVietnam("danang");
@@ -2107,6 +2137,7 @@
       {
         label: "▶ ピンクのダナン大聖堂へ ⛪",
         onClick: function() {
+          setStage("ダナン・ピンクの大聖堂", "⛪", null, "px_danang_cathedral.png");
           playBeep(880, 0.09); gainExp(25); heal(40, 60); saveState(); updateAdvHeader();
           setDialog(partyText() + "\n夕焼けに映える ピンク色の ダナン大聖堂を おさんぽ！\n南国の風が 心地よくて HP +40、MP +60！");
           renderAfterVietnam("danang");
@@ -2115,6 +2146,7 @@
       {
         label: "▶ 軍事博物館で戦車をみる 🪖",
         onClick: function() {
+          setStage("ダナン・軍事博物館の戦車", "🪖", null, "px_danang_tank.png");
           playBeep(860, 0.09); gainExp(35); heal(30, 60); saveState(); updateAdvHeader();
           setDialog(partyText() + "\nM48パットン戦車や 戦闘機、古いトラックが ずらり！\n歴史の 迫力に 圧倒された！ けいけんち +35！");
           renderAfterVietnam("danang");
@@ -2123,6 +2155,7 @@
       {
         label: "▶ レトロなカラオケ看板をみる 🎤",
         onClick: function() {
+          setStage("ダナン・レトロなカラオケ看板", "🎤", null, "px_danang_karaoke.png");
           playBeep(920, 0.09); gainExp(20); heal(30, 50); saveState(); updateAdvHeader();
           setDialog(partyText() + "\n『KARAOKE HAI LONG MINH』の 看板を 見つけた！\nなんだか 1曲 歌いたくなってきた♪ MP +50！");
           renderAfterVietnam("danang");
@@ -2132,6 +2165,7 @@
         label: "▶ マーケットにいく 🛍️",
         full: true,
         onClick: function() {
+          setStage("ダナン・市場でおみやげ探し", "🛍️", null, "px_danang_market.png");
           playBeep(880, 0.09);
           setStage("ベトナム・ハン市場", "🛍️", null);
           setDialog("ハン市場に やってきた！\nかわいい雑貨や フルーツが ずらり。どう しよう？");
@@ -2202,6 +2236,7 @@
       {
         label: "▶ トイレの評価を押す 😊",
         onClick: function() {
+          setStage("チャンギ空港・トイレ評価パネル", "😊", null, "px_sg_toilet.png");
           playBeep(1046, 0.1); gainExp(25); heal(30, 50); saveState(); updateAdvHeader();
           setDialog(partyText() + "\n『Please rate our toilet』の 非接触パネルで『Excellent!』に 指をかざした！\nピカピカで 快適すぎる〜！ MP +50！");
           showChangiNext();
@@ -2210,6 +2245,7 @@
       {
         label: "▶ 蘭のガーデンをさんぽ 🌸",
         onClick: function() {
+          setStage("チャンギ空港・蘭のガーデン", "🌸", null, "px_sg_orchid.png");
           playBeep(920, 0.09); gainExp(25); state.mp = state.maxMp; saveState(); updateAdvHeader();
           setDialog(partyText() + "\n空港のなかとは 思えない きれいな蘭のお花を ながめて うっとり！\n乗り換えの 疲れも ふっとんで MP ぜんかい！");
           showChangiNext();
@@ -2233,7 +2269,7 @@
             playBeep(980, 0.1);
             state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30);
             saveState(); updateAdvHeader();
-            setStage("日本へ ただいま！", "🍜", "pink_truck.png");
+            setStage("日本へ ただいま！・神座ラーメン", "🍜", null, "px_jp_kamukura.png");
             setDialog(partyText() + "無事に 日本へ ただいま！！\nさっそく『神座（かむくら）』の おいしいラーメンを食べて ホッ♪ HP・MP ぜんかい！");
             renderCommands([
               { label: "▶ こうべの まちへもどる 🚛", full: true, onClick: showIdle }
@@ -2511,17 +2547,63 @@
     runEventByKey(key, false);
   }
 
-  // まち全体マップ（9x7）
+  // まち全体マップ（3エリア × 9x7）
   // T=木, G=草, P=道, W=海, スポット=イベントキー対応
-  var worldMap = [
-    ["mitsumine", "arima", "G", "shrine", "P", "temple", "G", "radium", "koyasan"],
-    ["T", "stone", "P", "P", "P", "P", "G", "cajon", "T"],
-    ["G", "sento", "P", "wolf", "P", "pasta", "P", "naraken", "G"],
-    ["G", "P", "mandara", "P", "P", "P", "curry", "P", "G"],
-    ["P", "P", "kuroneko", "P", "P", "home", "P", "incense", "P"],
-    ["W", "W", "harborland", "P", "P", "porttower", "W", "W", "bali"],
-    ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
-  ];
+  var activeMapKey = "kobe";
+  var worldMaps = {
+    kobe: {
+      title: "🗺️ こうべ全体マップ",
+      legend: "🏠おうち 🐈くろねこ 🧶曼荼羅 🌿お香 🍝パスタ 🍛カレー<br>🧖‍♀️スパ銭 ♨️有馬 🎡ハーバー 🗼タワー 🔮石 🪘カホン",
+      walkMsg: "てくてく…。こうべの まちを さんぽ中。",
+      waterMsg: "🌊 神戸の海だ！ キラキラ 光っている。",
+      treeMsg: "🌲 六甲の山あいだ。マイナスイオンが いっぱい！",
+      grid: [
+        ["T", "arima", "G", "shrine", "P", "temple", "G", "radium", "T"],
+        ["T", "stone", "P", "P", "P", "P", "G", "cajon", "T"],
+        ["G", "sento", "P", "wolf", "P", "pasta", "P", "G", "G"],
+        ["G", "P", "mandara", "P", "P", "P", "curry", "P", "G"],
+        ["P", "P", "kuroneko", "P", "P", "home", "P", "incense", "P"],
+        ["W", "W", "harborland", "P", "P", "porttower", "W", "W", "bali"],
+        ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
+      ]
+    },
+    asia: {
+      title: "🌏 アジア・南国マップ",
+      legend: "🏝️バリ島 🐢トラワンガン 🐘タイ 🥖ベトナム 🏮台湾 🥟香港<br>✈️ひこうき 💊くすり 🌋ウブド 🪩MIXWELL",
+      walkMsg: "てくてく…。南国の 風が きもちいい！",
+      waterMsg: "🌊 エメラルドグリーンの 南の海だ！",
+      treeMsg: "🌴 ヤシの木が ゆれている！ 南国気分まんてん。",
+      grid: [
+        ["taiwan", "P", "hongkong", "W", "W", "W", "vietnam", "P", "thailand"],
+        ["P", "P", "P", "W", "flight", "W", "P", "P", "P"],
+        ["G", "G", "P", "P", "P", "P", "P", "G", "T"],
+        ["T", "ubud", "P", "P", "P", "P", "bali", "P", "T"],
+        ["G", "P", "mixwell", "P", "cold_cavi", "P", "P", "G", "W"],
+        ["W", "W", "P", "P", "trawangan", "W", "W", "W", "W"],
+        ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
+      ]
+    },
+    sacred: {
+      title: "⛩️ 聖地・温泉マップ",
+      legend: "🐾三峯 ⛰️高野山 🛌ならけん 💎ラジウム ♨️有馬<br>⛩️山の神社 🛕山寺 🐺オオカミ 🔮まほうの石",
+      walkMsg: "てくてく…。澄んだ 空気のなかを 歩いている。",
+      waterMsg: "🌊 聖地の わき水が こんこんと 流れている。",
+      treeMsg: "🌲 樹齢数百年の 杉木立が そびえている！",
+      grid: [
+        ["mitsumine", "P", "T", "shrine", "P", "temple", "T", "P", "koyasan"],
+        ["P", "P", "G", "P", "P", "P", "G", "P", "P"],
+        ["G", "wolf", "P", "P", "G", "P", "P", "stone", "G"],
+        ["T", "P", "P", "P", "P", "P", "P", "P", "T"],
+        ["G", "arima", "P", "radium", "P", "naraken", "P", "sento", "G"],
+        ["T", "G", "P", "P", "P", "P", "P", "G", "T"],
+        ["T", "T", "G", "G", "G", "G", "G", "T", "T"]
+      ]
+    }
+  };
+
+  function getActiveMap() {
+    return worldMaps[activeMapKey].grid;
+  }
 
   var spotIcons = {
     "T": { cls: "tree", icon: "🌲", block: true },
@@ -2529,6 +2611,15 @@
     "P": { cls: "path", icon: "", block: false },
     "W": { cls: "water", icon: "🌊", block: true },
     "bali": { cls: "spot", icon: "🏝️", block: true, event: "bali", name: "バリ島" },
+    "ubud": { cls: "spot", icon: "🌋", block: true, event: "bali", name: "バリ(ウブド)" },
+    "trawangan": { cls: "spot", icon: "🐢", block: true, event: "bali", name: "トラワンガン" },
+    "mixwell": { cls: "spot", icon: "🪩", block: true, event: "bali", name: "MIXWELL" },
+    "vietnam": { cls: "spot", icon: "🥖", block: true, event: "vietnam", name: "ベトナム" },
+    "thailand": { cls: "spot", icon: "🐘", block: true, event: "thailand", name: "タイ" },
+    "taiwan": { cls: "spot", icon: "🏮", block: true, event: "taiwan", name: "台湾" },
+    "hongkong": { cls: "spot", icon: "🥟", block: true, event: "hongkong", name: "香港" },
+    "flight": { cls: "spot", icon: "✈️", block: true, event: "flight", name: "ひこうき" },
+    "cold_cavi": { cls: "spot", icon: "💊", block: true, event: "cold_cavi", name: "お薬チェック" },
     "mandara": { cls: "spot", icon: "🧶", block: true, event: "mandara", name: "糸掛曼荼羅" },
     "stone": { cls: "spot", icon: "🔮", block: true, event: "stone", name: "まほうの石" },
     "home": { cls: "spot", icon: "🏠", block: true, event: "home", name: "おうち(ソマチ風呂)" },
@@ -2557,13 +2648,17 @@
   }
 
   function renderMap() {
+    var mInfo = worldMaps[activeMapKey];
+    var gridData = mInfo.grid;
+    document.getElementById("map-area-title").textContent = mInfo.title;
+    document.getElementById("map-legend").innerHTML = mInfo.legend;
     document.getElementById("mp-lv").textContent = state.lv;
     document.getElementById("mp-hp").textContent = state.hp;
     var grid = document.getElementById("map-grid");
     var html = "";
     for (var y = 0; y < 7; y++) {
       for (var x = 0; x < 9; x++) {
-        var code = worldMap[y][x];
+        var code = gridData[y][x];
         var meta = spotIcons[code];
         var inner = meta.icon;
         if (x === state.px && y === state.py) {
@@ -2581,7 +2676,7 @@
         var dx = tx - state.px;
         var dy = ty - state.py;
         if (Math.abs(dx) + Math.abs(dy) === 1) {
-          if (spotIcons[worldMap[ty][tx]].block) {
+          if (spotIcons[getActiveMap()[ty][tx]].block) {
             interactMapTile(tx, ty);
           } else {
             moveMapPlayer(dx, dy);
@@ -2595,15 +2690,18 @@
   }
 
   function interactMapTile(tx, ty) {
-    var code = worldMap[ty][tx];
+    var code = getActiveMap()[ty][tx];
     var meta = spotIcons[code];
     if (meta.event) {
       playBeep(820, 0.08);
+      if (code === "ubud") { openBaliSub("ubud"); return; }
+      if (code === "trawangan") { openBaliSub("trawangan"); return; }
+      if (code === "mixwell") { openBaliSub("mixwell"); return; }
       runEventByKey(meta.event, true);
     } else if (code === "W") {
-      document.getElementById("map-dialog").textContent = "🌊 神戸の海だ！ キラキラ 光っている。";
+      document.getElementById("map-dialog").textContent = worldMaps[activeMapKey].waterMsg;
     } else if (code === "T") {
-      document.getElementById("map-dialog").textContent = "🌲 六甲の山あいだ。マイナスイオンが いっぱい！";
+      document.getElementById("map-dialog").textContent = worldMaps[activeMapKey].treeMsg;
     }
   }
 
@@ -2611,7 +2709,8 @@
     var nx = state.px + dx;
     var ny = state.py + dy;
     if (nx < 0 || nx >= 9 || ny < 0 || ny >= 7) return;
-    var code = worldMap[ny][nx];
+    var gridData = getActiveMap();
+    var code = gridData[ny][nx];
     var meta = spotIcons[code];
     if (meta.block) {
       interactMapTile(nx, ny);
@@ -2629,25 +2728,30 @@
       var sx = nx + dirs[i][0];
       var sy = ny + dirs[i][1];
       if (sx >= 0 && sx < 9 && sy >= 0 && sy < 7) {
-        var m = spotIcons[worldMap[sy][sx]];
+        var m = spotIcons[gridData[sy][sx]];
         if (m.name) nearby.push(m.icon + m.name);
       }
     }
     if (nearby.length > 0) {
       document.getElementById("map-dialog").textContent = "すぐそばに " + nearby.join(" ・ ") + " が あるよ！（タップか ● で入れるよ）";
     } else {
-      document.getElementById("map-dialog").textContent = "てくてく…。こうべの まちを さんぽ中。";
+      document.getElementById("map-dialog").textContent = worldMaps[activeMapKey].walkMsg;
     }
   }
 
   function checkAdjacentMap() {
+    var gridData = getActiveMap();
     var dirs = [[0,-1],[0,1],[-1,0],[1,0]];
     for (var i = 0; i < dirs.length; i++) {
       var sx = state.px + dirs[i][0];
       var sy = state.py + dirs[i][1];
       if (sx >= 0 && sx < 9 && sy >= 0 && sy < 7) {
-        var m = spotIcons[worldMap[sy][sx]];
+        var code = gridData[sy][sx];
+        var m = spotIcons[code];
         if (m.event) {
+          if (code === "ubud") { openBaliSub("ubud"); return; }
+          if (code === "trawangan") { openBaliSub("trawangan"); return; }
+          if (code === "mixwell") { openBaliSub("mixwell"); return; }
           runEventByKey(m.event, true);
           return;
         }
@@ -2655,6 +2759,17 @@
     }
     document.getElementById("map-dialog").textContent = "そばに お店や スポットは ないみたい。もう少し 歩いてみよう！";
   }
+
+  document.getElementById("btn-map-area").addEventListener("click", function() {
+    playBeep(760, 0.07);
+    var order = ["kobe", "asia", "sacred"];
+    var idx = order.indexOf(activeMapKey);
+    activeMapKey = order[(idx + 1) % order.length];
+    state.px = 4;
+    state.py = 3;
+    renderMap();
+    document.getElementById("map-dialog").textContent = worldMaps[activeMapKey].title + " へ やってきた！";
+  });
 
   document.querySelectorAll(".dpad-btn[data-dir]").forEach(function(btn) {
     btn.addEventListener("click", function() {
