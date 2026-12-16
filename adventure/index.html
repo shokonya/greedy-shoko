@@ -1269,12 +1269,16 @@
     },
     mitsumine: {
       badge: "奥秩父・三峯神社",
-      emoji: "🐾",
-      text: "みつみねじんじゃに ついた！\nきりっと した 山の空気の なか、お犬さまが みまもっている。",
+      emoji: "🐺",
+      bg: "mitsumine_bg.png",
+      text: "みつみねじんじゃに ついた！\nきりっと した 霧の山の空気の なか、お犬さまが みまもっている。",
       choices: [
-        { label: "▶ オオカミを連れて帰る", act: function() { gainExp(35); state.hp = state.maxHp; return "ご眷属（お犬さま）の 気配を 胸にきざんだ！\nなんだか 心づよくて HPが ぜんかい！ けいけんち +35！"; } },
-        { label: "▶ お守りをかう", act: function() { gainExp(25); heal(50, 50); return "三峯の お守りを てにいれた！\n「これで どんな道も へっちゃらだ！」 HP・MP +50！"; } },
-        { label: "▶ とまる", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "山の宿坊で 朝まで ぐっすり！\n朝もやの ご祈祷で HP・MPが ぜんかい！ けいけんち +30！"; } }
+        { label: "▶ 白いお犬様にひょっこり会う 🐕", act: function() { gainExp(35); heal(50, 70); return "雪の残る 玉垣のよこから 白いお犬様が ひょっこり顔を出した！\nつぶらな 瞳に 心がつかまれて MP +70！ けいけんち +35！"; } },
+        { label: "▶ 霧のご神木・オオカミ像におまいり 🌲", act: function() { gainExp(35); state.mp = state.maxMp; return "赤い前掛けの 苔むしたオオカミ像と 霧のご神木に 手を合わせた。\nすごいパワーを もらって MP ぜんかい！"; } },
+        { label: "▶ 駐車場の長い階段をのぼる ⛰️", act: function() { gainExp(30); heal(60, 40); return "なが〜い 階段を 一歩ずつ のぼりきった！\n達成感で いっぱい！ けいけんち +30！"; } },
+        { label: "▶ オオカミを連れて帰る 🐺", act: function() { gainExp(35); state.hp = state.maxHp; return "ご眷属（お犬さま）の 気配を 胸にきざんだ！\nなんだか 心づよくて HPが ぜんかい！ けいけんち +35！"; } },
+        { label: "▶ お守りをかう ✨", act: function() { gainExp(25); heal(50, 50); return "三峯の お守りを てにいれた！\n「これで どんな道も へっちゃらだ！」 HP・MP +50！"; } },
+        { label: "▶ 興雲閣にとまる 🛌", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "山の宿坊『興雲閣』で 朝まで ぐっすり！\n朝もやの ご祈祷で HP・MPが ぜんかい！ けいけんち +30！"; } }
       ]
     },
     koyasan: {
