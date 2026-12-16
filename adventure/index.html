@@ -1263,7 +1263,8 @@
         { label: "▶ 兄貴にあいにいく(ヌガラ) 🏍️", act: function() { setTimeout(function() { openBaliSub("negara_move"); }, 0); return ""; } },
         { label: "▶ トラワンガンに行く 🐢", act: function() { setTimeout(function() { openBaliSub("trawangan"); }, 0); return ""; } },
         { label: "▶ ウルワツの夕日を見る 🌅", act: function() { setTimeout(function() { openBaliSub("uluwatu"); }, 0); return ""; } },
-        { label: "▶ ヴィラ・ホテルにとまる 🏨", act: function() { setTimeout(function() { openBaliSub("villa"); }, 0); return ""; } }
+        { label: "▶ ヴィラ・ホテルにとまる 🏨", act: function() { setTimeout(function() { openBaliSub("villa"); }, 0); return ""; } },
+        { label: "▶ 夜のオカマバー『MIXWELL』へ 🪩", act: function() { setTimeout(function() { openBaliSub("mixwell"); }, 0); return ""; } }
       ]
     },
     mitsumine: {
@@ -1684,10 +1685,26 @@
         },
         {
           label: "▶ 山積みドリアンに挑戦！？ 🍈",
-          full: true,
           onClick: function() {
             playBeep(784, 0.09); gainExp(30); heal(60, 40); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nトゲトゲの ドリアンが 山積みだ！！\nすごい 匂いに びっくりしたけど 濃厚で クセになる！？ けいけんち +30！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 赤いバギーで滝に突っ込む 💦",
+          onClick: function() {
+            playBeep(980, 0.1); gainExp(40); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nオレンジヘルメットで 赤い四輪バギーを ぶっ飛ばし、滝へ 突撃！！\n頭から ずぶ濡れだけど 最高に 爽快！ HP・MP ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ キンタマーニ高原の絶景へ 🌋",
+          full: true,
+          onClick: function() {
+            playBeep(900, 0.09); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nバトゥール山と バトゥール湖を みおろす キンタマーニ高原へ！\n雄大な 景色に 感動して MP ぜんかい！ けいけんち +35！");
             renderAfterBali();
           }
         }
@@ -1858,6 +1875,27 @@
           onClick: function() {
             playBeep(784, 0.08); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nなにも しない 贅沢…！\nHP・MPが ぜんかいした！");
+            renderAfterBali();
+          }
+        }
+      ]);
+    } else if (area === "mixwell") {
+      setStage("スミニャック・MIXWELL", "🪩", null, "bali_bg.png");
+      setDialog(partyText() + "星がたの ギラギラネオンを くぐって、バリの有名オカマバー『MIXWELL』へ！\nミラーボールが 回っているぞ！ なにする？");
+      renderCommands([
+        {
+          label: "▶ キャバレーショーで盛り上がる 💃",
+          onClick: function() {
+            playBeep(1046, 0.1); gainExp(40); state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n大迫力の ダンスと ユーモアに お腹かかえて 大笑い！！\n夜の ストレスも ぜんぶ 吹きとんで MP ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ お隣の『BALIJOE』もハシゴ 🍹",
+          onClick: function() {
+            playBeep(960, 0.09); gainExp(35); heal(60, 80); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nミラーボールの 下で 乾杯して、お隣の『BALIJOE』も ハシゴ！\nバリの 夜は まだまだ 長い♪ けいけんち +35！");
             renderAfterBali();
           }
         }
