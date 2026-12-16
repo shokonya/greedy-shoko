@@ -1105,6 +1105,17 @@
         { label: "▶ みずをのむ", act: function() { heal(50, 50); return "わき水をごくごく！ まろやかで おいしい〜！ HP・MP +50！"; } }
       ]
     },
+    tired: {
+      badge: "ちょっと おつかれモード",
+      emoji: "😮‍💨",
+      text: "はあ〜、つかれた…！\nどこかの お風呂で ゆっくり 癒やされようかな？",
+      choices: [
+        { label: "▶ 有馬温泉 ♨️", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "有馬の 金泉・銀泉で ぽっかぽか！\nつかれが ぜんぶ とんで HP・MPが ぜんかい！"; } },
+        { label: "▶ ラジウム温泉 💎", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "ラドンの 湯けむりを たっぷり 吸いこんだ！\n芯から 元気になって HP・MPが ぜんかい！"; } },
+        { label: "▶ ならけん(泊) 🛌", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "おふろに入って そのまま 朝まで ぐっすり！\n完全復活して HP・MPが ぜんかい！"; } },
+        { label: "▶ おうちソマチ風呂 🏠", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "やっぱり 家の ソマチ風呂が いちばん落ち着く〜！\nHP・MPが ぜんかいした！"; } }
+      ]
+    },
     thirsty: {
       badge: "ちょっと ひといき",
       emoji: "🫖",
@@ -1283,6 +1294,22 @@
     });
   }
 
+  function openOnsenMenu() {
+    playBeep(784, 0.08);
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage("おつかれ癒やしメニュー", "♨️", null);
+    setDialog(partyText() + "つかれたね…！\nどこの お風呂・温泉で 癒やされようか？");
+    renderCommands([
+      { label: "▶ ふつうの温泉(有馬) ♨️", onClick: function() { playBeep(880, 0.09); runEventByKey("arima", false); } },
+      { label: "▶ ラジウム温泉 💎", onClick: function() { playBeep(880, 0.09); runEventByKey("radium", false); } },
+      { label: "▶ スーパー銭湯 🧖‍♀️", onClick: function() { playBeep(880, 0.09); runEventByKey("sento", false); } },
+      { label: "▶ ならけん(泊) 🛌", onClick: function() { playBeep(880, 0.09); runEventByKey("naraken", false); } },
+      { label: "▶ おうちソマチ風呂 🏠", full: true, onClick: function() { playBeep(880, 0.09); runEventByKey("home", false); } },
+      { label: "▶ もどる", full: true, onClick: showIdle }
+    ]);
+  }
+
   function openWarpMenu() {
     playBeep(880, 0.08);
     showScreen(screenAdv);
@@ -1311,6 +1338,7 @@
       { label: "▶ すすむ", onClick: triggerRandomEvent },
       { label: "▶ まちにいく", onClick: openMapScreen },
       { label: "▶ どこかへ行きたい", onClick: openWarpMenu },
+      { label: "▶ 疲れた（温泉えらぶ）", onClick: openOnsenMenu },
       {
         label: "▶ オオカミをなでる",
         onClick: function() {
