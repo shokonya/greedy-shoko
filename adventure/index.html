@@ -1294,6 +1294,132 @@
     });
   }
 
+  function openFlightMenu() {
+    playBeep(880, 0.08);
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage("くうこう・搭乗ゲート", "✈️", null);
+    setDialog(partyText() + "ひこうきに のりたい！\nどの 航空会社に のろうかな？");
+    renderCommands([
+      {
+        label: "▶ シンガポール航空",
+        full: true,
+        onClick: function() {
+          playBeep(920, 0.08);
+          setStage("シンガポール航空・機内", "🍸", null);
+          setDialog("シンガポール航空に のりこんだ！\n機内サービスが 充実してるぞ。なにを たのもう？");
+          renderCommands([
+            {
+              label: "▶ シンガポールスリング",
+              onClick: function() {
+                playBeep(880, 0.09); gainExp(30); heal(60, 80); saveState(); updateAdvHeader();
+                setDialog(partyText() + "\nきれいな ピンク色の シンガポールスリングで 乾杯！\n空の上で 優雅なきぶん♪ MP +80！ けいけんち +30！");
+                renderAfterFlight();
+              }
+            },
+            {
+              label: "▶ チキンライス",
+              onClick: function() {
+                playBeep(880, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
+                setDialog(partyText() + "\nうまみたっぷりの チキンライスを ぺろり！\n機内食の レベルが高くて HPが ぜんかいした！ けいけんち +30！");
+                renderAfterFlight();
+              }
+            },
+            {
+              label: "▶ 映画をみる",
+              full: true,
+              onClick: function() {
+                playBeep(880, 0.09); gainExp(20); heal(40, 40); saveState(); updateAdvHeader();
+                setDialog(partyText() + "\n007の 映画を みながら のんびり 空のたび！\nワクワクして HP・MP +40！");
+                renderAfterFlight();
+              }
+            }
+          ]);
+        }
+      },
+      {
+        label: "▶ ガルーダ航空",
+        full: true,
+        onClick: function() {
+          playBeep(920, 0.08);
+          setStage("ガルーダ航空・機内", "🥭", null);
+          setDialog("ガルーダ・インドネシア航空に のりこんだ！\n南国の いいにおいが するぞ。どれにする？");
+          renderCommands([
+            {
+              label: "▶ みーごれん",
+              onClick: function() {
+                playBeep(880, 0.09); gainExp(30); heal(75, 40); saveState(); updateAdvHeader();
+                setDialog(partyText() + "\n甘辛の 焼きそば・みーごれんが うまい！！\nもう気分は バリ島だ！ HP +75！ けいけんち +30！");
+                renderAfterFlight();
+              }
+            },
+            {
+              label: "▶ なしごれん",
+              onClick: function() {
+                playBeep(880, 0.09); gainExp(30); heal(80, 40); saveState(); updateAdvHeader();
+                setDialog(partyText() + "\nスパイシーな なしごれん＆えびせんべい！\nバリの風が ふいてきた〜！ HP +80！ けいけんち +30！");
+                renderAfterFlight();
+              }
+            },
+            {
+              label: "▶ まんごじゅーす",
+              full: true,
+              onClick: function() {
+                playBeep(880, 0.09); gainExp(25); state.mp = state.maxMp; saveState(); updateAdvHeader();
+                setDialog(partyText() + "\n濃厚とろ〜り まんごじゅーすを ゴクゴク！\n南国パワーで MPが ぜんかいした！");
+                renderAfterFlight();
+              }
+            }
+          ]);
+        }
+      },
+      {
+        label: "▶ 知らないやすいやつ",
+        full: true,
+        onClick: function() {
+          playBeep(520, 0.08);
+          setStage("謎の格安ひこうき・機内", "💺", null);
+          setDialog("知らない やすい 飛行機に のりこんだ！\n……なんと！ 機内食が なかった！！\nどう すごそう？");
+          renderCommands([
+            {
+              label: "▶ ねる",
+              onClick: function() {
+                playBeep(784, 0.09); gainExp(25); heal(60, 40); saveState(); updateAdvHeader();
+                setDialog(partyText() + "\nアイマスクをして ぐっすり 爆睡！\n起きたら もうすぐ 着陸だ！ HP +60、MP +40！");
+                renderAfterFlight();
+              }
+            },
+            {
+              label: "▶ そとをみる",
+              onClick: function() {
+                playBeep(784, 0.09); gainExp(25); heal(30, 70); saveState(); updateAdvHeader();
+                setDialog(partyText() + "\nまっしろな 雲海と 青い空を ぼーっと ながめた。\n心が 晴れわたって MP +70！ けいけんち +25！");
+                renderAfterFlight();
+              }
+            },
+            {
+              label: "▶ ほんをよむ",
+              full: true,
+              onClick: function() {
+                playBeep(784, 0.09); gainExp(35); heal(25, 60); saveState(); updateAdvHeader();
+                setDialog(partyText() + "\nお気に入りの 本を よみふけっていたら あっという間！\n知的好奇心が みたされて けいけんち +35！");
+                renderAfterFlight();
+              }
+            }
+          ]);
+        }
+      },
+      { label: "▶ もどる", full: true, onClick: showIdle }
+    ]);
+  }
+
+  function renderAfterFlight() {
+    renderCommands([
+      { label: "▶ そのまま バリ島へ おりる 🏝️", full: true, onClick: function() { runEventByKey("bali", false); } },
+      { label: "▶ トラックにもどる", full: true, onClick: showIdle }
+    ]);
+  }
+
   function openOnsenMenu() {
     playBeep(784, 0.08);
     showScreen(screenAdv);
@@ -1339,6 +1465,7 @@
       { label: "▶ まちにいく", onClick: openMapScreen },
       { label: "▶ どこかへ行きたい", onClick: openWarpMenu },
       { label: "▶ 疲れた（温泉えらぶ）", onClick: openOnsenMenu },
+      { label: "▶ ひこうきにのりたい ✈️", onClick: openFlightMenu },
       {
         label: "▶ オオカミをなでる",
         onClick: function() {
