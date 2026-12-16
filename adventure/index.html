@@ -683,6 +683,7 @@
         </div>
         <div class="action-col">
           <button class="cmd-btn full" id="btn-map-talk">▶ はいる ／ しらべる</button>
+          <button class="cmd-btn full" id="btn-map-warp" style="border-color:var(--cyan);color:var(--cyan);">▶ どこかへ行きたい</button>
           <div class="map-legend">🐾三峯 ⛰️高野山 ♨️温泉 💎ラジウム 🛌ならけん<br>⛩️神社 🛕お寺 🧖‍♀️スパ銭 🎡ハーバー 🗼タワー 🏝️バリ島</div>
         </div>
       </div>
@@ -1282,6 +1283,25 @@
     });
   }
 
+  function openWarpMenu() {
+    playBeep(880, 0.08);
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage("ピンクのトラック・ワープ", "✈️", null);
+    setDialog(partyText() + "どこへ とんでいこうかな？\n（行きたい場所を えらんでね！）");
+    renderCommands([
+      { label: "▶ バリ島 🏝️", onClick: function() { playBeep(1046, 0.1); runEventByKey("bali", false); } },
+      { label: "▶ こうやさん ⛰️", onClick: function() { playBeep(1046, 0.1); runEventByKey("koyasan", false); } },
+      { label: "▶ 三峯神社 🐾", onClick: function() { playBeep(1046, 0.1); runEventByKey("mitsumine", false); } },
+      { label: "▶ ならけん 🛌", onClick: function() { playBeep(1046, 0.1); runEventByKey("naraken", false); } },
+      { label: "▶ ラジウム温泉 💎", onClick: function() { playBeep(1046, 0.1); runEventByKey("radium", false); } },
+      { label: "▶ 有馬温泉 ♨️", onClick: function() { playBeep(1046, 0.1); runEventByKey("arima", false); } },
+      { label: "▶ ハーバーランド 🎡", onClick: function() { playBeep(1046, 0.1); runEventByKey("harborland", false); } },
+      { label: "▶ ポートタワー 🗼", onClick: function() { playBeep(1046, 0.1); runEventByKey("porttower", false); } },
+      { label: "▶ もどる", full: true, onClick: showIdle }
+    ]);
+  }
+
   function showIdle() {
     state.fromMap = false;
     updateAdvHeader();
@@ -1290,8 +1310,9 @@
     renderCommands([
       { label: "▶ すすむ", onClick: triggerRandomEvent },
       { label: "▶ まちにいく", onClick: openMapScreen },
+      { label: "▶ どこかへ行きたい", onClick: openWarpMenu },
       {
-        label: "▶ しろいオオカミをなでる",
+        label: "▶ オオカミをなでる",
         onClick: function() {
           playBeep(784, 0.08);
           state.hp = state.maxHp;
@@ -1303,6 +1324,7 @@
       },
       {
         label: "▶ つよさをみる",
+        full: true,
         onClick: function() {
           playBeep(520, 0.06);
           showScreen(screenStatus);
@@ -1523,6 +1545,7 @@
 
   document.getElementById("btn-map-check").addEventListener("click", checkAdjacentMap);
   document.getElementById("btn-map-talk").addEventListener("click", checkAdjacentMap);
+  document.getElementById("btn-map-warp").addEventListener("click", openWarpMenu);
 
   renderStatus();
 })();
