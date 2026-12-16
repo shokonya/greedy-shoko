@@ -1682,30 +1682,37 @@
       ]);
     } else if (area === "trawangan") {
       setStage("ギリ・トラワンガン島", "🐢", null);
-      setDialog(partyText() + "車もバイクも ない 楽園・トラワンガンに 到着！\n海が びっくりするほど 透明だ！");
+      setDialog(partyText() + "車もガソリンバイクも ない 楽園・トラワンガンに 到着！\nエメラルドグリーンの 海が まぶしい！ どう すごそう？");
       renderCommands([
+        {
+          label: "▶ あるく",
+          onClick: function() {
+            playBeep(880, 0.09); gainExp(25); heal(50, 60); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n白い砂浜ぞいを のんびり おさんぽ！\n潮風が きもちよくて HP +50、MP +60！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 馬車（チドモ）にのる",
+          onClick: function() {
+            playBeep(920, 0.09); gainExp(30); heal(40, 70); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nチリンチリン♪ 可愛い 馬車に ゆられて 島のなかへ！\nのどかな 気分で MP +70！ けいけんち +30！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 電動バイクで走る",
+          onClick: function() {
+            playBeep(960, 0.09); gainExp(35); heal(60, 50); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n静かな 電動バイクで スイスイ 島を一周！\n風を切って 最高に 爽快！ けいけんち +35！");
+            renderAfterBali();
+          }
+        },
         {
           label: "▶ ウミガメとおよぐ",
           onClick: function() {
             playBeep(1046, 0.1); gainExp(40); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nシュノーケルで すぐそこに 大きな ウミガメが！！\nならんで スイスイ泳いで HPが ぜんかい！ けいけんち +40！");
-            renderAfterBali();
-          }
-        },
-        {
-          label: "▶ 海のブランコにのる",
-          onClick: function() {
-            playBeep(880, 0.09); gainExp(30); state.mp = state.maxMp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n夕焼け色の 海のうえ、ブランコで ゆ〜らゆら！\n最高の一枚が 撮れた！ MPが ぜんかい！");
-            renderAfterBali();
-          }
-        },
-        {
-          label: "▶ 自転車で島一周",
-          full: true,
-          onClick: function() {
-            playBeep(880, 0.09); gainExp(35); heal(60, 60); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n潮風を あびながら のんびり サイクリング！\n気持ちよすぎて HP・MP +60！");
             renderAfterBali();
           }
         }
