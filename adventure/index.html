@@ -1191,6 +1191,15 @@
         { label: "▶ できあがりをながめる", act: function() { state.hp = state.maxHp; return "光にすける 糸の重なりが うっとりするほど 美しい！\n心が 満たされて HPが ぜんかいした！"; } }
       ]
     },
+    vietnam: {
+      badge: "旅情のまち・ベトナム",
+      emoji: "🥖",
+      text: "ベトナムに とうちゃく！\nどっちの まちへ 行ってみようかな？",
+      choices: [
+        { label: "▶ ホイアンへいく 🏮", act: function() { setTimeout(openHoian, 0); return ""; } },
+        { label: "▶ ダナンへいく 🏖️", act: function() { setTimeout(openDanang, 0); return ""; } }
+      ]
+    },
     hongkong: {
       badge: "きらめく夜景・香港",
       emoji: "🥟",
@@ -1550,6 +1559,86 @@
     ]);
   }
 
+  function openHoian() {
+    playBeep(820, 0.08);
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage("ベトナム・ホイアン旧市街", "🏮", null);
+    setDialog(partyText() + "黄色い壁と ランタンのまち・ホイアンに ついた！\nなにを しようかな？");
+    renderCommands([
+      {
+        label: "▶ バインミーたべる",
+        onClick: function() {
+          playBeep(880, 0.09); gainExp(30); heal(75, 40); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nパリッパリの バインミーを がぶり！ HP +75！\n💡【バインミーとは】フランスパンにチャーシュー・甘酸っぱいなます・パクチーを挟んだベトナムの絶品サンドイッチ！ホイアンは名店ぞろいだよ。");
+          renderAfterVietnam("hoian");
+        }
+      },
+      {
+        label: "▶ カオラウたべる",
+        onClick: function() {
+          playBeep(880, 0.09); gainExp(30); heal(80, 45); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nもちもち麺の カオラウを ずるっ！ HP +80！\n💡【カオラウとは】ホイアン限定の汁なし混ぜ麺！日本の『伊勢うどん』がルーツとも言われていて、甘辛いタレと香草・サクサク揚げせんべいが絶品だよ。");
+          renderAfterVietnam("hoian");
+        }
+      },
+      {
+        label: "▶ ランタンつくる",
+        full: true,
+        onClick: function() {
+          playBeep(880, 0.09); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
+          setDialog(partyText() + "\n竹ひごに シルクを貼って じぶんだけの ランタン完成！\n色とりどりの光に うっとりして MPが ぜんかい！ けいけんち +35！");
+          renderAfterVietnam("hoian");
+        }
+      }
+    ]);
+  }
+
+  function openDanang() {
+    playBeep(820, 0.08);
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage("ベトナム・ダナン", "🏖️", null);
+    setDialog(partyText() + "きらきら 海とリゾートのまち・ダナンに ついた！\nなにを しようかな？");
+    renderCommands([
+      {
+        label: "▶ きれいな海でおよぐ",
+        onClick: function() {
+          playBeep(880, 0.09); gainExp(35); state.hp = state.maxHp; saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nミーケービーチの 透きとおる海で スイスイ！\n白い砂浜が 気持ちよくて HPが ぜんかい！ けいけんち +35！");
+          renderAfterVietnam("danang");
+        }
+      },
+      {
+        label: "▶ まちを歩く",
+        onClick: function() {
+          playBeep(880, 0.09); gainExp(25); heal(40, 60); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nドラゴン橋や ピンクのダナン大聖堂を てくてく！\n南国の風が 心地よくて HP +40、MP +60！");
+          renderAfterVietnam("danang");
+        }
+      },
+      {
+        label: "▶ マーケットにいく",
+        full: true,
+        onClick: function() {
+          playBeep(880, 0.09); gainExp(30); heal(50, 50); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nハン市場で カラフルな雑貨や フルーツを 見つけた！\n活気いっぱいで パワーもらった！ HP・MP +50！");
+          renderAfterVietnam("danang");
+        }
+      }
+    ]);
+  }
+
+  function renderAfterVietnam(here) {
+    renderCommands([
+      here === "hoian"
+        ? { label: "▶ ダナンへ移動する 🏖️", onClick: openDanang }
+        : { label: "▶ ホイアンへ移動する 🏮", onClick: openHoian },
+      { label: "▶ 日本にかえる ✈️", onClick: function() { openFlightMenu(true); } },
+      { label: "▶ 別の海外へワープ", full: true, onClick: openWarpMenu }
+    ]);
+  }
+
   function renderAfterFlight(isReturn) {
     if (isReturn) {
       renderCommands([
@@ -1569,7 +1658,8 @@
       { label: "▶ バリ島へ おりる 🏝️", onClick: function() { runEventByKey("bali", false); } },
       { label: "▶ 台湾へ おりる 🏮", onClick: function() { runEventByKey("taiwan", false); } },
       { label: "▶ 香港へ おりる 🥟", onClick: function() { runEventByKey("hongkong", false); } },
-      { label: "▶ トラックにもどる", onClick: showIdle }
+      { label: "▶ ベトナムへ おりる 🥖", onClick: function() { runEventByKey("vietnam", false); } },
+      { label: "▶ トラックにもどる", full: true, onClick: showIdle }
     ]);
   }
 
@@ -1688,6 +1778,7 @@
       { label: "▶ バリ島 🏝️", onClick: function() { playBeep(1046, 0.1); runEventByKey("bali", false); } },
       { label: "▶ 台湾 🏮", onClick: function() { playBeep(1046, 0.1); runEventByKey("taiwan", false); } },
       { label: "▶ 香港 🥟", onClick: function() { playBeep(1046, 0.1); runEventByKey("hongkong", false); } },
+      { label: "▶ ベトナム 🥖", onClick: function() { playBeep(1046, 0.1); runEventByKey("vietnam", false); } },
       { label: "▶ こうやさん ⛰️", onClick: function() { playBeep(1046, 0.1); runEventByKey("koyasan", false); } },
       { label: "▶ 三峯神社 🐾", onClick: function() { playBeep(1046, 0.1); runEventByKey("mitsumine", false); } },
       { label: "▶ ならけん 🛌", onClick: function() { playBeep(1046, 0.1); runEventByKey("naraken", false); } },
