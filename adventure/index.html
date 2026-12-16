@@ -1236,7 +1236,7 @@
       text: "バリとうに とうちゃく！\nエメラルドグリーンの 海と プルメリアの かおり！ どこへ いく？",
       choices: [
         { label: "▶ ウブドにいく 🌿", act: function() { setTimeout(function() { openBaliSub("ubud"); }, 0); return ""; } },
-        { label: "▶ 兄貴にあいにいく(ヌガラ) 🏍️", act: function() { setTimeout(function() { openBaliSub("negara"); }, 0); return ""; } },
+        { label: "▶ 兄貴にあいにいく(ヌガラ) 🏍️", act: function() { setTimeout(function() { openBaliSub("negara_move"); }, 0); return ""; } },
         { label: "▶ トラワンガンに行く 🐢", act: function() { setTimeout(function() { openBaliSub("trawangan"); }, 0); return ""; } },
         { label: "▶ ウルワツの夕日を見る 🌅", act: function() { setTimeout(function() { openBaliSub("uluwatu"); }, 0); return ""; } }
       ]
@@ -1606,6 +1606,47 @@
             playBeep(880, 0.09); gainExp(30); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nお花たっぷりの バリニーズスパで とろけた〜！\nHP・MPが ぜんかいした！");
             renderAfterBali();
+          }
+        }
+      ]);
+    } else if (area === "negara_move") {
+      setStage("ヌガラへの なが〜い道", "🚙", null);
+      setDialog(partyText() + "兄貴のいる ヌガラまでは 3時間半も かかるぞ！\nどうやって いこうかな？");
+      renderCommands([
+        {
+          label: "▶ クツツさんにたのむ 🚙",
+          full: true,
+          onClick: function() {
+            playBeep(920, 0.09);
+            if (Math.random() < 0.5) {
+              gainExp(30); heal(70, 50); saveState(); updateAdvHeader();
+              setDialog(partyText() + "\nクツツさんに おねがいした！\nとちゅう、地元で 人気の おいしいお店に つれてってくれた！ 安心で さいこう〜！ HP +70！");
+            } else {
+              gainExp(30); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
+              setDialog(partyText() + "\nクツツさんの 運転だから 安心しきって ぐっすり 爆睡！\n気づいたら もう ヌガラだ！ HP・MPが ぜんかい！");
+            }
+            renderCommands([
+              { label: "▶ 兄貴に会いにいく！ 🏍️", full: true, onClick: function() { openBaliSub("negara"); } }
+            ]);
+          }
+        },
+        {
+          label: "▶ タクシーで行く 🚕",
+          full: true,
+          onClick: function() {
+            if (Math.random() < 0.55) {
+              playBeep(280, 0.14);
+              state.hp = Math.max(20, state.hp - 40);
+              gainExp(20); saveState(); updateAdvHeader();
+              setDialog(partyText() + "\n3時間半の タクシー… ちょっと 緊張するうえに\n山道クネクネで 車酔い しちゃった…！（HP -40）\nでも なんとか ヌガラへ 到着！");
+            } else {
+              playBeep(700, 0.08);
+              gainExp(25); saveState(); updateAdvHeader();
+              setDialog(partyText() + "\n3時間半 ドキドキしながら 乗って、\nなんとか 無事に ヌガラへ たどり着いた！");
+            }
+            renderCommands([
+              { label: "▶ 兄貴に会いにいく！ 🏍️", full: true, onClick: function() { openBaliSub("negara"); } }
+            ]);
           }
         }
       ]);
