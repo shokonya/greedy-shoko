@@ -1156,6 +1156,16 @@
         { label: "▶ できあがりをながめる", act: function() { state.hp = state.maxHp; return "光にすける 糸の重なりが うっとりするほど 美しい！\n心が 満たされて HPが ぜんかいした！"; } }
       ]
     },
+    hongkong: {
+      badge: "きらめく夜景・香港",
+      emoji: "🥟",
+      text: "ホンコンに とうちゃく！\nネオンの かんばんと おいしそうな においが いっぱいだ！",
+      choices: [
+        { label: "▶ にかいだてばすにのる", act: function() { gainExp(30); heal(30, 50); return "2階席の いちばん前に すわった！\n看板スレスレを 走るのが スリル満点！ けいけんち +30！"; } },
+        { label: "▶ チムサーチョイあるく", act: function() { gainExp(25); heal(40, 60); return "キラキラの 街なみと 海沿いを てくてく！\nわくわくして HP +40、MP +60！"; } },
+        { label: "▶ 飲茶たべる", act: function() { state.hp = state.maxHp; gainExp(25); return "あつあつ 小籠包と エビ蒸し餃子を ぱくっ！\nじゅわっと うまくて HPが ぜんかいした！ けいけんち +25！"; } }
+      ]
+    },
     taiwan: {
       badge: "旅情あふれる・台湾",
       emoji: "🏮",
@@ -1427,7 +1437,8 @@
     renderCommands([
       { label: "▶ バリ島へ おりる 🏝️", onClick: function() { runEventByKey("bali", false); } },
       { label: "▶ 台湾へ おりる 🏮", onClick: function() { runEventByKey("taiwan", false); } },
-      { label: "▶ トラックにもどる", full: true, onClick: showIdle }
+      { label: "▶ 香港へ おりる 🥟", onClick: function() { runEventByKey("hongkong", false); } },
+      { label: "▶ トラックにもどる", onClick: showIdle }
     ]);
   }
 
@@ -1456,6 +1467,7 @@
     renderCommands([
       { label: "▶ バリ島 🏝️", onClick: function() { playBeep(1046, 0.1); runEventByKey("bali", false); } },
       { label: "▶ 台湾 🏮", onClick: function() { playBeep(1046, 0.1); runEventByKey("taiwan", false); } },
+      { label: "▶ 香港 🥟", onClick: function() { playBeep(1046, 0.1); runEventByKey("hongkong", false); } },
       { label: "▶ こうやさん ⛰️", onClick: function() { playBeep(1046, 0.1); runEventByKey("koyasan", false); } },
       { label: "▶ 三峯神社 🐾", onClick: function() { playBeep(1046, 0.1); runEventByKey("mitsumine", false); } },
       { label: "▶ ならけん 🛌", onClick: function() { playBeep(1046, 0.1); runEventByKey("naraken", false); } },
