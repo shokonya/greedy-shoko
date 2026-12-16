@@ -1039,6 +1039,36 @@
         { label: "▶ みずをのむ", act: function() { heal(50, 50); return "わき水をごくごく！ まろやかで おいしい〜！ HP・MP +50！"; } }
       ]
     },
+    thirsty: {
+      badge: "ちょっと ひといき",
+      emoji: "🫖",
+      text: "のどが かわいた！\nなにを のんで ひとやすみ しようかな？",
+      choices: [
+        { label: "▶ ハーブティーをのむ", act: function() { heal(50, 70); gainExp(20); return "ふんわり いい香りの ハーブティー！\nすーっと 癒やされて HP +50、MP +70！"; } },
+        { label: "▶ コーヒーのむ", act: function() { heal(40, 50); gainExp(20); return "香ばしい コーヒーで しゃきっと 目がさめた！\n「よし、もうひと走りいこう！」 HP +40、MP +50！"; } },
+        { label: "▶ ソマチ水のむ", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(25); return "きりっと 冷えた ソマチ水を ごくごく！\n細胞まで よろこぶ感じで HP・MPが ぜんかい！ けいけんち +25！"; } }
+      ]
+    },
+    stone: {
+      badge: "きらめく 天然石のへや",
+      emoji: "🔮",
+      text: "まほうの いしが たくさん ならんでいる！\nじゅずや ブレスを つくれそうだ。",
+      choices: [
+        { label: "▶ じゅずをつくる", act: function() { gainExp(35); heal(30, 60); return "ぴんとくる 石を 1つぶずつ 通していく…。\nとびきり きれいな じゅずが 完成した！ けいけんち +35！"; } },
+        { label: "▶ いしをえらぶ", act: function() { heal(25, 45); return "水晶・ラピス・アメジスト… どれも キラキラ 光ってる！\n見ているだけで うっとりする。MP +45！"; } },
+        { label: "▶ じょうかする", act: function() { state.mp = state.maxMp; return "お香と 音で いしを ぴかぴかに 浄化した！\n空気が 澄みわたって MPが ぜんかい！"; } }
+      ]
+    },
+    home: {
+      badge: "こうべのおうち",
+      emoji: "🏠",
+      text: "おうちに かえってきた！\nゆっくり ほっとできる じぶんの場所だ。",
+      choices: [
+        { label: "▶ ソマチ風呂にはいる", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(25); return "ソマチの こなを とかした お風呂に どぼん！\nぽかぽか つるつるで HP・MPが ぜんかい！ けいけんち +25！"; } },
+        { label: "▶ おかあさんとしゃべる", act: function() { heal(50, 40); gainExp(15); return "お茶をのみながら ちょっと ひとやすみ。\nほっこりして HP +50、MP +40！"; } },
+        { label: "▶ 名水をごくごくのむ", act: function() { heal(60, 60); return "冷えた ごろごろ水を ひとくち！\n体に すーっと しみわたる〜！ HP・MP +60！"; } }
+      ]
+    },
     mandara: {
       badge: "てしごとの アトリエ",
       emoji: "🧶",
@@ -1271,10 +1301,10 @@
   // T=木, G=草, P=道, W=海, スポット=イベントキー対応
   var worldMap = [
     ["mitsumine", "arima", "G", "shrine", "P", "temple", "G", "radium", "koyasan"],
-    ["T", "G", "P", "P", "P", "P", "G", "cajon", "T"],
+    ["T", "stone", "P", "P", "P", "P", "G", "cajon", "T"],
     ["G", "sento", "P", "wolf", "P", "pasta", "P", "naraken", "G"],
     ["G", "P", "mandara", "P", "P", "P", "curry", "P", "G"],
-    ["P", "P", "kuroneko", "P", "P", "P", "P", "incense", "P"],
+    ["P", "P", "kuroneko", "P", "P", "home", "P", "incense", "P"],
     ["W", "W", "harborland", "P", "P", "porttower", "W", "W", "bali"],
     ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
   ];
@@ -1286,6 +1316,8 @@
     "W": { cls: "water", icon: "🌊", block: true },
     "bali": { cls: "spot", icon: "🏝️", block: true, event: "bali", name: "バリ島" },
     "mandara": { cls: "spot", icon: "🧶", block: true, event: "mandara", name: "糸掛曼荼羅" },
+    "stone": { cls: "spot", icon: "🔮", block: true, event: "stone", name: "まほうの石" },
+    "home": { cls: "spot", icon: "🏠", block: true, event: "home", name: "おうち(ソマチ風呂)" },
     "mitsumine": { cls: "spot", icon: "🐾", block: true, event: "mitsumine", name: "三峯神社" },
     "arima": { cls: "spot", icon: "♨️", block: true, event: "arima", name: "ふつうの温泉" },
     "radium": { cls: "spot", icon: "💎", block: true, event: "radium", name: "ラジウム温泉" },
