@@ -1191,6 +1191,16 @@
         { label: "▶ できあがりをながめる", act: function() { state.hp = state.maxHp; return "光にすける 糸の重なりが うっとりするほど 美しい！\n心が 満たされて HPが ぜんかいした！"; } }
       ]
     },
+    thailand: {
+      badge: "ほほえみの国・タイ（バンコク）",
+      emoji: "🐘",
+      text: "バンコクに とうちゃく！\n外を あるいてたら めっちゃ暑いし 人だらけで しんどい…！",
+      choices: [
+        { label: "▶ トゥクトゥクにのる", act: function() { gainExp(35); heal(40, 60); return "あの有名な三輪タクシー『トゥクトゥク』に のりこんだ！\n風を切って 街をぶっ飛ばすのが 爽快すぎる！ けいけんち +35！"; } },
+        { label: "▶ タクシーにのる", act: function() { heal(70, 50); gainExp(20); return "クーラーが ガンガン効いた タクシーに 避難！\n「あ〜、すずしくて 天国だ〜！」 HP +70！"; } },
+        { label: "▶ タイ古式マッサージうける", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "涼しいお店で 本場の マッサージ！\nあちこち 伸びて 完全に 生きかえった〜！ HP・MP ぜんかい！"; } }
+      ]
+    },
     vietnam: {
       badge: "旅情のまち・ベトナム",
       emoji: "🥖",
@@ -1659,7 +1669,8 @@
       { label: "▶ 台湾へ おりる 🏮", onClick: function() { runEventByKey("taiwan", false); } },
       { label: "▶ 香港へ おりる 🥟", onClick: function() { runEventByKey("hongkong", false); } },
       { label: "▶ ベトナムへ おりる 🥖", onClick: function() { runEventByKey("vietnam", false); } },
-      { label: "▶ トラックにもどる", full: true, onClick: showIdle }
+      { label: "▶ タイへ おりる 🐘", onClick: function() { runEventByKey("thailand", false); } },
+      { label: "▶ トラックにもどる", onClick: showIdle }
     ]);
   }
 
@@ -1779,6 +1790,7 @@
       { label: "▶ 台湾 🏮", onClick: function() { playBeep(1046, 0.1); runEventByKey("taiwan", false); } },
       { label: "▶ 香港 🥟", onClick: function() { playBeep(1046, 0.1); runEventByKey("hongkong", false); } },
       { label: "▶ ベトナム 🥖", onClick: function() { playBeep(1046, 0.1); runEventByKey("vietnam", false); } },
+      { label: "▶ タイ 🐘", onClick: function() { playBeep(1046, 0.1); runEventByKey("thailand", false); } },
       { label: "▶ こうやさん ⛰️", onClick: function() { playBeep(1046, 0.1); runEventByKey("koyasan", false); } },
       { label: "▶ 三峯神社 🐾", onClick: function() { playBeep(1046, 0.1); runEventByKey("mitsumine", false); } },
       { label: "▶ ならけん 🛌", onClick: function() { playBeep(1046, 0.1); runEventByKey("naraken", false); } },
@@ -1859,7 +1871,7 @@
           saveState();
           updateAdvHeader();
           setDialog(msg);
-          if (["bali", "taiwan", "hongkong"].indexOf(key) >= 0) {
+          if (["bali", "taiwan", "hongkong", "thailand"].indexOf(key) >= 0) {
             renderCommands([
               { label: "▶ 日本にかえる ✈️", full: true, onClick: function() { openFlightMenu(true); } },
               { label: "▶ 別の海外へワープ", onClick: openWarpMenu },
