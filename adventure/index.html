@@ -1210,11 +1210,17 @@
     thailand: {
       badge: "ほほえみの国・タイ（バンコク）",
       emoji: "🐘",
-      text: "バンコクに とうちゃく！\n外を あるいてたら めっちゃ暑いし 人だらけで しんどい…！",
+      bg: "bangkok_bg.png",
+      text: "バンコクに とうちゃく！\n外を あるいてたら めっちゃ暑いし 人だらけで にぎやか！ どうする？",
       choices: [
-        { label: "▶ トゥクトゥクにのる", act: function() { gainExp(35); heal(40, 60); return "あの有名な三輪タクシー『トゥクトゥク』に のりこんだ！\n風を切って 街をぶっ飛ばすのが 爽快すぎる！ けいけんち +35！"; } },
-        { label: "▶ タクシーにのる", act: function() { heal(70, 50); gainExp(20); return "クーラーが ガンガン効いた タクシーに 避難！\n「あ〜、すずしくて 天国だ〜！」 HP +70！"; } },
-        { label: "▶ タイ古式マッサージうける", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "涼しいお店で 本場の マッサージ！\nあちこち 伸びて 完全に 生きかえった〜！ HP・MP ぜんかい！"; } }
+        { label: "▶ トゥクトゥクにのる 🛺", act: function() { gainExp(35); heal(40, 60); return "あの有名な三輪タクシー『トゥクトゥク』に のりこんだ！\n夜のネオンのなか 風を切って ぶっ飛ばすのが 爽快すぎる！ けいけんち +35！"; } },
+        { label: "▶ クーラーのタクシーにのる 🚕", act: function() { heal(70, 50); gainExp(20); return "クーラーが ガンガン効いた タクシーに 避難！\n「あ〜、すずしくて 天国だ〜！」 HP +70！"; } },
+        { label: "▶ タイ古式マッサージうける 💆", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "涼しいお店で 本場の マッサージ！\nあちこち 伸びて 完全に 生きかえった〜！ HP・MP ぜんかい！"; } },
+        { label: "▶ ソンブーンでプーパッポンカリー 🦀", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(40); return "元祖『ソンブーン』で ふわとろの蟹カレーと ブラックタイガー塩蒸しを ぱくっ！\n絶品すぎて HP・MP ぜんかい！ けいけんち +40！"; } },
+        { label: "▶ ピンク＆緑のカオマンガイ食べ比べ 🐔", act: function() { heal(90, 50); gainExp(35); return "ピンクの『ガイトーン』と 緑の『クワンヘン』、両方たべ比べ！\n鶏のだしが しみたご飯が 最高！ HP +90！"; } },
+        { label: "▶ 夜のガネーシャ像におまいり 🙏", act: function() { state.mp = state.maxMp; gainExp(35); return "きらめく夜の バンコクで 金色の ガネーシャ像に おまいり！\nすごい熱気の なか 願いが かないそう！ MP ぜんかい！"; } },
+        { label: "▶ 公園で巨大トカゲに遭遇 🦎", act: function() { gainExp(30); heal(30, 60); return "ルンピニ公園の 芝生で 巨大な ミズオオトカゲと ばったり！！\nびっくりしたけど なんだか 縁起よさそう！ けいけんち +30！"; } },
+        { label: "▶ 合掌ドナルドと記念撮影 🤡", act: function() { gainExp(20); heal(30, 50); return "『サワディーカー！』ポーズで 合掌する ドナルドを発見！\n一緒に 手をあわせて パシャリ！ MP +50！"; } }
       ]
     },
     vietnam: {
@@ -2040,22 +2046,69 @@
     ]);
   }
 
+  function openChangiTransit() {
+    playBeep(860, 0.09);
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage("シンガポール・チャンギ空港", "🇸🇬", null);
+    setDialog(partyText() + "シンガポール・チャンギ空港で のりかえ待ち！\nピカピカの 空港で なにをして すごそう？");
+    function showChangiNext() {
+      renderCommands([
+        { label: "▶ バリ島へ おりる 🏝️", onClick: function() { runEventByKey("bali", false); } },
+        { label: "▶ 台湾へ おりる 🏮", onClick: function() { runEventByKey("taiwan", false); } },
+        { label: "▶ 香港へ おりる 🥟", onClick: function() { runEventByKey("hongkong", false); } },
+        { label: "▶ ベトナムへ おりる 🥖", onClick: function() { runEventByKey("vietnam", false); } },
+        { label: "▶ タイへ おりる 🐘", onClick: function() { runEventByKey("thailand", false); } },
+        { label: "▶ トラックにもどる", onClick: showIdle }
+      ]);
+    }
+    renderCommands([
+      {
+        label: "▶ トイレの評価を押す 😊",
+        onClick: function() {
+          playBeep(1046, 0.1); gainExp(25); heal(30, 50); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\n『Please rate our toilet』の 非接触パネルで『Excellent!』に 指をかざした！\nピカピカで 快適すぎる〜！ MP +50！");
+          showChangiNext();
+        }
+      },
+      {
+        label: "▶ 蘭のガーデンをさんぽ 🌸",
+        onClick: function() {
+          playBeep(920, 0.09); gainExp(25); state.mp = state.maxMp; saveState(); updateAdvHeader();
+          setDialog(partyText() + "\n空港のなかとは 思えない きれいな蘭のお花を ながめて うっとり！\n乗り換えの 疲れも ふっとんで MP ぜんかい！");
+          showChangiNext();
+        }
+      },
+      {
+        label: "▶ そのまま次の便へ ✈️",
+        full: true,
+        onClick: showChangiNext
+      }
+    ]);
+  }
+
   function renderAfterFlight(isReturn) {
     if (isReturn) {
       renderCommands([
         {
-          label: "▶ こうべ（日本）へ とうちゃく！ 🚛",
+          label: "▶ 『神座』のラーメンを食べて帰宅 🍜",
           full: true,
           onClick: function() {
             playBeep(980, 0.1);
-            showIdle();
-            setDialog(partyText() + "ぶじ 日本に ただいま！！\nピンクのトラックが ピカピカで 待っていたぞ！");
+            state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30);
+            saveState(); updateAdvHeader();
+            setStage("日本へ ただいま！", "🍜", "pink_truck.png");
+            setDialog(partyText() + "無事に 日本へ ただいま！！\nさっそく『神座（かむくら）』の おいしいラーメンを食べて ホッ♪ HP・MP ぜんかい！");
+            renderCommands([
+              { label: "▶ こうべの まちへもどる 🚛", full: true, onClick: showIdle }
+            ]);
           }
         }
       ]);
       return;
     }
     renderCommands([
+      { label: "▶ チャンギ空港で乗り換え 🇸🇬", full: true, onClick: openChangiTransit },
       { label: "▶ バリ島へ おりる 🏝️", onClick: function() { runEventByKey("bali", false); } },
       { label: "▶ 台湾へ おりる 🏮", onClick: function() { runEventByKey("taiwan", false); } },
       { label: "▶ 香港へ おりる 🥟", onClick: function() { runEventByKey("hongkong", false); } },
