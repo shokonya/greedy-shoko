@@ -1660,10 +1660,34 @@
         },
         {
           label: "▶ スーパー＆ローカル飯めぐり 🍜",
-          full: true,
           onClick: function() {
             playBeep(920, 0.09); gainExp(35); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nミーアヤム・バクソに バビグリン、スーパーで『ジャポタ』と 青い塩漬け卵も ゲット！\nおなかいっぱいで HP ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ テグヌンガンの滝と吊り橋 💦",
+          onClick: function() {
+            playBeep(920, 0.09); gainExp(35); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nジャングルの 奥に どどーん！ テグヌンガンの滝と 吊り橋を みあげた！\nマイナスイオンたっぷりで HP・MP ぜんかい！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ バリのファミマで『おでん』🍢",
+          onClick: function() {
+            playBeep(880, 0.09); gainExp(25); heal(70, 50); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nバリの ファミリーマート（向かいに吉野家！）で『ODEN おでん』を ぱくっ！\nちくわや つみれに 辛口スープが 染みて ほっとする♪ HP +70！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 山積みドリアンに挑戦！？ 🍈",
+          full: true,
+          onClick: function() {
+            playBeep(784, 0.09); gainExp(30); heal(60, 40); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nトゲトゲの ドリアンが 山積みだ！！\nすごい 匂いに びっくりしたけど 濃厚で クセになる！？ けいけんち +30！");
             renderAfterBali();
           }
         }
