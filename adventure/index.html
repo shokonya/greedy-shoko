@@ -1273,23 +1273,26 @@
       bg: "mitsumine_bg.png",
       text: "みつみねじんじゃに ついた！\nきりっと した 霧の山の空気の なか、お犬さまが みまもっている。",
       choices: [
-        { label: "▶ 白いお犬様にひょっこり会う 🐕", act: function() { gainExp(35); heal(50, 70); return "雪の残る 玉垣のよこから 白いお犬様が ひょっこり顔を出した！\nつぶらな 瞳に 心がつかまれて MP +70！ けいけんち +35！"; } },
-        { label: "▶ 霧のご神木・オオカミ像におまいり 🌲", act: function() { gainExp(35); state.mp = state.maxMp; return "赤い前掛けの 苔むしたオオカミ像と 霧のご神木に 手を合わせた。\nすごいパワーを もらって MP ぜんかい！"; } },
-        { label: "▶ 駐車場の長い階段をのぼる ⛰️", act: function() { gainExp(30); heal(60, 40); return "なが〜い 階段を 一歩ずつ のぼりきった！\n達成感で いっぱい！ けいけんち +30！"; } },
-        { label: "▶ オオカミを連れて帰る 🐺", act: function() { gainExp(35); state.hp = state.maxHp; return "ご眷属（お犬さま）の 気配を 胸にきざんだ！\nなんだか 心づよくて HPが ぜんかい！ けいけんち +35！"; } },
-        { label: "▶ お守りをかう ✨", act: function() { gainExp(25); heal(50, 50); return "三峯の お守りを てにいれた！\n「これで どんな道も へっちゃらだ！」 HP・MP +50！"; } },
-        { label: "▶ 興雲閣にとまる 🛌", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "山の宿坊『興雲閣』で 朝まで ぐっすり！\n朝もやの ご祈祷で HP・MPが ぜんかい！ けいけんち +30！"; } }
+        { label: "▶ 白いお犬様にひょっこり会う 🐕", act: function() { setStage("奥秩父・三峯神社", "🐕", null, "mitsumine_bg.png"); gainExp(35); heal(50, 70); return "雪の残る 玉垣のよこから 白いお犬様が ひょっこり顔を出した！\nつぶらな 瞳に 心がつかまれて MP +70！ けいけんち +35！"; } },
+        { label: "▶ 三ツ鳥居をくぐる ⛩️", act: function() { setStage("三峯神社・三ツ鳥居", "⛩️", null, "mitsumine_torii_bg.png"); gainExp(30); heal(40, 60); return "左右に オオカミ像が 鎮座する 堂々とした 三ツ鳥居を くぐった！\n背筋が シャンと 伸びて MP +60！"; } },
+        { label: "▶ 霧のご神木・オオカミ像におまいり 🌲", act: function() { setStage("三峯神社・ご神木", "🌲", null, "mitsumine_bg.png"); gainExp(35); state.mp = state.maxMp; return "赤い前掛けの 苔むしたオオカミ像と 霧のご神木に 手を合わせた。\nすごいパワーを もらって MP ぜんかい！"; } },
+        { label: "▶ 駐車場の長い階段をのぼる ⛰️", act: function() { setStage("三峯神社・参道", "⛰️", null, "mitsumine_torii_bg.png"); gainExp(30); heal(60, 40); return "なが〜い 階段を 一歩ずつ のぼりきった！\n達成感で いっぱい！ けいけんち +30！"; } },
+        { label: "▶ 白狼の絵馬・お守りをかう ✨", act: function() { setStage("三峯神社・白狼の絵馬", "🐺", null, "mitsumine_ema_bg.png"); gainExp(30); heal(50, 50); return "赤い紐を くわえた 白いオオカミの 絵馬と お守りを てにいれた！\n「これで どんな道も へっちゃらだ！」 HP・MP +50！"; } },
+        { label: "▶ 興雲閣にとまる 🛌", act: function() { setStage("三峯神社・興雲閣", "🛌", null, "mitsumine_bg.png"); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "山の宿坊『興雲閣』で 朝まで ぐっすり！\n朝もやの ご祈祷で HP・MPが ぜんかい！ けいけんち +30！"; } }
       ]
     },
     koyasan: {
-      badge: "聖地・高野山",
+      badge: "聖地・高野山（壇上伽藍・中門）",
       emoji: "⛰️",
-      text: "こうやさんに とうちゃく！\nすんだ 空気と 杉木立が どこまでも つづいている。",
+      bg: "koyasan_bg.png",
+      text: "こうやさんに とうちゃく！\n霧の 杉木立の なか、朱色の 中門と 根本大塔が 見えている。",
       choices: [
-        { label: "▶ くうかいさんにあいさつする", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "おくのいんへ むかって「ただいま！」と あいさつした。\nなんだか 見守られている 気がして HP・MPが ぜんかい！ けいけんち +30！"; } },
-        { label: "▶ 先祖供養する", act: function() { heal(60, 90); gainExp(25); return "静かに 手をあわせて 感謝を つたえた。\n心の おくが じんわり あたたかくなった。MP +90！"; } },
-        { label: "▶ おいのりする", act: function() { heal(70, 70); gainExp(20); return "みんなの 幸せと 無事を おいのりした。\nすーっと 澄んだ 気持ちに なった。HP・MP +70！"; } },
-        { label: "▶ 写経をする", act: function() { gainExp(35); state.mp = state.maxMp; return "一文字ずつ ていねいに 筆をはこんだ。\n頭の中が シーンと 澄みわたって MPが ぜんかい！ けいけんち +35！"; } }
+        { label: "▶ 奥之院・一の橋から くうかいさんへ 🙏", act: function() { setStage("高野山・奥之院 一の橋", "🙏", null, "koyasan_okunoin_bg.png"); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(35); return "奥之院 一の橋を渡って お大師さまに「ただいま！」と あいさつした。\nずっと 見守られている 気がして HP・MPが ぜんかい！ けいけんち +35！"; } },
+        { label: "▶ 『弘法大師 身代御守』をうける 🛡️", act: function() { setStage("高野山・弘法大師 身代御守", "🛡️", null, "koyasan_omamori_bg.png"); gainExp(35); heal(80, 80); return "ありがたい『弘法大師 身代御守』を うけた！\nカバンの なかで そっと 守ってくれる お守りだ！ HP・MP +80！"; } },
+        { label: "▶ 『天風てらす』でキーマカレー 🍛", act: function() { setStage("高野山・天風てらす", "🍛", null, "koyasan_tenpu_bg.png"); gainExp(30); state.hp = state.maxHp; return "『天風てらす』で 高野豆腐入り ベジキーマカレーを ぱくっ！\n彩り野菜と 梅酢ピクルスが 絶品で HPが ぜんかい！ けいけんち +30！"; } },
+        { label: "▶ 『天風紫蘇ソーダ』を飲む 🍹", act: function() { setStage("高野山・天風紫蘇ソーダ", "🍹", null, "koyasan_shiso_bg.png"); gainExp(25); state.mp = state.maxMp; return "大日如来さまをイメージした 自家製『天風紫蘇ソーダ』を ごくごく！\n高野山麓の 赤紫蘇が さわやかで MP ぜんかい！"; } },
+        { label: "▶ 先祖供養＆おいのりする 🕯️", act: function() { setStage("聖地・高野山", "🕯️", null, "koyasan_bg.png"); heal(70, 90); gainExp(25); return "静かに 手をあわせて 感謝と 無事を つたえた。\n心の おくが じんわり あたたかくなった。MP +90！"; } },
+        { label: "▶ 写経をする 🖌️", act: function() { setStage("高野山・写経", "🖌️", null, "koyasan_bg.png"); gainExp(35); state.mp = state.maxMp; return "一文字ずつ ていねいに 筆をはこんだ。\n頭の中が シーンと 澄みわたって MPが ぜんかい！ けいけんち +35！"; } }
       ]
     },
     naraken: {
@@ -1325,7 +1328,8 @@
     porttower: {
       badge: "こうべ・メリケンパーク",
       emoji: "🗼",
-      text: "こうべ ポートタワーが みえた！\nまっかな すがたが 青空に はえている。",
+      bg: "porttower_bg.png",
+      text: "夕暮れの こうべ ポートタワーが みえた！\nまっかな すがたが 港の空に はえている。",
       choices: [
         { label: "▶ てっぺんにのぼる", act: function() { gainExp(30); heal(20, 40); return "海も 六甲の山も ぜんぶ 見わたせる！\n開放感バツグンで MP +40！ けいけんち +30！"; } },
         { label: "▶ 写真をとる", act: function() { gainExp(20); heal(25, 20); return "ピンクのトラックと ポートタワーの 2ショットを パシャリ！ いい記念！"; } },
@@ -1434,7 +1438,7 @@
     updateAdvHeader();
     if (Math.random() < 0.22) {
       playBeep(300, 0.14);
-      setStage("くうこう・欠航のお知らせ", "🌀", null);
+      setStage("くうこう・欠航のお知らせ", "🌀", null, "travel_carry_bg.png");
       setDialog(partyText() + "くうこうに やってきたが……\nなんと！ 台風で ひこうきが 飛ばない！！\nどう しよう？");
       var cmds = [
         {
@@ -1803,36 +1807,40 @@
         }
       ]);
     } else if (area === "negara") {
-      setStage("バリ島・ヌガラ（兄貴のおうち）", "🏍️", null, "bali_bg.png");
+      setStage("バリ島・ヌガラ（兄貴のおうち）", "🏍️", null, "aniki_bg.png");
       setDialog(partyText() + "西のまち・ヌガラで 兄貴に 会いにきた！\n兄貴「おー！ 爽やかMAXで よく来たな！」");
       renderCommands([
         {
           label: "▶ 兄貴とアロワナの前で語る 🐠",
           onClick: function() {
+            setStage("ヌガラ・和僑兄貴 爽やかMAX！", "🐠", null, "aniki_bg.png");
             playBeep(980, 0.1); gainExp(45); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n大きな アロワナが 泳ぐ 水槽の前で 兄貴と ツーショット！\n『和僑兄貴 爽やかMAX』の 笑顔に 勇気をもらった！ けいけんち +45！");
             renderAfterBali();
           }
         },
         {
-          label: "▶ 三浦襄翁（バリの父）のお墓へ 🙏",
+          label: "▶ 三浦襄翁・マルガラナの記念碑へ 🙏",
           onClick: function() {
+            setStage("バリ・マルガラナの記念碑", "🙏", null, "bali_margarana_bg.png");
             playBeep(880, 0.09); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nバリの父と呼ばれた 日本人・三浦襄翁の お墓に 手を合わせた。\n歴史の あたたかさに 触れて MP ぜんかい！");
+            setDialog(partyText() + "\nバリの父・三浦襄翁の お墓や マルガラナの 割れ門・記念碑に 手を合わせた。\n歴史の あたたかさに 触れて MP ぜんかい！");
             renderAfterBali();
           }
         },
         {
-          label: "▶ ヌガラの海辺とバリ牛 🐄",
+          label: "▶ ヌガラの海辺とヤシの木・バリ牛 🐄",
           onClick: function() {
+            setStage("ヌガラ・夕暮れのヤシ並木", "🌴", null, "bali_palm_bg.png");
             playBeep(880, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nヤシの木かげで のんびり休む 茶色い バリ牛に 出会った！\n観光地じゃない 素顔の バリに 癒やされて HP ぜんかい！");
+            setDialog(partyText() + "\n夕暮れの ヤシの木かげで のんびり休む 茶色い バリ牛に 出会った！\n観光地じゃない 素顔の バリに 癒やされて HP ぜんかい！");
             renderAfterBali();
           }
         },
         {
           label: "▶ ボカシラブオイルをぬる 🌿",
           onClick: function() {
+            setStage("ヌガラ・ボカシラブオイル", "🌿", null, "aniki_bg.png");
             playBeep(900, 0.09); gainExp(25); heal(60, 60); saveState(); updateAdvHeader();
             setDialog(partyText() + "\n薬草とEM菌の 万能オイル『BOKASHI RUB OIL』を ぬりぬり！\nいい香りで 疲れが すーっと 引いた！ HP・MP +60！");
             renderAfterBali();
@@ -1846,6 +1854,7 @@
         {
           label: "▶ 浜辺で朝食をたべる 🥐",
           onClick: function() {
+            setStage("トラワンガン・浜辺の朝食", "🥐", null, "trawangan_bg.png");
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n海を 目の前にして 浜辺の 朝ごはん！\n波の音と 焼きたてパンが 最高すぎて HP ぜんかい！");
             renderAfterBali();
@@ -1854,22 +1863,25 @@
         {
           label: "▶ 猫の島をあるく 🐈",
           onClick: function() {
+            setStage("トラワンガン・猫の島さんぽ", "🐈", null, "bali_palm_bg.png");
             playBeep(880, 0.09); gainExp(25); heal(50, 60); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n白い砂浜ぞいを おさんぽ！ 猫ちゃんがいっぱい寄ってくる♪\n海辺で お茶を飲んで HP +50、MP +60！");
+            setDialog(partyText() + "\nヤシの木と 白い砂浜ぞいを おさんぽ！ 猫ちゃんがいっぱい寄ってくる♪\n海辺で お茶を飲んで HP +50、MP +60！");
             renderAfterBali();
           }
         },
         {
           label: "▶ 馬車・電動バイクで走る",
           onClick: function() {
+            setStage("トラワンガン・ヤシ並木を疾走", "🚲", null, "bali_palm_bg.png");
             playBeep(940, 0.09); gainExp(35); heal(60, 50); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nチドモ（馬車）や 静かな電動バイクで スイスイ 島一周！\n風を切って 最高に 爽快！ けいけんち +35！");
+            setDialog(partyText() + "\nチドモ（馬車）や 静かな電動バイクで スイスイ 島一周！\nヤシの木の 風を切って 最高に 爽快！ けいけんち +35！");
             renderAfterBali();
           }
         },
         {
           label: "▶ ウミガメとおよぐ 🐢",
           onClick: function() {
+            setStage("トラワンガン・ウミガメの海", "🐢", null, "trawangan_bg.png");
             playBeep(1046, 0.1); gainExp(40); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nサンゴ礁のなか 大きな ウミガメと スイスイ！\n透きとおる海に 大感激で HPが ぜんかい！ けいけんち +40！");
             renderAfterBali();
@@ -1878,6 +1890,7 @@
         {
           label: "▶ フランチェスコズ・ピザ 🍕",
           onClick: function() {
+            setStage("トラワンガン・Francesco's PIZZA", "🍕", null, "bali_palm_bg.png");
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n『Francesco's PIZZA』で 焼きたて ピザを ぱくっ！\nトラワンガンいちばんの 美味しさで HPが ぜんかい！");
             renderAfterBali();
@@ -1886,6 +1899,7 @@
         {
           label: "▶ 海で泳ぐお馬さんをみる 🐴",
           onClick: function() {
+            setStage("トラワンガン・海で泳ぐお馬さん", "🐴", null, "trawangan_bg.png");
             playBeep(900, 0.09); gainExp(30); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nエメラルドの海で お馬さんが ちゃぷちゃぷ 泳いでる！！\nのどかすぎて MPが ぜんかい！");
             renderAfterBali();
@@ -1894,6 +1908,7 @@
         {
           label: "▶ ウミガメのブレスを買う ✨",
           onClick: function() {
+            setStage("トラワンガン・ウミガメのブレス", "✨", null, "trawangan_bg.png");
             playBeep(1046, 0.12); gainExp(35); state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nターコイズブルーの 可愛い ウミガメブレスを ゲット！\nお守りみたいに 輝いて MPが ぜんかい！ けいけんち +35！");
             renderAfterBali();
