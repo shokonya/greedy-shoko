@@ -60,14 +60,14 @@
   }
 
   .emblem-wrap {
-    width: 106px;
-    height: 106px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: -16px;
+    margin-bottom: -15px;
     position: relative;
     z-index: 1;
     filter: drop-shadow(0 0 12px rgba(94, 230, 255, 0.35));
@@ -84,7 +84,7 @@
     position: relative;
     z-index: 2;
     font-weight: 900;
-    font-size: clamp(23px, 6.5vw, 32px);
+    font-size: clamp(22px, 6.4vw, 31px);
     letter-spacing: 0.06em;
     line-height: 1.15;
     padding: 2px 12px;
@@ -139,7 +139,6 @@
     display: flex;
   }
 
-  /* ドラクエ風ウィンドウ */
   .dq-window {
     background: rgba(8, 12, 24, 0.94);
     border: 3px solid var(--border-light);
@@ -162,23 +161,9 @@
     flex-wrap: wrap;
   }
 
-  .char-name {
-    font-size: 18px;
-    font-weight: 800;
-    color: #fff;
-  }
-
-  .char-lv {
-    font-size: 15.5px;
-    font-weight: 800;
-    color: var(--gold);
-  }
-
-  .char-job {
-    font-size: 12.5px;
-    color: var(--pink-soft);
-    margin-left: auto;
-  }
+  .char-name { font-size: 18px; font-weight: 800; color: #fff; }
+  .char-lv { font-size: 15.5px; font-weight: 800; color: var(--gold); }
+  .char-job { font-size: 12.5px; color: var(--pink-soft); margin-left: auto; }
 
   .status-grid {
     display: grid;
@@ -188,9 +173,7 @@
   }
 
   @media (max-width: 390px) {
-    .status-grid {
-      grid-template-columns: 1fr;
-    }
+    .status-grid { grid-template-columns: 1fr; }
   }
 
   .left-col, .right-col {
@@ -200,11 +183,7 @@
     gap: 10px;
   }
 
-  .portrait-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .portrait-row { display: flex; align-items: center; gap: 10px; }
 
   .chibi-box {
     width: 96px;
@@ -227,26 +206,9 @@
     display: block;
   }
 
-  .bars-box {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .bar-row {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .bar-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 700;
-  }
+  .bars-box { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .bar-row { display: flex; flex-direction: column; gap: 2px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
 
   .bar-track {
     height: 9px;
@@ -256,17 +218,8 @@
     border: 1px solid #364572;
   }
 
-  .bar-fill-hp {
-    height: 100%;
-    background: linear-gradient(90deg, #27b949, #6bf388);
-    transition: width 0.3s ease;
-  }
-
-  .bar-fill-mp {
-    height: 100%;
-    background: linear-gradient(90deg, #1b78e8, #63c7ff);
-    transition: width 0.3s ease;
-  }
+  .bar-fill-hp { height: 100%; background: linear-gradient(90deg, #27b949, #6bf388); transition: width 0.3s ease; }
+  .bar-fill-mp { height: 100%; background: linear-gradient(90deg, #1b78e8, #63c7ff); transition: width 0.3s ease; }
 
   .exp-box {
     font-size: 12px;
@@ -278,9 +231,7 @@
     border: 1px solid #253156;
   }
 
-  .exp-box strong {
-    color: var(--text-main);
-  }
+  .exp-box strong { color: var(--text-main); }
 
   .equip-list {
     display: flex;
@@ -291,25 +242,9 @@
     padding-top: 8px;
   }
 
-  .equip-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-width: 0;
-  }
-
-  .equip-tag {
-    color: var(--text-muted);
-    flex-shrink: 0;
-  }
-
-  .equip-val {
-    color: #fff;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .equip-item { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .equip-tag { color: var(--text-muted); flex-shrink: 0; }
+  .equip-val { color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .params-panel {
     background: rgba(20, 29, 56, 0.55);
@@ -330,11 +265,7 @@
     padding-bottom: 3px;
   }
 
-  .param-row:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-
+  .param-row:last-child { border-bottom: none; padding-bottom: 0; }
   .param-name { color: var(--text-muted); }
   .param-num { font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
   .param-num.maxed { color: var(--gold); text-shadow: 0 0 8px rgba(255, 212, 90, 0.5); }
@@ -350,28 +281,12 @@
     line-height: 1.45;
   }
 
-  .bio-row {
-    display: grid;
-    grid-template-columns: 84px 1fr;
-    gap: 6px;
-  }
-
+  .bio-row { display: grid; grid-template-columns: 84px 1fr; gap: 6px; }
   .bio-label { color: var(--cyan); font-weight: 700; }
   .bio-val { color: var(--text-main); }
 
-  .swipe-hint {
-    text-align: center;
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin: -4px 0;
-  }
-
-  .nav-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
+  .swipe-hint { text-align: center; font-size: 11.5px; color: var(--text-muted); margin: -4px 0; }
+  .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
   .dq-btn {
     appearance: none;
@@ -393,39 +308,14 @@
   }
 
   .dq-btn:active { transform: scale(0.96); }
+  .dq-btn.primary { flex: 1; background: linear-gradient(180deg, #2b3f7e 0%, #16224a 100%); color: var(--gold); }
+  .dq-btn.circle { width: 46px; height: 46px; padding: 0; flex-shrink: 0; }
 
-  .dq-btn.primary {
-    flex: 1;
-    background: linear-gradient(180deg, #2b3f7e 0%, #16224a 100%);
-    color: var(--gold);
-  }
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #3d4d7c; }
+  .dot.active { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
 
-  .dq-btn.circle {
-    width: 46px;
-    height: 46px;
-    padding: 0;
-    flex-shrink: 0;
-  }
-
-  .dots {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #3d4d7c;
-  }
-
-  .dot.active {
-    background: var(--gold);
-    box-shadow: 0 0 6px var(--gold);
-  }
-
-  /* ぼうけん画面 */
+  /* 上部共通ステータスバー */
   .adv-top-bar {
     display: flex;
     justify-content: space-between;
@@ -434,13 +324,7 @@
     font-size: 13px;
   }
 
-  .adv-stats {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-weight: 700;
-  }
-
+  .adv-stats { display: flex; gap: 10px; flex-wrap: wrap; font-weight: 700; }
   .adv-stats span { color: var(--gold); }
 
   .mini-back-btn {
@@ -457,16 +341,16 @@
     flex-shrink: 0;
   }
 
+  /* ぼうけんステージ */
   .stage-window {
-    min-height: 190px;
+    min-height: 185px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     position: relative;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 45%, rgba(44, 64, 124, 0.45) 0%, rgba(8, 12, 24, 0.96) 75%);
+    background: radial-gradient(circle at 50% 45%, rgba(44, 64, 124, 0.45) 0%, rgba(8, 12, 24, 0.96) 75%);
     padding: 16px;
     gap: 8px;
   }
@@ -482,18 +366,11 @@
     pointer-events: none;
   }
 
-  .stage-visual {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 126px;
-  }
+  .stage-visual { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 120px; }
 
   .stage-img {
-    width: 146px;
-    height: 146px;
+    width: 142px;
+    height: 142px;
     object-fit: contain;
     image-rendering: pixelated;
     border-radius: 12px;
@@ -501,7 +378,7 @@
   }
 
   .stage-emoji {
-    font-size: 74px;
+    font-size: 72px;
     line-height: 1;
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
     animation: floatSprite 1.5s infinite ease-in-out;
@@ -524,26 +401,10 @@
     border-radius: 999px;
   }
 
-  .dialog-window {
-    min-height: 92px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .dialog-window { min-height: 86px; display: flex; flex-direction: column; justify-content: center; }
+  .dialog-text { font-size: 14.5px; line-height: 1.65; color: #fff; white-space: pre-line; }
 
-  .dialog-text {
-    font-size: 14.5px;
-    line-height: 1.65;
-    color: #fff;
-    white-space: pre-line;
-  }
-
-  .cmd-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
+  .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
   .cmd-btn {
     appearance: none;
@@ -553,7 +414,7 @@
     font-family: inherit;
     font-weight: 800;
     font-size: 14px;
-    padding: 13px 12px;
+    padding: 12px 10px;
     border-radius: 10px;
     cursor: pointer;
     text-align: left;
@@ -561,18 +422,96 @@
     transition: transform 0.08s ease, border-color 0.12s ease;
   }
 
-  .cmd-btn:active {
-    transform: scale(0.97);
-    border-color: var(--gold);
-    background: #21305c;
+  .cmd-btn:active { transform: scale(0.97); border-color: var(--gold); background: #21305c; }
+  .cmd-btn.full { grid-column: 1 / -1; text-align: center; color: var(--gold); border-color: var(--gold); }
+
+  /* まち全体マップ画面 */
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 2px;
+    background: #14221a;
+    padding: 5px;
+    border-radius: 10px;
+    border: 3px solid var(--border-light);
+    box-shadow: inset 0 0 0 2px #263358;
+    aspect-ratio: 9 / 7;
+    width: 100%;
+    user-select: none;
   }
 
-  .cmd-btn.full {
-    grid-column: 1 / -1;
-    text-align: center;
-    color: var(--gold);
-    border-color: var(--gold);
+  .tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(16px, 4.7vw, 22px);
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+    line-height: 1;
   }
+
+  .tile.grass { background: #2d6c40; }
+  .tile.path { background: #9b8259; }
+  .tile.water { background: #1e62a8; }
+  .tile.tree { background: #1a4729; }
+  .tile.spot { background: #3b4466; box-shadow: inset 0 0 0 1px rgba(255,212,90,0.45); }
+
+  .player-sprite {
+    width: 88%;
+    height: 88%;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    background: #0b1020;
+    object-fit: cover;
+    box-shadow: 0 0 8px rgba(255, 110, 169, 0.85);
+    animation: bob 0.9s infinite ease-in-out;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+
+  .map-legend {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 46px);
+    grid-template-rows: repeat(3, 42px);
+    gap: 4px;
+  }
+
+  .dpad-btn {
+    appearance: none;
+    border: 2px solid #596ca3;
+    background: #172140;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dpad-btn:active { background: #2e427c; border-color: var(--gold); }
+  .dpad-empty { visibility: hidden; }
+
+  .action-col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 </style>
 </head>
 <body>
@@ -661,11 +600,46 @@
       </div>
 
       <div class="dq-window dialog-window">
-        <div class="dialog-text" id="dialog-text">ピンクのトラックで しゅっぱつだ！
-白いオオカミも 助手席で わくわくしている。</div>
+        <div class="dialog-text" id="dialog-text"></div>
       </div>
 
       <div class="cmd-grid" id="cmd-grid"></div>
+    </section>
+
+    <!-- 画面3: まち全体マップ画面（歩ける！） -->
+    <section id="screen-map" class="screen">
+      <div class="dq-window adv-top-bar">
+        <div class="adv-stats">
+          <div>🗺️ こうべ全体マップ</div>
+          <div>Lv <span id="mp-lv">51</span></div>
+          <div>HP <span id="mp-hp">680</span></div>
+        </div>
+        <button class="mini-back-btn" id="btn-map-back">トラックへ</button>
+      </div>
+
+      <div class="map-grid" id="map-grid"></div>
+
+      <div class="dq-window dialog-window" style="min-height:66px;">
+        <div class="dialog-text" id="map-dialog">十字キーか マップをタップして あるけるよ！ お店のまえで 話しかけてみよう。</div>
+      </div>
+
+      <div class="controls-row">
+        <div class="dpad">
+          <div class="dpad-empty"></div>
+          <button class="dpad-btn" data-dir="up" aria-label="上">▲</button>
+          <div class="dpad-empty"></div>
+          <button class="dpad-btn" data-dir="left" aria-label="左">◀</button>
+          <button class="dpad-btn" id="btn-map-check" aria-label="しらべる">●</button>
+          <button class="dpad-btn" data-dir="right" aria-label="右">▶</button>
+          <div class="dpad-empty"></div>
+          <button class="dpad-btn" data-dir="down" aria-label="下">▼</button>
+          <div class="dpad-empty"></div>
+        </div>
+        <div class="action-col">
+          <button class="cmd-btn full" id="btn-map-talk">▶ はいる ／ しらべる</button>
+          <div class="map-legend">♨️温泉 💎ラジウム 🛌ならけん 🧖‍♀️スパ銭<br>⛩️神社 🛕お寺 🎡ハーバー 🗼タワー</div>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -694,9 +668,10 @@
     hp: Math.min(savedHp, 680 + (savedLv - 51) * 20),
     maxMp: 520 + (savedLv - 51) * 15,
     mp: Math.min(savedMp, 520 + (savedLv - 51) * 15),
-    phase: "idle", // "idle" | "event" | "result"
-    currentEvent: null,
-    lastEventIdx: -1
+    px: 4,
+    py: 3,
+    fromMap: false,
+    lastEventKey: ""
   };
 
   function saveState() {
@@ -877,9 +852,7 @@
     touchStartX = null;
   }, { passive: true });
 
-  var screenStatus = document.getElementById("screen-status");
-  var screenAdv = document.getElementById("screen-adv");
-
+  // BGM制御
   var bgmAudio = document.getElementById("bgm-audio");
   var bgmBtn = document.getElementById("btn-bgm");
   var bgmPlaying = false;
@@ -900,13 +873,9 @@
     bgmAudio.volume = 0.55;
     var p = bgmAudio.play();
     if (p && p.then) {
-      p.then(function() {
-        bgmPlaying = true;
-        updateBgmUi();
-      }).catch(function() {});
+      p.then(function() { bgmPlaying = true; updateBgmUi(); }).catch(function() {});
     } else {
-      bgmPlaying = true;
-      updateBgmUi();
+      bgmPlaying = true; updateBgmUi();
     }
   }
 
@@ -919,432 +888,39 @@
     } else {
       bgmUserMuted = false;
       bgmAudio.volume = 0.55;
-      bgmAudio.play().then(function() {
-        bgmPlaying = true;
-        updateBgmUi();
-      }).catch(function() {});
+      bgmAudio.play().then(function() { bgmPlaying = true; updateBgmUi(); }).catch(function() {});
     }
   });
+
+  var screenStatus = document.getElementById("screen-status");
+  var screenAdv = document.getElementById("screen-adv");
+  var screenMap = document.getElementById("screen-map");
+
+  function showScreen(target) {
+    screenStatus.classList.remove("active");
+    screenAdv.classList.remove("active");
+    screenMap.classList.remove("active");
+    target.classList.add("active");
+  }
 
   document.getElementById("btn-to-adv").addEventListener("click", function() {
     playBeep(880, 0.08);
     startBgmIfAllowed();
-    screenStatus.classList.remove("active");
-    screenAdv.classList.add("active");
+    showScreen(screenAdv);
     showIdle();
   });
 
   document.getElementById("btn-to-status").addEventListener("click", function() {
     playBeep(520, 0.06);
-    screenAdv.classList.remove("active");
-    screenStatus.classList.add("active");
+    showScreen(screenStatus);
     renderStatus();
   });
 
-  // ぼうけんイベント一覧
-  var events = [
-    {
-      badge: "倉庫のまえ",
-      emoji: "📦",
-      text: "にもつが あらわれた！\nなんだか 重そうだけど きれいな箱だ。",
-      choices: [
-        {
-          label: "▶ つむ",
-          act: function() {
-            gainExp(25);
-            return "よいしょっ！ ピンクのトラックに きれいに 積みこんだ！\n「さすがやなあ！」 けいけんちが 25 ふえた！";
-          }
-        },
-        {
-          label: "▶ やめる",
-          act: function() {
-            heal(25, 10);
-            return "きょうは むりしないことにした。\n肩の力が ぬけて ごきげんHPが 25 かいふく！";
-          }
-        },
-        {
-          label: "▶ にぬしとはなす",
-          act: function() {
-            gainExp(15); heal(15, 15);
-            return "にぬし「ピンクのトラックかっこいいね！ コーヒーどうぞ！」\nほっこりして HPが 15 かいふくした！";
-          }
-        }
-      ]
-    },
-    {
-      badge: "道ばたのステージ",
-      emoji: "🪘",
-      text: "めのまえに カホンが あらわれた！\nいい音が なりそうだ。",
-      choices: [
-        {
-          label: "▶ たたく",
-          act: function() {
-            gainExp(30);
-            return "ドンドン・カッカッ！\nノリノリの 8ビートで 白いオオカミも しっぽを振っている！ けいけんち +30！";
-          }
-        },
-        {
-          label: "▶ さわる",
-          act: function() {
-            heal(10, 35);
-            return "あたたかい 木のぬくもりを かんじた。\n心が 整って MPが 35 かいふくした！";
-          }
-        },
-        {
-          label: "▶ すわる",
-          act: function() {
-            heal(40, 10);
-            return "カホンに すわって ひとやすみ。\nおしりに ちょうどいい高さで HPが 40 かいふくした！";
-          }
-        }
-      ]
-    },
-    {
-      badge: "ろじうらの日だまり",
-      emoji: "🐈‍⬛",
-      text: "くろねこが あらわれた！\nじっと こっちを みている。",
-      choices: [
-        {
-          label: "▶ はなす",
-          act: function() {
-            gainExp(20);
-            return "しょこにゃ「きょう いい天気やね」\nくろねこ「ニャア（ほんまやな）」 会話が通じた！ けいけんち +20！";
-          }
-        },
-        {
-          label: "▶ さわる",
-          act: function() {
-            heal(45, 20);
-            return "もふっ！ あったかくて さらさらの毛並みだ！\n白いオオカミが ちょっと ヤキモチを やいている。HP +45！";
-          }
-        },
-        {
-          label: "▶ にげる",
-          act: function() {
-            return "くろねこより 先に サッと 立ち去った！\n（ひとり時間も 大事だもんね）";
-          }
-        }
-      ]
-    },
-    {
-      badge: "山あいの こうそくどうろ",
-      emoji: "😪",
-      text: "すいみんスライムが あらわれた！\n「あと 5分だけ ねようよ…」と ささやいてくる！",
-      choices: [
-        {
-          label: "▶ たたかう",
-          act: function() {
-            gainExp(28);
-            return "ピンクヘルメット・アタック！\nすいみんスライムを はじきとばした！ けいけんち +28！";
-          }
-        },
-        {
-          label: "▶ 塗香をぬる",
-          act: function() {
-            gainExp(22); heal(0, 20);
-            return "すーっと いい香り！ すいみんスライムは 浄化されて さっていった！\n目がしゃきっとした！ けいけんち +22！";
-          }
-        },
-        {
-          label: "▶ にげる",
-          act: function() {
-            heal(30, 0);
-            return "パーキングエリアに にげこんで 15分 仮眠した！\nむしろ HPが 30 かいふくした！";
-          }
-        }
-      ]
-    },
-    {
-      badge: "こもれびの あぜみち",
-      emoji: "🌿",
-      text: "おこうのこなを みつけた！\nほのかに 白檀の かおりが する。",
-      choices: [
-        {
-          label: "▶ つくる",
-          act: function() {
-            gainExp(25); heal(10, 25);
-            return "てのひらで くるくる こねて、ちいさな お香をつくった！\nいい できばえだ。けいけんち +25！";
-          }
-        },
-        {
-          label: "▶ においをかぐ",
-          act: function() {
-            heal(20, 40);
-            return "すーっ……。心が ふわっと ほどけていく。\nMPが 40 かいふくした！";
-          }
-        },
-        {
-          label: "▶ やめる",
-          act: function() {
-            return "そっと そのままに しておいた。\n（きっと だれか 必要なひとが みつけるはず）";
-          }
-        }
-      ]
-    },
-    {
-      badge: "山の神社のまえ",
-      emoji: "⛩️",
-      text: "ちいさな 神社が あらわれた！\nすずやかな 風が ふいている。",
-      choices: [
-        {
-          label: "▶ おまいりする",
-          act: function() {
-            state.hp = state.maxHp; state.mp = state.maxMp;
-            return "二礼二拍手一礼！\nなんだか スッキリして HPとMPが ぜんかいした！";
-          }
-        },
-        {
-          label: "▶ おいのりする",
-          act: function() {
-            heal(35, 50); gainExp(15);
-            return "みんなの 無事と 平和を そっと いのった。\nあたたかい 気持ちになって MPが 50 かいふくした！";
-          }
-        },
-        {
-          label: "▶ やめる",
-          act: function() {
-            return "とりいの 外から かるく 一礼して とおりすぎた。";
-          }
-        }
-      ]
-    },
-    {
-      badge: "こもれびの 山寺",
-      emoji: "🛕",
-      text: "静かな おてらが あらわれた！\nほのかに 線香の かおりが する。",
-      choices: [
-        {
-          label: "▶ おいのりする",
-          act: function() {
-            heal(40, 45); gainExp(20);
-            return "手をあわせて 心をしずめた。\n雑念が すーっと消えて けいけんち +20！";
-          }
-        },
-        {
-          label: "▶ おみくじをひく",
-          act: function() {
-            var kuji = [
-              "【大吉】直感が ばっちり 冴える日！ けいけんち +30！",
-              "【吉】マイペースが いちばん！ HPが 40 かいふく！",
-              "【中吉】いい香りが 幸運をよぶ！ MPが 40 かいふく！"
-            ];
-            var pick = kuji[Math.floor(Math.random() * kuji.length)];
-            gainExp(20); heal(30, 30);
-            return "からからっ… と ひいたおみくじは……\n" + pick;
-          }
-        },
-        {
-          label: "▶ お守りをかう",
-          act: function() {
-            gainExp(25); heal(25, 25);
-            return "ちいさな お守りを てにいれた！\n「これで 今日も だいじょうぶ！」 HP・MP +25！";
-          }
-        }
-      ]
-    },
-    {
-      badge: "こうべ・まちのパスタ屋さん",
-      emoji: "🍝",
-      text: "ぱすたやさんを みつけた！\nおいしそうな ソースの においがする。",
-      choices: [
-        {
-          label: "▶ トマトパスタたべる",
-          act: function() {
-            heal(65, 20); gainExp(15);
-            return "やっぱり いつもの トマトパスタ！\nほっとする 美味しさで HPが 65 かいふくした！";
-          }
-        },
-        {
-          label: "▶ ピザをたべる",
-          act: function() {
-            heal(70, 15); gainExp(15);
-            return "チーズが とろ〜り 熱々！\nお腹いっぱいになって HPが 70 かいふくした！";
-          }
-        },
-        {
-          label: "▶ たべない",
-          act: function() {
-            return "「また 今度ね！」と いいにおいだけ 胸にしまって すすんだ。";
-          }
-        }
-      ]
-    },
-    {
-      badge: "スパイスの香り・インドカレー店",
-      emoji: "🍛",
-      text: "インドカレーやさんを みつけた！\nいろんな メニューが ならんでいる。",
-      choices: [
-        {
-          label: "▶ ナンをたのむ",
-          act: function() {
-            heal(75, 20); gainExp(20);
-            return "顔より おおきな 焼きたてナンが やってきた！\nもちもちで 最高！ HPが 75 かいふく！";
-          }
-        },
-        {
-          label: "▶ ご飯をたのむ",
-          act: function() {
-            heal(70, 20); gainExp(15);
-            return "ふっくら ターメリックライスと カレーの相性が ばつぐん！\nHPが 70 かいふくした！";
-          }
-        },
-        {
-          label: "▶ チキンカレーをたのむ",
-          act: function() {
-            heal(65, 30); gainExp(20);
-            return "スパイスの 効いた チキンカレー！\n体があたたまって MPも 30 かいふくした！";
-          }
-        },
-        {
-          label: "▶ グリーンカレーにする",
-          act: function() {
-            gainExp(30); heal(40, 35);
-            return "まさかの グリーンカレーを チョイス！\nピリッと 爽やかな辛さで 目がしゃきっとした！ けいけんち +30！";
-          }
-        }
-      ]
-    },
-    {
-      badge: "こうべ・メリケンパーク",
-      emoji: "🗼",
-      text: "こうべ ポートタワーが みえた！\nまっかな すがたが 青空に はえている。",
-      choices: [
-        {
-          label: "▶ てっぺんにのぼる",
-          act: function() {
-            gainExp(30); heal(20, 40);
-            return "海も 六甲の山も ぜんぶ 見わたせる！\n開放感バツグンで MPが 40 かいふく！ けいけんち +30！";
-          }
-        },
-        {
-          label: "▶ 写真をとる",
-          act: function() {
-            gainExp(20); heal(25, 20);
-            return "ピンクのトラックと ポートタワーの 2ショットを パシャリ！\nいい 記念になった！";
-          }
-        },
-        {
-          label: "▶ ながめるだけ",
-          act: function() {
-            heal(30, 20);
-            return "潮風を うけながら ぼーっと 見上げた。\nゆっくり 時間が ながれていく〜。";
-          }
-        }
-      ]
-    },
-    {
-      badge: "こうべ・有馬温泉",
-      emoji: "♨️",
-      text: "ありまおんせんに ついた！\n湯けむりが ふわ〜っと 立ちのぼっている。",
-      choices: [
-        {
-          label: "▶ 金泉に入る",
-          act: function() {
-            state.hp = state.maxHp; state.mp = state.maxMp;
-            return "茶褐色の きんせんに どっぷり！\n体のしんまで ぽっかぽかで HP・MPが ぜんかいした！";
-          }
-        },
-        {
-          label: "▶ 銀泉に入る",
-          act: function() {
-            heal(80, 60); gainExp(20);
-            return "さらっと 透きとおった ぎんせんが きもちいい！\nお肌も すべすべになった！";
-          }
-        },
-        {
-          label: "▶ 炭酸せんべいをたべる",
-          act: function() {
-            heal(45, 30); gainExp(15);
-            return "サクッ！ ほのかな甘さが たまらない！\n白いオオカミも ほしそうに している。HP +45！";
-          }
-        }
-      ]
-    },
-    {
-      badge: "まちの スーパー銭湯",
-      emoji: "🧖‍♀️",
-      text: "スーパー銭湯を みつけた！\n「薬草サウナ あります」の のぼりが 立っている。",
-      choices: [
-        {
-          label: "▶ さうなにはいる",
-          act: function() {
-            gainExp(30); state.hp = state.maxHp;
-            return "よもぎと ハーブの 香りで 汗が どばーっ！\nととのいすぎて HPが ぜんかい！ けいけんち +30！";
-          }
-        },
-        {
-          label: "▶ おふろにつかる",
-          act: function() {
-            heal(80, 80);
-            return "ひろびろとした おふろで のびのび 手足をのばした。\n日ごろの つかれが とけていく〜！ HP・MP +80！";
-          }
-        },
-        {
-          label: "▶ あかすりをする",
-          act: function() {
-            gainExp(25); heal(60, 50);
-            return "ゴシゴシ さっぱり！ お肌が つるつる ピカピカになった！\n身も心も かるくなった！ けいけんち +25！";
-          }
-        }
-      ]
-    },
-    {
-      badge: "こうべ・ハーバーランド",
-      emoji: "🎡",
-      text: "ハーバーランドに ついた！\n海辺の キラキラした けしきが ひろがっている。",
-      choices: [
-        {
-          label: "▶ 海辺をさんぽ",
-          act: function() {
-            heal(45, 35); gainExp(20);
-            return "白いオオカミと 海ぞいを てくてく！\n潮風が きもちよくて HP・MPが かいふくした！";
-          }
-        },
-        {
-          label: "▶ カフェでお茶する",
-          act: function() {
-            state.hp = state.maxHp; state.mp = state.maxMp;
-            return "海を みながら ほっとひといき！\nすっかり 癒やされて HPとMPが ぜんかいした！";
-          }
-        },
-        {
-          label: "▶ おともだちをまつ",
-          act: function() {
-            gainExp(25); heal(30, 30);
-            return "「もうすぐ 着くかな？」 わくわくしながら 待っている！\nたのしい 気配で けいけんち +25！";
-          }
-        }
-      ]
-    },
-    {
-      badge: "森の わきみち",
-      img: "wolf_chibi.png",
-      text: "しろいオオカミが まっすぐ こっちを みている！\nしっぽが ゆらゆら している。",
-      choices: [
-        {
-          label: "▶ なでる",
-          act: function() {
-            state.hp = state.maxHp;
-            return "もふもふ！ しろいオオカミ「ワォーン♪」\nはすすはすぴの 疲れが とけて HPが ぜんかいした！";
-          }
-        },
-        {
-          label: "▶ 名水をわける",
-          act: function() {
-            gainExp(25); heal(20, 30);
-            return "金のしずくを ゴクゴク 飲んでいる！\nうれしそうで こっちまで 元気になった！ けいけんち +25！";
-          }
-        },
-        {
-          label: "▶ 一緒にはしる",
-          act: function() {
-            state.km += 10; gainExp(30);
-            return "ピンクのトラックと ならんで 疾走！\nキョリが さらに 10km すすんだ！ けいけんち +30！";
-          }
-        }
-      ]
-    }
-  ];
+  document.getElementById("btn-map-back").addEventListener("click", function() {
+    playBeep(520, 0.06);
+    showScreen(screenAdv);
+    showIdle();
+  });
 
   function heal(dhp, dmp) {
     state.hp = Math.min(state.maxHp, state.hp + dhp);
@@ -1364,6 +940,178 @@
     }
     return false;
   }
+
+  // イベント辞書
+  var events = {
+    nimotsu: {
+      badge: "倉庫のまえ",
+      emoji: "📦",
+      text: "にもつが あらわれた！\nなんだか 重そうだけど きれいな箱だ。",
+      choices: [
+        { label: "▶ つむ", act: function() { gainExp(25); return "よいしょっ！ ピンクのトラックに きれいに 積みこんだ！\n「さすがやなあ！」 けいけんち +25！"; } },
+        { label: "▶ やめる", act: function() { heal(25, 10); return "きょうは むりしないことにした。\n肩の力が ぬけて ごきげんHP +25！"; } },
+        { label: "▶ にぬしとはなす", act: function() { gainExp(15); heal(15, 15); return "にぬし「ピンクのトラックかっこいいね！ コーヒーどうぞ！」\nほっこりして HP +15！"; } }
+      ]
+    },
+    cajon: {
+      badge: "道ばたのステージ",
+      emoji: "🪘",
+      text: "めのまえに カホンが あらわれた！\nいい音が なりそうだ。",
+      choices: [
+        { label: "▶ たたく", act: function() { gainExp(30); return "ドンドン・カッカッ！\nノリノリの 8ビートで 白いオオカミも しっぽを振っている！ けいけんち +30！"; } },
+        { label: "▶ さわる", act: function() { heal(10, 35); return "あたたかい 木のぬくもりを かんじた。\n心が 整って MP +35！"; } },
+        { label: "▶ すわる", act: function() { heal(40, 10); return "カホンに すわって ひとやすみ。\nおしりに ちょうどいい高さで HP +40！"; } }
+      ]
+    },
+    kuroneko: {
+      badge: "ろじうらの日だまり",
+      emoji: "🐈‍⬛",
+      text: "くろねこが あらわれた！\nじっと こっちを みている。",
+      choices: [
+        { label: "▶ はなす", act: function() { gainExp(20); return "しょこにゃ「きょう いい天気やね」\nくろねこ「ニャア（ほんまやな）」 会話が通じた！ けいけんち +20！"; } },
+        { label: "▶ さわる", act: function() { heal(45, 20); return "もふっ！ あったかくて さらさらの毛並みだ！\n白いオオカミが ちょっと ヤキモチを やいている。HP +45！"; } },
+        { label: "▶ にげる", act: function() { return "くろねこより 先に サッと 立ち去った！\n（ひとり時間も 大事だもんね）"; } }
+      ]
+    },
+    incense: {
+      badge: "こもれびの あぜみち",
+      emoji: "🌿",
+      text: "おこうのこなを みつけた！\nほのかに 白檀の かおりが する。",
+      choices: [
+        { label: "▶ つくる", act: function() { gainExp(25); heal(10, 25); return "てのひらで くるくる こねて、ちいさな お香をつくった！\nいい できばえだ。けいけんち +25！"; } },
+        { label: "▶ においをかぐ", act: function() { heal(20, 40); return "すーっ……。心が ふわっと ほどけていく。\nMP +40！"; } },
+        { label: "▶ やめる", act: function() { return "そっと そのままに しておいた。\n（きっと だれか 必要なひとが みつけるはず）"; } }
+      ]
+    },
+    shrine: {
+      badge: "山の神社のまえ",
+      emoji: "⛩️",
+      text: "ちいさな 神社が あらわれた！\nすずやかな 風が ふいている。",
+      choices: [
+        { label: "▶ おまいりする", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "二礼二拍手一礼！\nなんだか スッキリして HPとMPが ぜんかいした！"; } },
+        { label: "▶ おいのりする", act: function() { heal(35, 50); gainExp(15); return "みんなの 無事と 平和を そっと いのった。\nあたたかい 気持ちになって MP +50！"; } },
+        { label: "▶ やめる", act: function() { return "とりいの 外から かるく 一礼して とおりすぎた。"; } }
+      ]
+    },
+    temple: {
+      badge: "こもれびの 山寺",
+      emoji: "🛕",
+      text: "静かな おてらが あらわれた！\nほのかに 線香の かおりが する。",
+      choices: [
+        { label: "▶ おいのりする", act: function() { heal(40, 45); gainExp(20); return "手をあわせて 心をしずめた。\n雑念が すーっと消えて けいけんち +20！"; } },
+        { label: "▶ おみくじをひく", act: function() {
+            var kuji = ["【大吉】直感が ばっちり 冴える日！", "【吉】マイペースが いちばん！", "【中吉】いい香りが 幸運をよぶ！"];
+            gainExp(20); heal(30, 30);
+            return "からからっ… と ひいたおみくじは……\n" + kuji[Math.floor(Math.random() * kuji.length)];
+          }
+        },
+        { label: "▶ お守りをかう", act: function() { gainExp(25); heal(25, 25); return "ちいさな お守りを てにいれた！\n「これで 今日も だいじょうぶ！」 HP・MP +25！"; } }
+      ]
+    },
+    pasta: {
+      badge: "こうべ・まちのパスタ屋さん",
+      emoji: "🍝",
+      text: "ぱすたやさんを みつけた！\nおいしそうな ソースの においがする。",
+      choices: [
+        { label: "▶ トマトパスタたべる", act: function() { heal(65, 20); gainExp(15); return "やっぱり いつもの トマトパスタ！\nほっとする 美味しさで HP +65！"; } },
+        { label: "▶ ピザをたべる", act: function() { heal(70, 15); gainExp(15); return "チーズが とろ〜り 熱々！\nお腹いっぱいになって HP +70！"; } },
+        { label: "▶ たべない", act: function() { return "「また 今度ね！」と いいにおいだけ 胸にしまって すすんだ。"; } }
+      ]
+    },
+    curry: {
+      badge: "スパイスの香り・インドカレー店",
+      emoji: "🍛",
+      text: "インドカレーやさんを みつけた！\nいろんな メニューが ならんでいる。",
+      choices: [
+        { label: "▶ ナンをたのむ", act: function() { heal(75, 20); gainExp(20); return "顔より おおきな 焼きたてナンが やってきた！\nもちもちで 最高！ HP +75！"; } },
+        { label: "▶ ご飯をたのむ", act: function() { heal(70, 20); gainExp(15); return "ふっくら ターメリックライスと カレーの相性が ばつぐん！ HP +70！"; } },
+        { label: "▶ チキンカレーをたのむ", act: function() { heal(65, 30); gainExp(20); return "スパイスの 効いた チキンカレー！ 体があたたまって MP +30！"; } },
+        { label: "▶ グリーンカレーにする", act: function() { gainExp(30); heal(40, 35); return "まさかの グリーンカレーを チョイス！\nピリッと 爽やかな辛さで 目がしゃきっとした！ けいけんち +30！"; } }
+      ]
+    },
+    radium: {
+      badge: "秘境・ラジウム温泉",
+      emoji: "💎",
+      text: "ラジウムおんせんに ついた！\nラドンを ふくんだ 湯けむりが たちこめている。",
+      choices: [
+        { label: "▶ じっくりつかる", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(25); return "体の しんから じわ〜っと ぽかぽか！\n免疫力も あがった気がして HP・MPが ぜんかい！ けいけんち +25！"; } },
+        { label: "▶ 深呼吸する", act: function() { heal(60, 80); gainExp(20); return "すーっ、はーっ！ 湯けむりを たっぷり 吸いこんだ！\n頭が すっきりして MP +80！"; } },
+        { label: "▶ みずをのむ", act: function() { heal(50, 50); return "わき水をごくごく！ まろやかで おいしい〜！ HP・MP +50！"; } }
+      ]
+    },
+    naraken: {
+      badge: "ならけん（奈良健康ランド）",
+      emoji: "🛌",
+      text: "『ならけん』に とうちゃく！\nここは おふろも ごはんも あって、そのまま 泊まれるぞ！",
+      choices: [
+        { label: "▶ ここに泊まる", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "ぐっすり 朝まで 眠った！\nリクライニングも 快適で HP・MPが ぜんかい！ けいけんち +30！"; } },
+        { label: "▶ おふろ＆サウナ", act: function() { heal(80, 70); gainExp(20); return "いろんな おふろを はしごして ごきげん！ HP +80、MP +70！"; } },
+        { label: "▶ 館内着でゴロゴロ", act: function() { heal(60, 60); return "なにも しない 贅沢な ひとり時間！ 最高だ〜！ HP・MP +60！"; } }
+      ]
+    },
+    arima: {
+      badge: "こうべ・有馬温泉",
+      emoji: "♨️",
+      text: "ありまおんせんに ついた！\n湯けむりが ふわ〜っと 立ちのぼっている。",
+      choices: [
+        { label: "▶ 金泉に入る", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "茶褐色の きんせんに どっぷり！\n体のしんまで ぽっかぽかで HP・MPが ぜんかいした！"; } },
+        { label: "▶ 銀泉に入る", act: function() { heal(80, 60); gainExp(20); return "さらっと 透きとおった ぎんせんが きもちいい！ お肌も すべすべ！"; } },
+        { label: "▶ 炭酸せんべいをたべる", act: function() { heal(45, 30); gainExp(15); return "サクッ！ ほのかな甘さが たまらない！ 白いオオカミも ほしそうに している。"; } }
+      ]
+    },
+    sento: {
+      badge: "まちの スーパー銭湯",
+      emoji: "🧖‍♀️",
+      text: "スーパー銭湯を みつけた！\n「薬草サウナ あります」の のぼりが 立っている。",
+      choices: [
+        { label: "▶ さうなにはいる", act: function() { gainExp(30); state.hp = state.maxHp; return "よもぎと ハーブの 香りで 汗が どばーっ！\nととのいすぎて HPが ぜんかい！ けいけんち +30！"; } },
+        { label: "▶ おふろにつかる", act: function() { heal(80, 80); return "ひろびろとした おふろで のびのび 手足をのばした。HP・MP +80！"; } },
+        { label: "▶ あかすりをする", act: function() { gainExp(25); heal(60, 50); return "ゴシゴシ さっぱり！ お肌が つるつる ピカピカになった！ けいけんち +25！"; } }
+      ]
+    },
+    porttower: {
+      badge: "こうべ・メリケンパーク",
+      emoji: "🗼",
+      text: "こうべ ポートタワーが みえた！\nまっかな すがたが 青空に はえている。",
+      choices: [
+        { label: "▶ てっぺんにのぼる", act: function() { gainExp(30); heal(20, 40); return "海も 六甲の山も ぜんぶ 見わたせる！\n開放感バツグンで MP +40！ けいけんち +30！"; } },
+        { label: "▶ 写真をとる", act: function() { gainExp(20); heal(25, 20); return "ピンクのトラックと ポートタワーの 2ショットを パシャリ！ いい記念！"; } },
+        { label: "▶ ながめるだけ", act: function() { heal(30, 20); return "潮風を うけながら ぼーっと 見上げた。ゆっくり 時間が ながれていく〜。"; } }
+      ]
+    },
+    harborland: {
+      badge: "こうべ・ハーバーランド",
+      emoji: "🎡",
+      text: "ハーバーランドに ついた！\n海辺の キラキラした けしきが ひろがっている。",
+      choices: [
+        { label: "▶ 海辺をさんぽ", act: function() { heal(45, 35); gainExp(20); return "白いオオカミと 海ぞいを てくてく！ 潮風が きもちいい！"; } },
+        { label: "▶ カフェでお茶する", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "海を みながら ほっとひといき！ HPとMPが ぜんかいした！"; } },
+        { label: "▶ おともだちをまつ", act: function() { gainExp(25); heal(30, 30); return "「もうすぐ 着くかな？」 わくわくしながら 待っている！ けいけんち +25！"; } }
+      ]
+    },
+    slime: {
+      badge: "山あいの こうそくどうろ",
+      emoji: "😪",
+      text: "すいみんスライムが あらわれた！\n「あと 5分だけ ねようよ…」と ささやいてくる！",
+      choices: [
+        { label: "▶ たたかう", act: function() { gainExp(28); return "ピンクヘルメット・アタック！ すいみんスライムを はじきとばした！ けいけんち +28！"; } },
+        { label: "▶ 塗香をぬる", act: function() { gainExp(22); heal(0, 20); return "すーっと いい香り！ 目がしゃきっとした！ けいけんち +22！"; } },
+        { label: "▶ にげる", act: function() { heal(30, 0); return "パーキングエリアに にげこんで 15分 仮眠した！ むしろ HP +30！"; } }
+      ]
+    },
+    wolf: {
+      badge: "森の わきみち",
+      img: "wolf_chibi.png",
+      text: "しろいオオカミが まっすぐ こっちを みている！\nしっぽが ゆらゆら している。",
+      choices: [
+        { label: "▶ なでる", act: function() { state.hp = state.maxHp; return "もふもふ！ しろいオオカミ「ワォーン♪」\n疲れが とけて HPが ぜんかいした！"; } },
+        { label: "▶ 名水をわける", act: function() { gainExp(25); heal(20, 30); return "金のしずくを ゴクゴク 飲んでいる！ うれしそう！ けいけんち +25！"; } },
+        { label: "▶ 一緒にはしる", act: function() { state.km += 10; gainExp(30); return "ならんで 疾走！ キョリが 10km すすんだ！ けいけんち +30！"; } }
+      ]
+    }
+  };
+
+  var eventKeys = Object.keys(events);
 
   function updateAdvHeader() {
     document.getElementById("gm-lv").textContent = state.lv;
@@ -1399,16 +1147,13 @@
   }
 
   function showIdle() {
-    state.phase = "idle";
+    state.fromMap = false;
     updateAdvHeader();
     setStage("ピンクの大型トラック・巡航中", null, "pink_truck.png");
     setDialog("ピンクのトラックで 80km/h 巡航中！\nつぎは どこへ すすもう？");
     renderCommands([
-      {
-        label: "▶ すすむ",
-        full: true,
-        onClick: triggerNextEvent
-      },
+      { label: "▶ すすむ", onClick: triggerRandomEvent },
+      { label: "▶ まちにいく", onClick: openMapScreen },
       {
         label: "▶ しろいオオカミをなでる",
         onClick: function() {
@@ -1424,27 +1169,18 @@
         label: "▶ つよさをみる",
         onClick: function() {
           playBeep(520, 0.06);
-          screenAdv.classList.remove("active");
-          screenStatus.classList.add("active");
+          showScreen(screenStatus);
           renderStatus();
         }
       }
     ]);
   }
 
-  function triggerNextEvent() {
-    playBeep(660, 0.07);
-    state.km += 10;
-    var idx;
-    do {
-      idx = Math.floor(Math.random() * events.length);
-    } while (idx === state.lastEventIdx && events.length > 1);
-    state.lastEventIdx = idx;
-
-    var ev = events[idx];
-    state.phase = "event";
-    state.currentEvent = ev;
-    saveState();
+  function runEventByKey(key, fromMap) {
+    state.fromMap = !!fromMap;
+    state.lastEventKey = key;
+    var ev = events[key];
+    showScreen(screenAdv);
     updateAdvHeader();
     setStage(ev.badge, ev.emoji || null, ev.img || null);
     setDialog(ev.text);
@@ -1462,19 +1198,185 @@
           saveState();
           updateAdvHeader();
           setDialog(msg);
-          renderCommands([
-            { label: "▶ さらに すすむ", full: true, onClick: triggerNextEvent },
-            {
-              label: "▶ トラックにもどる",
-              full: true,
-              onClick: showIdle
-            }
-          ]);
+          if (state.fromMap) {
+            renderCommands([
+              { label: "▶ まちの地図にもどる", full: true, onClick: openMapScreen },
+              { label: "▶ トラックですすむ", full: true, onClick: triggerRandomEvent }
+            ]);
+          } else {
+            renderCommands([
+              { label: "▶ さらに すすむ", full: true, onClick: triggerRandomEvent },
+              { label: "▶ まちにいく（全体図）", full: true, onClick: openMapScreen }
+            ]);
+          }
         }
       };
     });
     renderCommands(cmds);
   }
+
+  function triggerRandomEvent() {
+    playBeep(660, 0.07);
+    state.km += 10;
+    var key;
+    do {
+      key = eventKeys[Math.floor(Math.random() * eventKeys.length)];
+    } while (key === state.lastEventKey && eventKeys.length > 1);
+    saveState();
+    runEventByKey(key, false);
+  }
+
+  // まち全体マップ（9x7）
+  // T=木, G=草, P=道, W=海, スポット=イベントキー対応
+  var worldMap = [
+    ["T", "arima", "G", "shrine", "P", "temple", "G", "radium", "T"],
+    ["T", "G", "P", "P", "P", "P", "G", "cajon", "T"],
+    ["G", "sento", "P", "wolf", "P", "pasta", "P", "naraken", "G"],
+    ["G", "P", "P", "P", "P", "P", "curry", "P", "G"],
+    ["P", "P", "kuroneko", "P", "P", "P", "P", "incense", "P"],
+    ["W", "W", "harborland", "P", "P", "porttower", "W", "W", "W"],
+    ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
+  ];
+
+  var spotIcons = {
+    "T": { cls: "tree", icon: "🌲", block: true },
+    "G": { cls: "grass", icon: "", block: false },
+    "P": { cls: "path", icon: "", block: false },
+    "W": { cls: "water", icon: "🌊", block: true },
+    "arima": { cls: "spot", icon: "♨️", block: true, event: "arima", name: "ふつうの温泉" },
+    "radium": { cls: "spot", icon: "💎", block: true, event: "radium", name: "ラジウム温泉" },
+    "naraken": { cls: "spot", icon: "🛌", block: true, event: "naraken", name: "ならけん(泊)" },
+    "shrine": { cls: "spot", icon: "⛩️", block: true, event: "shrine", name: "山の神社" },
+    "temple": { cls: "spot", icon: "🛕", block: true, event: "temple", name: "こもれびの山寺" },
+    "cajon": { cls: "spot", icon: "🪘", block: true, event: "cajon", name: "カホン広場" },
+    "sento": { cls: "spot", icon: "🧖‍♀️", block: true, event: "sento", name: "スーパー銭湯" },
+    "wolf": { cls: "spot", icon: "🐺", block: true, event: "wolf", name: "白いオオカミ" },
+    "pasta": { cls: "spot", icon: "🍝", block: true, event: "pasta", name: "ぱすたやさん" },
+    "curry": { cls: "spot", icon: "🍛", block: true, event: "curry", name: "インドカレー店" },
+    "kuroneko": { cls: "spot", icon: "🐈‍⬛", block: true, event: "kuroneko", name: "くろねこ" },
+    "incense": { cls: "spot", icon: "🌿", block: true, event: "incense", name: "おこうのこな" },
+    "harborland": { cls: "spot", icon: "🎡", block: true, event: "harborland", name: "ハーバーランド" },
+    "porttower": { cls: "spot", icon: "🗼", block: true, event: "porttower", name: "ポートタワー" }
+  };
+
+  function openMapScreen() {
+    playBeep(720, 0.06);
+    showScreen(screenMap);
+    renderMap();
+  }
+
+  function renderMap() {
+    document.getElementById("mp-lv").textContent = state.lv;
+    document.getElementById("mp-hp").textContent = state.hp;
+    var grid = document.getElementById("map-grid");
+    var html = "";
+    for (var y = 0; y < 7; y++) {
+      for (var x = 0; x < 9; x++) {
+        var code = worldMap[y][x];
+        var meta = spotIcons[code];
+        var inner = meta.icon;
+        if (x === state.px && y === state.py) {
+          inner = '<img class="player-sprite" src="shoko_chibi.png" alt="しょこにゃ">';
+        }
+        html += '<div class="tile ' + meta.cls + '" data-x="' + x + '" data-y="' + y + '">' + inner + '</div>';
+      }
+    }
+    grid.innerHTML = html;
+
+    grid.querySelectorAll(".tile").forEach(function(el) {
+      el.addEventListener("click", function() {
+        var tx = parseInt(el.getAttribute("data-x"), 10);
+        var ty = parseInt(el.getAttribute("data-y"), 10);
+        var dx = tx - state.px;
+        var dy = ty - state.py;
+        if (Math.abs(dx) + Math.abs(dy) === 1) {
+          if (spotIcons[worldMap[ty][tx]].block) {
+            interactMapTile(tx, ty);
+          } else {
+            moveMapPlayer(dx, dy);
+          }
+        } else if (Math.abs(dx) + Math.abs(dy) > 1) {
+          if (Math.abs(dx) >= Math.abs(dy)) moveMapPlayer(dx > 0 ? 1 : -1, 0);
+          else moveMapPlayer(0, dy > 0 ? 1 : -1);
+        }
+      });
+    });
+  }
+
+  function interactMapTile(tx, ty) {
+    var code = worldMap[ty][tx];
+    var meta = spotIcons[code];
+    if (meta.event) {
+      playBeep(820, 0.08);
+      runEventByKey(meta.event, true);
+    } else if (code === "W") {
+      document.getElementById("map-dialog").textContent = "🌊 神戸の海だ！ キラキラ 光っている。";
+    } else if (code === "T") {
+      document.getElementById("map-dialog").textContent = "🌲 六甲の山あいだ。マイナスイオンが いっぱい！";
+    }
+  }
+
+  function moveMapPlayer(dx, dy) {
+    var nx = state.px + dx;
+    var ny = state.py + dy;
+    if (nx < 0 || nx >= 9 || ny < 0 || ny >= 7) return;
+    var code = worldMap[ny][nx];
+    var meta = spotIcons[code];
+    if (meta.block) {
+      interactMapTile(nx, ny);
+      return;
+    }
+    state.px = nx;
+    state.py = ny;
+    playBeep(440, 0.03);
+    renderMap();
+
+    // となりにスポットがあるか教えてあげる
+    var dirs = [[0,-1],[0,1],[-1,0],[1,0]];
+    var nearby = [];
+    for (var i = 0; i < dirs.length; i++) {
+      var sx = nx + dirs[i][0];
+      var sy = ny + dirs[i][1];
+      if (sx >= 0 && sx < 9 && sy >= 0 && sy < 7) {
+        var m = spotIcons[worldMap[sy][sx]];
+        if (m.name) nearby.push(m.icon + m.name);
+      }
+    }
+    if (nearby.length > 0) {
+      document.getElementById("map-dialog").textContent = "すぐそばに " + nearby.join(" ・ ") + " が あるよ！（タップか ● で入れるよ）";
+    } else {
+      document.getElementById("map-dialog").textContent = "てくてく…。こうべの まちを さんぽ中。";
+    }
+  }
+
+  function checkAdjacentMap() {
+    var dirs = [[0,-1],[0,1],[-1,0],[1,0]];
+    for (var i = 0; i < dirs.length; i++) {
+      var sx = state.px + dirs[i][0];
+      var sy = state.py + dirs[i][1];
+      if (sx >= 0 && sx < 9 && sy >= 0 && sy < 7) {
+        var m = spotIcons[worldMap[sy][sx]];
+        if (m.event) {
+          runEventByKey(m.event, true);
+          return;
+        }
+      }
+    }
+    document.getElementById("map-dialog").textContent = "そばに お店や スポットは ないみたい。もう少し 歩いてみよう！";
+  }
+
+  document.querySelectorAll(".dpad-btn[data-dir]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var d = btn.getAttribute("data-dir");
+      if (d === "up") moveMapPlayer(0, -1);
+      if (d === "down") moveMapPlayer(0, 1);
+      if (d === "left") moveMapPlayer(-1, 0);
+      if (d === "right") moveMapPlayer(1, 0);
+    });
+  });
+
+  document.getElementById("btn-map-check").addEventListener("click", checkAdjacentMap);
+  document.getElementById("btn-map-talk").addEventListener("click", checkAdjacentMap);
 
   renderStatus();
 })();
