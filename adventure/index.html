@@ -1318,6 +1318,31 @@
     playBeep(880, 0.08);
     showScreen(screenAdv);
     updateAdvHeader();
+    if (Math.random() < 0.25) {
+      playBeep(300, 0.14);
+      setStage("くうこう・欠航のお知らせ", "🌀", null);
+      setDialog(partyText() + "くうこうに やってきたが……\nなんと！ 台風で ひこうきが 飛ばない！！\nどう しよう？");
+      renderCommands([
+        {
+          label: "▶ 空港でごはん食べる",
+          onClick: function() {
+            playBeep(784, 0.08); heal(55, 30); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nしかたない！ 空港のおいしい ごはんを 食べて 気を取りなおした！ HP +55！");
+            renderCommands([{ label: "▶ トラックにもどる", full: true, onClick: showIdle }]);
+          }
+        },
+        {
+          label: "▶ 温泉に切り替える ♨️",
+          onClick: openOnsenMenu
+        },
+        {
+          label: "▶ トラックにもどる",
+          full: true,
+          onClick: showIdle
+        }
+      ]);
+      return;
+    }
     setStage("くうこう・搭乗ゲート", "✈️", null);
     setDialog(partyText() + "ひこうきに のりたい！\nどの 航空会社に のろうかな？");
     renderCommands([
