@@ -637,7 +637,7 @@
         </div>
         <div class="action-col">
           <button class="cmd-btn full" id="btn-map-talk">▶ はいる ／ しらべる</button>
-          <div class="map-legend">🐾三峯神社 ⛰️高野山 ♨️温泉 💎ラジウム 🛌ならけん<br>⛩️神社 🛕お寺 🧖‍♀️スパ銭 🎡ハーバー 🗼タワー</div>
+          <div class="map-legend">🐾三峯 ⛰️高野山 ♨️温泉 💎ラジウム 🛌ならけん<br>⛩️神社 🛕お寺 🧖‍♀️スパ銭 🎡ハーバー 🗼タワー 🏝️バリ島</div>
         </div>
       </div>
     </section>
@@ -1039,6 +1039,16 @@
         { label: "▶ みずをのむ", act: function() { heal(50, 50); return "わき水をごくごく！ まろやかで おいしい〜！ HP・MP +50！"; } }
       ]
     },
+    bali: {
+      badge: "南の楽園・バリ島",
+      emoji: "🏝️",
+      text: "バリとうに ついた！\nエメラルドグリーンの 海と プルメリアの かおり！",
+      choices: [
+        { label: "▶ うみがめとおよぐ", act: function() { gainExp(35); state.hp = state.maxHp; return "透きとおる 海のなか、うみがめと ならんで スイスイ！\n最高に 気持ちよくて HPが ぜんかい！ けいけんち +35！"; } },
+        { label: "▶ 兄貴に会う", act: function() { gainExp(40); heal(60, 80); return "兄貴「おー、しょこ！ よう来たな！ 笑って生きろよ！」\n豪快な 笑顔に パワーをもらった！ けいけんち +40！"; } },
+        { label: "▶ ゆっくりする", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "波の音を ききながら ハンモックで うとうと…。\n心も体も とろけて HP・MPが ぜんかいした！"; } }
+      ]
+    },
     mitsumine: {
       badge: "奥秩父・三峯神社",
       emoji: "🐾",
@@ -1255,7 +1265,7 @@
     ["G", "sento", "P", "wolf", "P", "pasta", "P", "naraken", "G"],
     ["G", "P", "P", "P", "P", "P", "curry", "P", "G"],
     ["P", "P", "kuroneko", "P", "P", "P", "P", "incense", "P"],
-    ["W", "W", "harborland", "P", "P", "porttower", "W", "W", "W"],
+    ["W", "W", "harborland", "P", "P", "porttower", "W", "W", "bali"],
     ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
   ];
 
@@ -1264,6 +1274,7 @@
     "G": { cls: "grass", icon: "", block: false },
     "P": { cls: "path", icon: "", block: false },
     "W": { cls: "water", icon: "🌊", block: true },
+    "bali": { cls: "spot", icon: "🏝️", block: true, event: "bali", name: "バリ島" },
     "mitsumine": { cls: "spot", icon: "🐾", block: true, event: "mitsumine", name: "三峯神社" },
     "arima": { cls: "spot", icon: "♨️", block: true, event: "arima", name: "ふつうの温泉" },
     "radium": { cls: "spot", icon: "💎", block: true, event: "radium", name: "ラジウム温泉" },
