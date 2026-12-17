@@ -725,7 +725,7 @@
         </div>
         <div class="action-col">
           <button class="cmd-btn full" id="btn-map-talk">▶ はいる ／ しらべる</button>
-          <button class="cmd-btn full" id="btn-map-area" style="border-color:var(--gold);color:var(--gold);">▶ 街をかえる（アジア・聖地へ） 🗺️</button>
+          <button class="cmd-btn full" id="btn-map-area" style="border-color:var(--gold);color:var(--gold);">▶ 街をかえる（大阪・アジア・聖地） 🗺️</button>
           <button class="cmd-btn full" id="btn-map-warp" style="border-color:var(--cyan);color:var(--cyan);">▶ どこかへ行きたい</button>
           <div class="map-legend" id="map-legend">🐾三峯 ⛰️高野山 ♨️温泉 💎ラジウム 🛌ならけん<br>⛩️神社 🛕お寺 🧖‍♀️スパ銭 🎡ハーバー 🗼タワー 🏝️バリ島</div>
         </div>
@@ -749,6 +749,9 @@
   var savedHp = parseInt(localStorage.getItem("shokonya_adv_hp") || "680", 10);
   var savedMp = parseInt(localStorage.getItem("shokonya_adv_mp") || "520", 10);
   var savedPlayerName = localStorage.getItem("shokonya_player_name") || "";
+  var savedOmamori = localStorage.getItem("shokonya_omamori") || "";
+  var savedKimamori = localStorage.getItem("shokonya_kimamori") === "1";
+  var savedMeishi = localStorage.getItem("shokonya_meishi") === "1";
   var savedMoney = parseInt(localStorage.getItem("shokonya_adv_money") || "150000", 10);
   if (isNaN(savedMoney)) savedMoney = 150000;
   var savedCustomSpots = [];
@@ -760,6 +763,10 @@
     charIdx: 0,
     playerName: savedPlayerName,
     customSpots: savedCustomSpots,
+    omamori: savedOmamori,
+    kimamori: savedKimamori,
+    meishi: savedMeishi,
+    okuCareful: false,
     lv: savedLv,
     exp: savedExp,
     km: savedKm,
@@ -809,6 +816,14 @@
     state.money += n;
     saveState();
     updateAdvHeader();
+  }
+
+  // ご加護（御眷属の御札・黒の氣守）で うける ダメージを へらす
+  function dmg(n) {
+    var rate = 1;
+    if (state.omamori) rate *= 0.5;
+    if (state.kimamori) rate *= 0.6;
+    return Math.max(5, Math.round(n * rate));
   }
 
   function spendMoney(n) {
@@ -949,7 +964,13 @@
     document.getElementById("st-mp-bar").style.width = Math.max(0, Math.min(100, (mp[0] / mp[1]) * 100)) + "%";
     document.getElementById("st-exp-box").innerHTML = c.getExpHtml();
 
-    document.getElementById("st-equips").innerHTML = c.equips.map(function(eq) {
+    var eqs = c.equips.slice();
+    if (c === characters[0]) {
+      if (state.omamori) eqs.push(["🐺 ご眷属", "御眷属拝借の 御札（" + state.omamori + "）"]);
+      if (state.kimamori) eqs.push(["🖤 まもり", "三峯神社 黒の 氣守"]);
+      if (state.meishi) eqs.push(["📜 ご縁", "宮司さんの 手漉き和紙名刺"]);
+    }
+    document.getElementById("st-equips").innerHTML = eqs.map(function(eq) {
       return '<div class="equip-item"><span class="equip-tag">' + eq[0] + '：</span><span class="equip-val">' + eq[1] + '</span></div>';
     }).join("");
 
@@ -1196,7 +1217,7 @@
         {
           label: "▶ 13tで 阪神間を 3回転（+18,000円）",
           act: function() {
-            state.hp = Math.max(30, state.hp - 60);
+            state.hp = Math.max(30, state.hp - dmg(60));
             addMoney(18000); gainExp(30);
             return "阪神間を 3回転！ フォークリフトと 息を あわせて すいすい 積みこみ。\n💰 +18,000円！ けいけんち +30！（HP -60）";
           }
@@ -1204,8 +1225,8 @@
         {
           label: "▶ 名神・東名の 長距離便（+32,000円）",
           act: function() {
-            state.hp = Math.max(30, state.hp - 140);
-            state.mp = Math.max(0, state.mp - 60);
+            state.hp = Math.max(30, state.hp - dmg(140));
+            state.mp = Math.max(0, state.mp - dmg(60));
             addMoney(32000); gainExp(45);
             return "名神から 東名へ、ながい ながい 長距離便。\nSAの コーヒーで 目を さまして 走りきった！\n💰 +32,000円！ けいけんち +45！（HP -140、MP -60）";
           }
@@ -1213,7 +1234,7 @@
         {
           label: "▶ 倉庫で 仕分けの 手伝い（+8,000円）",
           act: function() {
-            state.hp = Math.max(30, state.hp - 30);
+            state.hp = Math.max(30, state.hp - dmg(30));
             addMoney(8000); gainExp(20);
             return "倉庫で 伝票を 見ながら 仕分け 手伝い。\n体は らくだけど、地味に 集中力をつかった！\n💰 +8,000円！ けいけんち +20！（HP -30）";
           }
@@ -1475,6 +1496,8 @@
         { label: "▶ ティルタエンプルで沐浴する 💧", act: function() { setTimeout(function() { openBaliSub("tirta"); }, 0); return ""; } },
         { label: "▶ オゴオゴに出会う！ 👹", act: function() { setTimeout(function() { openBaliSub("ogohogoh"); }, 0); return ""; } },
         { label: "▶ バビグリンを食べる 🐷", act: function() { setTimeout(function() { openBaliSub("babiguling"); }, 0); return ""; } },
+        { label: "▶ きれいな ジャムウ屋さん（ハーブ薬局）🌿", act: function() { setTimeout(function() { openBaliSub("jamu"); }, 0); return ""; } },
+        { label: "▶ 屋台の ジャムウ屋さん 🥚", act: function() { setTimeout(function() { openBaliSub("jamu_stall"); }, 0); return ""; } },
         { label: "▶ BIMC病院に行く 🏥", act: function() { setTimeout(function() { openBaliSub("bimc"); }, 0); return ""; } },
         { label: "▶ 夕方のクタビーチを眺める 🌅", act: function() { setTimeout(function() { openBaliSub("kuta"); }, 0); return ""; } }
       ]
@@ -1490,7 +1513,24 @@
         { label: "▶ 霧のご神木・オオカミ像におまいり 🌲", act: function() { setStage("三峯神社・赤い前掛けのお犬様", "🌲", null, "px_mitsumine_wolf.jpg"); gainExp(35); state.mp = state.maxMp; return "赤い前掛けの 苔むしたオオカミ像と 霧のご神木に 手を合わせた。\nすごいパワーを もらって MP ぜんかい！"; } },
         { label: "▶ 駐車場の長い階段をのぼる ⛰️", act: function() { setStage("三峯神社・長い階段", "⛰️", null, "px_mitsumine_stairs.jpg"); gainExp(30); heal(60, 40); return "なが〜い 階段を 一歩ずつ のぼりきった！\n達成感で いっぱい！ けいけんち +30！"; } },
         { label: "▶ 白狼の絵馬・お守りをかう ✨", act: function() { setStage("三峯神社・白狼の絵馬", "🐺", null, "mitsumine_ema_bg.jpg"); gainExp(30); heal(50, 50); return "赤い紐を くわえた 白いオオカミの 絵馬と お守りを てにいれた！\n「これで どんな道も へっちゃらだ！」 HP・MP +50！"; } },
-        { label: "▶ 興雲閣にとまる 🛌", act: function() { setStage("三峯神社・雪の宿坊", "🛌", null, "px_mitsumine_kounkaku.jpg"); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "山の宿坊『興雲閣』で 朝まで ぐっすり！\n朝もやの ご祈祷で HP・MPが ぜんかい！ けいけんち +30！"; } }
+        { label: "▶ 興雲閣（宿坊）にとまる 🛌", act: function() { setTimeout(function() { runEventByKey("kounkaku", state.fromMap); }, 0); return ""; } },
+        { label: "▶ 三ツ鳥居と 狼の狛犬 ⛩️", act: function() { setStage("三峯神社・三ツ鳥居", "⛩️", "mt_torii.jpg", null); gainExp(35); heal(40, 65); return "白い 三ツ鳥居の 両がわに、オオカミの 狛犬。\nくぐる 前から 背筋が シャンと のびる！ けいけんち +35！"; } },
+        { label: "▶ 苔むした お犬様に ごあいさつ 🐺", act: function() { setStage("三峯神社・お犬様", "🐺", "mt_inugami.jpg", null); gainExp(35); state.mp = state.maxMp; return "苔むした 岩の 上で、お犬様が 遠くを 見ている。\nとなりには 伏せた お犬様。ふたりで 山を 見はってるんだ。\n手を あわせたら MP ぜんかい！"; } },
+        { label: "▶ 遠宮の 石段を のぼる ⛩️", act: function() { setStage("三峯神社・遠宮", "⛩️", null, "mt_endo.jpg"); gainExp(32); heal(70, 40); return "遠宮の 石段を 一段ずつ。\n木の あいだから 光が さして、足もとが あたたかい。HP +70！"; } },
+        { label: "▶ 龍の 彫りものの 額を みあげる 🐉", act: function() { setStage("三峯神社・龍の額", "🐉", null, "mt_ryuhei.jpg"); gainExp(30); heal(25, 70); return "額の わくに、緑青の 龍が とぐろを まいていた。\n見あげていると、目が 合った 気がした。MP +70！"; } },
+        { label: "▶ 龍の 案内板を よむ 🪧", act: function() { setStage("三峯神社・龍の案内板", "🪧", null, "mt_ryu_sign.jpg"); gainExp(25); heal(15, 45); return "『平成二十四年、この下の敷石に 龍が 現れました』\n——下の 敷石？ さがしてみよう。MP +45！"; } },
+        { label: "▶ 敷石の 龍神様に おまいりする 🐉", act: function() { setStage("三峯神社・敷石の龍神様", "🐉", null, "mt_ryu_stone.jpg"); gainExp(60); state.hp = state.maxHp; state.mp = state.maxMp; return "石の 模様が 龍に 見える…！ しかも 赤い 点が ふたつ、まるで 目。\n「わかる人にしか わからない」と いわれている 龍神様。\nごきげん うなぎのぼり！ HP・MP ぜんかい！ けいけんち +60！"; } },
+        { label: "▶ 御眷属拝借の 御札を うける 🐺", act: function() { setTimeout(function() { runEventByKey("goreikei", state.fromMap); }, 0); return ""; } },
+        { label: "▶ 黒の『氣守』を うける 🖤", act: function() { setTimeout(function() { runEventByKey("kimamori", state.fromMap); }, 0); return ""; } },
+        { label: "▶ 境内を さんぽする（観月祭の 日かも？）🌕", act: function() {
+            if (Math.random() < 0.22) {
+              setTimeout(function() { runEventByKey("kangetsu", state.fromMap); }, 0);
+              return "";
+            }
+            heal(40, 55); gainExp(25);
+            return "境内を ぶらぶら。石灯籠、絵馬掛け、風の 音。\n今日は ふつうの 日。でも こういう 日が いちばん 好き。MP +55！";
+          } },
+        { label: "▶ 奥宮へ 登拝する ⛰️", act: function() { setTimeout(function() { runEventByKey("okumiya", state.fromMap); }, 0); return ""; } }
       ]
     },
     koyasan: {
@@ -1577,7 +1617,399 @@
         { label: "▶ 名水をわける", act: function() { gainExp(25); heal(20, 30); return "金のしずくを ゴクゴク 飲んでいる！ うれしそう！ けいけんち +25！"; } },
         { label: "▶ 一緒にはしる", act: function() { state.km += 10; gainExp(30); return "ならんで 疾走！ キョリが 10km すすんだ！ けいけんち +30！"; } }
       ]
-    }
+    },
+
+    // ================= 大阪・ミナミ =================
+    spicefriends: {
+      badge: "大阪・東心斎橋 スパイスアンドフレンズ",
+      emoji: "🍛",
+      bg: "snf_shop.jpg",
+      text: "ビルの1F、カウンターだけの スパイス食堂『スパイスアンドフレンズ』。\n店主さんが 寸胴を まぜながら「いらっしゃい！」と わらった。\n蓮根と梅の キーマに、野菜と果実の チキン。あいがけで いけるよ！",
+      choices: [
+        {
+          label: "▶ 2種のあいがけカレー（¥1,400）🍛",
+          act: function() {
+            if (state.money < 1400) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
+            spendMoney(1400);
+            setStage("スパイスアンドフレンズ・2種のあいがけカレー", "🍛", "snf_curry.jpg", "snf_shop.jpg");
+            state.hp = state.maxHp; heal(0, 100); gainExp(45);
+            return "水色の お皿に あいがけ！ 蓮根と梅の 粗挽きポークキーマと、野菜と果実の チキンカレー。\n黄色い ターメリックライス、赤い ピクルス、オクラ、茗荷、ハーブの かおり。\nすくって ひとくち… 💰 -1,400円／HP ぜんかい！ MP +100！";
+        }
+        },
+        {
+          label: "▶ ジャークチキンオーバーライス（¥1,200）🍗",
+          act: function() {
+            if (state.money < 1200) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
+            spendMoney(1200);
+            setStage("スパイスアンドフレンズ・ジャークチキンオーバーライス", "🍗", "snf_jark.jpg", "snf_shop.jpg");
+            state.hp = state.maxHp; heal(0, 70); gainExp(38);
+            return "ジャークチキンが どさっと のった オーバーライス！\n香ばしい スパイスと 甘辛い タレが ライスに しみて たまらない。\n💰 -1,200円／HP ぜんかい！ MP +70！";
+        }
+        },
+        {
+          label: "▶ ジャークオーバーライスMIX（¥1,500）🥩",
+          act: function() {
+            if (state.money < 1500) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
+            spendMoney(1500);
+            setStage("スパイスアンドフレンズ・ジャークMIX", "🥩", "snf_jark.jpg", "snf_shop.jpg");
+            state.hp = state.maxHp; state.mp = state.maxMp; gainExp(55);
+            return "チキンも ポークも 両方のせた MIX！\n「欲ばりで いいねえ」と 店主さんが わらって、スパイスを ひとふり おまけしてくれた。\n💰 -1,500円／HP・MP ぜんかい！ けいけんち +55！";
+        }
+        },
+        {
+          label: "▶ ビールで かんぱい（¥500）🍺",
+          act: function() {
+            if (state.money < 500) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！"; }
+            spendMoney(500);
+            setStage("スパイスアンドフレンズ・カウンターで かんぱい", "🍺", "snf_beer.jpg", "snf_shop.jpg");
+            heal(0, 120); gainExp(25);
+            return "スパイスに ビール！ きんきんに 冷えた グラスが うまい。\n大きな テレビで スポーツが 流れてて、ひとりでも ぺちゃくちゃ 話せる お店。\n💰 -500円／MP +120！";
+        }
+        },
+        {
+          label: "▶ 店主さんと スパイス談義 🌿",
+          act: function() {
+            setStage("スパイスアンドフレンズ・カウンター", "🌿", null, "snf_shop.jpg");
+            heal(25, 75); gainExp(35);
+            return "「梅と 鰹だしが きいてるでしょ」と 店主さん。\nカルダモン、クミン、クローブ… 瓶を ひとつずつ 見せてもらった。\n家でも つくってみたくなった！ HP +25、MP +75！";
+        }
+        },
+        { label: "▶ きょうは やめておく", act: function() { return "「また くるね！」と 手をふって 店を あとにした。"; } }
+      ]
+    },
+    dotonbori: {
+      badge: "大阪・道頓堀",
+      emoji: "🎡",
+      text: "グリコの 看板の 下に でた！\n道頓堀川の 水が きらきら ゆれて、たこ焼きの においが ただよってくる。",
+      choices: [
+        { label: "▶ グリコの看板と 記念撮影 📸", act: function() { heal(30, 50); gainExp(25); return "走る ランナーと いっしょに パシャリ！\n「大阪きたー！」と 心が おどる。HP +30、MP +50！"; } },
+        { label: "▶ 道頓堀川の クルーズに のる（¥1,500）🚤", act: function() {
+            if (state.money < 1500) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（川ぞいを あるくだけに しよう）"; }
+            spendMoney(1500);
+            state.mp = state.maxMp; gainExp(35);
+            return "川から 見あげる 看板の 森！ ガイドさんの 大阪ネタが おもしろすぎる。\n💰 -1,500円／MP ぜんかい！ けいけんち +35！";
+          } },
+        { label: "▶ 戎橋の たもとで ひとやすみ 🪑", act: function() { heal(45, 30); return "橋の らんかんに もたれて ぼーっと した。\n人の 波を ながめてるだけで おもしろい。HP +45！"; } }
+      ]
+    },
+    takoyaki: {
+      badge: "大阪・なんば たこ焼き屋台",
+      emoji: "🐙",
+      text: "「たこ焼き やけたでー！」\nあつあつの 鉄板から しょうゆと かつおぶしの いい におい。",
+      choices: [
+        { label: "▶ たこ焼き 8個（¥500）🐙", act: function() {
+            if (state.money < 500) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！"; }
+            spendMoney(500); heal(80, 40); gainExp(22);
+            return "ふうふう しながら ひとくち！ とろっと あつあつ、たこの 歯ごたえ！\n💰 -500円／HP +80！";
+          } },
+        { label: "▶ ねぎかけ たこ焼き（¥600）🌿", act: function() {
+            if (state.money < 600) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！"; }
+            spendMoney(600); heal(90, 55); gainExp(28);
+            return "ねぎが こんもり！ ポン酢で さっぱり いただく。\n💰 -600円／HP +90、MP +55！";
+          } },
+        { label: "▶ こんがり 焼けるのを まつ 👀", act: function() { heal(15, 35); return "くるくる 返す 手さばきを ぼーっと 見てた。\nなんだか 元気でた。MP +35！"; } }
+      ]
+    },
+    resale: {
+      badge: "大阪・アメリカ村 古着と買取",
+      emoji: "💎",
+      text: "アメリカ村の 古着屋と 買取ショップが ならんでいる。\n家で ねむってる あの 服、けっこう いい値で 売れるかも…？",
+      choices: [
+        { label: "▶ 古着を まとめて 売る 👕", act: function() {
+            var v = 8000 + Math.floor(Math.random() * 5) * 4000;
+            addMoney(v); state.hp = Math.max(30, state.hp - dmg(15)); gainExp(30);
+            return "クローゼットの 奥から 出てきた 服を まとめて 買取へ。\n「これ、けっこう 人気なんですよ」と いい値が ついた！\n💰 +" + moneyStr(v) + "円！ けいけんち +30！（HP すこし -）";
+          } },
+        { label: "▶ 金目の 小物を 査定に だす 💍", act: function() {
+            var v = 12000 + Math.floor(Math.random() * 5) * 7000;
+            addMoney(v); gainExp(35);
+            return "アクセサリーと 小物を まとめて 査定してもらった。\n「これは いいお品です」と 思ったより いい お値段！\n💰 +" + moneyStr(v) + "円！ けいけんち +35！";
+          } },
+        { label: "▶ 掘り出しものを さがす 🛍️", act: function() { heal(20, 55); gainExp(20); return "古着の 山を かきわける ワクワク…！\n掘り出しものは なかったけど、目が たのしかった。MP +55！"; } },
+        { label: "▶ きょうは やめておく", act: function() { return "「また こんど！」と 店を あとにした。"; } }
+      ]
+    },
+    drum: {
+      badge: "大阪・心斎橋の ライブハウス",
+      emoji: "🥁",
+      text: "通りかかった ライブハウスから ドラムの 音が もれてきた。\n「あの、ドラム、急に これへん？」—— 助っ人の おはなしが きた！",
+      choices: [
+        { label: "▶ 1ステージ ドラムで 助っ人（+¥10,000）🥁", act: function() {
+            addMoney(10000); state.mp = Math.max(0, state.mp - 40); heal(0, 45); gainExp(60);
+            return "スネアを ひと打ちしたら 空気が かわった！\nハイハットで 8ビート、サビで 一発 クラッシュ—— 会場が わいた！\n💰 +10,000円！ けいけんち +60！（MP -40、でも ごきげん アップ）";
+          } },
+        { label: "▶ リハだけ 手伝う（+¥3,000）🎵", act: function() { addMoney(3000); state.mp = Math.max(0, state.mp - 15); gainExp(30); return "機材の セッティングと リハを 手伝った。\n「助かったー！」と ドリンクまで ごちそうに。\n💰 +3,000円！ けいけんち +30！"; } },
+        { label: "▶ 客席で 音を あびる 🎧", act: function() { heal(20, 90); gainExp(25); return "でっかい音で ライブを 体感！\n低音が おなかに ズンズン くる。生きかえった！ MP +90！"; } }
+      ]
+    },
+    kasegu: {
+      badge: "おかねを かせぐ・かせぎかた いろいろ",
+      emoji: "💰",
+      text: "おかねを ふやす ほうほう、いくつか あるよ！\nじぶんに あった かせぎかたを えらぼう。",
+      choices: [
+        { label: "▶ 荷役の しごと（13tで 稼ぐ）🚛", act: function() { setTimeout(function() { runEventByKey("shigoto", state.fromMap); }, 0); return ""; } },
+        { label: "▶ Web記事・旅レポを 書く ✍️", act: function() { setTimeout(function() { runEventByKey("writer", state.fromMap); }, 0); return ""; } },
+        { label: "▶ 不用品・古着を 売る 💎", act: function() { setTimeout(function() { runEventByKey("resale", state.fromMap); }, 0); return ""; } },
+        { label: "▶ セルフバック・ポイ活チェック 💰", act: function() { setTimeout(function() { runEventByKey("pointkatsu", state.fromMap); }, 0); return ""; } },
+        { label: "▶ ドラム助っ人・セッション 🥁", act: function() { setTimeout(function() { runEventByKey("drum", state.fromMap); }, 0); return ""; } },
+        { label: "▶ やめておく", act: function() { return "きょうは のんびり しよう。"; } }
+      ]
+    },
+    writer: {
+      badge: "ノートPCの まえ・在宅ライター",
+      emoji: "✍️",
+      text: "ノートPCを ひらいた。\nクラウドソーシングに「旅レポ 1本 おねがいします」の メッセージ！",
+      choices: [
+        { label: "▶ 旅レポを 1本 書きあげる（+¥15,000〜30,000）📝", act: function() {
+            var fee = 15000 + Math.floor(Math.random() * 4) * 5000;
+            addMoney(fee); state.hp = Math.max(30, state.hp - dmg(40)); state.mp = Math.max(0, state.mp - 30); gainExp(55);
+            return "写真を ならべて、ことばを えらんで… 気づけば 2時間。\n「読みやすい！ また おねがいします」と メッセージが きた！\n💰 +" + moneyStr(fee) + "円！ けいけんち +55！（HP -40、MP -30）";
+          } },
+        { label: "▶ ハーブ・お香の コラムを 書く（+¥8,000）🌿", act: function() {
+            addMoney(8000); state.mp = Math.max(0, state.mp - 20); gainExp(35);
+            return "すきな ことを 書くのは やっぱり たのしい！\n下書きが そのまま 1本に なった。\n💰 +8,000円！ けいけんち +35！";
+          } },
+        { label: "▶ きょうは 書かない", act: function() { heal(25, 25); return "むりに しぼりださない。それが いちばん。\nお茶を いれて ひとやすみ。HP・MP +25！"; } }
+      ]
+    },
+    pointkatsu: {
+      badge: "セルフバック・ポイ活チェック",
+      emoji: "💰",
+      text: "スマホの ポイント画面を チェック！\nセルフバックと ポイ活の 案件が たまってる。",
+      choices: [
+        { label: "▶ セルフバックを まとめて 申請（+¥5,000〜15,000）", act: function() {
+            var v = 5000 + Math.floor(Math.random() * 3) * 5000;
+            addMoney(v); state.mp = Math.max(0, state.mp - 10); gainExp(30);
+            return "条件を ひとつずつ 確認して、ぽちぽち 申請。\nちりも つもれば… ちゃんと おかねに なる！\n💰 +" + moneyStr(v) + "円！ けいけんち +30！";
+          } },
+        { label: "▶ ポイントを 現金に かえる（+¥3,000）", act: function() { addMoney(3000); gainExp(20); return "たまった ポイントを 現金に 交換！\nじわじわ うれしい。💰 +3,000円！"; } },
+        { label: "▶ きょうは やめとく", act: function() { return "「また こんど まとめて やろう」。"; } }
+      ]
+    },
+    // ================= 三峯神社・秩父 =================
+    goreikei: {
+      badge: "三峯神社・御眷属拝借",
+      emoji: "🐺",
+      text: "社務所の まえに『御眷属拝借』の 木箱が おいてある。\nお犬様の 御札を いただいて、一年 かけて おつきあいする しきたり。\nそっと 手を あわせて… どの 眷属が きてくれるかな？",
+      choices: [
+        {
+          label: "▶ 御札を ひらく（くじびき）🐺",
+          act: function() {
+            var list = [
+              ["白狼", "白い オオカミの 眷属。まっすぐな 道しるべを しめしてくれる。"],
+              ["黒狼", "夜の 山を 見はる 黒い 眷属。わるい 気配を 遠ざけてくれる。"],
+              ["銀狼", "月あかりに 光る 銀の 眷属。ひらめきと ご縁を はこんでくる。"],
+              ["狼の仔", "小さな 眷属。いつも 足もとで ころがって わらっている。"],
+              ["山の 狼", "霧の 山を かけぬける 眷属。旅の 無事を 見まもってくれる。"]
+            ];
+            var pick = list[Math.floor(Math.random() * list.length)];
+            state.omamori = pick[0];
+            try { localStorage.setItem("shokonya_omamori", state.omamori); } catch (e) {}
+            setStage("三峯神社・御眷属拝借の 御札", "🐺", "mt_ofuda.jpg", null);
+            state.hp = state.maxHp; state.mp = state.maxMp; gainExp(50);
+            return "木箱の なかから でてきた 御札は…「" + pick[0] + "」だった！\n" + pick[1] + "\nこれから 一年、そっと 見まもってくれる。HP・MP ぜんかい！ けいけんち +50！\n（おしごとの つかれが 半分に なるよ）";
+          }
+        },
+        { label: "▶ いただいた 御札を みる 👀", act: function() {
+            if (!state.omamori) return "まだ 御札は いただいて いないみたい。\n木箱の まえで 手を あわせてみよう。";
+            setStage("三峯神社・御眷属拝借の 御札", "🐺", "mt_ofuda.jpg", null);
+            return "御札には「" + state.omamori + "」と しるしてある。\nポーチの なかで すこし 重さが かわった 気がした。";
+          } },
+        { label: "▶ 今日は やめておく", act: function() { return "手を あわせて、また くるね と 心の なかで つたえた。"; } }
+      ]
+    },
+    kimamori: {
+      badge: "三峯神社・授与所",
+      emoji: "🖤",
+      text: "授与所の ガラスケースに、黒い ちいさな お守りが ならんでいる。\n金糸の「氣」の 刺繍。裏には 白い オオカミと 三峯神社の 朱印。\n——これが うわさの『黒の 氣守』だ！",
+      choices: [
+        { label: "▶ 黒の 氣守を うける（¥2,000）🖤", act: function() {
+            if (state.money < 2000) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
+            spendMoney(2000);
+            state.kimamori = true;
+            try { localStorage.setItem("shokonya_kimamori", "1"); } catch (e) {}
+            setStage("三峯神社・黒の 氣守", "🖤", "mt_kimamori.jpg", null);
+            state.hp = state.maxHp; state.mp = state.maxMp; gainExp(45);
+            return "黒地に 金の「氣」、裏には 白い オオカミ。\n手のひらで にぎると、じんわり あたたかい。\n💰 -2,000円／気力が みなぎる！ HP・MP ぜんかい！ けいけんち +45！";
+          } },
+        { label: "▶ 裏の 白いオオカミを ながめる 🐺", act: function() {
+            setStage("三峯神社・氣守の 裏", "🐺", "mt_kimamori_back.jpg", null);
+            heal(30, 80); gainExp(25);
+            return "裏の 白い オオカミが、山を 見あげて すわっている。\n「ちゃんと 見てるよ」と いわれた 気がした。MP +80！";
+          } },
+        { label: "▶ また こんどにする", act: function() { return "ケースの 前で しばらく 迷って、今日は やめておいた。"; } }
+      ]
+    },
+    kangetsu: {
+      badge: "三峯神社・観月祭（レア）",
+      emoji: "🌕",
+      bg: "mt_kangetsu.jpg",
+      text: "なんだか 今夜の 境内は いつもと ちがう…！\n月読祭・観月雅楽演奏の 日だった！\n月あかりの 下、雅楽の 音が すーっと 流れてくる。",
+      choices: [
+        { label: "▶ 観月雅楽演奏を きく 🎶", act: function() {
+            setStage("三峯神社・月読祭と 観月雅楽演奏", "🌕", "mt_kangetsu.jpg", null);
+            state.mp = state.maxMp; gainExp(55);
+            return "笙の 音が 月の 下に ひろがって、鳥肌が たった。\nなんて 日に 来てしまったんだろう…！ MP ぜんかい！ けいけんち +55！";
+          } },
+        { label: "▶ 宮司さんに ごあいさつする 🙏", act: function() {
+            setStage("三峯神社・宮司さんと", "🙏", "mt_kangetsu_priest.jpg", null);
+            heal(60, 90); gainExp(60);
+            return "「よく いらっしゃいました」と やわらかく わらう 宮司さん。\n白い 狩衣に、まっすぐな 目。お話ししていると 背筋が のびる 気がした。\nMP +90！ けいけんち +60！";
+          } },
+        { label: "▶ 手漉き和紙の 名刺を いただく 📜", act: function() {
+            state.meishi = true;
+            try { localStorage.setItem("shokonya_meishi", "1"); } catch (e) {}
+            setStage("埼玉県神社庁長・三峯神社宮司 中山高嶺さまの 名刺", "📜", "mt_meishi.jpg", null);
+            gainExp(70); heal(50, 60);
+            return "ざらりと した 手漉き和紙の 名刺。\n墨の においが する。「ご縁を たいせつに」と おっしゃっていた。\n📜 ご縁の 名刺を いただいた！ けいけんち +70！";
+          } },
+        { label: "▶ 名残りおしいけど 帰る 🌙", act: function() { return "月を 見あげて、もう いちど 手を あわせた。"; } }
+      ]
+    },
+    kounkaku: {
+      badge: "三峯神社・宿坊『興雲閣』",
+      emoji: "🛌",
+      bg: "mt_shokubo_meal.jpg",
+      text: "宿坊『興雲閣』に チェックイン。\n廊下の むこうから 夕食の いい かおりが してきた！\n川魚の 塩焼き、山菜、お櫃の ごはん、お銚子も ならんでいる。",
+      choices: [
+        { label: "▶ 宿坊の 御膳を いただきます 🍚", act: function() {
+            setStage("興雲閣・宿坊の 御膳", "🍚", "mt_shokubo_meal.jpg", null);
+            heal(140, 60); gainExp(45);
+            return "川魚は 香ばしく、山菜は ほろ苦く、お櫃の ごはんは つやつや。\nお銚子を ちびり… しみる〜！ HP +140、MP +60！";
+          } },
+        { label: "▶ 朝まで ぐっすり ねる 🛌", act: function() {
+            state.hp = state.maxHp; state.mp = state.maxMp; gainExp(50);
+            if (Math.random() < 0.5) {
+              setStage("興雲閣・雲海の 朝", "🌅", "mt_kounkaku.jpg", null);
+              return "障子を あけたら… 雲海！！\n鐘楼の 屋根の むこう、山が ぜんぶ 雲の 海に しずんでいる。\nHP・MP ぜんかい！ けいけんち +50！";
+            }
+            setStage("興雲閣・雪の 朝", "❄️", "mt_snow.jpg", null);
+            return "障子を あけたら… 雪！！\n杉の 枝に ふんわり つもって、音が ぜんぶ すわれてしまった みたい。\nHP・MP ぜんかい！ けいけんち +50！";
+          } },
+        { label: "▶ 朝の ご祈祷に 参加する 🙏", act: function() {
+            state.mp = state.maxMp; gainExp(40);
+            return "寒い 本堂で、お経と 太鼓の 音。\n背筋が シャンと して、心の ざわつきが しずまった。MP ぜんかい！";
+          } },
+        { label: "▶ 山を おりる 🚶", act: function() { return "名残りおしいけど、下山。\n「また きます」と 鳥居に 一礼した。"; } }
+      ]
+    },
+    warajikatsu: {
+      badge: "三峯神社前・大島屋",
+      emoji: "🍖",
+      bg: "mt_waraji_view.jpg",
+      text: "三ツ鳥居の すぐそば、参道の 茶店『大島屋』。\n窓ぎわの 席から 山が どーんと 見える！\n名物は どんぶりから はみだす わらじかつ丼。",
+      choices: [
+        { label: "▶ わらじかつ丼（¥1,200）🍖", act: function() {
+            if (state.money < 1200) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
+            spendMoney(1200);
+            setStage("大島屋・わらじかつ丼", "🍖", "mt_waraji_lid.jpg", "mt_waraji_view.jpg");
+            state.hp = state.maxHp; heal(0, 60); gainExp(45);
+            return "蓋が しまらない！ 2枚の かつが どんぶりから はみだしてる。\n甘辛い タレが ごはんに しみて、山の 空気と いっしょに ぺろり。\n💰 -1,200円／HP ぜんかい！ MP +60！";
+          } },
+        { label: "▶ くるみ汁ざるそば（¥1,000）🍜", act: function() {
+            if (state.money < 1000) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！"; }
+            spendMoney(1000); heal(95, 55); gainExp(35);
+            return "秩父の くるみ汁は コクがあって おいしい！\nつるつる すすると 体が あったまる。💰 -1,000円／HP +95！";
+          } },
+        { label: "▶ テラス席で 山を ながめる 🏔️", act: function() {
+            setStage("大島屋・テラスの 景色", "🏔️", null, "mt_waraji_view.jpg");
+            heal(35, 65); gainExp(28);
+            return "テラスは お食事の 人だけの 特等席。\n雲が 山の はしを わたっていく…。MP +65！";
+          } },
+        { label: "▶ また こんど", act: function() { return "「おなか、あとで すかせに こよう」。"; } }
+      ]
+    },
+    yasudaya: {
+      badge: "秩父・小鹿野 元祖わらじかつ『安田屋』",
+      emoji: "🍱",
+      bg: "mt_yasuda_map.jpg",
+      text: "小鹿野の まちに、手書きの 地図が はってあった。\n『わらじカツの 元祖！ 安田屋 OPEN 11:00-13:30 / 17:00-18:00 水曜定休日です!!』\nレトロな 店先に くぐると、しょうゆの いい におい。",
+      choices: [
+        { label: "▶ わらじかつ丼 2枚入り（¥1,080）🍱", act: function() {
+            if (state.money < 1080) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
+            spendMoney(1080);
+            setStage("安田屋・わらじかつ丼 2枚入り", "🍱", "mt_yasuda_red.jpg", "mt_yasuda_map.jpg");
+            state.hp = state.maxHp; heal(0, 55); gainExp(50);
+            return "赤い 梅柄の 蓋が ぷかっと うく わらじかつ丼！\nかつが 2枚、ごはんが しっとり タレ色に。味噌汁と お新香つき。\n💰 -1,080円／HP ぜんかい！ MP +55！";
+          } },
+        { label: "▶ わらじかつ丼 1枚入り（¥860）🍱", act: function() {
+            if (state.money < 860) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！"; }
+            spendMoney(860);
+            setStage("安田屋・わらじかつ丼 1枚入り", "🍱", "mt_yasuda_mid.jpg", "mt_yasuda_map.jpg");
+            heal(150, 45); gainExp(40);
+            return "1枚でも じゅうぶん おおきい！ サクッと あがった かつに タレ。\n味噌汁が また うまい。💰 -860円／HP +150！";
+          } },
+        { label: "▶ お品書きを みる 📋", act: function() {
+            setStage("安田屋・お品書き", "📋", "mt_yasuda_menu.jpg", null);
+            heal(15, 35); gainExp(20);
+            return "『味噌汁・お新香付き わらじかつ丼 2枚入り ¥1,080 / 1枚入り ¥860』\n手書きの 文字が あたたかい。MP +35！";
+          } },
+        { label: "▶ 今日は 何曜日だっけ？📅", act: function() {
+            var d = new Date().getDay();
+            var names = ["日", "月", "火", "水", "木", "金", "土"];
+            if (d === 3) { return "今日は 水曜日…！\n安田屋さんは 水曜定休日。\nでも ゲームの なかでは あいてる みたい（ありがとう！）。"; }
+            return "今日は " + names[d] + "曜日。\n営業は 11:00-13:30 と 17:00-18:00 の 2回。\nお昼を のがしたら 夕方まで また おあずけ！";
+          } },
+        { label: "▶ パワーストーンと いっしょに 記念撮影 📸", act: function() {
+            setStage("安田屋・ブレスと わらじかつ", "📸", "mt_yasuda_stones.jpg", null);
+            heal(25, 50); gainExp(25);
+            return "ミックスストーンの ブレスを テーブルに まるく おいて、ぱしゃり。\n「大きさ わかるでしょ！」と 思わず 笑った。MP +50！";
+          } },
+        { label: "▶ また こんど", act: function() { return "地図を もう いちど ながめて、店を あとにした。"; } }
+      ]
+    },
+    okumiya: {
+      badge: "三峯神社・奥宮（妙法ヶ岳）",
+      emoji: "⛰️",
+      bg: "oku_path.jpg",
+      text: "奥宮参道の 入口に きた。\nここから 妙法ヶ岳の 山頂まで、森の なかの 急な のぼり。\n「熊出没注意」「5m先に クロスズメバチの巣」… 看板が こわい！",
+      choices: [
+        { label: "▶ 注意看板を ちゃんと よむ 🪧", act: function() {
+            state.okuCareful = true;
+            if (Math.random() < 0.5) {
+              setStage("奥宮参道・熊出没注意の 看板", "🐻", "oku_bear.jpg", null);
+            } else {
+              setStage("奥宮参道・クロスズメバチの 看板", "🐝", "oku_hornet.jpg", null);
+            }
+            heal(20, 45); gainExp(30);
+            return "「クマに あっても 走らない」「ハチは 香水で よってくる」…\nちゃんと 読んだら 心の 準備が できた。MP +45！";
+          } },
+        { label: "▶ 森の 参道を のぼる 🌲", act: function() {
+            var risky = state.okuCareful ? 0.22 : 0.5;
+            var r = Math.random();
+            if (r < risky * 0.45) {
+              playOutSe();
+              state.hp = Math.max(30, state.hp - dmg(90)); state.okuCareful = false;
+              setStage("奥宮参道・5m先に クロスズメバチの 巣！", "🐝", "oku_hornet.jpg", null);
+              return "ダダーン！\n5m先の 木の 根本に クロスズメバチの 巣が！！\nしずかに しずかに 後ずさり… HP -" + dmg(90) + "（こわかった…）";
+            }
+            if (r < risky) {
+              playOutSe();
+              state.hp = Math.max(30, state.hp - dmg(55)); state.okuCareful = false;
+              setStage("奥宮参道・熊の 気配", "🐻", "oku_bear.jpg", null);
+              return "ダダーン！\nガサッ… っと 藪が ゆれた。クマの 気配！\n声を ださず ゆっくり 下がって、遠回りした。HP -" + dmg(55) + "…";
+            }
+            state.okuCareful = false;
+            if (Math.random() < 0.5) {
+              setStage("奥宮参道・木の根の 道", "🌲", "oku_path.jpg", null);
+            } else {
+              setStage("奥宮参道・石積みの 道", "🪨", "oku_stones.jpg", null);
+            }
+            heal(60, 70); gainExp(45);
+            return "木の根を つかみ、石積みを のぼって… 足どりは 軽い！\n森の 空気が おいしくて、体の すみずみまで 目が さめる。HP +60、MP +70！";
+          } },
+        { label: "▶ 奥之宮の 鳥居を くぐる ⛩️", act: function() {
+            if (Math.random() < 0.5) {
+              setStage("奥宮（妙法ヶ岳）の 鳥居", "⛩️", "oku_torii.jpg", null);
+            } else {
+              setStage("霧の 奥之宮", "⛩️", "oku_torii_fog.jpg", null);
+            }
+            state.hp = state.maxHp; state.mp = state.maxMp; gainExp(80);
+            return "杉木立の むこう、苔むした 鳥居が すっと 立っていた。\nくぐった しゅんかん、空気が かわった 気がした。\n——ここまで のぼって よかった。HP・MP ぜんかい！ けいけんち +80！";
+          } },
+        { label: "▶ 今日は やめておく", act: function() { return "また こんど、ちゃんと 装備を ととのえて こよう。"; } }
+      ]
+    },
   };
 
   var eventKeys = Object.keys(events);
@@ -1731,9 +2163,30 @@
     "oki_kouri.jpg": ["atlas27.jpg", 3]
   };
   // 縦長の写真は アトラスに入れず、そのまま contain で表示する
-  var CONTAIN_IMGS = {"aniki_bg.jpg": true, "bali_airport_vishnu.jpg": true, "bali_kutut_bg.jpg": true, "bali_ogohogoh.jpg": true, "oki_gyokusendo_ginbashira.jpg": true, "oki_kinokame.jpg": true, "oki_naminoue_honden.jpg": true, "oki_sanshin.jpg": true, "px_bali_bimc_bag.jpg": true, "px_bali_bimc_pack.jpg": true, "px_bali_peacock2.jpg": true, "px_bali_sakai.jpg": true, "px_bali_sakai_meat.jpg": true};
+  var CONTAIN_IMGS = {"snf_curry.jpg": true, "mt_endo.jpg": true, "mt_inugami.jpg": true, "mt_kangetsu.jpg": true, "mt_kangetsu_priest.jpg": true, "mt_kimamori.jpg": true, "mt_kimamori_back.jpg": true, "mt_meishi.jpg": true, "mt_ofuda.jpg": true, "mt_ryu_sign.jpg": true, "mt_ryu_stone.jpg": true, "mt_ryuhei.jpg": true, "mt_waraji_lid.jpg": true, "mt_waraji_view.jpg": true, "mt_yasuda_lid.jpg": true, "mt_yasuda_menu.jpg": true, "mt_yasuda_mid.jpg": true, "mt_yasuda_red.jpg": true, "oku_bear.jpg": true, "oku_path.jpg": true, "oku_stones.jpg": true, "aniki_bg.jpg": true, "bali_airport_vishnu.jpg": true, "bali_kutut_bg.jpg": true, "bali_ogohogoh.jpg": true, "oki_gyokusendo_ginbashira.jpg": true, "oki_kinokame.jpg": true, "oki_naminoue_honden.jpg": true, "oki_sanshin.jpg": true, "px_bali_bimc_bag.jpg": true, "px_bali_bimc_pack.jpg": true, "px_bali_peacock2.jpg": true, "px_bali_sakai.jpg": true, "px_bali_sakai_meat.jpg": true};
   // 縦長写真で「見せたいところ」の高さ（上から何%のあたりを中心にするか）
   var PORTRAIT_POS = {
+    "snf_curry.jpg": "center 45%",
+    "mt_endo.jpg": "center 35%",
+    "mt_inugami.jpg": "center 40%",
+    "mt_kangetsu.jpg": "center 40%",
+    "mt_kangetsu_priest.jpg": "center 45%",
+    "mt_kimamori.jpg": "center 50%",
+    "mt_kimamori_back.jpg": "center 50%",
+    "mt_meishi.jpg": "center 45%",
+    "mt_ofuda.jpg": "center 45%",
+    "mt_ryu_sign.jpg": "center 40%",
+    "mt_ryu_stone.jpg": "center 45%",
+    "mt_ryuhei.jpg": "center 40%",
+    "mt_waraji_lid.jpg": "center 45%",
+    "mt_waraji_view.jpg": "center 40%",
+    "mt_yasuda_lid.jpg": "center 45%",
+    "mt_yasuda_menu.jpg": "center 40%",
+    "mt_yasuda_mid.jpg": "center 45%",
+    "mt_yasuda_red.jpg": "center 45%",
+    "oku_bear.jpg": "center 40%",
+    "oku_path.jpg": "center 40%",
+    "oku_stones.jpg": "center 40%",
     "aniki_bg.jpg": "center 10%",
     "bali_kutut_bg.jpg": "center 18%",
     "bali_airport_vishnu.jpg": "center 45%",
@@ -3192,23 +3645,113 @@
       setDialog(partyText() + "バリで ちょっと 咳が 出る……\nクツツさんに きいたら 国際病院の BIMCを おしえてくれた。");
       renderCommands([
         {
-          label: "▶ 診てもらって 咳止めシロップをもらう 🏥",
+          label: "▶ ちゃんと 診察＋点滴（¥12,000）🏥",
           onClick: function() {
-            setStage("BIMC病院・お薬", "🏥", null, "px_bali_bimc_pack.jpg");
-            playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n先生に 診てもらって、SANBEの 咳止めシロップを 処方してもらった。\nお腹の ぐあいも 相談して、整腸剤も だしてもらった！\nこれで ひと安心！ HP・MP ぜんかい！ けいけんち +30！");
+            if (state.money < 12000) {
+              setDialog(partyText() + "\nお会計は 12,000円…！ おさいふが たりない。\n（海外は 医療費が たかい。保険の 書類は とっておこう）");
+              renderAfterBali();
+              return;
+            }
+            spendMoney(12000);
+            setStage("BIMC病院・診察と 点滴", "💉", null, "px_bali_bimc_bag.jpg");
+            playBeep(920, 0.09); gainExp(35); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nまず ちゃんと 診察。症状に 合った お薬と、栄養の 点滴を うってもらった。\n咳止めシロップで なんでも なおる わけじゃ ないんよね…。\n💰 -12,000円／HP・MP ぜんかい！ けいけんち +35！");
             renderAfterBali();
           }
         },
         {
-          label: "▶ お薬の 紙袋を うけとる 🛍️",
+          label: "▶ 診察だけ（¥3,500）🩺",
           onClick: function() {
-            setStage("BIMC病院・紙袋", "🛍️", null, "px_bali_bimc_bag.jpg");
-            playBeep(880, 0.09); gainExp(20); heal(40, 40); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nBIMCの 白い 紙袋に お薬を いれてもらった。\n海外でも ちゃんと 診てもらえて ほっと ひと息。HP・MP +40！");
+            if (state.money < 3500) {
+              setDialog(partyText() + "\n診察だけでも 3,500円…。\n（おかねを おろしてから こよう）");
+              renderAfterBali();
+              return;
+            }
+            spendMoney(3500);
+            setStage("BIMC病院・診察", "🩺", null, "px_bali_bimc_pack.jpg");
+            playBeep(880, 0.09); gainExp(20); heal(120, 60); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n先生に 診てもらって、症状に 合った お薬を だしてもらった。\n咳止めシロップじゃ なくて、ちゃんと 原因から。\n💰 -3,500円／HP +120、MP +60！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ ホテルで ねて なおす 🛌",
+          onClick: function() {
+            playBeep(760, 0.08); heal(50, 30); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n水を たくさん のんで、ホテルで ぐっすり。\nおかねは かからないけど、ちゃんと 診てもらう ほうが 安心だね。HP +50！");
             renderAfterBali();
           }
         }
+      ]);
+    } else if (area === "jamu") {
+      setStage("ウブド・ハーブ薬局の ジャムウ", "🌿", null, "jamu_shop.jpg");
+      setDialog(partyText() + "きれいな ハーブ薬局を みつけた！\nガラスの 瓶に ターメリックの ジャムウが ずらり。\n少し おたかいけど、安心して のめる ジャムウだ。");
+      renderCommands([
+        {
+          label: "▶ ターメリック・ジャムウ（¥1,200）🌿",
+          onClick: function() {
+            if (state.money < 1200) { setDialog(partyText() + "\nおさいふが たりない…！（ジャムウは また こんど）"); renderAfterBali(); return; }
+            spendMoney(1200);
+            setStage("ハーブ薬局・ターメリックジャムウ", "🌿", null, "jamu_shop.jpg");
+            playBeep(880, 0.09); heal(120, 80); gainExp(30); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nウコンと しょうがの ジャムウを ぐいっ！\nスパイスが じんわり ひろがって、体の 内がわから あったまる。\n💰 -1,200円／HP +120、MP +80！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 体調に あわせて ブレンドしてもらう（¥2,000）✨",
+          onClick: function() {
+            if (state.money < 2000) { setDialog(partyText() + "\nブレンドは 2,000円…。おさいふが たりない！"); renderAfterBali(); return; }
+            spendMoney(2000);
+            setStage("ハーブ薬局・オーダーメイドの ジャムウ", "✨", null, "jamu_shop.jpg");
+            playBeep(920, 0.09); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(45); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n「ねむりは どう？」「胃は？」と きかれながら、その日の 体に あわせて ブレンド。\nショウガ、ターメリック、ハチミツ、ライム… ちゃんと 効く 味が する！\n💰 -2,000円／HP・MP ぜんかい！ けいけんち +45！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ 瓶を おみやげに かう（¥3,000）🎁",
+          onClick: function() {
+            if (state.money < 3000) { setDialog(partyText() + "\n瓶は 3,000円…。また こんどに しよう。"); renderAfterBali(); return; }
+            spendMoney(3000);
+            playBeep(880, 0.09); gainExp(25); heal(40, 40); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nおみやげに ジャムウの 瓶を 2本。\n重いけど、家で のむのが たのしみ！ 💰 -3,000円／けいけんち +25！");
+            renderAfterBali();
+          }
+        },
+        { label: "▶ バリの まちへ もどる 🌴", onClick: function() { runEventByKey("bali", false); } }
+      ]);
+    } else if (area === "jamu_stall") {
+      setStage("道ばたの ジャムウ屋台", "🥚", null, "jamu_stall.jpg");
+      setDialog(partyText() + "道ばたに 屋台の ジャムウ屋さん。\nおばちゃんが 「ジャムウ！ 300円！」と 手を ふっている。\n…生卵、入れられそうな 予感。");
+      renderCommands([
+        {
+          label: "▶ 屋台の ジャムウ（¥300）🥚",
+          onClick: function() {
+            if (state.money < 300) { setDialog(partyText() + "\n300円も ない…！"); renderAfterBali(); return; }
+            spendMoney(300);
+            if (Math.random() < 0.68) {
+              playBeep(920, 0.09); state.hp = state.maxHp; heal(0, 120); gainExp(40); saveState(); updateAdvHeader();
+              setStage("屋台の ジャムウ・大当たり", "🥚", null, "jamu_stall.jpg");
+              setDialog(partyText() + "\nおばちゃんが 生卵を 問答無用で わって 混ぜた！ ごくっ…\nあ、これ 効く！ 体の すみまで 元気が めざめる！\n💰 -300円／HP ぜんかい！ MP +120！ けいけんち +40！");
+            } else {
+              playOutSe();
+              state.hp = Math.max(20, state.hp - dmg(70)); saveState(); updateAdvHeader();
+              setStage("屋台の ジャムウ・ダダーン！", "💥", null, "jamu_stall.jpg");
+              setDialog(partyText() + "\nダダーン！\n生卵の ジャムウが あたった…！ おなかが ゴロゴロ してきた。\n💰 -300円／HP -" + dmg(70) + "…（屋台は 自己責任で！）");
+            }
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ ジャムウの 話を きくだけ 🗣️",
+          onClick: function() {
+            playBeep(760, 0.08); heal(15, 45); gainExp(20); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n「これは 母から 教わった レシピ」と おばちゃん。\nバリの 人は 毎朝 ジャムウを のむんだって。MP +45！");
+            renderAfterBali();
+          }
+        },
+        { label: "▶ バリの まちへ もどる 🌴", onClick: function() { runEventByKey("bali", false); } }
       ]);
     } else if (area === "kuta") {
       setStage("クタビーチの 夕暮れ", "🌅", null, "bali_kuta_sunset.jpg");
@@ -3731,7 +4274,11 @@
       { label: "▶ ベトナム 🥖", onClick: function() { playBeep(1046, 0.1); runEventByKey("vietnam", false); } },
       { label: "▶ タイ 🐘", onClick: function() { playBeep(1046, 0.1); runEventByKey("thailand", false); } },
       { label: "▶ こうやさん ⛰️", onClick: function() { playBeep(1046, 0.1); runEventByKey("koyasan", false); } },
+      { label: "▶ 大阪・ミナミ（スパイスアンドフレンズ）🍛", onClick: function() { playBeep(1046, 0.1); runEventByKey("spicefriends", false); } },
       { label: "▶ 三峯神社 🐾", onClick: function() { playBeep(1046, 0.1); runEventByKey("mitsumine", false); } },
+      { label: "▶ 奥宮（妙法ヶ岳）⛰️", onClick: function() { playBeep(1046, 0.1); runEventByKey("okumiya", false); } },
+      { label: "▶ 大島屋・わらじかつ 🍖", onClick: function() { playBeep(1046, 0.1); runEventByKey("warajikatsu", false); } },
+      { label: "▶ 安田屋・わらじかつ（小鹿野）🍱", onClick: function() { playBeep(1046, 0.1); runEventByKey("yasudaya", false); } },
       { label: "▶ ならけん 🛌", onClick: function() { playBeep(1046, 0.1); runEventByKey("naraken", false); } },
       { label: "▶ ラジウム温泉 💎", onClick: function() { playBeep(1046, 0.1); runEventByKey("radium", false); } },
       { label: "▶ 有馬温泉 ♨️", onClick: function() { playBeep(1046, 0.1); runEventByKey("arima", false); } },
@@ -3762,6 +4309,7 @@
       { label: "▶ 疲れた（温泉えらぶ）", onClick: openOnsenMenu },
       { label: "▶ ひこうきにのりたい ✈️", onClick: function() { openFlightMenu(false); } },
       { label: "▶ しごと（荷役）で おかねを かせぐ 💰", onClick: function() { playBeep(760, 0.07); runEventByKey("shigoto", false); } },
+      { label: "▶ かせぎかたを えらぶ（副業メニュー）💡", onClick: function() { playBeep(820, 0.07); runEventByKey("kasegu", false); } },
       { label: "▶ 行く場所をついかする ➕", onClick: openAddSpotScreen },
       {
         label: "▶ オオカミをなでる",
@@ -3871,16 +4419,32 @@
         ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
       ]
     },
+    osaka: {
+      title: "🍛 大阪・ミナミマップ",
+      legend: "🍛スパイスアンドフレンズ 🐙たこ焼き 🎡道頓堀 💎古着・買取 🥁ライブハウス",
+      walkMsg: "てくてく…。たこ焼きの においが してきた！",
+      waterMsg: "🌊 道頓堀川だ！ 看板の 光が 水面に ゆれている。",
+      treeMsg: "🌲 公園の 木かげで ひとやすみ。",
+      grid: [
+        ["T", "P", "P", "dotonbori", "P", "P", "P", "T", "T"],
+        ["P", "takoyaki", "P", "P", "P", "spicefriends", "P", "resale", "P"],
+        ["P", "P", "drum", "P", "P", "P", "P", "P", "P"],
+        ["W", "W", "P", "P", "P", "P", "P", "T", "G"],
+        ["P", "P", "P", "P", "P", "P", "P", "P", "P"],
+        ["G", "T", "P", "P", "P", "P", "G", "G", "G"],
+        ["T", "T", "T", "P", "P", "P", "T", "T", "T"]
+      ]
+    },
     asia: {
       title: "🌏 アジア・南国マップ",
-      legend: "🏝️バリ島 🐢トラワンガン 🐘タイ 🥖ベトナム 🏮台湾 🥟香港 🌺沖縄<br>✈️ひこうき 💊くすり 🌋ウブド 🪩MIXWELL",
+      legend: "🏝️バリ島 🐢トラワンガン 🐘タイ 🥖ベトナム 🏮台湾 🥟香港 🌺沖縄<br>✈️ひこうき 💊くすり 🌿ジャムウ 🥚ジャムウ屋台",
       walkMsg: "てくてく…。南国の 風が きもちいい！",
       waterMsg: "🌊 エメラルドグリーンの 南の海だ！",
       treeMsg: "🌴 ヤシの木が ゆれている！ 南国気分まんてん。",
       grid: [
         ["taiwan", "P", "hongkong", "W", "W", "W", "vietnam", "P", "thailand"],
-        ["okinawa", "P", "P", "W", "flight", "W", "P", "P", "P"],
-        ["G", "G", "P", "P", "P", "P", "P", "G", "T"],
+        ["okinawa", "P", "P", "W", "flight", "W", "P", "P", "jamu_stall"],
+        ["jamu", "G", "P", "P", "P", "P", "P", "G", "T"],
         ["T", "ubud", "P", "P", "P", "P", "bali", "P", "T"],
         ["G", "P", "mixwell", "P", "cold_cavi", "P", "P", "G", "W"],
         ["W", "W", "P", "P", "trawangan", "W", "W", "W", "W"],
@@ -3889,14 +4453,14 @@
     },
     sacred: {
       title: "⛩️ 聖地・温泉マップ",
-      legend: "🐾三峯 ⛰️高野山 🛌ならけん 💎ラジウム ♨️有馬<br>⛩️山の神社 🛕山寺 🐺オオカミ 🔮まほうの石",
+      legend: "🐾三峯 ⛰️奥宮 🍖大島屋 🍱安田屋 ⛰️高野山 🛌ならけん<br>💎ラジウム ♨️有馬 ⛩️山の神社 🛕山寺 🐺オオカミ 🔮まほうの石",
       walkMsg: "てくてく…。澄んだ 空気のなかを 歩いている。",
       waterMsg: "🌊 聖地の わき水が こんこんと 流れている。",
       treeMsg: "🌲 樹齢数百年の 杉木立が そびえている！",
       grid: [
-        ["mitsumine", "P", "T", "shrine", "P", "temple", "T", "P", "koyasan"],
-        ["P", "P", "G", "P", "P", "P", "G", "P", "P"],
-        ["G", "wolf", "P", "P", "G", "P", "P", "stone", "G"],
+        ["mitsumine", "P", "okumiya", "shrine", "P", "temple", "T", "P", "koyasan"],
+        ["P", "P", "warajikatsu", "P", "P", "P", "G", "P", "P"],
+        ["yasudaya", "wolf", "P", "P", "G", "P", "P", "stone", "G"],
         ["T", "P", "P", "P", "P", "P", "P", "P", "T"],
         ["G", "arima", "P", "radium", "P", "naraken", "P", "sento", "G"],
         ["T", "G", "P", "P", "P", "P", "P", "G", "T"],
@@ -3943,7 +4507,17 @@
     "kuroneko": { cls: "spot", icon: "🐈‍⬛", block: true, event: "kuroneko", name: "くろねこ" },
     "incense": { cls: "spot", icon: "🌿", block: true, event: "incense", name: "おこうのこな" },
     "harborland": { cls: "spot", icon: "🎡", block: true, event: "harborland", name: "ハーバーランド" },
-    "porttower": { cls: "spot", icon: "🗼", block: true, event: "porttower", name: "ポートタワー" }
+    "porttower": { cls: "spot", icon: "🗼", block: true, event: "porttower", name: "ポートタワー" },
+    "spicefriends": { cls: "spot", icon: "🍛", block: true, event: "spicefriends", name: "スパイスアンドフレンズ" },
+    "dotonbori": { cls: "spot", icon: "🎡", block: true, event: "dotonbori", name: "道頓堀" },
+    "takoyaki": { cls: "spot", icon: "🐙", block: true, event: "takoyaki", name: "たこ焼き屋台" },
+    "resale": { cls: "spot", icon: "💎", block: true, event: "resale", name: "古着と買取" },
+    "drum": { cls: "spot", icon: "🥁", block: true, event: "drum", name: "ライブハウス" },
+    "warajikatsu": { cls: "spot", icon: "🍖", block: true, event: "warajikatsu", name: "大島屋・わらじかつ" },
+    "yasudaya": { cls: "spot", icon: "🍱", block: true, event: "yasudaya", name: "安田屋・わらじかつ" },
+    "okumiya": { cls: "spot", icon: "⛰️", block: true, event: "okumiya", name: "奥宮（妙法ヶ岳）" },
+    "jamu": { cls: "spot", icon: "🌿", block: true, event: "jamu", name: "ジャムウ屋（店）" },
+    "jamu_stall": { cls: "spot", icon: "🥚", block: true, event: "jamu_stall", name: "ジャムウ屋台" }
   };
 
   function openMapScreen() {
@@ -4059,6 +4633,8 @@
           if (code === "ubud") { openBaliSub("ubud"); return; }
           if (code === "trawangan") { openBaliSub("trawangan"); return; }
           if (code === "mixwell") { openBaliSub("mixwell"); return; }
+          if (code === "jamu") { openBaliSub("jamu"); return; }
+          if (code === "jamu_stall") { openBaliSub("jamu_stall"); return; }
           if (code === "flight") { openFlightMenu(false); return; }
           runEventByKey(m.event, true);
           return;
@@ -4070,7 +4646,7 @@
 
   document.getElementById("btn-map-area").addEventListener("click", function() {
     playBeep(760, 0.07);
-    var order = ["kobe", "asia", "sacred"];
+    var order = ["kobe", "osaka", "asia", "sacred"];
     var idx = order.indexOf(activeMapKey);
     activeMapKey = order[(idx + 1) % order.length];
     state.px = 4;
