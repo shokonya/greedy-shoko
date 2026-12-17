@@ -603,7 +603,8 @@
       <div class="dq-subtitle">〜 白いオオカミと ピンクの大型トラック 〜</div>
       <button class="bgm-toggle" id="btn-bgm" type="button">🎵 BGM: OFF（タップで再生）</button>
     </div>
-    <audio id="bgm-audio" src="bgm.mp3" loop preload="auto"></audio>
+    <audio id="bgm-audio" src="bgm.mp3" data-track="bgm.mp3" loop preload="auto"></audio>
+    <audio id="se-out" src="se_dadaan.mp3" preload="auto"></audio>
 
     <!-- 画面1: ステータス画面 -->
     <section id="screen-status" class="screen active">
@@ -961,133 +962,108 @@
     touchStartX = null;
   }, { passive: true });
 
-  // BGM制御（こうべ＝bgm.mp3 / その他の土地＝Web Audioの8bitシンセで地域別ループ）
+  // BGM制御（地域ごとのリアル楽器MP3を 1つの<audio>で切り替えてループ再生。前の曲は必ず pause() して排他制御）
   var bgmAudio = document.getElementById("bgm-audio");
   var bgmBtn = document.getElementById("btn-bgm");
+  var bgmOut = document.getElementById("se-out");
   var bgmPlaying = false;
   var bgmUserMuted = false;
   var musicScene = "kobe";
+  var BGM_VOLUME = 0.55;
 
-  // 地域ごとの音階ループ（8分音符×16ステップ、-1は休符、数字は半音のオフセット）
-  var MUSIC_DEFS = {
-    shrine: {
-      bpm: 66, root: 261.63,
-      melody: [0, 2, 5, 7, 5, 2, 0, -1, 7, 9, 12, 9, 7, 5, 2, -1],
-      bass: [0, -1, -1, -1, -7, -1, -1, -1, -5, -1, -1, -1, 0, -1, -1, -1],
-      mType: "triangle", mDur: 0.55, mVol: 0.22,
-      bType: "sine", bDur: 1.2, bVol: 0.26,
-      bell: true
-    },
-    bali: {
-      bpm: 84, root: 293.66,
-      melody: [0, 3, 1, 7, 0, 8, 3, 1, 7, 0, 8, 3, 1, 7, 0, -1],
-      bass: [0, -1, -1, -1, 5, -1, -1, -1, -5, -1, -1, -1, 0, -1, -1, -1],
-      mType: "triangle", mDur: 0.32, mVol: 0.20,
-      bType: "sine", bDur: 1.4, bVol: 0.28,
-      metallic: true
-    },
-    okinawa: {
-      bpm: 96, root: 293.66,
-      melody: [0, 4, 5, 7, 5, 4, 0, -1, 7, 11, 12, 11, 7, 5, 4, -1],
-      bass: [0, -1, 7, -1, 0, -1, 7, -1, -5, -1, 0, -1, -5, -1, 0, -1],
-      mType: "square", mDur: 0.28, mVol: 0.16,
-      bType: "triangle", bDur: 0.5, bVol: 0.22
-    },
-    asia: {
-      bpm: 78, root: 246.94,
-      melody: [0, 2, 4, 7, 4, 2, 0, -1, 9, 7, 4, 7, 9, 12, -1, -1],
-      bass: [0, -1, -1, -1, 7, -1, -1, -1, -5, -1, -1, -1, 7, -1, -1, -1],
-      mType: "triangle", mDur: 0.45, mVol: 0.20,
-      bType: "sine", bDur: 1.0, bVol: 0.26
-    }
+  // 地域 → BGMファイル（kobe=こうべ／bali=バリ島・トラワンガン／okinawa=沖縄／asia=台湾・ベトナム・タイ・香港・空路／shrine=高野山・三峯）
+  var BGM_TRACKS = {
+    kobe: "bgm.mp3",
+    bali: "bgm_bali.mp3",
+    okinawa: "bgm_okinawa.mp3",
+    asia: "bgm_asia.mp3",
+    shrine: "bgm_sacred.mp3"
   };
-  var musicCtx = null, musicGain = null, musicTimer = null, musicStep = 0;
+  var bgmFadeTimer = null;
+  var bgmDuckTimer = null;
 
-  function musicInit() {
-    if (musicCtx) return true;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    try {
-      musicCtx = new AC();
-      musicGain = musicCtx.createGain();
-      musicGain.gain.value = 0.16;
-      musicGain.connect(musicCtx.destination);
-      return true;
-    } catch (e) { return false; }
+  function clearBgmFade() {
+    if (bgmFadeTimer) { clearInterval(bgmFadeTimer); bgmFadeTimer = null; }
   }
 
-  function musicVoice(freq, dur, type, vol, delay) {
-    if (!musicCtx) return;
-    var t = musicCtx.currentTime + (delay || 0);
-    var osc = musicCtx.createOscillator();
-    var g = musicCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(g);
-    g.connect(musicGain);
-    osc.start(t);
-    osc.stop(t + dur + 0.03);
+  // 音量をなめらかに target まで動かす（切り替え時のプツッという音を防ぐ）
+  function bgmFadeTo(target, ms) {
+    clearBgmFade();
+    var from = bgmAudio.volume;
+    var steps = Math.max(1, Math.round(ms / 25));
+    var i = 0;
+    bgmFadeTimer = setInterval(function() {
+      i++;
+      var v = from + (target - from) * (i / steps);
+      bgmAudio.volume = Math.max(0, Math.min(1, v));
+      if (i >= steps) {
+        clearBgmFade();
+        bgmAudio.volume = Math.max(0, Math.min(1, target));
+      }
+    }, 25);
   }
 
-  function stopSynthMusic() {
-    if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
-  }
-
-  function musicTick() {
-    if (!musicCtx || !bgmPlaying) { musicTimer = null; return; }
-    var def = MUSIC_DEFS[musicScene];
-    if (!def) { musicTimer = null; return; }
-    var i = musicStep % def.melody.length;
-    var stepDur = 60 / def.bpm / 2;
-    var m = def.melody[i];
-    if (m >= 0) {
-      musicVoice(def.root * Math.pow(2, m / 12), def.mDur, def.mType, def.mVol, 0);
-      if (def.metallic) musicVoice(def.root * Math.pow(2, m / 12) * 2, 0.12, "square", 0.05, 0.02);
-      if (def.bell) musicVoice(def.root * Math.pow(2, m / 12) * 2.01, 0.9, "sine", 0.04, 0.01);
+  // 現在のシーンの曲を再生する（前の曲を確実に pause() してから切り替える＝排他制御）
+  function playBgmForScene() {
+    var track = BGM_TRACKS[musicScene] || BGM_TRACKS.kobe;
+    clearBgmFade();
+    bgmAudio.pause();
+    var changed = bgmAudio.getAttribute("data-track") !== track;
+    if (changed) {
+      bgmAudio.setAttribute("data-track", track);
+      bgmAudio.src = track;
+      bgmAudio.load();
+      bgmAudio.currentTime = 0;
     }
-    var b = def.bass[i % def.bass.length];
-    if (b >= 0) musicVoice(def.root * Math.pow(2, b / 12) / 2, def.bDur, def.bType, def.bVol, 0);
-    musicStep++;
-    musicTimer = setTimeout(musicTick, stepDur * 1000);
+    bgmAudio.volume = 0;
+    var p = bgmAudio.play();
+    if (p && p.catch) p.catch(function() {});
+    bgmFadeTo(BGM_VOLUME, 320);
   }
 
-  function startSynthMusic() {
-    if (!musicInit()) return;
-    if (musicCtx.state === "suspended" && musicCtx.resume) musicCtx.resume();
-    stopSynthMusic();
-    musicStep = 0;
-    musicTick();
-  }
-
-  // mp3とシンセの排他制御
+  // BGM ON/OFF と現在の地域を反映
   function applyBgm() {
     if (!bgmPlaying) {
+      clearBgmFade();
       bgmAudio.pause();
-      stopSynthMusic();
+      if (bgmOut) bgmOut.pause();
       return;
     }
-    if (musicScene === "kobe") {
-      stopSynthMusic();
-      bgmAudio.volume = 0.55;
-      var p = bgmAudio.play();
-      if (p && p.catch) p.catch(function() {});
-    } else {
-      if (!bgmAudio.paused) bgmAudio.pause();
-      startSynthMusic();
-    }
+    playBgmForScene();
   }
 
+  // 地域が変わったら、その地域のMP3に切り替える（BGM OFF中はシーンだけ記憶しておく）
   function setMusicScene(scene) {
     if (!scene) scene = "kobe";
     if (scene === musicScene) {
       return;
     }
     musicScene = scene;
-    musicStep = 0;
-    applyBgm();
+    if (bgmPlaying) {
+      playBgmForScene();
+    }
+  }
+
+  // トラブル・ダメージ時などの重低音ショック効果音「ダダーン！」（BGMがONのときだけ鳴らす）
+  function playOutSe() {
+    if (!bgmPlaying) return;
+    if (bgmOut) {
+      try {
+        bgmOut.pause();
+        bgmOut.currentTime = 0;
+        bgmOut.volume = 0.95;
+        var sp = bgmOut.play();
+        if (sp && sp.catch) sp.catch(function() {});
+      } catch (e) {}
+    }
+    // 「ダダーン！」を目立たせるため BGMを一瞬しずめて、あとで元の音量に戻す
+    clearBgmFade();
+    if (bgmDuckTimer) clearTimeout(bgmDuckTimer);
+    bgmAudio.volume = 0.14;
+    bgmDuckTimer = setTimeout(function() {
+      bgmDuckTimer = null;
+      if (bgmPlaying) bgmFadeTo(BGM_VOLUME, 380);
+    }, 1500);
   }
 
   function sceneForKey(k) {
@@ -1747,7 +1723,7 @@
     showScreen(screenAdv);
     updateAdvHeader();
     if (Math.random() < 0.22) {
-      playBeep(300, 0.14);
+      playBeep(300, 0.14); playOutSe();
       setStage("くうこう・欠航のお知らせ", "🌀", null, "travel_carry_bg.jpg");
       setDialog(partyText() + "くうこうに やってきたが……\nなんと！ 台風で ひこうきが 飛ばない！！\nどう しよう？");
       var cmds = [
@@ -1854,7 +1830,7 @@
         onClick: function() {
           var r = Math.random();
           if (r < 0.25) {
-            playBeep(300, 0.14);
+            playBeep(300, 0.14); playOutSe();
             setStage("謎の格安ひこうき・欠航", "🪧", null);
             setDialog("知らない やすい 飛行機に しようとしたら……\nなんと！ パイロットの ストライキで 飛ばない！！\nどう しよう？");
             renderCommands([
@@ -1865,7 +1841,7 @@
             return;
           }
           if (r < 0.45) {
-            playBeep(300, 0.14);
+            playBeep(300, 0.14); playOutSe();
             setStage("謎の格安ひこうき・大幅遅延", "⏰", null);
             setDialog("知らない やすい 飛行機が……\nなんと！ 5時間 めっちゃ おくれている！！\nどう しよう？");
             renderCommands([
@@ -1925,6 +1901,30 @@
   }
 
   var currentBaliArea = "ubud";
+
+  // バリ島の食事・ワルン・移動で たまに起こる ハプニング「バリ腹」
+  function maybeBaliBelly(opts) {
+    opts = opts || {};
+    var chance = (opts.chance !== undefined) ? opts.chance : 0.18;
+    if (Math.random() >= chance) return false;
+    var dmg = 100 + Math.floor(Math.random() * 51); // HP -100〜150
+    var mpDmg = 20 + Math.floor(Math.random() * 21); // MP -20〜40
+    state.hp = Math.max(10, state.hp - dmg);
+    state.mp = Math.max(0, state.mp - mpDmg);
+    saveState();
+    updateAdvHeader();
+    setStage("ワルンで お腹を下した！", "🤢", null, "bali_bg.jpg");
+    playOutSe();
+    setDialog(partyText() + "\n……と思ったら、お腹が グルグル ゴロゴロッ！！\n"
+      + "ワルンで お腹を 下した！（バリ腹！！）\n"
+      + "急いで BIMC病院行きや〜！（HP -" + dmg + "、MP -" + mpDmg + "）\n"
+      + "※バリの ごはんは おいしいけど、たまに あたる！ BIMC病院で 治そう！");
+    renderCommands([
+      { label: "▶ 急いで BIMC病院へ 🏥", full: true, onClick: function() { openBaliSub("bimc"); } },
+      { label: "▶ そのまま バリを つづける 🌴", full: true, onClick: function() { renderAfterBali(); } }
+    ]);
+    return true;
+  }
 
   function openBaliSub(area) {
     currentBaliArea = (area === "negara_move") ? "negara" : area;
@@ -1988,6 +1988,7 @@
         {
           label: "▶ スーパー＆ローカル飯めぐり 🍜",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("バリ・ミーアヤムバクソ", "🍜", null, "px_bali_bakso.jpg");
             playBeep(920, 0.09); gainExp(35); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nミーアヤム・バクソに バビグリン、スーパーで『ジャポタ』と 青い塩漬け卵も ゲット！\nおなかいっぱいで HP ぜんかい！");
@@ -2006,6 +2007,7 @@
         {
           label: "▶ バリのファミマで『おでん』🍢",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("バリ・ファミマのODEN", "🍢", null, "px_bali_oden.jpg");
             playBeep(880, 0.09); gainExp(25); heal(70, 50); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nバリの ファミリーマート（向かいに吉野家！）で『ODEN おでん』を ぱくっ！\nちくわや つみれに 辛口スープが 染みて ほっとする♪ HP +70！");
@@ -2015,6 +2017,7 @@
         {
           label: "▶ 雨季のドリアン売りに遭遇！？ 🍈",
           onClick: function() {
+            if (maybeBaliBelly({ chance: 0.14 })) return;
             setStage("バリ・山積みドリアン", "🍈", null, "px_bali_durian2.jpg");
             playBeep(784, 0.09); gainExp(30); heal(60, 40); saveState(); updateAdvHeader();
             setDialog(partyText() + "\n雨季の バリは フルーツが いちばん おいしい 季節！\n道ばたに ドリアン売りが やってきた！ トゲトゲが 山積みだ！！\nすごい 匂いに びっくりしたけど 濃厚で クセになる！？ けいけんち +30！");
@@ -2024,6 +2027,7 @@
         {
           label: "▶ 山積みドリアンに挑戦！？ 🍈（別の日の屋台）",
           onClick: function() {
+            if (maybeBaliBelly({ chance: 0.14 })) return;
             setStage("バリ・山積みドリアン", "🍈", null, "px_bali_durian.jpg");
             playBeep(784, 0.09); gainExp(30); heal(60, 40); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nトゲトゲの ドリアンが 山積みだ！！\nすごい 匂いに びっくりしたけど 濃厚で クセになる！？ けいけんち +30！");
@@ -2059,6 +2063,7 @@
         {
           label: "▶ 『MAN-MARU』で和食をたべる 🏮",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             playBeep(880, 0.09); gainExp(30); heal(80, 50); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nニコニコ黄金像と 看板ヤモリが お出迎えの『MAN-MARU』へ！\nやさしい 和食で HP +80、MP +50！");
             renderAfterBali();
@@ -2085,6 +2090,7 @@
         {
           label: "▶ 『コンフィチュール・ミシェル』でクレープ 🥞",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("ウブド・焼き立てクレープ", "🥞", null, "px_bali_crepe.jpg");
             playBeep(920, 0.09); gainExp(30); heal(75, 55); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nマンゴーや パパイヤの 自家製ジャムを ぜんぶ 試食して、焼き立てフレンチクレープを ぱくっ！\n甘くて 幸せすぎて HP +75、MP +55！");
@@ -2095,6 +2101,7 @@
           label: "▶ 虹色ヒヨコ＆ローフードカフェ 🐥",
           full: true,
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("ウブド・虹色ヒヨコ", "🐥", null, "px_bali_chicks.jpg");
             playBeep(900, 0.09); gainExp(25); heal(60, 60); saveState(); updateAdvHeader();
             setDialog(partyText() + "\n市場の カラフルな ヒヨコたちに びっくりしたあと、ドラゴンフルーツ＆パパイヤヨーグルトを ごくっ！\n体じゅう きれいになって HP・MP +60！");
@@ -2105,14 +2112,24 @@
           label: "▶ ウブドの大渋滞にハマる 🛵",
           onClick: function() {
             setStage("ウブド・大渋滞", "🛵", null, "bali_bg.jpg");
-            playBeep(320, 0.1); gainExp(15); state.mp = Math.max(0, state.mp - 20); saveState(); updateAdvHeader();
+            playBeep(320, 0.1); playOutSe(); gainExp(15); state.mp = Math.max(0, state.mp - 20); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nウブドの 中心は 大渋滞！ バイクが すりぬけて いく、いく！\nクツツさん「クタ ト ウブド ハ ジュウタイ ヒドイデスヨ〜」\nねむ……（MP -20）でも 南国の のんびりした 空気は ええなあ！");
+            renderAfterBali();
+          }
+        },
+        {
+          label: "▶ ウブドの蚊の大群にやられる 🦟",
+          onClick: function() {
+            setStage("ウブド・蚊の大群", "🦟", null, "bali_bg.jpg");
+            playBeep(320, 0.12); playOutSe(); gainExp(10); state.hp = Math.max(20, state.hp - 30); state.mp = Math.max(0, state.mp - 10); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nジャングルの 道を あるいていたら…… ぶーん ぶーん ぶーん！\nウブドの 蚊の 大群に おそわれた！！ 刺されて かゆい〜ッ！！（HP -30、MP -10）\n次は 塗香と 虫除けを しっかり ぬって いこう……！");
             renderAfterBali();
           }
         },
         {
           label: "▶ イブ・オカのバビグリンを食べる（HP全回復！）🐷",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("ウブド・イブ・オカのバビグリン", "🐷", null, "px_bali_ibuoka.jpg");
             playBeep(980, 0.1); gainExp(40); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nウブド王宮の すぐそばの 超人気店『イブ・オカ』！\nパリパリの 豚皮に やわらかい お肉、ロウァーに スープ……\n何度 食べても うますぎる！！ HP ぜんかい！ けいけんち +40！");
@@ -2122,6 +2139,7 @@
         {
           label: "▶ ウマーピザで窯焼きピザを食べる 🍕",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("ウブド・ウマーピザ", "🍕", null, "px_bali_umahpizza.jpg");
             playBeep(960, 0.1); gainExp(35); heal(70, 60); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nビスマ通りの 人気店『ウマーピザ』へ。\n窯から でてきた 焼きたてマルゲリータに 冷たいビール！\nチーズが びよーんと 伸びて 最高！ HP +70、MP +60！");
@@ -2155,6 +2173,7 @@
           label: "▶ クツツさんにたのむ 🚙",
           full: true,
           onClick: function() {
+            if (maybeBaliBelly({ chance: 0.15 })) return;
             playBeep(920, 0.09);
             if (Math.random() < 0.5) {
               gainExp(30); heal(70, 50); saveState(); updateAdvHeader();
@@ -2172,8 +2191,9 @@
           label: "▶ タクシーで行く 🚕",
           full: true,
           onClick: function() {
+            if (maybeBaliBelly({ chance: 0.15 })) return;
             if (Math.random() < 0.55) {
-              playBeep(280, 0.14);
+              playBeep(280, 0.14); playOutSe();
               state.hp = Math.max(20, state.hp - 40);
               gainExp(20); saveState(); updateAdvHeader();
               setDialog(partyText() + "\n3時間半の タクシー… ちょっと 緊張するうえに\n山道クネクネで 車酔い しちゃった…！（HP -40）\nでも なんとか ヌガラへ 到着！");
@@ -2258,6 +2278,7 @@
         {
           label: "▶ アニキの焼きそばを食べる（HP全回復！）🍳",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("ヌガラ・アニキの焼きそば", "🍳", null, "px_bali_aniki_yakisoba.jpg");
             playBeep(980, 0.1); gainExp(40); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nホットプレート いっぱいの 焼きそばに、マヨネーズ・紅しょうが・青のり！\nアニキ「めし 食え！ 遠慮すんな！」\nうますぎて おかわり！ HP ぜんかい！ けいけんち +40！");
@@ -2312,6 +2333,7 @@
         {
           label: "▶ 浜辺で朝食をたべる 🥐",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("トラワンガン・浜辺の朝食", "🥐", null, "px_trawangan_breakfast.jpg");
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n海を 目の前にして 浜辺の 朝ごはん！\n波の音と 焼きたてパンが 最高すぎて HP ぜんかい！");
@@ -2348,6 +2370,7 @@
         {
           label: "▶ フランチェスコズ・ピザ 🍕",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("トラワンガン・Francesco's PIZZA", "🍕", null, "px_trawangan_pizza.jpg");
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n『Francesco's PIZZA』で 焼きたて ピザを ぱくっ！\nトラワンガンいちばんの 美味しさで HPが ぜんかい！");
@@ -2380,6 +2403,7 @@
         {
           label: "▶ バイキングの朝食を食べる 🥐",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n南国フルーツに ナシゴレン、オムレツまで バイキング食べ放題！\nおなかいっぱいで HP ぜんかい！ けいけんち +30！");
             renderAfterBali();
@@ -2396,6 +2420,7 @@
         {
           label: "▶ プールサイドでミーゴレン 🍳",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("ヴィラ・プールサイドでミーゴレン", "🍳", null, "px_bali_migoreng.jpg");
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n青いプールを ながめながら 目玉焼きのせ ミーゴレンを ぱくっ！\n南国リゾート気分 まんきつで HP ぜんかい！");
@@ -2428,6 +2453,7 @@
         {
           label: "▶ お隣の『BALIJOE』もハシゴ 🍹",
           onClick: function() {
+            if (maybeBaliBelly({ chance: 0.15 })) return;
             setStage("スミニャック・BALIJOE", "🍹", null, "px_bali_balijoe.jpg");
             playBeep(960, 0.09); gainExp(35); heal(60, 80); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nミラーボールの 下で 乾杯して、お隣の『BALIJOE』も ハシゴ！\nバリの 夜は まだまだ 長い♪ けいけんち +35！");
@@ -2454,7 +2480,7 @@
           label: "▶ 格安ファストボート（ちょい揺れ）⛵",
           onClick: function() {
             setStage("パダンバイ港・格安ボート", "⛵", null, "bali_padangbai_boat.jpg");
-            playBeep(700, 0.09); gainExp(30); state.hp = Math.max(20, state.hp - 30); saveState(); updateAdvHeader();
+            playBeep(700, 0.09); playOutSe(); gainExp(30); state.hp = Math.max(20, state.hp - 30); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nちょっと 安い ファストボートで 出発！\n波を かぶって 水しぶきが パシャッ！ けっこう 揺れる〜！（HP -30）\nでも 1時間ちょっとで 無事 到着！");
             renderCommands([
               { label: "▶ トラワンガンに 上陸！ 🐢", full: true, onClick: function() { gainExp(20); saveState(); updateAdvHeader(); openBaliSub("trawangan"); } }
@@ -2465,7 +2491,7 @@
           label: "▶ ローカルフェリー＋小舟（最安・ずぶ濡れ）⛴️",
           onClick: function() {
             setStage("パダンバイ港・ローカルフェリー", "⛴️", null, "bali_padangbai_boat.jpg");
-            playBeep(320, 0.12); gainExp(40); state.hp = Math.max(15, state.hp - 60); saveState(); updateAdvHeader();
+            playBeep(320, 0.12); playOutSe(); gainExp(40); state.hp = Math.max(15, state.hp - 60); saveState(); updateAdvHeader();
             setDialog(partyText() + "\n地元の 公共フェリーで のんび〜り、そして 小舟に 乗り継ぎ！\n波で 大ゆれ！ 水しぶきで ずぶ濡れ！ 半日がかり！（HP -60）\nでも ローカル感 満点で なぜか 楽しい！");
             renderCommands([
               { label: "▶ トラワンガンに 上陸！ 🐢", full: true, onClick: function() { gainExp(25); saveState(); updateAdvHeader(); openBaliSub("trawangan"); } }
@@ -2481,6 +2507,7 @@
         {
           label: "▶ クツツさんの車でウブドへ 🚙",
           onClick: function() {
+            if (maybeBaliBelly({ chance: 0.15 })) return;
             setStage("クツツさんの車で ウブドへ", "🚙", "bali_kutut_bg.jpg", "bali_bg.jpg");
             playBeep(920, 0.09); gainExp(30); heal(60, 60); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nクツツさん「ウブド マデ イキマスヨ。チャント シートベルト シテクダサイ。」\nやさしい 運転で ゆったりドライブ。いつのまにか 着いてた！ HP・MP +60！");
@@ -2565,6 +2592,7 @@
         {
           label: "▶ 牛丼セットをたのむ 🍚",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("吉野家・サンバル付き牛丼", "🍚", null, "px_bali_yoshinoya_gyudon.jpg");
             playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nサンバル付きの 牛丼に 味噌汁と お漬物の セット！\n日本と 同じ 味に サンバルの 刺激が クセになる！ HP ぜんかい！");
@@ -2588,6 +2616,7 @@
         {
           label: "▶ タン塩とカルビを焼く 🥩",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("焼肉屋さかい・タン塩とカルビ", "🥩", null, "px_bali_sakai_meat.jpg");
             playBeep(980, 0.1); gainExp(40); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n炭火で タン塩を さっと 炙って、カルビは じゅじゅ〜っ！\n海外で 食べる 日本の 焼肉が 最高すぎる！ HP・MP ぜんかい！");
@@ -2597,6 +2626,7 @@
         {
           label: "▶ 冷麺とデザートでしめる 🍧",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             playBeep(880, 0.09); gainExp(25); heal(60, 50); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nシメに 冷たい 麺と デザートを ぱくっ。\nおなかいっぱいで ごきげん！ HP +60！");
             renderAfterBali();
@@ -2697,6 +2727,7 @@
         {
           label: "▶ バビグリンの定食をたべる 🐷",
           onClick: function() {
+            if (maybeBaliBelly()) return;
             setStage("バビグリン定食", "🐷", null, "px_bali_babiguling.jpg");
             playBeep(980, 0.1); gainExp(40); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\nパリッパリの 豚皮に、しっとり お肉、サテに スープ！\n辛い サンバルを つけて…… うますぎる！！ HP ぜんかい！ けいけんち +40！");
@@ -2715,6 +2746,7 @@
           label: "▶ またバビグリンを食べに来た（おかわり）🐷",
           full: true,
           onClick: function() {
+            if (maybeBaliBelly()) return;
             playBeep(980, 0.1); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
             setDialog(partyText() + "\n「また 食べに 来たよ！」と 店のおばちゃんに 笑われた。\nパリパリの 皮と サテで HP ぜんかい！\nバビグリンは 何度 食べても 幸せ！");
             renderAfterBali();
@@ -2723,14 +2755,15 @@
       ]);
     } else if (area === "bimc") {
       setStage("BIMC病院", "🏥", null, "px_bali_bimc_bag.jpg");
+      playOutSe();
       setDialog(partyText() + "バリで ちょっと 咳が 出る……\nクツツさんに きいたら 国際病院の BIMCを おしえてくれた。");
       renderCommands([
         {
           label: "▶ 診てもらって 咳止めシロップをもらう 🏥",
           onClick: function() {
             setStage("BIMC病院・お薬", "🏥", null, "px_bali_bimc_pack.jpg");
-            playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n先生に 診てもらって、SANBEの 咳止めシロップを 処方してもらった。\nこれで ひと安心！ HP ぜんかい！ けいけんち +30！");
+            playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n先生に 診てもらって、SANBEの 咳止めシロップを 処方してもらった。\nお腹の ぐあいも 相談して、整腸剤も だしてもらった！\nこれで ひと安心！ HP・MP ぜんかい！ けいけんち +30！");
             renderAfterBali();
           }
         },
@@ -2769,7 +2802,7 @@
           label: "▶ クタの大渋滞にハマる 🛵",
           onClick: function() {
             setStage("クタ・大渋滞", "🛵", null, "bali_kuta_sunset.jpg");
-            playBeep(320, 0.1); gainExp(15); state.mp = Math.max(0, state.mp - 20); saveState(); updateAdvHeader();
+            playBeep(320, 0.1); playOutSe(); gainExp(15); state.mp = Math.max(0, state.mp - 20); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nクタは 大渋滞！ バイクの すりぬけだらけで 全然 進まない……\nクツツさん「クタ ト ウブド ハ ジュウタイ ヒドイデスヨ〜」\nほんまや……（MP -20）でも ローカルの 空気は 楽しい！");
             renderAfterBali();
           }
@@ -2792,7 +2825,7 @@
           label: "▶ 猿に メガネとスマホを 狙われる！？ 🐒",
           onClick: function() {
             setStage("ウルワツ・おさるの軍団", "🐒", null, "bali_bg.jpg");
-            playBeep(700, 0.09);
+            playBeep(700, 0.09); playOutSe();
             if (Math.random() < 0.6) {
               gainExp(30); heal(20, 40); saveState(); updateAdvHeader();
               setDialog(partyText() + "\nケチャの まえに、おさるが メガネを ひょいっと 持っていこうとした！\n「あっ！ こらっ！」と しっかり ガード！\nメガネも スマホも ぶじ！ 冷や汗かいたけど セーフ！ けいけんち +30！");
