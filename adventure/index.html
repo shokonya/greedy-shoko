@@ -1366,6 +1366,7 @@
         { label: "▶ ガンガラーの谷を探検する 🌴", act: function() { setStage("ガンガラーの谷・遊歩道", "🌴", null, "oki_gangala_path.jpg"); gainExp(40); heal(30, 70); return "亜熱帯ジャングルの 遊歩道を ズンズンすすむ！\nシダと ガジュマルと 虫の声…… まるで 冒険映画の 世界！ けいけんち +40！"; } },
         { label: "▶ ナナホシキンカメムシとバッタをさがす 🪲", act: function() { setStage("ガンガラーの谷・ナナホシキンカメムシ", "🪲", null, "oki_kinokame.jpg"); gainExp(35); heal(40, 60); if (Math.random() < 0.5) { return "葉の裏に キラッキラの 緑の ナナホシキンカメムシが ぎっしり！\n宝石みたいで 思わず 見とれて しまった！ けいけんち +35！"; } setStage("ガンガラーの谷・緑のバッタ", "🦗", null, "oki_batta.jpg"); return "葉っぱの上に 緑の バッタが 二匹 なかよく ならんでいた！\n「ここに いたのか〜」と ほっこり！ けいけんち +35！"; } },
         { label: "▶ 『ガンガラーの谷』の看板をみつける 🪧", act: function() { setStage("ガンガラーの谷・入口", "🪧", null, "oki_gangala_sign.jpg"); gainExp(20); heal(30, 50); return "ジャングルの 入口に『ガンガラーの谷』の 看板を みつけた！\nいよいよ ここから はじまるんだ！ けいけんち +20！"; } },
+        { label: "▶ 古宇利島へドライブする（古宇利大橋！）🌉", act: function() { setStage("沖縄・古宇利大橋", "🌉", null, "oki_kouri.jpg"); gainExp(40); state.mp = state.maxMp; return "エメラルドの 海を まっすぐ わたる 古宇利大橋を ドライブ！\n橋の むこうに 古宇利島と ハートロック……！\n思わず 助手席から 手を ふって MP ぜんかい！ けいけんち +40！"; } },
         { label: "▶ エアアジアの翼と雲海をみる ✈️", act: function() { setStage("エアアジア・雲海の夕暮れ", "✈️", null, "oki_airasia_sky.jpg"); state.mp = state.maxMp; gainExp(30); return "窓のそとは 真っ白な 雲海と オレンジの 夕焼け！\n翼が きらきら光って、旅の はじまりを 実感…！ MP ぜんかい！"; } },
         { label: "▶ 沖縄の ひこうきにもどる ✈️", act: function() { setTimeout(function() { openFlightMenu(false); }, 0); return ""; } }
       ]
@@ -1661,7 +1662,8 @@
     "px_trawangan_pizza.jpg": ["atlas26.jpg", 3],
     "px_trawangan_turtle.jpg": ["atlas27.jpg", 0],
     "travel_carry_bg.jpg": ["atlas27.jpg", 1],
-    "trawangan_bg.jpg": ["atlas27.jpg", 2]
+    "trawangan_bg.jpg": ["atlas27.jpg", 2],
+    "oki_kouri.jpg": ["atlas27.jpg", 3]
   };
   // 縦長の写真は アトラスに入れず、そのまま contain で表示する
   var CONTAIN_IMGS = {"aniki_bg.jpg": true, "bali_airport_vishnu.jpg": true, "bali_kutut_bg.jpg": true, "bali_ogohogoh.jpg": true, "oki_gyokusendo_ginbashira.jpg": true, "oki_kinokame.jpg": true, "oki_naminoue_honden.jpg": true, "oki_sanshin.jpg": true, "px_bali_bimc_bag.jpg": true, "px_bali_bimc_pack.jpg": true, "px_bali_peacock2.jpg": true, "px_bali_sakai.jpg": true, "px_bali_sakai_meat.jpg": true};
