@@ -434,6 +434,21 @@
     animation: floatSprite 1.5s infinite ease-in-out;
   }
 
+  /* 背景イラストがあるとき：絵を 隠さないよう、絵文字は 右上の 小さなタグだけ */
+  .stage-tag {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    z-index: 2;
+    font-size: 20px;
+    line-height: 1;
+    padding: 3px 6px;
+    border-radius: 8px;
+    background: rgba(8, 12, 24, 0.55);
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+    pointer-events: none;
+  }
+
   @keyframes floatSprite {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
@@ -2342,10 +2357,23 @@
       }
     }
     document.getElementById("stage-badge").textContent = badge;
+    if (win) {
+      var oldTag = win.querySelector(".stage-tag");
+      if (oldTag) oldTag.parentNode.removeChild(oldTag);
+    }
     var visual = document.getElementById("stage-visual");
     if (imgSrc) {
       var f = stageFit(imgSrc, true);
       visual.innerHTML = '<div class="stage-img" style="background-image:url(\'' + f.sheet + '\');background-size:' + f.size + ';background-position:' + f.pos + ';background-repeat:' + f.repeat + ';"></div>';
+    } else if (bgSrc) {
+      // 背景イラストの ど真ん中を 絵文字で ふさがない（右上に 小さく 出すだけ）
+      visual.innerHTML = "";
+      if (win && emoji) {
+        var tag = document.createElement("div");
+        tag.className = "stage-tag";
+        tag.textContent = emoji;
+        win.appendChild(tag);
+      }
     } else {
       visual.innerHTML = '<div class="stage-emoji">' + emoji + '</div>';
     }
