@@ -2010,6 +2010,61 @@
         { label: "▶ 今日は やめておく", act: function() { return "また こんど、ちゃんと 装備を ととのえて こよう。"; } }
       ]
     },
+    tsuda: {
+      badge: "🕵️ 名探偵津田・ロケ現場",
+      emoji: "🕵️",
+      bg: "tsuda_detective.jpg",
+      text: "「本日は ここで ミステリーの ロケでーす！」\nプロデューサーが ニヤニヤしながら 台本を わたしてきた。\n津田「なんで 俺が やらな あかんねん！ 長袖 どこや！」",
+      choices: [
+        { label: "▶ しぶしぶ 名探偵を やる 🕵️", act: function() { setTimeout(function() { runEventByKey("tsuda1", state.fromMap); }, 0); return ""; } },
+        { label: "▶ みなみかわさんに 事情をきく 🗣️", act: function() { heal(20, 65); gainExp(25); return "みなみかわ「1の世界と 2の世界が あってですね…」\n津田「いや それ 事件と 関係あるん？」\nみなみかわ「…あります」。MP +65！"; } },
+        { label: "▶ そっと にげる 🏃", act: function() { heal(10, 25); return "津田「おい！ 待てよ！」\nプロデューサー「いい 画 とれたなあ」。MP +25！"; } }
+      ]
+    },
+    tsuda1: {
+      badge: "🕵️ 名探偵津田・第1問",
+      emoji: "🍚",
+      bg: "tsuda_scene.jpg",
+      text: "舞台は 山の 宿坊。朝の お櫃が からっぽに！\n看板娘「まさか… こんな 事件が 起きるなんて」\n津田（めっちゃ 可愛いやん… 守らな！）\nみなみかわ「津田さん、毎回 それ やってますよ」",
+      choices: [
+        { label: "▶ 1の世界：台所の ねこが 食べた 🐈", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(35)); gainExp(20); return "ダダーン！\nねこは お櫃の ふたを 開けられないんですよ…。\n津田「長袖が ない…！」 プロデューサー「ごめんなさいね〜！」"; } },
+        { label: "▶ 2の世界：境内の 猿の しわざ 🐒", act: function() { setTimeout(function() { runEventByKey("tsuda2", state.fromMap); }, 0); return ""; } },
+        { label: "▶ まず みなみかわの 口元を 見る 👀", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(30)); gainExp(20); return "ダダーン！\nみなみかわ「失礼ですよ、津田さん」。\n津田「長袖が ない…！」"; } }
+      ]
+    },
+    tsuda2: {
+      badge: "🕵️ 名探偵津田・第2問",
+      emoji: "🔍",
+      bg: "tsuda_scene.jpg",
+      text: "みなみかわ「お櫃の そばに、何か 落ちてません？」\n津田「これ… なんだ これ」\nみなみかわ「1の世界じゃ 説明できませんね」\n津田「長袖を ください…！」",
+      choices: [
+        { label: "▶ 長袖の シャツ 👕", act: function() { setTimeout(function() { runEventByKey("tsuda3", state.fromMap); }, 0); return ""; } },
+        { label: "▶ さんびゃくえん の レシート 🧾", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(35)); gainExp(20); return "ダダーン！\nレシートは 犯人の ものじゃ ないですよ…。\n津田「長袖が ない…！」"; } },
+        { label: "▶ ドラムの スティック 🥁", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(35)); gainExp(20); return "ダダーン！\nなんで 宿坊に スティックが…！\n津田「長袖が ない…！」"; } }
+      ]
+    },
+    tsuda3: {
+      badge: "🕵️ 名探偵津田・第3問",
+      emoji: "🐒",
+      bg: "tsuda_scene.jpg",
+      text: "看板娘「あの… 猿が お櫃を かついで 走ってました」\n津田「それ 早く 言ってよ！」\nみなみかわ「これで 2の世界が つながりましたね」\nプロデューサー「カメラ まわしてるよ〜」",
+      choices: [
+        { label: "▶ 猿が お櫃を かついで 走っていた 🐒", act: function() { addMoney(30000); state.mp = state.maxMp; gainExp(90); setStage("名探偵津田・解決！", "🚨", "tsuda_scene.jpg", "tsuda_detective.jpg"); setTimeout(function() { runEventByKey("tsuda_clear", state.fromMap); }, 1600); return "津田「犯人 お前やろ！」\n猿「キーッ（バレた）」\nプロデューサー「はい カットー！ おもしろかった！」\n💰 解決謝礼 +30,000円！ MP ぜんかい！ ごきげん 大アップ！ けいけんち +90！"; } },
+        { label: "▶ みなみかわが 口元に ごはんつぶ 🍚", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(40)); gainExp(20); return "ダダーン！\nみなみかわ「失礼すぎますよ」。\n津田「長袖が ない…！」 プロデューサー「ごめんなさいね〜！」"; } },
+        { label: "▶ なんとなく 津田の 推理 🕵️", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(40)); gainExp(20); return "ダダーン！\n「なんとなく」は 推理じゃ ないですよ…。\n津田「長袖が ない…！」"; } }
+      ]
+    },
+    tsuda_clear: {
+      badge: "🕵️ 名探偵津田・解決後",
+      emoji: "🌸",
+      bg: "tsuda_heroine.jpg",
+      text: "看板娘「津田さん、すごい 推理でした…！」\n津田（この ために やってるんや… 俺は！）\nみなみかわ「事件に 集中してください」\nプロデューサー「視聴率 いいぞ〜」",
+      choices: [
+        { label: "▶ 看板娘と 記念撮影 📸", act: function() { setStage("名探偵津田・看板娘と ツーショット", "📸", "tsuda_heroine.jpg", null); state.mp = state.maxMp; gainExp(35); return "津田「あの、よかったら… 連絡先とか…」\nみなみかわ「津田さん、それ 毎回 言ってますよ」。\nでも ごきげんは 最高！ MP ぜんかい！"; } },
+        { label: "▶ 事務所に かえって ひとやすみ ☕", act: function() { state.hp = state.maxHp; heal(0, 60); gainExp(25); return "事務所の ソファで ぐったり。\n「もう ミステリーは こりごりや…」と つぶやきながら、ちょっと うれしそうだった。HP ぜんかい！"; } },
+        { label: "▶ 次の 事件へ むかう 🕵️", act: function() { setTimeout(function() { runEventByKey("tsuda", state.fromMap); }, 0); return ""; } }
+      ]
+    },
   };
 
   var eventKeys = Object.keys(events);
@@ -2180,7 +2235,10 @@
     "mt_yasuda_red.jpg": ["atlas32.jpg", 0],
     "mt_yasuda_mid.jpg": ["atlas32.jpg", 1],
     "oku_path.jpg": ["atlas32.jpg", 2],
-    "oku_stones.jpg": ["atlas32.jpg", 3]
+    "oku_stones.jpg": ["atlas32.jpg", 3],
+    "tsuda_detective.jpg": ["atlas33.jpg", 0],
+    "tsuda_scene.jpg": ["atlas33.jpg", 1],
+    "tsuda_heroine.jpg": ["atlas33.jpg", 2]
   };
   // 縦長の写真は アトラスに入れず、そのまま contain で表示する
   var CONTAIN_IMGS = {"mt_endo.jpg": true, "mt_inugami.jpg": true, "mt_kangetsu.jpg": true, "mt_kangetsu_priest.jpg": true, "mt_kimamori.jpg": true, "mt_kimamori_back.jpg": true, "mt_meishi.jpg": true, "mt_ofuda.jpg": true, "mt_ryu_sign.jpg": true, "mt_ryu_stone.jpg": true, "mt_ryuhei.jpg": true, "mt_waraji_view.jpg": true, "aniki_bg.jpg": true, "bali_airport_vishnu.jpg": true, "bali_kutut_bg.jpg": true, "bali_ogohogoh.jpg": true, "oki_gyokusendo_ginbashira.jpg": true, "oki_kinokame.jpg": true, "oki_naminoue_honden.jpg": true, "oki_sanshin.jpg": true, "px_bali_bimc_bag.jpg": true, "px_bali_bimc_pack.jpg": true, "px_bali_peacock2.jpg": true, "px_bali_sakai.jpg": true, "px_bali_sakai_meat.jpg": true};
@@ -4324,6 +4382,7 @@
       { label: "▶ ひこうきにのりたい ✈️", onClick: function() { openFlightMenu(false); } },
       { label: "▶ しごと（荷役）で おかねを かせぐ 💰", onClick: function() { playBeep(760, 0.07); runEventByKey("shigoto", false); } },
       { label: "▶ かせぎかたを えらぶ（副業メニュー）💡", onClick: function() { playBeep(820, 0.07); runEventByKey("kasegu", false); } },
+      { label: "▶ 🕵️ 名探偵津田ミニゲーム", onClick: function() { playBeep(900, 0.07); runEventByKey("tsuda", false); } },
       { label: "▶ 行く場所をついかする ➕", onClick: openAddSpotScreen },
       {
         label: "▶ オオカミをなでる",
@@ -4405,6 +4464,11 @@
   function triggerRandomEvent() {
     playBeep(660, 0.07);
     state.km += 10;
+    if (Math.random() < 0.12) {
+      saveState();
+      runEventByKey("tsuda", false);
+      return;
+    }
     var key;
     do {
       key = eventKeys[Math.floor(Math.random() * eventKeys.length)];
