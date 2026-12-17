@@ -1665,15 +1665,19 @@
   };
   // 縦長の写真は アトラスに入れず、そのまま contain で表示する
   var CONTAIN_IMGS = {"aniki_bg.jpg": true, "bali_airport_vishnu.jpg": true, "bali_kutut_bg.jpg": true, "bali_ogohogoh.jpg": true, "oki_gyokusendo_ginbashira.jpg": true, "oki_kinokame.jpg": true, "oki_naminoue_honden.jpg": true, "oki_sanshin.jpg": true, "px_bali_bimc_bag.jpg": true, "px_bali_bimc_pack.jpg": true, "px_bali_peacock2.jpg": true, "px_bali_sakai.jpg": true, "px_bali_sakai_meat.jpg": true};
-  function stageFit(name) {
+  function stageFit(name, asSprite) {
     var a = ATLAS[name];
     if (a) {
       var col = a[1] % 2;
       var row = Math.floor(a[1] / 2);
       return { sheet: a[0], size: "200% 200%", pos: (col * 100) + "% " + (row * 100) + "%", repeat: "no-repeat" };
     }
+    // 縦長の写真: 人物や被写体が上に寄っているので、背景は上めに合わせて全面表示、スプライトは全体を入れる
     if (CONTAIN_IMGS[name]) {
-      return { sheet: name, size: "contain", pos: "center", repeat: "no-repeat" };
+      if (asSprite) {
+        return { sheet: name, size: "contain", pos: "center", repeat: "no-repeat" };
+      }
+      return { sheet: name, size: "cover", pos: "center 28%", repeat: "no-repeat" };
     }
     return { sheet: name, size: "cover", pos: "center", repeat: "no-repeat" };
   }
@@ -1682,7 +1686,7 @@
     var win = document.querySelector(".stage-window");
     if (win) {
       if (bgSrc) {
-        var b = stageFit(bgSrc);
+        var b = stageFit(bgSrc, false);
         win.style.backgroundImage = "url('" + b.sheet + "')";
         win.style.backgroundSize = b.size;
         win.style.backgroundPosition = b.pos;
@@ -1696,7 +1700,7 @@
     document.getElementById("stage-badge").textContent = badge;
     var visual = document.getElementById("stage-visual");
     if (imgSrc) {
-      var f = stageFit(imgSrc);
+      var f = stageFit(imgSrc, true);
       visual.innerHTML = '<div class="stage-img" style="background-image:url(\'' + f.sheet + '\');background-size:' + f.size + ';background-position:' + f.pos + ';background-repeat:' + f.repeat + ';"></div>';
     } else {
       visual.innerHTML = '<div class="stage-emoji">' + emoji + '</div>';
