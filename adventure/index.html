@@ -1665,6 +1665,22 @@
   };
   // 縦長の写真は アトラスに入れず、そのまま contain で表示する
   var CONTAIN_IMGS = {"aniki_bg.jpg": true, "bali_airport_vishnu.jpg": true, "bali_kutut_bg.jpg": true, "bali_ogohogoh.jpg": true, "oki_gyokusendo_ginbashira.jpg": true, "oki_kinokame.jpg": true, "oki_naminoue_honden.jpg": true, "oki_sanshin.jpg": true, "px_bali_bimc_bag.jpg": true, "px_bali_bimc_pack.jpg": true, "px_bali_peacock2.jpg": true, "px_bali_sakai.jpg": true, "px_bali_sakai_meat.jpg": true};
+  // 縦長写真で「見せたいところ」の高さ（上から何%のあたりを中心にするか）
+  var PORTRAIT_POS = {
+    "aniki_bg.jpg": "center 10%",
+    "bali_kutut_bg.jpg": "center 18%",
+    "bali_airport_vishnu.jpg": "center 45%",
+    "bali_ogohogoh.jpg": "center 25%",
+    "oki_naminoue_honden.jpg": "center 30%",
+    "oki_sanshin.jpg": "center 30%",
+    "oki_gyokusendo_ginbashira.jpg": "center 40%",
+    "oki_kinokame.jpg": "center 45%",
+    "px_bali_bimc_bag.jpg": "center 40%",
+    "px_bali_bimc_pack.jpg": "center 40%",
+    "px_bali_peacock2.jpg": "center 40%",
+    "px_bali_sakai.jpg": "center 35%",
+    "px_bali_sakai_meat.jpg": "center 45%"
+  };
   function stageFit(name, asSprite) {
     var a = ATLAS[name];
     if (a) {
@@ -1677,7 +1693,7 @@
       if (asSprite) {
         return { sheet: name, size: "contain", pos: "center", repeat: "no-repeat" };
       }
-      return { sheet: name, size: "cover", pos: "center 28%", repeat: "no-repeat" };
+      return { sheet: name, size: "cover", pos: PORTRAIT_POS[name] || "center 30%", repeat: "no-repeat" };
     }
     return { sheet: name, size: "cover", pos: "center", repeat: "no-repeat" };
   }
@@ -2130,7 +2146,7 @@
         }
       ]);
     } else if (area === "negara_move") {
-      setStage("ヌガラへの なが〜い道", "🚙", null, "bali_bg.jpg");
+      setStage("ヌガラへの なが〜い道", "🚙", "bali_kutut_bg.jpg", "bali_bg.jpg");
       setDialog(partyText() + "兄貴のいる ヌガラまでは 3時間半も かかるぞ！\nどうやって いこうかな？");
       renderCommands([
         {
@@ -3380,13 +3396,13 @@
     },
     asia: {
       title: "🌏 アジア・南国マップ",
-      legend: "🏝️バリ島 🐢トラワンガン 🐘タイ 🥖ベトナム 🏮台湾 🥟香港<br>✈️ひこうき 💊くすり 🌋ウブド 🪩MIXWELL",
+      legend: "🏝️バリ島 🐢トラワンガン 🐘タイ 🥖ベトナム 🏮台湾 🥟香港 🌺沖縄<br>✈️ひこうき 💊くすり 🌋ウブド 🪩MIXWELL",
       walkMsg: "てくてく…。南国の 風が きもちいい！",
       waterMsg: "🌊 エメラルドグリーンの 南の海だ！",
       treeMsg: "🌴 ヤシの木が ゆれている！ 南国気分まんてん。",
       grid: [
         ["taiwan", "P", "hongkong", "W", "W", "W", "vietnam", "P", "thailand"],
-        ["P", "P", "P", "W", "flight", "W", "P", "P", "P"],
+        ["okinawa", "P", "P", "W", "flight", "W", "P", "P", "P"],
         ["G", "G", "P", "P", "P", "P", "P", "G", "T"],
         ["T", "ubud", "P", "P", "P", "P", "bali", "P", "T"],
         ["G", "P", "mixwell", "P", "cold_cavi", "P", "P", "G", "W"],
@@ -3427,6 +3443,7 @@
     "mixwell": { cls: "spot", icon: "🪩", block: true, event: "bali", name: "MIXWELL" },
     "vietnam": { cls: "spot", icon: "🥖", block: true, event: "vietnam", name: "ベトナム" },
     "thailand": { cls: "spot", icon: "🐘", block: true, event: "thailand", name: "タイ" },
+    "okinawa": { cls: "spot", icon: "🌺", block: true, event: "okinawa", name: "沖縄" },
     "taiwan": { cls: "spot", icon: "🏮", block: true, event: "taiwan", name: "台湾" },
     "hongkong": { cls: "spot", icon: "🥟", block: true, event: "hongkong", name: "香港" },
     "flight": { cls: "spot", icon: "✈️", block: true, event: "flight", name: "ひこうき" },
