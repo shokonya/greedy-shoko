@@ -1793,8 +1793,10 @@
       text: "社務所の まえに『御眷属拝借』の 木箱が おいてある。\nお犬様の 御札を いただいて、一年 かけて おつきあいする しきたり。\nそっと 手を あわせて… どの 眷属が きてくれるかな？",
       choices: [
         {
-          label: "▶ 御札を ひらく（くじびき）🐺",
+          label: "▶ 御札を ひらく（初穂料 ¥5,000・一年で 返納）🐺",
           act: function() {
+            if (state.money < 5000) { return "御眷属拝借は 初穂料 5,000円（一年で 返納）。\nおさいふは " + moneyStr(state.money) + "円… また 出直そう。"; }
+            spendMoney(5000);
             var list = [
               ["白狼", "白い オオカミの 眷属。まっすぐな 道しるべを しめしてくれる。"],
               ["黒狼", "夜の 山を 見はる 黒い 眷属。わるい 気配を 遠ざけてくれる。"],
@@ -1807,7 +1809,7 @@
             try { localStorage.setItem("shokonya_omamori", state.omamori); } catch (e) {}
             setStage("三峯神社・御眷属拝借の 御札", "🐺", "mt_ofuda.jpg", null);
             state.hp = state.maxHp; state.mp = state.maxMp; gainExp(50);
-            return "木箱の なかから でてきた 御札は…「" + pick[0] + "」だった！\n" + pick[1] + "\nこれから 一年、そっと 見まもってくれる。HP・MP ぜんかい！ けいけんち +50！\n（おしごとの つかれが 半分に なるよ）";
+            return "木箱の なかから でてきた 御札は…「" + pick[0] + "」だった！\n" + pick[1] + "\n💰 -5,000円／これから 一年、そっと 見まもってくれる（来年 返納）。\nHP・MP ぜんかい！ けいけんち +50！（おしごとの つかれが 半分に なるよ）";
           }
         },
         { label: "▶ いただいた 御札を みる 👀", act: function() {
@@ -1823,14 +1825,14 @@
       emoji: "🖤",
       text: "授与所の ガラスケースに、黒い ちいさな お守りが ならんでいる。\n金糸の「氣」の 刺繍。裏には 白い オオカミと 三峯神社の 朱印。\n——これが うわさの『黒の 氣守』だ！",
       choices: [
-        { label: "▶ 黒の 氣守を うける（¥2,000）🖤", act: function() {
-            if (state.money < 2000) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
-            spendMoney(2000);
+        { label: "▶ 黒の 氣守を うける（初穂料 ¥1,000）🖤", act: function() {
+            if (state.money < 1000) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
+            spendMoney(1000);
             state.kimamori = true;
             try { localStorage.setItem("shokonya_kimamori", "1"); } catch (e) {}
             setStage("三峯神社・黒の 氣守", "🖤", "mt_kimamori.jpg", null);
             state.hp = state.maxHp; state.mp = state.maxMp; gainExp(45);
-            return "黒地に 金の「氣」、裏には 白い オオカミ。\n手のひらで にぎると、じんわり あたたかい。\n💰 -2,000円／気力が みなぎる！ HP・MP ぜんかい！ けいけんち +45！";
+            return "黒地に 金の「氣」、裏には 白い オオカミ。\n手のひらで にぎると、じんわり あたたかい。\n授与所は 9:00〜17:00。💰 -1,000円／気力が みなぎる！ HP・MP ぜんかい！ けいけんち +45！";
           } },
         { label: "▶ 裏の 白いオオカミを ながめる 🐺", act: function() {
             setStage("三峯神社・氣守の 裏", "🐺", "mt_kimamori_back.jpg", null);
