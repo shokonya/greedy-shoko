@@ -2151,7 +2151,14 @@
     }
     if (f.transit) {
       renderCommands([
-        { label: "▶ " + transitLabel(f.transit) + "で 乗り継ぎ ✈️", full: true, onClick: function() { playBeep(920, 0.1); openTransit(f.transit, dest); } }
+        {
+          label: "▶ " + transitLabel(f.transit) + "で 乗り継ぎ ✈️",
+          full: true,
+          onClick: function() {
+            playBeep(920, 0.1);
+            if (f.transit === "changi") { openChangiTransit(); } else { openTransit(f.transit, dest); }
+          }
+        }
       ]);
       return;
     }
