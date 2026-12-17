@@ -2018,6 +2018,7 @@
       choices: [
         { label: "▶ しぶしぶ 名探偵を やる 🕵️", act: function() { setTimeout(function() { runEventByKey("tsuda1", state.fromMap); }, 0); return ""; } },
         { label: "▶ みなみかわさんに 事情をきく 🗣️", act: function() { heal(20, 65); gainExp(25); return "みなみかわ「1の世界と 2の世界が あってですね…」\n津田「いや それ 事件と 関係あるん？」\nみなみかわ「…あります」。MP +65！"; } },
+        { label: "▶ 感謝祭の 生放送中に 事件！📺", act: function() { setTimeout(function() { runEventByKey("tsuda_live", state.fromMap); }, 0); return ""; } },
         { label: "▶ そっと にげる 🏃", act: function() { heal(10, 25); return "津田「おい！ 待てよ！」\nプロデューサー「いい 画 とれたなあ」。MP +25！"; } }
       ]
     },
@@ -2063,6 +2064,39 @@
         { label: "▶ 看板娘と 記念撮影 📸", act: function() { setStage("名探偵津田・看板娘と ツーショット", "📸", "tsuda_heroine.jpg", null); state.mp = state.maxMp; gainExp(35); return "津田「あの、よかったら… 連絡先とか…」\nみなみかわ「津田さん、それ 毎回 言ってますよ」。\nでも ごきげんは 最高！ MP ぜんかい！"; } },
         { label: "▶ 事務所に かえって ひとやすみ ☕", act: function() { state.hp = state.maxHp; heal(0, 60); gainExp(25); return "事務所の ソファで ぐったり。\n「もう ミステリーは こりごりや…」と つぶやきながら、ちょっと うれしそうだった。HP ぜんかい！"; } },
         { label: "▶ 次の 事件へ むかう 🕵️", act: function() { setTimeout(function() { runEventByKey("tsuda", state.fromMap); }, 0); return ""; } }
+      ]
+    },
+    tsuda_live: {
+      badge: "🕵️ 名探偵津田・感謝祭の 生放送中",
+      emoji: "📺",
+      bg: "tsuda_detective.jpg",
+      text: "オールスター感謝祭の 生放送スタジオ。\n本番 3分前、セットの 大時計が 消えた！\n津田「今生放送やで！！」\nプロデューサー「これは 事件ですねえ（ニヤリ）」",
+      choices: [
+        { label: "▶ 1の世界：楽屋の ゴミ箱を あさる 🗑️", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(35)); gainExp(20); return "ダダーン！\n時計は ゴミ箱に 入る 大きさじゃ ないですよ…。\n津田「長袖が ない…！」 みなみかわ「本番 30秒です」"; } },
+        { label: "▶ 2の世界：カメラの ファインダーを のぞく 🎥", act: function() { setTimeout(function() { runEventByKey("tsuda_live2", state.fromMap); }, 0); return ""; } },
+        { label: "▶ みなみかわに 台本を わたす 📄", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(30)); gainExp(20); return "ダダーン！\nみなみかわ「それ 僕の 台本です」。\n津田「今生放送やのに… 長袖が ない…！」"; } }
+      ]
+    },
+    tsuda_live2: {
+      badge: "🕵️ 名探偵津田・感謝祭 第2問",
+      emoji: "🎥",
+      bg: "tsuda_scene.jpg",
+      text: "カメラの ファインダーに、消えた 時計が 一瞬 映っていた！\nみなみかわ「1の世界では 見えないものが 映ってますね」\nADの 看板娘「津田さーん、本番 30秒！」\n津田（がんばれ 俺…！）",
+      choices: [
+        { label: "▶ モニターの 影を 追う 👤", act: function() { setTimeout(function() { runEventByKey("tsuda_live_clear", state.fromMap); }, 0); return ""; } },
+        { label: "▶ スタッフの お弁当を 確認 🍱", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(35)); gainExp(20); return "ダダーン！\nお弁当は 事件と 関係ないですよ…。\n津田「長袖が ない…！」"; } },
+        { label: "▶ とりあえず 長袖を もらう 👕", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(25)); gainExp(20); return "ダダーン！\n長袖は もらえたけど、事件は 未解決…。\n津田「今生放送やのに！」"; } }
+      ]
+    },
+    tsuda_live_clear: {
+      badge: "🕵️ 名探偵津田・生放送で 解決！",
+      emoji: "🚨",
+      bg: "tsuda_scene.jpg",
+      text: "影の 主は 大道具さん！\n「時計、壊れてたので 直してました」\n津田「それ 先に 言うて！」\nプロデューサー「はい、CM明け いきまーす！」\nみなみかわ「事件は 解決。本番は 続きます」",
+      choices: [
+        { label: "▶ 生放送で 解決謝礼（+¥20,000）📺", act: function() { addMoney(20000); state.mp = state.maxMp; gainExp(75); return "津田「犯人 お前やろ！」（大道具さん）\nスタジオ 大爆笑。CM明けの 視聴率 うなぎのぼり！\n💰 謝礼 +20,000円！ MP ぜんかい！ ごきげん 大アップ！ けいけんち +75！"; } },
+        { label: "▶ 長袖を ちゃんと もらう 👕", act: function() { state.hp = state.maxHp; heal(0, 70); gainExp(30); return "スタッフさんが 長袖を もってきてくれた！\n「これで 寒くない…」。HP ぜんかい！ MP +70！"; } },
+        { label: "▶ また 事件が 起きる 予感…🕵️", act: function() { setTimeout(function() { runEventByKey("tsuda", state.fromMap); }, 0); return ""; } }
       ]
     },
   };
