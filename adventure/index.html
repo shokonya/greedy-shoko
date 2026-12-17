@@ -367,6 +367,8 @@
 
   .adv-stats { display: flex; gap: 10px; flex-wrap: wrap; font-weight: 700; }
   .adv-stats span { color: var(--gold); }
+  .adv-money { color: #ffe08a; }
+  .adv-money.minus { color: #ff8b8b; }
 
   .mini-back-btn {
     appearance: none;
@@ -638,6 +640,7 @@
               </div>
             </div>
             <div class="exp-box" id="st-exp-box"></div>
+            <div class="exp-box" id="st-money-box">💰 所持金 ： <strong>150,000</strong> 円</div>
             <div class="equip-list" id="st-equips"></div>
           </div>
 
@@ -671,6 +674,7 @@
           <div>HP <span id="gm-hp">680</span></div>
           <div>MP <span id="gm-mp">520</span></div>
           <div>キョリ <span id="gm-km">0</span>km</div>
+          <div class="adv-money" id="gm-money-wrap">💰 <span id="gm-money">150,000</span>円</div>
         </div>
         <button class="mini-back-btn" id="btn-to-status">つよさへ</button>
       </div>
@@ -745,6 +749,8 @@
   var savedHp = parseInt(localStorage.getItem("shokonya_adv_hp") || "680", 10);
   var savedMp = parseInt(localStorage.getItem("shokonya_adv_mp") || "520", 10);
   var savedPlayerName = localStorage.getItem("shokonya_player_name") || "";
+  var savedMoney = parseInt(localStorage.getItem("shokonya_adv_money") || "150000", 10);
+  if (isNaN(savedMoney)) savedMoney = 150000;
   var savedCustomSpots = [];
   try {
     savedCustomSpots = JSON.parse(localStorage.getItem("shokonya_custom_spots") || "[]");
@@ -761,6 +767,7 @@
     hp: Math.min(savedHp, 680 + (savedLv - 51) * 20),
     maxMp: 520 + (savedLv - 51) * 15,
     mp: Math.min(savedMp, 520 + (savedLv - 51) * 15),
+    money: savedMoney,
     px: 4,
     py: 3,
     fromMap: false,
@@ -790,6 +797,24 @@
     localStorage.setItem("shokonya_adv_km", String(state.km));
     localStorage.setItem("shokonya_adv_hp", String(state.hp));
     localStorage.setItem("shokonya_adv_mp", String(state.mp));
+    localStorage.setItem("shokonya_adv_money", String(state.money));
+  }
+
+  // おかね（所持金）まわり
+  function moneyStr(n) {
+    return Number(n).toLocaleString("ja-JP");
+  }
+
+  function addMoney(n) {
+    state.money += n;
+    saveState();
+    updateAdvHeader();
+  }
+
+  function spendMoney(n) {
+    state.money -= n;
+    saveState();
+    updateAdvHeader();
   }
 
   function playBeep(freq, dur) {
@@ -939,6 +964,7 @@
     for (var i = 0; i < 3; i++) {
       document.getElementById("dot-" + i).classList.toggle("active", state.charIdx === i);
     }
+    updateAdvHeader();
   }
 
   function switchChar(delta) {
@@ -971,11 +997,18 @@
   var musicScene = "kobe";
   var BGM_VOLUME = 0.55;
 
-  // 地域 → BGMファイル（kobe=こうべ／bali=バリ島・トラワンガン／okinawa=沖縄／asia=台湾・ベトナム・タイ・香港・空路／shrine=高野山・三峯）
+  // 地域 → BGMファイル（国ごとに ぜんぶ 別の曲。空路は 航空会社ランクで 優雅／変な曲）
   var BGM_TRACKS = {
     kobe: "bgm.mp3",
     bali: "bgm_bali.mp3",
     okinawa: "bgm_okinawa.mp3",
+    vietnam: "bgm_vietnam.mp3",
+    thailand: "bgm_thailand.mp3",
+    taiwan: "bgm_taiwan.mp3",
+    hongkong: "bgm_hongkong.mp3",
+    singapore: "bgm_singapore.mp3",
+    flight_ana: "bgm_flight_ana.mp3",
+    flight_lcc: "bgm_flight_lcc.mp3",
     asia: "bgm_asia.mp3",
     shrine: "bgm_sacred.mp3"
   };
@@ -1070,7 +1103,13 @@
     if (k === "okinawa") return "okinawa";
     if (k === "bali") return "bali";
     if (k === "mitsumine" || k === "koyasan") return "shrine";
-    if (k === "thailand" || k === "vietnam" || k === "hongkong" || k === "taiwan" || k === "flight" || k === "changi") return "asia";
+    if (k === "vietnam" || k === "hoian" || k === "danang") return "vietnam";
+    if (k === "thailand") return "thailand";
+    if (k === "taiwan") return "taiwan";
+    if (k === "hongkong") return "hongkong";
+    if (k === "singapore" || k === "changi") return "singapore";
+    if (k === "flight_ana" || k === "flight") return "flight_ana";
+    if (k === "flight_lcc") return "flight_lcc";
     return "kobe";
   }
 
@@ -1149,12 +1188,51 @@
 
   // イベント辞書
   var events = {
+    shigoto: {
+      badge: "きょうの しごと・荷役",
+      emoji: "🚛",
+      text: "ピンクの13tで おしごと！\nきょうは なにを うけようかな？",
+      choices: [
+        {
+          label: "▶ 13tで 阪神間を 3回転（+18,000円）",
+          act: function() {
+            state.hp = Math.max(30, state.hp - 60);
+            addMoney(18000); gainExp(30);
+            return "阪神間を 3回転！ フォークリフトと 息を あわせて すいすい 積みこみ。\n💰 +18,000円！ けいけんち +30！（HP -60）";
+          }
+        },
+        {
+          label: "▶ 名神・東名の 長距離便（+32,000円）",
+          act: function() {
+            state.hp = Math.max(30, state.hp - 140);
+            state.mp = Math.max(0, state.mp - 60);
+            addMoney(32000); gainExp(45);
+            return "名神から 東名へ、ながい ながい 長距離便。\nSAの コーヒーで 目を さまして 走りきった！\n💰 +32,000円！ けいけんち +45！（HP -140、MP -60）";
+          }
+        },
+        {
+          label: "▶ 倉庫で 仕分けの 手伝い（+8,000円）",
+          act: function() {
+            state.hp = Math.max(30, state.hp - 30);
+            addMoney(8000); gainExp(20);
+            return "倉庫で 伝票を 見ながら 仕分け 手伝い。\n体は らくだけど、地味に 集中力をつかった！\n💰 +8,000円！ けいけんち +20！（HP -30）";
+          }
+        },
+        {
+          label: "▶ きょうは 休む（おかね 0円）",
+          act: function() {
+            heal(40, 40);
+            return "むりせず きょうは 休むことにした。\nおかねは ふえないけど、心と 体が 回復！ HP・MP +40！";
+          }
+        }
+      ]
+    },
     nimotsu: {
       badge: "倉庫のまえ",
       emoji: "📦",
       text: "にもつが あらわれた！\nなんだか 重そうだけど きれいな箱だ。",
       choices: [
-        { label: "▶ つむ", act: function() { gainExp(25); return "よいしょっ！ ピンクのトラックに きれいに 積みこんだ！\n「さすがやなあ！」 けいけんち +25！"; } },
+        { label: "▶ つむ", act: function() { gainExp(25); addMoney(6000); return "よいしょっ！ ピンクのトラックに きれいに 積みこんだ！\n「さすがやなあ！」 💰 +6,000円！ けいけんち +25！"; } },
         { label: "▶ やめる", act: function() { heal(25, 10); return "きょうは むりしないことにした。\n肩の力が ぬけて ごきげんHP +25！"; } },
         { label: "▶ にぬしとはなす", act: function() { gainExp(15); heal(15, 15); return "にぬし「ピンクのトラックかっこいいね！ コーヒーどうぞ！」\nほっこりして HP +15！"; } }
       ]
@@ -1528,6 +1606,17 @@
     document.getElementById("gm-hp").textContent = state.hp;
     document.getElementById("gm-mp").textContent = state.mp;
     document.getElementById("gm-km").textContent = state.km;
+    var moneyEl = document.getElementById("gm-money");
+    if (moneyEl) {
+      moneyEl.textContent = moneyStr(state.money);
+      var wrap = document.getElementById("gm-money-wrap");
+      if (wrap) wrap.classList.toggle("minus", state.money < 0);
+    }
+    var stMoney = document.getElementById("st-money-box");
+    if (stMoney) {
+      stMoney.innerHTML = "💰 所持金 ： <strong>" + moneyStr(state.money) + "</strong> 円"
+        + (state.money < 0 ? "（💳 リボの のこり）" : "");
+    }
   }
 
   // 背景イラストは 2x2のアトラス画像にまとめてある（ファイル数をへらして 軽くするため）
@@ -1717,186 +1806,519 @@
     });
   }
 
-  function openFlightMenu(isReturn) {
-    playBeep(880, 0.08);
-    setMusicScene("asia");
-    showScreen(screenAdv);
-    updateAdvHeader();
-    if (Math.random() < 0.22) {
+  // ============================================================
+  //  おかね・空港・航空券・乗り継ぎ・夜行バス
+  //  （2026年12月時点の実際の時刻表・運賃を参考にした「いい塩梅」の旅行再現）
+  // ============================================================
+  var DEST_ORDER = ["okinawa", "taiwan", "tokyo", "vietnam", "thailand", "bali", "singapore"];
+
+  var DEST_INFO = {
+    okinawa:   { label: "沖縄（那覇）🏝️",       kobe: true },
+    taiwan:    { label: "台湾（台北）🏮",       kobe: true },
+    tokyo:     { label: "東京（関東）🗼",       kobe: true },
+    vietnam:   { label: "ベトナム（ダナン）🥖", kobe: false },
+    thailand:  { label: "タイ（バンコク）🐘",   kobe: false },
+    bali:      { label: "バリ島 🌴",            kobe: false },
+    singapore: { label: "シンガポール 🇸🇬",     kobe: false }
+  };
+
+  // 神戸空港 ⇄ 関空の 海上アクセス（神戸-関空ベイ・シャトル）
+  var BAY_SHUTTLE = { price: 1880, depart: "05:30", arrive: "関空T1 06:10着" };
+
+  // 便データ：airport = 出発空港（kobe=神戸空港 / kansai=関空）
+  //           tier = "ana"（優雅なBGM・高め） / "lcc"（変な曲・安め）
+  //           shuttle = true なら 早朝の関空便 → 神戸空港からベイ・シャトルで渡る
+  var FLIGHTS = {
+    okinawa: [
+      { airport: "kobe",   airline: "ANA",              time: "07:50発", arrive: "那覇 09:55着", price: 24800, tier: "ana" },
+      { airport: "kobe",   airline: "ソラシドエア",      time: "13:55発", arrive: "那覇 16:00着", price: 19800, tier: "ana" },
+      { airport: "kobe",   airline: "スカイマーク",      time: "07:05発", arrive: "那覇 09:10着", price: 12800, tier: "lcc" },
+      { airport: "kobe",   airline: "スカイマーク",      time: "18:45発", arrive: "那覇 20:50着", price: 9800,  tier: "lcc" },
+      { airport: "kansai", airline: "ピーチ（LCC）",     time: "06:45発", arrive: "那覇 08:55着", price: 7990,  tier: "lcc", shuttle: true },
+      { airport: "kansai", airline: "ANA",              time: "08:20発", arrive: "那覇 10:30着", price: 23800, tier: "ana" }
+    ],
+    taiwan: [
+      { airport: "kobe",   airline: "スターラックス航空", time: "11:30発", arrive: "台北 13:30着", price: 26800, tier: "ana" },
+      { airport: "kobe",   airline: "エバー航空",         time: "19:00発", arrive: "台北 21:00着", price: 31800, tier: "ana" },
+      { airport: "kansai", airline: "タイガーエア台湾（LCC）", time: "07:30発", arrive: "台北 09:40着", price: 14800, tier: "lcc", shuttle: true },
+      { airport: "kansai", airline: "エバー航空",         time: "10:10発", arrive: "台北 12:20着", price: 29800, tier: "ana" }
+    ],
+    tokyo: [
+      { airport: "kobe",   airline: "ANA",          time: "07:30発", arrive: "羽田 08:50着", price: 28800, tier: "ana" },
+      { airport: "kobe",   airline: "スカイマーク",  time: "09:00発", arrive: "羽田 10:20着", price: 13800, tier: "lcc" },
+      { airport: "kobe",   airline: "スカイマーク",  time: "17:30発", arrive: "羽田 18:50着", price: 9800,  tier: "lcc" }
+    ],
+    vietnam: [
+      { airport: "kansai", airline: "ベトジェット（LCC）", time: "08:00発", arrive: "ダナン 12:00着", price: 21800, tier: "lcc" },
+      { airport: "kansai", airline: "ベトナム航空",        time: "10:30発", arrive: "ダナン 14:30着", price: 44800, tier: "ana" },
+      { airport: "kansai", airline: "ベトジェット（LCC）", time: "23:30発", arrive: "ダナン 翌03:30着", price: 17800, tier: "lcc" }
+    ],
+    thailand: [
+      { airport: "kansai", airline: "エアアジアX（LCC）", time: "06:20発", arrive: "バンコク 11:00着", price: 25800, tier: "lcc", shuttle: true },
+      { airport: "kansai", airline: "タイ国際航空",        time: "11:00発", arrive: "バンコク 15:40着", price: 62800, tier: "ana" }
+    ],
+    bali: [
+      { airport: "kansai", airline: "ガルーダ・インドネシア（直行）",     time: "10:30発", arrive: "バリ 16:45着", price: 74800, tier: "ana" },
+      { airport: "kansai", airline: "シンガポール航空（チャンギ経由）",   time: "10:45発", arrive: "チャンギ17:00 → バリ 23:30着", price: 82800, tier: "ana", transit: "changi" },
+      { airport: "kansai", airline: "スクート（チャンギ経由・LCC）",      time: "09:15発", arrive: "チャンギ15:05 → バリ 翌00:10着", price: 31800, tier: "lcc", transit: "changi" },
+      { airport: "kansai", airline: "エアアジアX（KL経由・LCC）",         time: "00:45発", arrive: "KL 07:00 → バリ 12:20着", price: 26800, tier: "lcc", transit: "kl" },
+      { airport: "kansai", airline: "香港エクスプレス（香港経由・LCC）",  time: "08:30発", arrive: "香港 11:40 → バリ 20:05着", price: 22800, tier: "lcc", transit: "hongkong" }
+    ],
+    singapore: [
+      { airport: "kansai", airline: "スクート（LCC）",    time: "09:15発", arrive: "チャンギ 15:05着", price: 31800, tier: "lcc" },
+      { airport: "kansai", airline: "シンガポール航空",    time: "10:45発", arrive: "チャンギ 16:35着", price: 82800, tier: "ana" }
+    ]
+  };
+
+  // 夜行バス（神戸三宮 → 東京）3ランク
+  var BUSES = [
+    { airline: "JRバス グランドリーム20号（3列独立・トイレ付）", time: "22:00 三宮BT発 → 07:04 バスタ新宿／07:29 東京駅", price: 9000, kind: "good" },
+    { airline: "WILLER EXPRESS『リラックス』（カノピー付4列・女性専用席）", time: "22:50 神戸三宮発 → 06:50 東京八重洲", price: 6400, kind: "mid" },
+    { airline: "格安4列スタンダード便（JAMJAM・STAR EXPRESS等）", time: "21:45 神戸三宮発 → 06:50 東京八重洲", price: 3500, kind: "cheap" }
+  ];
+
+  function airportLabel(a) {
+    return a === "kobe" ? "神戸空港" : "関空";
+  }
+
+  function transitLabel(t) {
+    if (t === "changi") return "チャンギ空港（シンガポール）";
+    if (t === "hongkong") return "香港空港";
+    return "クアラルンプール空港";
+  }
+
+  // 買い物のときに おかねが 足りるか チェック（足りなければ メッセージだけ出す）
+  function tryPay(n) {
+    if (state.money < n) {
       playBeep(300, 0.14); playOutSe();
-      setStage("くうこう・欠航のお知らせ", "🌀", null, "travel_carry_bg.jpg");
-      setDialog(partyText() + "くうこうに やってきたが……\nなんと！ 台風で ひこうきが 飛ばない！！\nどう しよう？");
-      var cmds = [
-        {
-          label: "▶ 空港でごはん食べる",
-          onClick: function() {
-            playBeep(784, 0.08); heal(55, 30); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nしかたない！ 空港のおいしい ごはんを 食べて 気を取りなおした！ HP +55！");
-            renderCommands([
-              isReturn
-                ? { label: "▶ なんとか帰国してトラックへ", full: true, onClick: showIdle }
-                : { label: "▶ トラックにもどる", full: true, onClick: showIdle }
-            ]);
-          }
-        }
-      ];
-      if (!isReturn) {
-        cmds.push({ label: "▶ 温泉に切り替える ♨️", onClick: openOnsenMenu });
-      } else {
-        cmds.push({ label: "▶ もう1泊 ゆっくりする", onClick: function() { state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader(); setDialog(partyText() + "\n延泊して のんびり 過ごした！ むしろ得した気分！ HP・MP ぜんかい！"); renderCommands([{ label: "▶ 日本にかえる ✈️", full: true, onClick: function() { openFlightMenu(true); } }]); } });
-      }
-      cmds.push({ label: "▶ トラックにもどる", full: true, onClick: showIdle });
-      renderCommands(cmds);
-      return;
+      setDialog(partyText() + "おかねが たりない…！（のこり " + moneyStr(state.money) + "円）\nしごとで かせいで こよう！");
+      return false;
     }
-    setStage(isReturn ? "帰国便・搭乗ゲート" : "くうこう・搭乗ゲート", "✈️", null);
-    setDialog(partyText() + (isReturn ? "日本に かえろう！\n帰りの 飛行機は どれにする？" : "ひこうきに のりたい！\nどの 航空会社に のろうかな？"));
+    spendMoney(n);
+    return true;
+  }
+
+  // おかねが 足りないときの 救済メニュー（リボ / アニキに かりる）
+  function openMoneyRescue(total, onPaid) {
+    var lack = total - state.money;
+    playBeep(300, 0.14); playOutSe();
+    setStage("おかねが たりない！", "💸", null);
+    setDialog(partyText() + "おかねが " + moneyStr(lack) + "円 たりない！\n（のこり " + moneyStr(state.money) + "円）\nどう しよう？");
     renderCommands([
       {
-        label: "▶ シンガポール航空",
+        label: "▶ 💳 カードのリボ払いで 払う（あとで しごとで かえす）",
         full: true,
         onClick: function() {
-          playBeep(920, 0.08);
-          setStage("シンガポール航空・機内", "🍸", null);
-          setDialog("シンガポール航空に のりこんだ！\n機内サービスが 充実してるぞ。なにを たのもう？");
-          renderCommands([
-            {
-              label: "▶ シンガポールスリング",
-              onClick: function() {
-                playBeep(880, 0.09); gainExp(30); heal(60, 80); saveState(); updateAdvHeader();
-                setDialog(partyText() + "\nきれいな ピンク色の シンガポールスリングで 乾杯！\n空の上で 優雅なきぶん♪ MP +80！ けいけんち +30！");
-                renderAfterFlight(isReturn);
-              }
-            },
-            {
-              label: "▶ チキンライス",
-              onClick: function() {
-                playBeep(880, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
-                setDialog(partyText() + "\nうまみたっぷりの チキンライスを ぺろり！\n機内食の レベルが高くて HPが ぜんかいした！ けいけんち +30！");
-                renderAfterFlight(isReturn);
-              }
-            },
-            {
-              label: "▶ 映画をみる",
-              full: true,
-              onClick: function() {
-                playBeep(880, 0.09); gainExp(20); heal(40, 40); saveState(); updateAdvHeader();
-                setDialog(partyText() + "\n007の 映画を みながら のんびり 空のたび！\nワクワクして HP・MP +40！");
-                renderAfterFlight(isReturn);
-              }
-            }
-          ]);
+          playBeep(520, 0.1);
+          setDialog(partyText() + "カードの リボで 払っちゃった！\n「あとで しごと がんばって かえそ…」");
+          onPaid();
         }
       },
       {
-        label: "▶ ガルーダ航空",
+        label: "▶ 🕶️ ヌガラのアニキに かりる",
         full: true,
         onClick: function() {
-          playBeep(920, 0.08);
-          setStage("ガルーダ航空・機内", "🥭", null);
-          setDialog("ガルーダ・インドネシア航空に のりこんだ！\n南国の いいにおいが するぞ。どれにする？");
-          renderCommands([
-            {
-              label: "▶ みーごれん",
-              onClick: function() {
-                playBeep(880, 0.09); gainExp(30); heal(75, 40); saveState(); updateAdvHeader();
-                setDialog(partyText() + "\n甘辛の 焼きそば・みーごれんが うまい！！\n空のたびを 満喫した！ HP +75！ けいけんち +30！");
-                renderAfterFlight(isReturn);
-              }
-            },
-            {
-              label: "▶ なしごれん",
-              onClick: function() {
-                playBeep(880, 0.09); gainExp(30); heal(80, 40); saveState(); updateAdvHeader();
-                setDialog(partyText() + "\nスパイシーな なしごれん＆えびせんべい！\nお腹いっぱい！ HP +80！ けいけんち +30！");
-                renderAfterFlight(isReturn);
-              }
-            },
-            {
-              label: "▶ まんごじゅーす",
-              full: true,
-              onClick: function() {
-                playBeep(880, 0.09); gainExp(25); state.mp = state.maxMp; saveState(); updateAdvHeader();
-                setDialog(partyText() + "\n濃厚とろ〜り まんごじゅーすを ゴクゴク！\n南国パワーで MPが ぜんかいした！");
-                renderAfterFlight(isReturn);
-              }
+          playBeep(520, 0.1);
+          setDialog(partyText() + "アニキに 「ええよ、あとで かえしや」と かりた！\n「アニキ…！ ありがとう！」");
+          onPaid();
+        }
+      },
+      { label: "▶ ちがう 便に する", onClick: function() { openFlightMenu(false); } }
+    ]);
+  }
+
+  // 行き先を えらぶ
+  function openFlightMenu(isReturn) {
+    playBeep(880, 0.08);
+    setMusicScene("flight_ana");
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage(isReturn ? "帰国便・搭乗カウンター" : "くうこう・搭乗カウンター", "✈️", null);
+    setDialog(partyText() + "💰 いまの おかね：" + moneyStr(state.money) + "円\n"
+      + "🛫 神戸空港から とべるのは 沖縄・台湾・東京！\n"
+      + (isReturn ? "どの 国から かえる？" : "海外・東京へ、どこから とんでいこう？"));
+    var cmds = [];
+    DEST_ORDER.forEach(function(k) {
+      var info = DEST_INFO[k];
+      cmds.push({
+        label: "▶ " + info.label + (info.kobe ? "（神戸空港から）" : "（関空から）"),
+        onClick: function() { playBeep(1046, 0.1); openFlightDest(k, isReturn); }
+      });
+    });
+    cmds.push({ label: "▶ もどる", full: true, onClick: showIdle });
+    renderCommands(cmds);
+  }
+
+  // 行き先ごとの 便を えらぶ（空港・時間・航空会社・ねだん）
+  function openFlightDest(dest, isReturn) {
+    var info = DEST_INFO[dest];
+    playBeep(920, 0.08);
+    updateAdvHeader();
+    setStage(info.label + "へ", "✈️", null);
+    var head = partyText() + "💰 のこり " + moneyStr(state.money) + "円\n"
+      + (info.kobe
+          ? "🛫 神戸空港から 直行便が あるよ！ 便と 時間を えらんでね。"
+          : "🛫 神戸空港から 直行便が ないので 関空（KIX）から。\n🚢 早い時間の便は 神戸空港05:30発の ベイ・シャトル（1,880円）で 関空へ！");
+    setDialog(head);
+
+    var cmds = [];
+    (FLIGHTS[dest] || []).forEach(function(f) {
+      var total = f.price + (f.shuttle ? BAY_SHUTTLE.price : 0);
+      var tag = f.tier === "ana" ? "🍸" : "🤪";
+      var note = f.shuttle ? "（🚢込）" : "";
+      if (f.transit) note += "（" + (f.transit === "changi" ? "チャンギ" : f.transit === "hongkong" ? "香港" : "KL") + "経由）";
+      cmds.push({
+        label: "▶ " + tag + " " + airportLabel(f.airport) + " " + f.airline + " " + f.time + " 💰" + moneyStr(total) + "円" + note,
+        onClick: function() { playBeep(1046, 0.1); bookFlight(dest, f, isReturn); }
+      });
+    });
+
+    if (dest === "tokyo") {
+      BUSES.forEach(function(b) {
+        cmds.push({
+          label: "▶ 🚌 夜行バス " + b.airline + " " + b.time.split(" → ")[0] + " 💰" + moneyStr(b.price) + "円",
+          onClick: function() { playBeep(1046, 0.1); bookBus(b, isReturn); }
+        });
+      });
+    }
+
+    cmds.push({ label: "▶ 行き先を えらびなおす", full: true, onClick: function() { openFlightMenu(isReturn); } });
+    renderCommands(cmds);
+  }
+
+  // 航空券を 買う
+  function bookFlight(dest, f, isReturn) {
+    var total = f.price + (f.shuttle ? BAY_SHUTTLE.price : 0);
+    if (state.money < total) {
+      openMoneyRescue(total, function() { payAndBoard(dest, f, isReturn, total); });
+      return;
+    }
+    payAndBoard(dest, f, isReturn, total);
+  }
+
+  function payAndBoard(dest, f, isReturn, total) {
+    spendMoney(total);
+    setMusicScene(f.tier === "ana" ? "flight_ana" : "flight_lcc");
+    var msg = partyText() + "チケットを 買った！\n"
+      + (f.airline) + "｜" + f.time + " → " + f.arrive + "\n"
+      + "💰 -" + moneyStr(total) + "円（のこり " + moneyStr(state.money) + "円）";
+
+    if (f.shuttle) {
+      // 早朝の関空便 → 神戸空港から ベイ・シャトルで 1ステップ
+      setStage("🚢 神戸空港 05:30発 ベイ・シャトル", "🚢", null);
+      setDialog(msg + "\n\nまだ 暗い 神戸空港。海上アクセスの ベイ・シャトルに のって、\n"
+        + "デッキから 朝焼けの 海を ながめながら 31分で 関空へ！ （1,880円）");
+      renderCommands([
+        { label: "▶ 関空（KIX）に とうちゃく！ 搭乗する ✈️", full: true, onClick: function() { playBeep(920, 0.1); boardOnboard(dest, f, isReturn); } }
+      ]);
+      return;
+    }
+
+    setStage((f.airport === "kobe" ? "神戸空港" : "関空（KIX）") + "・搭乗ゲート", "✈️", null);
+    setDialog(msg + "\n\n" + f.airline + " の カウンターで チェックイン！\n保安検査を ぬけて 搭乗口へ。");
+    renderCommands([
+      { label: "▶ 搭乗する ✈️", full: true, onClick: function() { playBeep(920, 0.1); boardOnboard(dest, f, isReturn); } }
+    ]);
+  }
+
+  // 搭乗（格安は ハプニング多め。優雅な方は すいすい）
+  function boardOnboard(dest, f, isReturn) {
+    if (f.tier === "lcc") {
+      var r = Math.random();
+      if (r < 0.16) {
+        playBeep(300, 0.14); playOutSe();
+        setStage(f.airline + "・欠航", "🪧", null);
+        setDialog(partyText() + "……えっ。\n「パイロットの ストライキで 欠航」ですって！！\nどう しよう？");
+        renderCommands([
+          {
+            label: "▶ 次の便に 振り替える（無料）",
+            full: true,
+            onClick: function() {
+              playBeep(520, 0.08); heal(20, 20); saveState(); updateAdvHeader();
+              setDialog(partyText() + "カウンターで なんとか 次の便に 振り替えた！\n3時間 ねばって、やっと 搭乗。");
+              renderCommands([{ label: "▶ やっと 搭乗する ✈️", full: true, onClick: function() { boardOnboard(dest, { airline: f.airline, tier: "lcc", arrive: f.arrive, transit: f.transit }, isReturn); } }]);
             }
-          ]);
+          },
+          {
+            label: "▶ 空港で ごはん食べて、やめる",
+            onClick: function() {
+              var ok = tryPay(1200);
+              heal(55, 30); saveState(); updateAdvHeader();
+              setDialog(partyText() + "\n気を とりなおして 空港の うどんを すすった！ HP +55！" + (ok ? "（-1,200円）" : ""));
+              renderCommands([{ label: "▶ トラックにもどる", full: true, onClick: showIdle }]);
+            }
+          },
+          { label: "▶ トラックにもどる", onClick: showIdle }
+        ]);
+        return;
+      }
+      if (r < 0.46) {
+        playBeep(300, 0.14); playOutSe();
+        setStage(f.airline + "・大幅遅延", "⏰", null);
+        setDialog(partyText() + "なんと！ 5時間 めっちゃ おくれている！！\n「まだ 飛びません」の アナウンスが くりかえし流れてる…\nどう しよう？");
+        renderCommands([
+          {
+            label: "▶ ねばって待つ（機内へ）",
+            full: true,
+            onClick: function() {
+              playBeep(520, 0.08);
+              setStage(f.airline + "・機内", "💺", null);
+              setDialog("5時間 まって やっと 乗れた！！\n……そして やっぱり 機内食が なかった！！");
+              renderLccCabin(dest, f, isReturn);
+            }
+          },
+          { label: "▶ 温泉に切り替える ♨️", onClick: openOnsenMenu },
+          { label: "▶ トラックにもどる", onClick: showIdle }
+        ]);
+        return;
+      }
+      setStage(f.airline + "・機内", "💺", null);
+      setDialog(partyText() + "席に すわったと 思ったら……\n機内食が ない！ 水も 有料！\nでも なぜか ちょっと たのしい。どう すごそう？");
+      renderLccCabin(dest, f, isReturn);
+      return;
+    }
+
+    // 優雅なほう（ANA・シンガポール航空・ガルーダ系）
+    setStage(f.airline + "・機内", "🍸", null);
+    setDialog(partyText() + "ゆったりした シートに すわって、\nCAさんが にっこり「よい 旅を！」\nなにを して すごそう？");
+    renderCommands([
+      {
+        label: "▶ シャンパンと 機内食を たのしむ 🥂",
+        onClick: function() {
+          playBeep(880, 0.09); gainExp(30); heal(70, 80); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nきれいな グラスで 乾杯！ あたたかい おしぼりに 機内食まで…\n空の上で 優雅な きぶん♪ MP +80！ けいけんち +30！");
+          renderAfterBoarding(dest, f, isReturn);
         }
       },
       {
-        label: "▶ 知らないやすいやつ",
-        full: true,
+        label: "▶ 映画を みる 🎬",
         onClick: function() {
-          var r = Math.random();
-          if (r < 0.25) {
-            playBeep(300, 0.14); playOutSe();
-            setStage("謎の格安ひこうき・欠航", "🪧", null);
-            setDialog("知らない やすい 飛行機に しようとしたら……\nなんと！ パイロットの ストライキで 飛ばない！！\nどう しよう？");
-            renderCommands([
-              { label: "▶ シンガポール航空に乗り換える", full: true, onClick: function() { openFlightMenu(isReturn); } },
-              { label: "▶ 空港でごはん食べる", onClick: function() { heal(55, 30); saveState(); updateAdvHeader(); setDialog(partyText() + "\n気を取りなおして ごはんを 食べた！ HP +55！"); renderCommands([{ label: "▶ トラックにもどる", full: true, onClick: showIdle }]); } },
-              { label: "▶ トラックにもどる", onClick: showIdle }
-            ]);
-            return;
-          }
-          if (r < 0.45) {
-            playBeep(300, 0.14); playOutSe();
-            setStage("謎の格安ひこうき・大幅遅延", "⏰", null);
-            setDialog("知らない やすい 飛行機が……\nなんと！ 5時間 めっちゃ おくれている！！\nどう しよう？");
-            renderCommands([
-              {
-                label: "▶ ねばって待つ（機内へ）",
-                full: true,
-                onClick: function() {
-                  playBeep(520, 0.08);
-                  setStage("謎の格安ひこうき・機内", "💺", null);
-                  setDialog("やっと 乗れた！！\n……そして やっぱり 機内食が なかった！！\nどう すごそう？");
-                  renderCommands([
-                    { label: "▶ ねる", onClick: function() { playBeep(784, 0.09); gainExp(30); heal(60, 40); saveState(); updateAdvHeader(); setDialog(partyText() + "\nアイマスクをして ぐっすり 爆睡！ HP +60、MP +40！"); renderAfterFlight(isReturn); } },
-                    { label: "▶ そとをみる", onClick: function() { playBeep(784, 0.09); gainExp(30); heal(30, 70); saveState(); updateAdvHeader(); setDialog(partyText() + "\n雲海を ぼーっと ながめた！ MP +70！"); renderAfterFlight(isReturn); } },
-                    { label: "▶ ほんをよむ", full: true, onClick: function() { playBeep(784, 0.09); gainExp(40); heal(25, 60); saveState(); updateAdvHeader(); setDialog(partyText() + "\n本を よみふけっていたら あっという間！ けいけんち +40！"); renderAfterFlight(isReturn); } }
-                  ]);
-                }
-              },
-              { label: "▶ 温泉に切り替える ♨️", onClick: openOnsenMenu },
-              { label: "▶ トラックにもどる", onClick: showIdle }
-            ]);
-            return;
-          }
-          playBeep(520, 0.08);
-          setStage("謎の格安ひこうき・機内", "💺", null);
-          setDialog("知らない やすい 飛行機に のりこんだ！\n……なんと！ 機内食が なかった！！\nどう すごそう？");
-          renderCommands([
-            {
-              label: "▶ ねる",
-              onClick: function() {
-                playBeep(784, 0.09); gainExp(25); heal(60, 40); saveState(); updateAdvHeader();
-                setDialog(partyText() + "\nアイマスクをして ぐっすり 爆睡！\n起きたら もうすぐ 着陸だ！ HP +60、MP +40！");
-                renderAfterFlight(isReturn);
-              }
-            },
-            {
-              label: "▶ そとをみる",
-              onClick: function() {
-                playBeep(784, 0.09); gainExp(25); heal(30, 70); saveState(); updateAdvHeader();
-                setDialog(partyText() + "\nまっしろな 雲海と 青い空を ぼーっと ながめた。\n心が 晴れわたって MP +70！ けいけんち +25！");
-                renderAfterFlight(isReturn);
-              }
-            },
-            {
-              label: "▶ ほんをよむ",
-              full: true,
-              onClick: function() {
-                playBeep(784, 0.09); gainExp(35); heal(25, 60); saveState(); updateAdvHeader();
-                setDialog(partyText() + "\nお気に入りの 本を よみふけっていたら あっという間！\n知的好奇心が みたされて けいけんち +35！");
-                renderAfterFlight(isReturn);
-              }
-            }
-          ]);
+          playBeep(880, 0.09); gainExp(20); heal(40, 40); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\n007の 映画を みながら のんびり 空のたび！\nワクワクして HP・MP +40！");
+          renderAfterBoarding(dest, f, isReturn);
         }
       },
-      { label: "▶ もどる", full: true, onClick: showIdle }
+      {
+        label: "▶ 雲海を ぼーっと ながめる ☁️",
+        full: true,
+        onClick: function() {
+          playBeep(880, 0.09); gainExp(25); heal(30, 70); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nまっしろな 雲海と 青い空を ぼーっと ながめた。\n心が 晴れわたって MP +70！ けいけんち +25！");
+          renderAfterBoarding(dest, f, isReturn);
+        }
+      }
+    ]);
+  }
+
+  // 格安の 機内メニュー
+  function renderLccCabin(dest, f, isReturn) {
+    renderCommands([
+      {
+        label: "▶ アイマスクで ねる 💤",
+        onClick: function() {
+          playBeep(784, 0.09); gainExp(25); heal(60, 40); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nアイマスクをして ぐっすり 爆睡！\n起きたら もうすぐ 着陸だ！ HP +60、MP +40！");
+          renderAfterBoarding(dest, f, isReturn);
+        }
+      },
+      {
+        label: "▶ そとを みる ☁️",
+        onClick: function() {
+          playBeep(784, 0.09); gainExp(25); heal(30, 70); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nまっしろな 雲海を ぼーっと ながめた。\nせまいけど、空は ひろい！ MP +70！");
+          renderAfterBoarding(dest, f, isReturn);
+        }
+      },
+      {
+        label: "▶ ほんを よむ 📖",
+        full: true,
+        onClick: function() {
+          playBeep(784, 0.09); gainExp(35); heal(25, 60); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nお気に入りの 本を よみふけっていたら あっという間！\nけいけんち +35！");
+          renderAfterBoarding(dest, f, isReturn);
+        }
+      }
+    ]);
+  }
+
+  // 機内の あと：乗り継ぎ or 到着
+  function renderAfterBoarding(dest, f, isReturn) {
+    if (isReturn) {
+      renderCommands([
+        { label: "▶ 日本に とうちゃく！ トラックへ 🚛", full: true, onClick: arriveBackHome }
+      ]);
+      return;
+    }
+    if (f.transit) {
+      renderCommands([
+        { label: "▶ " + transitLabel(f.transit) + "で 乗り継ぎ ✈️", full: true, onClick: function() { playBeep(920, 0.1); openTransit(f.transit, dest); } }
+      ]);
+      return;
+    }
+    renderCommands([
+      { label: "▶ " + DEST_INFO[dest].label + "に とうちゃく！", full: true, onClick: function() { arriveAtDest(dest); } }
+    ]);
+  }
+
+  function arriveAtDest(dest) {
+    if (dest === "tokyo") { openTokyoArrival(); return; }
+    if (dest === "singapore") { openChangiTransit(); return; }
+    runEventByKey(dest, false);
+  }
+
+  function arriveBackHome() {
+    setMusicScene("kobe");
+    showIdle();
+    setDialog(partyText() + "日本に もどってきた！\n💰 のこりの おかね：" + moneyStr(state.money) + "円\n（しごとで また ためよう！）");
+  }
+
+  // 乗り継ぎ空港（香港・KL）。チャンギは チャンギ空港の画面を使う
+  function openTransit(t, dest) {
+    setMusicScene(t === "hongkong" ? "hongkong" : "flight_lcc");
+    showScreen(screenAdv);
+    updateAdvHeader();
+    function menu() {
+      var cmds = [];
+      if (t === "hongkong") {
+        cmds.push({
+          label: "▶ 🥟 空港で 飲茶（1,800円）",
+          onClick: function() {
+            if (!tryPay(1800)) return;
+            playBeep(880, 0.09); heal(60, 40); gainExp(20); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n香港空港で あつあつの 小籠包と エビ蒸し餃子！\n乗り継ぎの 間に 本場の 飲茶を ぱくっ！ HP +60！（-1,800円）");
+            menu();
+          }
+        });
+        cmds.push({
+          label: "▶ 🛋️ ベンチで 空港泊（タダ・HPちょい減）",
+          onClick: function() {
+            playBeep(300, 0.12); playOutSe();
+            state.hp = Math.max(30, state.hp - 40); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n固い ベンチで うとうと…。\n隣の 人が いびきを かいてる！ ねむい… でも 宿代は タダ！（HP -40）");
+            menu();
+          }
+        });
+      } else {
+        cmds.push({
+          label: "▶ 🍜 屋台で ミーゴレン（1,200円）",
+          onClick: function() {
+            if (!tryPay(1200)) return;
+            playBeep(880, 0.09); heal(70, 40); gainExp(20); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nKLの 屋台で ミーゴレンと テタレ！\nスパイシーで うまい！ HP +70！（-1,200円）");
+            menu();
+          }
+        });
+        cmds.push({
+          label: "▶ 🛋️ ベンチで 空港泊（タダ・HPけっこう減）",
+          onClick: function() {
+            playBeep(300, 0.12); playOutSe();
+            state.hp = Math.max(30, state.hp - 60); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n深夜の KLIA。ベンチで まるくなって 仮眠…。\n腰が バキバキ！ でも 宿代は タダ！（HP -60）");
+            menu();
+          }
+        });
+      }
+      cmds.push({
+        label: "▶ 🚿 ラウンジで シャワー（2,000円）",
+        onClick: function() {
+          if (!tryPay(2000)) return;
+          playBeep(920, 0.09); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
+          setDialog(partyText() + "\nラウンジで シャワーを あびて さっぱり！\nつぎの 便も ぐっすり いけそう！ HP・MP ぜんかい！（-2,000円）");
+          menu();
+        }
+      });
+      cmds.push({ label: "▶ " + DEST_INFO[dest].label + "へ 出発 ✈️", full: true, onClick: function() { playBeep(920, 0.1); arriveAtDest(dest); } });
+      renderCommands(cmds);
+    }
+    setStage(transitLabel(t), "✈️", null);
+    setDialog(partyText() + transitLabel(t) + "で 乗り継ぎ待ち！\n💰 のこり " + moneyStr(state.money) + "円\nどう すごす？");
+    menu();
+  }
+
+  // 東京（関東）に とうちゃく
+  function openTokyoArrival() {
+    setMusicScene("kobe");
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage("東京・バスタ新宿／羽田", "🗼", null);
+    setDialog(partyText() + "東京に とうちゃく！\n💰 のこり " + moneyStr(state.money) + "円\nどこへ いこう？");
+    renderCommands([
+      { label: "▶ 三峯神社へ むかう 🐾", full: true, onClick: function() { playBeep(920, 0.1); runEventByKey("mitsumine", false); } },
+      {
+        label: "▶ 新宿で ひとやすみ ☕（1,200円）",
+        onClick: function() {
+          if (!tryPay(1200)) return;
+          playBeep(880, 0.09); heal(50, 60); gainExp(20); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\n新宿の カフェで コーヒーを ひとくち。\n人の 多さに ちょっと くらっとしたけど、落ち着いた！ HP・MP +！（-1,200円）");
+        }
+      },
+      { label: "▶ 🚌 夜行バスで 神戸へ かえる", onClick: function() { playBeep(880, 0.08); openBusMenu(true); } },
+      { label: "▶ ✈️ 羽田から 神戸へ かえる", onClick: function() { openFlightMenu(true); } },
+      { label: "▶ まちの地図へ", full: true, onClick: openMapScreen }
+    ]);
+  }
+
+  // 夜行バスで 東京へ（3ランク）
+  function openBusMenu(isReturn) {
+    playBeep(880, 0.08);
+    setMusicScene("flight_ana");
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setStage("神戸三宮・バスターミナル", "🚌", null);
+    setDialog(partyText() + "💰 のこり " + moneyStr(state.money) + "円\n夜行バスで " + (isReturn ? "神戸へ かえる" : "東京へ いく") + "？\nぐっすり派も、とにかく安く派も どうぞ！");
+    var cmds = [];
+    BUSES.forEach(function(b) {
+      var tag = b.kind === "good" ? "😴" : b.kind === "mid" ? "🛏️" : "😵";
+      var note = b.kind === "good" ? "（3列独立）" : b.kind === "mid" ? "（カノピー付）" : "（格安4列）";
+      cmds.push({
+        label: "▶ " + tag + " " + b.airline + note + " " + b.time.split(" → ")[0] + " 💰" + moneyStr(b.price) + "円",
+        onClick: function() { playBeep(1046, 0.1); bookBus(b, isReturn); }
+      });
+    });
+    cmds.push({ label: "▶ やっぱり 飛行機がいい ✈️", full: true, onClick: function() { openFlightMenu(isReturn); } });
+    cmds.push({ label: "▶ もどる", full: true, onClick: showIdle });
+    renderCommands(cmds);
+  }
+
+  function bookBus(b, isReturn) {
+    if (state.money < b.price) {
+      openMoneyRescue(b.price, function() { payAndRideBus(b, isReturn); });
+      return;
+    }
+    payAndRideBus(b, isReturn);
+  }
+
+  function payAndRideBus(b, isReturn) {
+    spendMoney(b.price);
+    setStage(b.airline + "・車内", "🚌", null);
+    if (b.kind === "good") {
+      setMusicScene("flight_ana");
+      playBeep(920, 0.09);
+      state.hp = Math.min(state.maxHp, state.hp + 120);
+      state.mp = Math.min(state.maxMp, state.mp + 90);
+      gainExp(30); saveState(); updateAdvHeader();
+      setDialog(partyText() + "\n3列独立シートで カーテンを しめて、おやすみなさい…🌙\nゆらり、ゆらり。気づいたら 朝！\nぐっすり ねむれて HP・MP しっかり回復！（-" + moneyStr(b.price) + "円）");
+    } else if (b.kind === "mid") {
+      setMusicScene("flight_ana");
+      playBeep(880, 0.09);
+      heal(50, 30); gainExp(20); saveState(); updateAdvHeader();
+      setDialog(partyText() + "\nカノピーで 顔を かくして リラックスモード！\nほどほどに ねむれて、朝 東京に とうちゃく！（-" + moneyStr(b.price) + "円）");
+    } else {
+      setMusicScene("flight_lcc");
+      playBeep(300, 0.14); playOutSe();
+      state.hp = Math.max(30, state.hp - 150);
+      state.mp = Math.max(0, state.mp - 60);
+      saveState(); updateAdvHeader();
+      setDialog(partyText() + "\n4列シートに きゅうきゅう…！ となりは いびきの 大合唱！！\n腰は バキバキ、朝から ぐったり…。（HP -150）（-" + moneyStr(b.price) + "円）\n「安さに 勝るものは ない…でも 次は ちょっと いいのに しよ…」");
+    }
+    renderCommands([
+      {
+        label: isReturn ? "▶ 神戸に とうちゃく！ トラックへ 🚛" : "▶ 東京に とうちゃく！ 🗼",
+        full: true,
+        onClick: function() {
+          if (isReturn) { arriveBackHome(); } else { openTokyoArrival(); }
+        }
+      }
     ]);
   }
 
@@ -2158,9 +2580,10 @@
         {
           label: "▶ アヤナリゾート＆ロックバーに行く 🥂",
           onClick: function() {
+            if (!tryPay(12000)) return;
             setStage("アヤナ・ロックバー", "🥂", null, "px_bali_ayana_rockbar.jpg");
             playBeep(1046, 0.12); gainExp(50); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n断崖の ロックバーで、インフィニティプールと 夕日を ながめる……\n「お金は ガッツリ 減るけど、これは 素晴らしい！」\n景色に テンション最高潮！ HP・MP ぜんかい！ けいけんち +50！");
+            setDialog(partyText() + "\n断崖の ロックバーで、インフィニティプールと 夕日を ながめる……\n「12,000円は ガッツリ 痛いけど、これは 素晴らしい！」\n景色に テンション最高潮！ HP・MP ぜんかい！ けいけんち +50！");
             renderAfterBali();
           }
         }
@@ -2468,9 +2891,10 @@
         {
           label: "▶ 大型高速船（約1時間半・快適）🛳️",
           onClick: function() {
+            if (!tryPay(4000)) return;
             setStage("パダンバイ港・大型高速船", "🛳️", null, "bali_padangbai_boat.jpg");
             playBeep(980, 0.1); gainExp(35); heal(10, 60); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nEka Jayaの 大型高速船で スイスイ！ 1時間半で あっという間。\n揺れも 少なくて デッキで 潮風を あびて ごきげん！ HPそのまま、MP +60！");
+            setDialog(partyText() + "\nEka Jayaの 大型高速船で スイスイ！ 1時間半で あっという間。（-4,000円）\n揺れも 少なくて デッキで 潮風を あびて ごきげん！ HPそのまま、MP +60！");
             renderCommands([
               { label: "▶ トラワンガンに 上陸！ 🐢", full: true, onClick: function() { gainExp(20); saveState(); updateAdvHeader(); openBaliSub("trawangan"); } }
             ]);
@@ -2479,9 +2903,10 @@
         {
           label: "▶ 格安ファストボート（ちょい揺れ）⛵",
           onClick: function() {
+            if (!tryPay(2000)) return;
             setStage("パダンバイ港・格安ボート", "⛵", null, "bali_padangbai_boat.jpg");
             playBeep(700, 0.09); playOutSe(); gainExp(30); state.hp = Math.max(20, state.hp - 30); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nちょっと 安い ファストボートで 出発！\n波を かぶって 水しぶきが パシャッ！ けっこう 揺れる〜！（HP -30）\nでも 1時間ちょっとで 無事 到着！");
+            setDialog(partyText() + "\nちょっと 安い ファストボートで 出発！（-2,000円）\n波を かぶって 水しぶきが パシャッ！ けっこう 揺れる〜！（HP -30）\nでも 1時間ちょっとで 無事 到着！");
             renderCommands([
               { label: "▶ トラワンガンに 上陸！ 🐢", full: true, onClick: function() { gainExp(20); saveState(); updateAdvHeader(); openBaliSub("trawangan"); } }
             ]);
@@ -2490,9 +2915,10 @@
         {
           label: "▶ ローカルフェリー＋小舟（最安・ずぶ濡れ）⛴️",
           onClick: function() {
+            if (!tryPay(800)) return;
             setStage("パダンバイ港・ローカルフェリー", "⛴️", null, "bali_padangbai_boat.jpg");
             playBeep(320, 0.12); playOutSe(); gainExp(40); state.hp = Math.max(15, state.hp - 60); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n地元の 公共フェリーで のんび〜り、そして 小舟に 乗り継ぎ！\n波で 大ゆれ！ 水しぶきで ずぶ濡れ！ 半日がかり！（HP -60）\nでも ローカル感 満点で なぜか 楽しい！");
+            setDialog(partyText() + "\n地元の 公共フェリーで のんび〜り、そして 小舟に 乗り継ぎ！（-800円）\n波で 大ゆれ！ 水しぶきで ずぶ濡れ！ 半日がかり！（HP -60）\nでも ローカル感 満点で なぜか 楽しい！");
             renderCommands([
               { label: "▶ トラワンガンに 上陸！ 🐢", full: true, onClick: function() { gainExp(25); saveState(); updateAdvHeader(); openBaliSub("trawangan"); } }
             ]);
@@ -2885,7 +3311,7 @@
 
   function openHoian() {
     playBeep(820, 0.08);
-    setMusicScene("asia");
+    setMusicScene("vietnam");
     showScreen(screenAdv);
     updateAdvHeader();
     setStage("ベトナム・ホイアン旧市街", "🏮", null, "hoian_bg.jpg");
@@ -2968,7 +3394,7 @@
 
   function openDanang() {
     playBeep(820, 0.08);
-    setMusicScene("asia");
+    setMusicScene("vietnam");
     showScreen(screenAdv);
     updateAdvHeader();
     setStage("ベトナム・ダナン", "🏖️", null, "danang_bg.jpg");
@@ -3071,7 +3497,7 @@
 
   function openChangiTransit() {
     playBeep(860, 0.09);
-    setMusicScene("asia");
+    setMusicScene("singapore");
     showScreen(screenAdv);
     updateAdvHeader();
     setStage("シンガポール・チャンギ空港", "🇸🇬", null);
@@ -3103,6 +3529,14 @@
           setStage("チャンギ空港・蘭のガーデン", "🌸", null, "px_sg_orchid.jpg");
           playBeep(920, 0.09); gainExp(25); state.mp = state.maxMp; saveState(); updateAdvHeader();
           setDialog(partyText() + "\n空港のなかとは 思えない きれいな蘭のお花を ながめて うっとり！\n乗り換えの 疲れも ふっとんで MP ぜんかい！");
+          showChangiNext();
+        }
+      },
+      {
+        label: "▶ 🛋️ 空港泊して 仮眠する（宿代タダ・HPすこし回復）",
+        onClick: function() {
+          playBeep(920, 0.09); heal(70, -10); saveState(); updateAdvHeader();
+          setDialog(partyText() + "\n無料の リクライニングチェアで うとうと…。\n宿代は タダ！ 朝まで ゆっくり 休めて HP +70！");
           showChangiNext();
         }
       },
@@ -3320,6 +3754,7 @@
       { label: "▶ どこかへ行きたい", onClick: openWarpMenu },
       { label: "▶ 疲れた（温泉えらぶ）", onClick: openOnsenMenu },
       { label: "▶ ひこうきにのりたい ✈️", onClick: function() { openFlightMenu(false); } },
+      { label: "▶ しごと（荷役）で おかねを かせぐ 💰", onClick: function() { playBeep(760, 0.07); runEventByKey("shigoto", false); } },
       { label: "▶ 行く場所をついかする ➕", onClick: openAddSpotScreen },
       {
         label: "▶ オオカミをなでる",
@@ -3561,6 +3996,7 @@
       if (code === "ubud") { openBaliSub("ubud"); return; }
       if (code === "trawangan") { openBaliSub("trawangan"); return; }
       if (code === "mixwell") { openBaliSub("mixwell"); return; }
+      if (code === "flight") { openFlightMenu(false); return; }
       runEventByKey(meta.event, true);
     } else if (code === "W") {
       document.getElementById("map-dialog").textContent = worldMaps[activeMapKey].waterMsg;
@@ -3616,6 +4052,7 @@
           if (code === "ubud") { openBaliSub("ubud"); return; }
           if (code === "trawangan") { openBaliSub("trawangan"); return; }
           if (code === "mixwell") { openBaliSub("mixwell"); return; }
+          if (code === "flight") { openFlightMenu(false); return; }
           runEventByKey(m.event, true);
           return;
         }
