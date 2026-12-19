@@ -261,6 +261,33 @@
 
   .bar-fill-hp { height: 100%; background: linear-gradient(90deg, #27b949, #6bf388); transition: width 0.3s ease; }
   .bar-fill-mp { height: 100%; background: linear-gradient(90deg, #1b78e8, #63c7ff); transition: width 0.3s ease; }
+  .bar-fill-fatigue { height: 100%; background: #43e268; transition: width 0.3s ease, background 0.3s ease; }
+
+  .cond-box {
+    font-size: 12px;
+    line-height: 1.5;
+    border-radius: 6px;
+    padding: 6px 8px;
+    border: 1px solid #253156;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+  }
+  .cond-box strong { color: var(--text-main); }
+  .cond-box.tired { border-color: #c98a2c; background: rgba(120, 80, 10, 0.28); color: #ffe3b3; }
+  .cond-box.sick { border-color: #ff7b7b; background: rgba(110, 20, 30, 0.4); color: #ffd6d6; }
+  .illness-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #5a1620;
+    border: 1px solid #ff7b7b;
+    color: #ffd0d0;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.5;
+  }
 
   .exp-box {
     font-size: 12px;
@@ -652,10 +679,15 @@
                   <div class="bar-label"><span>MP</span><span id="st-mp-text">520 / 520</span></div>
                   <div class="bar-track"><div class="bar-fill-mp" id="st-mp-bar" style="width:100%"></div></div>
                 </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>つかれ <span id="st-fatigue-state">💪</span></span><span id="st-fatigue-text">0/100</span></div>
+                  <div class="bar-track"><div class="bar-fill-fatigue" id="st-fatigue-bar" style="width:0%"></div></div>
+                </div>
               </div>
             </div>
             <div class="exp-box" id="st-exp-box"></div>
             <div class="exp-box" id="st-money-box">💰 所持金 ： <strong>150,000</strong> 円</div>
+            <div class="cond-box" id="st-cond-box"></div>
             <div class="equip-list" id="st-equips"></div>
           </div>
 
@@ -689,6 +721,8 @@
           <div>HP <span id="gm-hp">680</span></div>
           <div>MP <span id="gm-mp">520</span></div>
           <div>キョリ <span id="gm-km">0</span>km</div>
+          <div>つかれ <span id="gm-fatigue">0</span></div>
+          <div class="illness-chip" id="gm-illness-chip" style="display:none"></div>
           <div class="adv-money" id="gm-money-wrap">💰 <span id="gm-money">150,000</span>円</div>
         </div>
         <button class="mini-back-btn" id="btn-to-status">つよさへ</button>
@@ -716,6 +750,8 @@
           <div id="map-area-title">🗺️ こうべ全体マップ</div>
           <div>Lv <span id="mp-lv">51</span></div>
           <div>HP <span id="mp-hp">680</span></div>
+          <div>つかれ <span id="mp-fatigue">0</span></div>
+          <div class="illness-chip" id="mp-illness-chip" style="display:none"></div>
         </div>
         <button class="mini-back-btn" id="btn-map-back">トラックへ</button>
       </div>
@@ -763,6 +799,9 @@
   var savedKm = parseInt(localStorage.getItem("shokonya_adv_km") || "0", 10);
   var savedHp = parseInt(localStorage.getItem("shokonya_adv_hp") || "680", 10);
   var savedMp = parseInt(localStorage.getItem("shokonya_adv_mp") || "520", 10);
+  var savedFatigue = parseInt(localStorage.getItem("shokonya_adv_fatigue") || "0", 10);
+  if (isNaN(savedFatigue)) savedFatigue = 0;
+  var savedIllness = localStorage.getItem("shokonya_adv_illness") || "";
   var savedPlayerName = localStorage.getItem("shokonya_player_name") || "";
   var savedOmamori = localStorage.getItem("shokonya_omamori") || "";
   var savedKimamori = localStorage.getItem("shokonya_kimamori") === "1";
@@ -790,6 +829,8 @@
     maxMp: 520 + (savedLv - 51) * 15,
     mp: Math.min(savedMp, 520 + (savedLv - 51) * 15),
     money: savedMoney,
+    fatigue: Math.max(0, Math.min(100, savedFatigue)),
+    illness: savedIllness,
     px: 4,
     py: 3,
     fromMap: false,
@@ -820,6 +861,8 @@
     localStorage.setItem("shokonya_adv_hp", String(state.hp));
     localStorage.setItem("shokonya_adv_mp", String(state.mp));
     localStorage.setItem("shokonya_adv_money", String(state.money));
+    localStorage.setItem("shokonya_adv_fatigue", String(state.fatigue));
+    localStorage.setItem("shokonya_adv_illness", String(state.illness || ""));
   }
 
   // おかね（所持金）まわり
@@ -845,6 +888,236 @@
     state.money -= n;
     saveState();
     updateAdvHeader();
+  }
+
+  // ============================================================
+  //  つかれ・病気（体調）システム
+  //  はたらくたびに「つかれ」が たまり、無理を つづけると 病気に なる。
+  //  おうちで ねる・病院・温泉・宿泊・ごはん・お香・ジャムウで 回復！
+  // ============================================================
+  var ILLNESSES = {
+    kaze: {
+      name: "かぜ", emoji: "🤧",
+      desc: "鼻水と せきが とまらない… 頭が ボーッとする。",
+      hospitalFee: 1200, exp: 20,
+      advice: "あったかくして 休もう。おうちで ねる・温泉・おうちソマチ風呂・病院・宿泊で なおるよ。"
+    },
+    netsu: {
+      name: "ねつ", emoji: "🤒",
+      desc: "体が ダルくて 熱っぽい… ふらふらする。",
+      hospitalFee: 2000, exp: 30,
+      advice: "お風呂は がまん。おうちで ねる・病院・宿泊で なおそう。"
+    },
+    gikkuri: {
+      name: "ぎっくりごし", emoji: "😖",
+      desc: "腰に ピキッ！ 前かがみが つらい…",
+      hospitalFee: 2500, exp: 25,
+      advice: "腰を あたためて 安静に。おうちで ねる・温泉（有馬・銭湯）・おうちソマチ風呂・病院・宿泊で なおるよ。"
+    },
+    karoshi: {
+      name: "過労ダウン", emoji: "😵‍💫",
+      desc: "つかれが げんかい！ 立つのも やっと…",
+      hospitalFee: 3000, exp: 40,
+      advice: "とにかく 休もう！ おうちで ねる・病院・宿泊（ならけん・宿坊）で なおるよ。"
+    },
+    balibel: {
+      name: "バリ腹", emoji: "🤢",
+      desc: "お腹が グルグル ゴロゴロ… 水ものは こわい…",
+      hospitalFee: 3500, exp: 30,
+      advice: "BIMC病院か、おうちで ねる・ホテルで 休んで なおそう。ジャムウも きくよ。"
+    }
+  };
+
+  // おしごと系（病気のあいだは できない）
+  var WORK_KEYS = { shigoto: 1, kasegu: 1, writer: 1, resale: 1, pointkatsu: 1, drum: 1, tsuda: 1 };
+  function isWorkKey(k) { return !!WORK_KEYS[k]; }
+
+  // セーブデータに しらない 病気のIDが 入っていたら リセット
+  if (state.illness && !ILLNESSES[state.illness]) state.illness = "";
+
+  function getIllness() {
+    return (state.illness && ILLNESSES[state.illness]) ? ILLNESSES[state.illness] : null;
+  }
+
+  // つかれ 0〜100 の 段階
+  function fatigueLevel(f) {
+    if (f === undefined) f = state.fatigue;
+    if (f >= 100) return { id: "limit", label: "げんかい", emoji: "🛑", color: "#ff5b5b" };
+    if (f >= 75) return { id: "hetoheto", label: "ヘトヘト", emoji: "🥴", color: "#ff7b4a" };
+    if (f >= 50) return { id: "tsukare", label: "つかれ", emoji: "😮‍💨", color: "#ffb347" };
+    if (f >= 25) return { id: "chotto", label: "つかれ気味", emoji: "😪", color: "#f2e05a" };
+    return { id: "genki", label: "げんき", emoji: "💪", color: "#43e268" };
+  }
+
+  // つかれを たす（+）。おしごとで ふえる分は 御眷属の御札で 半分、黒の氣守で 2割カット。
+  function addFatigue(n, raw) {
+    if (n > 0 && !raw) {
+      if (state.omamori) n = n * 0.5;
+      if (state.kimamori) n = n * 0.8;
+    }
+    state.fatigue = Math.max(0, Math.min(100, Math.round(state.fatigue + n)));
+    saveState();
+    updateAdvHeader();
+    return state.fatigue;
+  }
+
+  // つかれを へらす（-）。実際に へった量を 返す。
+  function reduceFatigue(n) {
+    var before = state.fatigue;
+    state.fatigue = Math.max(0, Math.min(100, Math.round(state.fatigue - n)));
+    saveState();
+    updateAdvHeader();
+    return before - state.fatigue;
+  }
+
+  // 回復メッセージ用（へった量が 0 のときの 「つかれ -0！」 を ふせぐ）
+  function fatText(ft) {
+    return ft > 0 ? ("つかれ -" + ft + "！") : "つかれ 0（げんき）！";
+  }
+
+  // 病気を なおす。kind: "sleep"=ぜんぶ / "onsen"=かぜ・ぎっくりごし / "homebath"=かぜ / "jamu"=かぜ・ぎっくりごし・バリ腹 / "meds"=かぜ・ねつ
+  function cureBy(kind) {
+    var id = state.illness;
+    if (!id || !ILLNESSES[id]) return "";
+    var il = ILLNESSES[id];
+    var ok = false;
+    if (kind === "sleep") ok = true;
+    else if (kind === "onsen") ok = (id === "kaze" || id === "gikkuri");
+    else if (kind === "homebath") ok = (id === "kaze");
+    else if (kind === "jamu") ok = (id === "kaze" || id === "gikkuri" || id === "balibel");
+    else if (kind === "meds") ok = (id === "kaze" || id === "netsu");
+    else if (kind === "blend") ok = (id !== "karoshi");
+    if (ok) {
+      state.illness = "";
+      saveState();
+      updateAdvHeader();
+      return "\n" + il.emoji + " " + il.name + "も すっきり よくなった！";
+    }
+    return "\n" + il.emoji + " " + il.name + "は まだ つらい…（" + il.advice + "）";
+  }
+
+  function cureAllIllness() {
+    if (!state.illness) return "";
+    var il = getIllness();
+    state.illness = "";
+    saveState();
+    updateAdvHeader();
+    return il ? ("\n" + il.emoji + " " + il.name + "も すっかり よくなった！") : "";
+  }
+
+  // おしごと後の 発病チェック
+  function getSickChance() {
+    var f = state.fatigue;
+    var p = 0;
+    if (f >= 80) p = 0.5;
+    else if (f >= 60) p = 0.3;
+    else if (f >= 40) p = 0.12;
+    else if (f >= 25) p = 0.04;
+    if (state.hp <= state.maxHp * 0.15) p += 0.2;
+    else if (state.hp <= state.maxHp * 0.3) p += 0.1;
+    return Math.min(0.9, p);
+  }
+
+  function pickIllness() {
+    if (state.fatigue >= 100 || state.hp <= state.maxHp * 0.12) return "karoshi";
+    var pool = [["kaze", 5], ["gikkuri", 3]];
+    pool.push(["netsu", (state.fatigue >= 60 || state.hp <= state.maxHp * 0.4) ? 3 : 1]);
+    if (state.fatigue >= 85 || state.hp <= state.maxHp * 0.2) pool.push(["karoshi", 2]);
+    var total = 0, i;
+    for (i = 0; i < pool.length; i++) total += pool[i][1];
+    var r = Math.random() * total;
+    for (i = 0; i < pool.length; i++) {
+      r -= pool[i][1];
+      if (r < 0) return pool[i][0];
+    }
+    return "kaze";
+  }
+
+  // おしごと1回の つかれ加算＆発病チェック。メッセージを 返す。
+  function workStrain(base) {
+    var before = state.fatigue;
+    addFatigue(base);
+    var gain = state.fatigue - before;
+    var lines = ["（つかれ +" + gain + " → " + state.fatigue + "/100）"];
+    if (state.fatigue >= 100) {
+      if (!state.illness) state.illness = "karoshi";
+      saveState(); updateAdvHeader();
+      var il0 = getIllness();
+      lines.push("😵‍💫 つかれが げんかいを こえた…！ 目の前が グルグル… " + (il0 ? il0.name : "過労ダウン") + "に なっちゃった！");
+      lines.push("おしごとは おやすみ。おうちで ねるか、病院・宿泊で なおそう！");
+    } else {
+      var chance = getSickChance();
+      if (chance > 0 && Math.random() < chance) {
+        state.illness = pickIllness();
+        saveState(); updateAdvHeader();
+        var il = getIllness();
+        lines.push(il.emoji + " あれ…？ 体が だるい… 「" + il.name + "」に なっちゃった！");
+        lines.push("おしごとは おやすみ。まず なおそう！→ " + il.advice);
+      } else if (state.fatigue >= 75) {
+        lines.push("🥴 もう ヘトヘト…！ これ以上 むりすると 病気に なりそう。");
+      } else if (state.fatigue >= 50) {
+        lines.push("😮‍💨 つかれが たまってきた。そろそろ 休もう。");
+      } else if (state.fatigue >= 25) {
+        lines.push("😪 ちょっと つかれ気味。無理は 禁物だよ。");
+      }
+    }
+    return lines.join("\n");
+  }
+
+  // おうちで ねる（無料・やさしい救済）。病気は ぜんぶ なおるけど つかれが すこし のこる。
+  function doRestAtHome() {
+    var ilBefore = getIllness();
+    var t0 = state.fatigue;
+    state.hp = state.maxHp;
+    state.mp = state.maxMp;
+    state.fatigue = 15;
+    state.illness = "";
+    saveState();
+    updateAdvHeader();
+    var lines = ["おうちの おふとんで ぐっすり ねた。"];
+    if (ilBefore) lines.push(ilBefore.emoji + " " + ilBefore.name + "は すっかり よくなった！");
+    lines.push("HP・MP ぜんかい！ つかれ " + t0 + " → " + state.fatigue + "（まだ すこし ねむけが のこるけど、もう だいじょうぶ）。");
+    lines.push("（おかねは かからないよ。はやく すっきり したかったら 病院・温泉・宿泊も あるよ）");
+    return lines.join("\n");
+  }
+
+  function doRestAtHomeAndRender() {
+    playBeep(880, 0.09);
+    var msg = doRestAtHome();
+    setStage("こうべのおうち・おふとん", "🛏️", null);
+    setDialog(partyText() + "\n" + msg);
+    renderCommands([
+      { label: "▶ トラックにもどる 🚛", full: true, onClick: showIdle }
+    ]);
+  }
+
+  // 病気で おしごとを しようとしたときの画面
+  function showIllnessBlock() {
+    var il = getIllness();
+    if (!il) { state.illness = ""; showIdle(); return; }
+    showScreen(screenAdv);
+    updateAdvHeader();
+    setMusicScene("kobe");
+    setStage("体調が わるい…", il.emoji, null);
+    setDialog(partyText() + il.emoji + " " + il.name + "で 体調が わるい…！\n" + il.desc
+      + "\nおしごとは おやすみ。まず なおそう！\n💡 " + il.advice);
+    var cmds = [
+      { label: "▶ おうちで ねる 🛏️", onClick: doRestAtHomeAndRender },
+      { label: "▶ 病院にいく 🏥", onClick: function() { playBeep(880, 0.09); runEventByKey("clinic", state.fromMap); } },
+      { label: "▶ 温泉・銭湯にいく ♨️", onClick: openOnsenMenu }
+    ];
+    if (state.fromMap) cmds.push({ label: "▶ まちの地図にもどる", onClick: openMapScreen });
+    cmds.push({ label: "▶ トラックにもどる", full: true, onClick: showIdle });
+    renderCommands(cmds);
+  }
+
+  // 病気のときの 回復ショートカット（おしごと以外の 結果画面に 出す）
+  function illRecoveryCmds() {
+    if (!state.illness) return [];
+    return [
+      { label: "▶ おうちで ねる 🛏️", onClick: doRestAtHomeAndRender },
+      { label: "▶ 病院にいく 🏥", onClick: function() { playBeep(880, 0.09); runEventByKey("clinic", state.fromMap); } }
+    ];
   }
 
   function playBeep(freq, dur) {
@@ -1224,6 +1497,83 @@
 
   // イベント辞書
   var events = {
+    clinic: {
+      badge: "こうべ・まちの クリニック",
+      emoji: "🏥",
+      text: function() {
+        var il = getIllness();
+        if (il) {
+          return "まちの クリニックに やってきた。\n" + il.emoji + " " + il.name + "で 受診… 問診票に 症状を かいて、診察室へ。\n💰 診察＋おくすり： " + moneyStr(il.hospitalFee) + "円";
+        }
+        return "まちの クリニックに やってきた。\nげんきな ときは ビタミン点滴や けんこうしんだんが できるみたい。\n（診察＋おくすりは 1,200円〜）";
+      },
+      getChoices: function() {
+        var il = getIllness();
+        if (il) {
+          var fee = il.hospitalFee;
+          return [
+            {
+              label: "▶ 診察＋おくすり（" + moneyStr(fee) + "円）🏥",
+              act: function() {
+                if (state.money < fee) {
+                  return "お会計は " + moneyStr(fee) + "円… おさいふは " + moneyStr(state.money) + "円しか ない！\nでも しんぱい いらない。おうちで ねれば なおるよ。\n（「おうちで ねる」を えらんでね）";
+                }
+                spendMoney(fee);
+                var ilNow = getIllness();
+                state.illness = "";
+                state.hp = state.maxHp; state.mp = state.maxMp;
+                state.fatigue = 0;
+                var ex = ilNow ? ilNow.exp : 20;
+                gainExp(ex);
+                saveState(); updateAdvHeader();
+                setStage("クリニック・診察と おくすり", "💊", null);
+                playBeep(920, 0.09);
+                return "先生に ちゃんと 診てもらって、症状に 合った おくすりを もらった。\n"
+                  + (ilNow ? ilNow.emoji + " " + ilNow.name + "は すっかり よくなった！" : "")
+                  + "\n💰 -" + moneyStr(fee) + "円／HP・MP ぜんかい！ つかれ 0！ けいけんち +" + ex + "！";
+              }
+            },
+            {
+              label: "▶ おかねが たりない…（おうちで ねて なおす）🛏️",
+              act: function() {
+                setStage("こうべのおうち・おふとん", "🛏️", null);
+                return doRestAtHome();
+              }
+            },
+            { label: "▶ やっぱり やめておく", act: function() { return "「また きます…」と 受付を あとにした。"; } }
+          ];
+        }
+        return [
+          {
+            label: "▶ ビタミン点滴（1,500円）💉",
+            act: function() {
+              if (state.money < 1500) return "1,500円… おさいふが たりない！\n（げんきなら おうちソマチ風呂や ごはんでも つかれは とれるよ）";
+              spendMoney(1500);
+              state.hp = state.maxHp; state.mp = state.maxMp;
+              reduceFatigue(50);
+              gainExp(15);
+              setStage("クリニック・ビタミン点滴", "💉", null);
+              playBeep(920, 0.09);
+              return "ぽたぽた… ビタミン点滴で しみわたる元気！\n💰 -1,500円／HP・MP ぜんかい！ つかれ -50！ けいけんち +15！";
+            }
+          },
+          {
+            label: "▶ けんこうしんだん（500円）🩺",
+            act: function() {
+              if (state.money < 500) return "500円… おさいふが たりない！";
+              spendMoney(500);
+              gainExp(5);
+              var lvv = fatigueLevel();
+              var line = "けんこうしんだんの 結果…\nHP " + state.hp + "/" + state.maxHp + "、つかれ " + state.fatigue + "/100（" + lvv.emoji + " " + lvv.label + "）。\n"
+                + (lvv.id === "genki" ? "「とても けんこうです！」" : lvv.id === "chotto" ? "「ちょっと おつかれですね。早めに 休みましょう」" : lvv.id === "tsukare" ? "「つかれが たまってます。温泉や 睡眠で 休んでください」" : "「かなり 無理してますね…！ 休まないと 病気に なりますよ」");
+              setStage("クリニック・けんこうしんだん", "🩺", null);
+              return line + "\n💰 -500円／けいけんち +5！";
+            }
+          },
+          { label: "▶ やめておく", act: function() { return "「なんでも ないみたい。よかった〜」と 外に でた。"; } }
+        ];
+      }
+    },
     shigoto: {
       badge: "きょうの しごと・荷役",
       emoji: "🚛",
@@ -1234,7 +1584,8 @@
           act: function() {
             state.hp = Math.max(30, state.hp - dmg(60));
             addMoney(18000); gainExp(30);
-            return "阪神間を 3回転！ フォークリフトと 息を あわせて すいすい 積みこみ。\n💰 +18,000円！ けいけんち +30！（HP -60）";
+            var st = workStrain(30);
+            return "阪神間を 3回転！ フォークリフトと 息を あわせて すいすい 積みこみ。\n💰 +18,000円！ けいけんち +30！（HP -60）\n" + st;
           }
         },
         {
@@ -1243,7 +1594,8 @@
             state.hp = Math.max(30, state.hp - dmg(140));
             state.mp = Math.max(0, state.mp - dmg(60));
             addMoney(32000); gainExp(45);
-            return "名神から 東名へ、ながい ながい 長距離便。\nSAの コーヒーで 目を さまして 走りきった！\n💰 +32,000円！ けいけんち +45！（HP -140、MP -60）";
+            var st = workStrain(50);
+            return "名神から 東名へ、ながい ながい 長距離便。\nSAの コーヒーで 目を さまして 走りきった！\n💰 +32,000円！ けいけんち +45！（HP -140、MP -60）\n" + st;
           }
         },
         {
@@ -1251,14 +1603,16 @@
           act: function() {
             state.hp = Math.max(30, state.hp - dmg(30));
             addMoney(8000); gainExp(20);
-            return "倉庫で 伝票を 見ながら 仕分け 手伝い。\n体は らくだけど、地味に 集中力をつかった！\n💰 +8,000円！ けいけんち +20！（HP -30）";
+            var st = workStrain(20);
+            return "倉庫で 伝票を 見ながら 仕分け 手伝い。\n体は らくだけど、地味に 集中力をつかった！\n💰 +8,000円！ けいけんち +20！（HP -30）\n" + st;
           }
         },
         {
           label: "▶ きょうは 休む（おかね 0円）",
           act: function() {
             heal(40, 40);
-            return "むりせず きょうは 休むことにした。\nおかねは ふえないけど、心と 体が 回復！ HP・MP +40！";
+            var ft = reduceFatigue(30);
+            return "むりせず きょうは 休むことにした。\nおかねは ふえないけど、心と 体が 回復！ HP・MP +40、" + fatText(ft) + "";
           }
         }
       ]
@@ -1298,8 +1652,8 @@
       emoji: "🌿",
       text: "おこうのこなを みつけた！\nほのかに 白檀の かおりが する。",
       choices: [
-        { label: "▶ つくる", act: function() { gainExp(25); heal(10, 25); return "てのひらで くるくる こねて、ちいさな お香をつくった！\nいい できばえだ。けいけんち +25！"; } },
-        { label: "▶ においをかぐ", act: function() { heal(20, 40); return "すーっ……。心が ふわっと ほどけていく。\nMP +40！"; } },
+        { label: "▶ つくる", act: function() { gainExp(25); heal(10, 25); var ft = reduceFatigue(10); return "てのひらで くるくる こねて、ちいさな お香をつくった！\nいい できばえだ。けいけんち +25！ " + fatText(ft) + ""; } },
+        { label: "▶ においをかぐ", act: function() { heal(20, 40); var ft = reduceFatigue(15); return "すーっ……。心が ふわっと ほどけていく。\nMP +40、" + fatText(ft) + ""; } },
         { label: "▶ やめる", act: function() { return "そっと そのままに しておいた。\n（きっと だれか 必要なひとが みつけるはず）"; } }
       ]
     },
@@ -1308,8 +1662,8 @@
       emoji: "⛩️",
       text: "ちいさな 神社が あらわれた！\nすずやかな 風が ふいている。",
       choices: [
-        { label: "▶ おまいりする", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "二礼二拍手一礼！\nなんだか スッキリして HPとMPが ぜんかいした！"; } },
-        { label: "▶ おいのりする", act: function() { heal(35, 50); gainExp(15); return "みんなの 無事と 平和を そっと いのった。\nあたたかい 気持ちになって MP +50！"; } },
+        { label: "▶ おまいりする", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; var ft = reduceFatigue(15); return "二礼二拍手一礼！\nなんだか スッキリして HPとMPが ぜんかいした！ " + fatText(ft) + ""; } },
+        { label: "▶ おいのりする", act: function() { heal(35, 50); gainExp(15); var ft = reduceFatigue(10); return "みんなの 無事と 平和を そっと いのった。\nあたたかい 気持ちになって MP +50、" + fatText(ft) + ""; } },
         { label: "▶ やめる", act: function() { return "とりいの 外から かるく 一礼して とおりすぎた。"; } }
       ]
     },
@@ -1318,14 +1672,14 @@
       emoji: "🛕",
       text: "静かな おてらが あらわれた！\nほのかに 線香の かおりが する。",
       choices: [
-        { label: "▶ おいのりする", act: function() { heal(40, 45); gainExp(20); return "手をあわせて 心をしずめた。\n雑念が すーっと消えて けいけんち +20！"; } },
+        { label: "▶ おいのりする", act: function() { heal(40, 45); gainExp(20); var ft = reduceFatigue(10); return "手をあわせて 心をしずめた。\n雑念が すーっと消えて けいけんち +20！ " + fatText(ft) + ""; } },
         { label: "▶ おみくじをひく", act: function() {
             var kuji = ["【大吉】直感が ばっちり 冴える日！", "【吉】マイペースが いちばん！", "【中吉】いい香りが 幸運をよぶ！"];
-            gainExp(20); heal(30, 30);
+            gainExp(20); heal(30, 30); reduceFatigue(5);
             return "からからっ… と ひいたおみくじは……\n" + kuji[Math.floor(Math.random() * kuji.length)];
           }
         },
-        { label: "▶ お守りをかう", act: function() { gainExp(25); heal(25, 25); return "ちいさな お守りを てにいれた！\n「これで 今日も だいじょうぶ！」 HP・MP +25！"; } }
+        { label: "▶ お守りをかう", act: function() { gainExp(25); heal(25, 25); reduceFatigue(5); return "ちいさな お守りを てにいれた！\n「これで 今日も だいじょうぶ！」 HP・MP +25！"; } }
       ]
     },
     pasta: {
@@ -1333,8 +1687,8 @@
       emoji: "🍝",
       text: "ぱすたやさんを みつけた！\nおいしそうな ソースの においがする。",
       choices: [
-        { label: "▶ トマトパスタたべる", act: function() { heal(65, 20); gainExp(15); return "やっぱり いつもの トマトパスタ！\nほっとする 美味しさで HP +65！"; } },
-        { label: "▶ ピザをたべる", act: function() { heal(70, 15); gainExp(15); return "チーズが とろ〜り 熱々！\nお腹いっぱいになって HP +70！"; } },
+        { label: "▶ トマトパスタたべる", act: function() { heal(65, 20); gainExp(15); var ft = reduceFatigue(15); return "やっぱり いつもの トマトパスタ！\nほっとする 美味しさで HP +65！ " + fatText(ft) + ""; } },
+        { label: "▶ ピザをたべる", act: function() { heal(70, 15); gainExp(15); var ft = reduceFatigue(15); return "チーズが とろ〜り 熱々！\nお腹いっぱいになって HP +70！ " + fatText(ft) + ""; } },
         { label: "▶ たべない", act: function() { return "「また 今度ね！」と いいにおいだけ 胸にしまって すすんだ。"; } }
       ]
     },
@@ -1343,20 +1697,32 @@
       emoji: "🍛",
       text: "インドカレーやさんを みつけた！\nいろんな メニューが ならんでいる。",
       choices: [
-        { label: "▶ ナンをたのむ", act: function() { heal(75, 20); gainExp(20); return "顔より おおきな 焼きたてナンが やってきた！\nもちもちで 最高！ HP +75！"; } },
-        { label: "▶ ご飯をたのむ", act: function() { heal(70, 20); gainExp(15); return "ふっくら ターメリックライスと カレーの相性が ばつぐん！ HP +70！"; } },
-        { label: "▶ チキンカレーをたのむ", act: function() { heal(65, 30); gainExp(20); return "スパイスの 効いた チキンカレー！ 体があたたまって MP +30！"; } },
-        { label: "▶ グリーンカレーにする", act: function() { gainExp(30); heal(40, 35); return "まさかの グリーンカレーを チョイス！\nピリッと 爽やかな辛さで 目がしゃきっとした！ けいけんち +30！"; } }
+        { label: "▶ ナンをたのむ", act: function() { heal(75, 20); gainExp(20); var ft = reduceFatigue(15); return "顔より おおきな 焼きたてナンが やってきた！\nもちもちで 最高！ HP +75！ " + fatText(ft) + ""; } },
+        { label: "▶ ご飯をたのむ", act: function() { heal(70, 20); gainExp(15); var ft = reduceFatigue(15); return "ふっくら ターメリックライスと カレーの相性が ばつぐん！ HP +70！ " + fatText(ft) + ""; } },
+        { label: "▶ チキンカレーをたのむ", act: function() { heal(65, 30); gainExp(20); var ft = reduceFatigue(15); return "スパイスの 効いた チキンカレー！ 体があたたまって MP +30！ " + fatText(ft) + ""; } },
+        { label: "▶ グリーンカレーにする", act: function() { gainExp(30); heal(40, 35); var ft = reduceFatigue(10); return "まさかの グリーンカレーを チョイス！\nピリッと 爽やかな辛さで 目がしゃきっとした！ けいけんち +30！ " + fatText(ft) + ""; } }
       ]
     },
     radium: {
       badge: "秘境・ラジウム温泉",
       emoji: "💎",
-      text: "ラジウムおんせんに ついた！\nラドンを ふくんだ 湯けむりが たちこめている。",
+      text: "ラジウムおんせんに ついた！\nラドンを ふくんだ 湯けむりが たちこめている。\n（入湯料 500円）",
       choices: [
-        { label: "▶ じっくりつかる", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(25); return "体の しんから じわ〜っと ぽかぽか！\n免疫力も あがった気がして HP・MPが ぜんかい！ けいけんち +25！"; } },
-        { label: "▶ 深呼吸する", act: function() { heal(60, 80); gainExp(20); return "すーっ、はーっ！ 湯けむりを たっぷり 吸いこんだ！\n頭が すっきりして MP +80！"; } },
-        { label: "▶ みずをのむ", act: function() { heal(50, 50); return "わき水をごくごく！ まろやかで おいしい〜！ HP・MP +50！"; } }
+        { label: "▶ じっくりつかる（500円）", act: function() {
+            if (state.money < 500) { return "入湯料は 500円… おさいふが たりない！\n（おうちソマチ風呂なら 無料で はいれるよ）"; }
+            spendMoney(500);
+            state.hp = state.maxHp; state.mp = state.maxMp; gainExp(25);
+            var ft = reduceFatigue(80);
+            return "体の しんから じわ〜っと ぽかぽか！\n免疫力も あがった気がして HP・MPが ぜんかい！ " + fatText(ft) + " けいけんち +25！" + cureBy("onsen");
+          } },
+        { label: "▶ 深呼吸する（500円）", act: function() {
+            if (state.money < 500) { return "入湯料は 500円… おさいふが たりない！"; }
+            spendMoney(500);
+            heal(60, 80); gainExp(20);
+            var ft = reduceFatigue(20);
+            return "すーっ、はーっ！ 湯けむりを たっぷり 吸いこんだ！\n頭が すっきりして MP +80、" + fatText(ft) + "" + cureBy("onsen");
+          } },
+        { label: "▶ みずをのむ", act: function() { heal(50, 50); var ft = reduceFatigue(10); return "わき水をごくごく！ まろやかで おいしい〜！ HP・MP +50、" + fatText(ft) + ""; } }
       ]
     },
     cold_cavi: {
@@ -1365,9 +1731,9 @@
       bg: "px_cavi.jpg",
       text: "ちょっと 風邪っぽいかも…！？\nカバンの中に 見なれない お薬や ドリンクがあるぞ。",
       choices: [
-        { label: "▶ よくわかんない『CAVIPLEX』のむ", act: function() { setStage("旅のお薬・CAVIPLEX", "💊", null, "px_cavi.jpg"); gainExp(25); state.hp = state.maxHp; return "黄色いシートの ビタミンC＆マルチビタミン『CAVIPLEX』を ごっくん！\nなんだか よくわかんないけど 元気出た！ HP ぜんかい！"; } },
-        { label: "▶ 『KIRANTI』をのむ", act: function() { setStage("ウコン飲料・KIRANTI", "🍾", null, "px_kiranti.jpg"); gainExp(25); heal(70, 70); return "インドネシアの ウコンドリンク『キランティ』を ぐびっ！\nじわっと あたたまって 回復した！ HP・MP +70！"; } },
-        { label: "▶ とりあえず寝る", act: function() { heal(60, 60); return "無理せず ぐっすり ひと眠り！\n起きたら スッキリしていた！ HP・MP +60！"; } }
+        { label: "▶ よくわかんない『CAVIPLEX』のむ", act: function() { setStage("旅のお薬・CAVIPLEX", "💊", null, "px_cavi.jpg"); gainExp(25); state.hp = state.maxHp; var ft = reduceFatigue(20); return "黄色いシートの ビタミンC＆マルチビタミン『CAVIPLEX』を ごっくん！\nなんだか よくわかんないけど 元気出た！ HP ぜんかい！ " + fatText(ft) + "" + cureBy("meds"); } },
+        { label: "▶ 『KIRANTI』をのむ", act: function() { setStage("ウコン飲料・KIRANTI", "🍾", null, "px_kiranti.jpg"); gainExp(25); heal(70, 70); var ft = reduceFatigue(20); return "インドネシアの ウコンドリンク『キランティ』を ぐびっ！\nじわっと あたたまって 回復した！ HP・MP +70、" + fatText(ft) + "" + cureBy("onsen"); } },
+        { label: "▶ とりあえず寝る", act: function() { heal(60, 60); var ft = reduceFatigue(30); return "無理せず ぐっすり ひと眠り！\n起きたら スッキリしていた！ HP・MP +60、" + fatText(ft) + "" + cureBy("sleep"); } }
       ]
     },
     tired: {
@@ -1375,10 +1741,10 @@
       emoji: "😮‍💨",
       text: "はあ〜、つかれた…！\nどこかの お風呂で ゆっくり 癒やされようかな？",
       choices: [
-        { label: "▶ 有馬温泉 ♨️", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "有馬の 金泉・銀泉で ぽっかぽか！\nつかれが ぜんぶ とんで HP・MPが ぜんかい！"; } },
-        { label: "▶ ラジウム温泉 💎", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "ラドンの 湯けむりを たっぷり 吸いこんだ！\n芯から 元気になって HP・MPが ぜんかい！"; } },
-        { label: "▶ ならけん(泊) 🛌", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "おふろに入って そのまま 朝まで ぐっすり！\n完全復活して HP・MPが ぜんかい！"; } },
-        { label: "▶ おうちソマチ風呂 🏠", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "やっぱり 家の ソマチ風呂が いちばん落ち着く〜！\nHP・MPが ぜんかいした！"; } }
+        { label: "▶ 有馬温泉 ♨️", act: function() { setTimeout(function() { runEventByKey("arima", state.fromMap); }, 0); return ""; } },
+        { label: "▶ ラジウム温泉 💎", act: function() { setTimeout(function() { runEventByKey("radium", state.fromMap); }, 0); return ""; } },
+        { label: "▶ ならけん(泊) 🛌", act: function() { setTimeout(function() { runEventByKey("naraken", state.fromMap); }, 0); return ""; } },
+        { label: "▶ おうちソマチ風呂 🏠", act: function() { setTimeout(function() { runEventByKey("home", state.fromMap); }, 0); return ""; } }
       ]
     },
     thirsty: {
@@ -1386,9 +1752,9 @@
       emoji: "🫖",
       text: "のどが かわいた！\nなにを のんで ひとやすみ しようかな？",
       choices: [
-        { label: "▶ ハーブティーをのむ", act: function() { heal(50, 70); gainExp(20); return "ふんわり いい香りの ハーブティー！\nすーっと 癒やされて HP +50、MP +70！"; } },
-        { label: "▶ コーヒーのむ", act: function() { heal(40, 50); gainExp(20); return "香ばしい コーヒーで しゃきっと 目がさめた！\n「よし、もうひと走りいこう！」 HP +40、MP +50！"; } },
-        { label: "▶ ソマチ水のむ", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(25); return "きりっと 冷えた ソマチ水を ごくごく！\n細胞まで よろこぶ感じで HP・MPが ぜんかい！ けいけんち +25！"; } }
+        { label: "▶ ハーブティーをのむ", act: function() { heal(50, 70); gainExp(20); var ft = reduceFatigue(20); return "ふんわり いい香りの ハーブティー！\nすーっと 癒やされて HP +50、MP +70！ " + fatText(ft) + ""; } },
+        { label: "▶ コーヒーのむ", act: function() { heal(40, 50); gainExp(20); var ft = reduceFatigue(10); return "香ばしい コーヒーで しゃきっと 目がさめた！\n「よし、もうひと走りいこう！」 HP +40、MP +50！ " + fatText(ft) + ""; } },
+        { label: "▶ ソマチ水のむ", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(25); var ft = reduceFatigue(10); return "きりっと 冷えた ソマチ水を ごくごく！\n細胞まで よろこぶ感じで HP・MPが ぜんかい！ " + fatText(ft) + " けいけんち +25！"; } }
       ]
     },
     stone: {
@@ -1396,9 +1762,9 @@
       emoji: "🔮",
       text: "まほうの いしが たくさん ならんでいる！\nじゅずや ブレスを つくれそうだ。",
       choices: [
-        { label: "▶ じゅずをつくる", act: function() { gainExp(35); heal(30, 60); return "ぴんとくる 石を 1つぶずつ 通していく…。\nとびきり きれいな じゅずが 完成した！ けいけんち +35！"; } },
-        { label: "▶ いしをえらぶ", act: function() { heal(25, 45); return "水晶・ラピス・アメジスト… どれも キラキラ 光ってる！\n見ているだけで うっとりする。MP +45！"; } },
-        { label: "▶ じょうかする", act: function() { state.mp = state.maxMp; return "お香と 音で いしを ぴかぴかに 浄化した！\n空気が 澄みわたって MPが ぜんかい！"; } }
+        { label: "▶ じゅずをつくる", act: function() { gainExp(35); heal(30, 60); var ft = reduceFatigue(10); return "ぴんとくる 石を 1つぶずつ 通していく…。\nとびきり きれいな じゅずが 完成した！ けいけんち +35！ " + fatText(ft) + ""; } },
+        { label: "▶ いしをえらぶ", act: function() { heal(25, 45); var ft = reduceFatigue(10); return "水晶・ラピス・アメジスト… どれも キラキラ 光ってる！\n見ているだけで うっとりする。MP +45、" + fatText(ft) + ""; } },
+        { label: "▶ じょうかする", act: function() { state.mp = state.maxMp; var ft = reduceFatigue(5); return "お香と 音で いしを ぴかぴかに 浄化した！\n空気が 澄みわたって MPが ぜんかい！ " + fatText(ft) + ""; } }
       ]
     },
     home: {
@@ -1406,9 +1772,10 @@
       emoji: "🏠",
       text: "おうちに かえってきた！\nゆっくり ほっとできる じぶんの場所だ。",
       choices: [
-        { label: "▶ ソマチ風呂にはいる", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(25); return "ソマチの こなを とかした お風呂に どぼん！\nぽかぽか つるつるで HP・MPが ぜんかい！ けいけんち +25！"; } },
-        { label: "▶ おかあさんとしゃべる", act: function() { heal(50, 40); gainExp(15); return "お茶をのみながら ちょっと ひとやすみ。\nほっこりして HP +50、MP +40！"; } },
-        { label: "▶ 名水をごくごくのむ", act: function() { heal(60, 60); return "冷えた ごろごろ水を ひとくち！\n体に すーっと しみわたる〜！ HP・MP +60！"; } }
+        { label: "▶ ソマチ風呂にはいる（無料）", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(25); var ft = reduceFatigue(30); return "ソマチの こなを とかした お風呂に どぼん！\nぽかぽか つるつるで HP・MPが ぜんかい！ " + fatText(ft) + " けいけんち +25！" + cureBy("homebath"); } },
+        { label: "▶ おかあさんとしゃべる", act: function() { heal(50, 40); gainExp(15); var ft = reduceFatigue(15); return "お茶をのみながら ちょっと ひとやすみ。\nほっこりして HP +50、MP +40！ " + fatText(ft) + ""; } },
+        { label: "▶ 名水をごくごくのむ", act: function() { heal(60, 60); var ft = reduceFatigue(10); return "冷えた ごろごろ水を ひとくち！\n体に すーっと しみわたる〜！ HP・MP +60、" + fatText(ft) + ""; } },
+        { label: "▶ おふとんで ぐっすり ねる 🛏️（無料）", full: true, act: function() { setStage("こうべのおうち・おふとん", "🛏️", null); return doRestAtHome(); } }
       ]
     },
     mandara: {
@@ -1416,9 +1783,9 @@
       emoji: "🧶",
       text: "いとかけまんだらの アトリエに ついた！\nいろとりどりの 糸が ならんでいる。",
       choices: [
-        { label: "▶ いとかけまんだらつくる", act: function() { gainExp(35); heal(30, 60); return "ピンと張った 糸を 1本ずつ 丁寧に かけていく…。\nきれいな 幾何学もようが 浮かびあがった！ けいけんち +35！"; } },
-        { label: "▶ 糸のいろをえらぶ", act: function() { heal(20, 45); return "今日は むらさきと 金色と ピンクにしよう！\n色の組み合わせを 考えるだけで わくわくする。MP +45！"; } },
-        { label: "▶ できあがりをながめる", act: function() { state.hp = state.maxHp; return "光にすける 糸の重なりが うっとりするほど 美しい！\n心が 満たされて HPが ぜんかいした！"; } }
+        { label: "▶ いとかけまんだらつくる", act: function() { gainExp(35); heal(30, 60); var ft = reduceFatigue(10); return "ピンと張った 糸を 1本ずつ 丁寧に かけていく…。\nきれいな 幾何学もようが 浮かびあがった！ けいけんち +35！ " + fatText(ft) + ""; } },
+        { label: "▶ 糸のいろをえらぶ", act: function() { heal(20, 45); var ft = reduceFatigue(10); return "今日は むらさきと 金色と ピンクにしよう！\n色の組み合わせを 考えるだけで わくわくする。MP +45、" + fatText(ft) + ""; } },
+        { label: "▶ できあがりをながめる", act: function() { state.hp = state.maxHp; var ft = reduceFatigue(5); return "光にすける 糸の重なりが うっとりするほど 美しい！\n心が 満たされて HPが ぜんかいした！ " + fatText(ft) + ""; } }
       ]
     },
     thailand: {
@@ -1554,42 +1921,95 @@
       bg: "koyasan_bg.jpg",
       text: "こうやさんに とうちゃく！\n霧の 杉木立の なか、朱色の 中門と 根本大塔が 見えている。",
       choices: [
-        { label: "▶ 奥之院・一の橋から くうかいさんへ 🙏", act: function() { setStage("高野山・奥之院 一の橋", "🙏", null, "koyasan_okunoin_bg.jpg"); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(35); return "奥之院 一の橋を渡って お大師さまに「ただいま！」と あいさつした。\nずっと 見守られている 気がして HP・MPが ぜんかい！ けいけんち +35！"; } },
-        { label: "▶ 『弘法大師 身代御守』をうける 🛡️", act: function() { setStage("高野山・弘法大師 身代御守", "🛡️", null, "koyasan_omamori_bg.jpg"); gainExp(35); heal(80, 80); return "ありがたい『弘法大師 身代御守』を うけた！\nカバンの なかで そっと 守ってくれる お守りだ！ HP・MP +80！"; } },
-        { label: "▶ 『天風てらす』でキーマカレー 🍛", act: function() { setStage("高野山・天風てらす", "🍛", null, "koyasan_tenpu_bg.jpg"); gainExp(30); state.hp = state.maxHp; return "『天風てらす』で 高野豆腐入り ベジキーマカレーを ぱくっ！\n彩り野菜と 梅酢ピクルスが 絶品で HPが ぜんかい！ けいけんち +30！"; } },
-        { label: "▶ 『天風紫蘇ソーダ』を飲む 🍹", act: function() { setStage("高野山・天風紫蘇ソーダ", "🍹", null, "koyasan_shiso_bg.jpg"); gainExp(25); state.mp = state.maxMp; return "大日如来さまをイメージした 自家製『天風紫蘇ソーダ』を ごくごく！\n高野山麓の 赤紫蘇が さわやかで MP ぜんかい！"; } },
-        { label: "▶ 先祖供養＆おいのりする 🕯️", act: function() { setStage("聖地・高野山", "🕯️", null, "koyasan_bg.jpg"); heal(70, 90); gainExp(25); return "静かに 手をあわせて 感謝と 無事を つたえた。\n心の おくが じんわり あたたかくなった。MP +90！"; } },
-        { label: "▶ 写経をする 🖌️", act: function() { setStage("高野山・写経", "🖌️", null, "koyasan_bg.jpg"); gainExp(35); state.mp = state.maxMp; return "一文字ずつ ていねいに 筆をはこんだ。\n頭の中が シーンと 澄みわたって MPが ぜんかい！ けいけんち +35！"; } }
+        { label: "▶ 奥之院・一の橋から くうかいさんへ 🙏", act: function() { setStage("高野山・奥之院 一の橋", "🙏", null, "koyasan_okunoin_bg.jpg"); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(35); var ft = reduceFatigue(20); return "奥之院 一の橋を渡って お大師さまに「ただいま！」と あいさつした。\nずっと 見守られている 気がして HP・MPが ぜんかい！ " + fatText(ft) + " けいけんち +35！"; } },
+        { label: "▶ 『弘法大師 身代御守』をうける 🛡️", act: function() { setStage("高野山・弘法大師 身代御守", "🛡️", null, "koyasan_omamori_bg.jpg"); gainExp(35); heal(80, 80); var ft = reduceFatigue(10); return "ありがたい『弘法大師 身代御守』を うけた！\nカバンの なかで そっと 守ってくれる お守りだ！ HP・MP +80、" + fatText(ft) + ""; } },
+        { label: "▶ 『天風てらす』でキーマカレー 🍛", act: function() { setStage("高野山・天風てらす", "🍛", null, "koyasan_tenpu_bg.jpg"); gainExp(30); state.hp = state.maxHp; var ft = reduceFatigue(15); return "『天風てらす』で 高野豆腐入り ベジキーマカレーを ぱくっ！\n彩り野菜と 梅酢ピクルスが 絶品で HPが ぜんかい！ " + fatText(ft) + " けいけんち +30！"; } },
+        { label: "▶ 『天風紫蘇ソーダ』を飲む 🍹", act: function() { setStage("高野山・天風紫蘇ソーダ", "🍹", null, "koyasan_shiso_bg.jpg"); gainExp(25); state.mp = state.maxMp; var ft = reduceFatigue(10); return "大日如来さまをイメージした 自家製『天風紫蘇ソーダ』を ごくごく！\n高野山麓の 赤紫蘇が さわやかで MP ぜんかい！ " + fatText(ft) + ""; } },
+        { label: "▶ 先祖供養＆おいのりする 🕯️", act: function() { setStage("聖地・高野山", "🕯️", null, "koyasan_bg.jpg"); heal(70, 90); gainExp(25); var ft = reduceFatigue(15); return "静かに 手をあわせて 感謝と 無事を つたえた。\n心の おくが じんわり あたたかくなった。MP +90、" + fatText(ft) + ""; } },
+        { label: "▶ 写経をする 🖌️", act: function() { setStage("高野山・写経", "🖌️", null, "koyasan_bg.jpg"); gainExp(35); state.mp = state.maxMp; var ft = reduceFatigue(15); return "一文字ずつ ていねいに 筆をはこんだ。\n頭の中が シーンと 澄みわたって MPが ぜんかい！ " + fatText(ft) + " けいけんち +35！"; } }
       ]
     },
     naraken: {
       badge: "ならけん（奈良健康ランド）",
       emoji: "🛌",
-      text: "『ならけん』に とうちゃく！\nここは おふろも ごはんも あって、そのまま 泊まれるぞ！",
+      text: "『ならけん』に とうちゃく！\nここは おふろも ごはんも あって、そのまま 泊まれるぞ！\n（泊まる 2,500円／おふろ＆サウナ 950円／館内着 500円）",
       choices: [
-        { label: "▶ ここに泊まる", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; gainExp(30); return "ぐっすり 朝まで 眠った！\nリクライニングも 快適で HP・MPが ぜんかい！ けいけんち +30！"; } },
-        { label: "▶ おふろ＆サウナ", act: function() { heal(80, 70); gainExp(20); return "いろんな おふろを はしごして ごきげん！ HP +80、MP +70！"; } },
-        { label: "▶ 館内着でゴロゴロ", act: function() { heal(60, 60); return "なにも しない 贅沢な ひとり時間！ 最高だ〜！ HP・MP +60！"; } }
+        { label: "▶ ここに泊まる（2,500円）🛌", act: function() {
+            if (state.money < 2500) { return "宿泊は 2,500円… おさいふが " + moneyStr(state.money) + "円しか ない！\n（おうちで ねるか、おふろだけに しよう）"; }
+            spendMoney(2500);
+            state.hp = state.maxHp; state.mp = state.maxMp; state.fatigue = 0; state.illness = "";
+            gainExp(30); saveState(); updateAdvHeader();
+            return "ぐっすり 朝まで 眠った！\nリクライニングも 快適で HP・MPが ぜんかい！ つかれ 0！ 病気も ぜんかい！ けいけんち +30！\n💰 -2,500円";
+          } },
+        { label: "▶ おふろ＆サウナ（950円）", act: function() {
+            if (state.money < 950) { return "入館料は 950円… おさいふが たりない！"; }
+            spendMoney(950);
+            heal(80, 70); gainExp(20);
+            var ft = reduceFatigue(55);
+            return "いろんな おふろを はしごして ごきげん！ HP +80、MP +70！ " + fatText(ft) + "\n💰 -950円" + cureBy("onsen");
+          } },
+        { label: "▶ 館内着でゴロゴロ（500円）", act: function() {
+            if (state.money < 500) { return "館内着レンタル 500円… おさいふが たりない！"; }
+            spendMoney(500);
+            heal(60, 60);
+            var ft = reduceFatigue(35);
+            return "なにも しない 贅沢な ひとり時間！ 最高だ〜！ HP・MP +60、" + fatText(ft) + "\n💰 -500円";
+          } }
       ]
     },
     arima: {
       badge: "こうべ・有馬温泉",
       emoji: "♨️",
-      text: "ありまおんせんに ついた！\n湯けむりが ふわ〜っと 立ちのぼっている。",
+      text: "ありまおんせんに ついた！\n湯けむりが ふわ〜っと 立ちのぼっている。\n（入湯料：金泉 800円／銀泉 550円）",
       choices: [
-        { label: "▶ 金泉に入る", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "茶褐色の きんせんに どっぷり！\n体のしんまで ぽっかぽかで HP・MPが ぜんかいした！"; } },
-        { label: "▶ 銀泉に入る", act: function() { heal(80, 60); gainExp(20); return "さらっと 透きとおった ぎんせんが きもちいい！ お肌も すべすべ！"; } },
-        { label: "▶ 炭酸せんべいをたべる", act: function() { heal(45, 30); gainExp(15); return "サクッ！ ほのかな甘さが たまらない！ 白いオオカミも ほしそうに している。"; } }
+        { label: "▶ 金泉に入る（800円）", act: function() {
+            if (state.money < 800) { return "金泉の 入湯料は 800円… おさいふが たりない！\n（おうちソマチ風呂なら 無料だよ）"; }
+            spendMoney(800);
+            state.hp = state.maxHp; state.mp = state.maxMp;
+            var ft = reduceFatigue(70);
+            return "茶褐色の きんせんに どっぷり！\n体のしんまで ぽっかぽかで HP・MPが ぜんかいした！ " + fatText(ft) + "\n💰 -800円" + cureBy("onsen");
+          } },
+        { label: "▶ 銀泉に入る（550円）", act: function() {
+            if (state.money < 550) { return "銀泉の 入湯料は 550円… おさいふが たりない！"; }
+            spendMoney(550);
+            heal(80, 60); gainExp(20);
+            var ft = reduceFatigue(40);
+            return "さらっと 透きとおった ぎんせんが きもちいい！ お肌も すべすべ！ HP +80、MP +60、" + fatText(ft) + "\n💰 -550円" + cureBy("onsen");
+          } },
+        { label: "▶ 炭酸せんべいをたべる（200円）", act: function() {
+            if (state.money < 200) { return "炭酸せんべいは 200円… おさいふが たりない！"; }
+            spendMoney(200);
+            heal(45, 30); gainExp(15); reduceFatigue(5);
+            return "サクッ！ ほのかな甘さが たまらない！ 白いオオカミも ほしそうに している。\n💰 -200円／HP +45、MP +30！";
+          } }
       ]
     },
     sento: {
       badge: "まちの スーパー銭湯",
       emoji: "🧖‍♀️",
-      text: "スーパー銭湯を みつけた！\n「薬草サウナ あります」の のぼりが 立っている。",
+      text: "スーパー銭湯を みつけた！\n「薬草サウナ あります」の のぼりが 立っている。\n（入館料 850円）",
       choices: [
-        { label: "▶ さうなにはいる", act: function() { gainExp(30); state.hp = state.maxHp; return "よもぎと ハーブの 香りで 汗が どばーっ！\nととのいすぎて HPが ぜんかい！ けいけんち +30！"; } },
-        { label: "▶ おふろにつかる", act: function() { heal(80, 80); return "ひろびろとした おふろで のびのび 手足をのばした。HP・MP +80！"; } },
-        { label: "▶ あかすりをする", act: function() { gainExp(25); heal(60, 50); return "ゴシゴシ さっぱり！ お肌が つるつる ピカピカになった！ けいけんち +25！"; } }
+        { label: "▶ さうなにはいる（850円）", act: function() {
+            if (state.money < 850) { return "入館料は 850円… おさいふが たりない！\n（おうちソマチ風呂なら 無料だよ）"; }
+            spendMoney(850);
+            gainExp(30); state.hp = state.maxHp;
+            var ft = reduceFatigue(60);
+            return "よもぎと ハーブの 香りで 汗が どばーっ！\nととのいすぎて HPが ぜんかい！ " + fatText(ft) + " けいけんち +30！\n💰 -850円" + cureBy("onsen");
+          } },
+        { label: "▶ おふろにつかる（850円）", act: function() {
+            if (state.money < 850) { return "入館料は 850円… おさいふが たりない！"; }
+            spendMoney(850);
+            heal(80, 80);
+            var ft = reduceFatigue(40);
+            return "ひろびろとした おふろで のびのび 手足をのばした。HP・MP +80、" + fatText(ft) + "\n💰 -850円" + cureBy("onsen");
+          } },
+        { label: "▶ あかすりをする（850円）", act: function() {
+            if (state.money < 850) { return "入館料は 850円… おさいふが たりない！"; }
+            spendMoney(850);
+            gainExp(25); heal(60, 50);
+            var ft = reduceFatigue(30);
+            return "ゴシゴシ さっぱり！ お肌が つるつる ピカピカになった！ けいけんち +25！ " + fatText(ft) + "\n💰 -850円";
+          } }
       ]
     },
     porttower: {
@@ -1608,9 +2028,9 @@
       emoji: "🎡",
       text: "ハーバーランドに ついた！\n海辺の キラキラした けしきが ひろがっている。",
       choices: [
-        { label: "▶ 海辺をさんぽ", act: function() { heal(45, 35); gainExp(20); return "白いオオカミと 海ぞいを てくてく！ 潮風が きもちいい！"; } },
-        { label: "▶ カフェでお茶する", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; return "海を みながら ほっとひといき！ HPとMPが ぜんかいした！"; } },
-        { label: "▶ おともだちをまつ", act: function() { gainExp(25); heal(30, 30); return "「もうすぐ 着くかな？」 わくわくしながら 待っている！ けいけんち +25！"; } }
+        { label: "▶ 海辺をさんぽ", act: function() { heal(45, 35); gainExp(20); var ft = reduceFatigue(10); return "白いオオカミと 海ぞいを てくてく！ 潮風が きもちいい！ " + fatText(ft) + ""; } },
+        { label: "▶ カフェでお茶する", act: function() { state.hp = state.maxHp; state.mp = state.maxMp; var ft = reduceFatigue(25); return "海を みながら ほっとひといき！ HPとMPが ぜんかいした！ " + fatText(ft) + ""; } },
+        { label: "▶ おともだちをまつ", act: function() { gainExp(25); heal(30, 30); reduceFatigue(5); return "「もうすぐ 着くかな？」 わくわくしながら 待っている！ けいけんち +25！"; } }
       ]
     },
     slime: {
@@ -1619,8 +2039,8 @@
       text: "すいみんスライムが あらわれた！\n「あと 5分だけ ねようよ…」と ささやいてくる！",
       choices: [
         { label: "▶ たたかう", act: function() { gainExp(28); return "ピンクヘルメット・アタック！ すいみんスライムを はじきとばした！ けいけんち +28！"; } },
-        { label: "▶ 塗香をぬる", act: function() { gainExp(22); heal(0, 20); return "すーっと いい香り！ 目がしゃきっとした！ けいけんち +22！"; } },
-        { label: "▶ にげる", act: function() { heal(30, 0); return "パーキングエリアに にげこんで 15分 仮眠した！ むしろ HP +30！"; } }
+        { label: "▶ 塗香をぬる", act: function() { gainExp(22); heal(0, 20); var ft = reduceFatigue(5); return "すーっと いい香り！ 目がしゃきっとした！ けいけんち +22！ " + fatText(ft) + ""; } },
+        { label: "▶ にげる", act: function() { heal(30, 0); var ft = reduceFatigue(5); return "パーキングエリアに にげこんで 15分 仮眠した！ むしろ HP +30、" + fatText(ft) + ""; } }
       ]
     },
     wolf: {
@@ -1628,8 +2048,8 @@
       img: "wolf_chibi.png",
       text: "しろいオオカミが まっすぐ こっちを みている！\nしっぽが ゆらゆら している。",
       choices: [
-        { label: "▶ なでる", act: function() { state.hp = state.maxHp; return "もふもふ！ しろいオオカミ「ワォーン♪」\n疲れが とけて HPが ぜんかいした！"; } },
-        { label: "▶ 名水をわける", act: function() { gainExp(25); heal(20, 30); return "金のしずくを ゴクゴク 飲んでいる！ うれしそう！ けいけんち +25！"; } },
+        { label: "▶ なでる", act: function() { state.hp = state.maxHp; var ft = reduceFatigue(10); return "もふもふ！ しろいオオカミ「ワォーン♪」\n疲れが とけて HPが ぜんかいした！ " + fatText(ft) + ""; } },
+        { label: "▶ 名水をわける", act: function() { gainExp(25); heal(20, 30); var ft = reduceFatigue(5); return "金のしずくを ゴクゴク 飲んでいる！ うれしそう！ けいけんち +25！ " + fatText(ft) + ""; } },
         { label: "▶ 一緒にはしる", act: function() { state.km += 10; gainExp(30); return "ならんで 疾走！ キョリが 10km すすんだ！ けいけんち +30！"; } }
       ]
     },
@@ -1733,14 +2153,16 @@
         { label: "▶ 古着を まとめて 売る 👕", act: function() {
             var v = 8000 + Math.floor(Math.random() * 5) * 4000;
             addMoney(v); state.hp = Math.max(30, state.hp - dmg(15)); gainExp(30);
-            return "クローゼットの 奥から 出てきた 服を まとめて 買取へ。\n「これ、けっこう 人気なんですよ」と いい値が ついた！\n💰 +" + moneyStr(v) + "円！ けいけんち +30！（HP すこし -）";
+            var st = workStrain(12);
+            return "クローゼットの 奥から 出てきた 服を まとめて 買取へ。\n「これ、けっこう 人気なんですよ」と いい値が ついた！\n💰 +" + moneyStr(v) + "円！ けいけんち +30！（HP すこし -）\n" + st;
           } },
         { label: "▶ 金目の 小物を 査定に だす 💍", act: function() {
             var v = 12000 + Math.floor(Math.random() * 5) * 7000;
             addMoney(v); gainExp(35);
-            return "アクセサリーと 小物を まとめて 査定してもらった。\n「これは いいお品です」と 思ったより いい お値段！\n💰 +" + moneyStr(v) + "円！ けいけんち +35！";
+            var st = workStrain(8);
+            return "アクセサリーと 小物を まとめて 査定してもらった。\n「これは いいお品です」と 思ったより いい お値段！\n💰 +" + moneyStr(v) + "円！ けいけんち +35！\n" + st;
           } },
-        { label: "▶ 掘り出しものを さがす 🛍️", act: function() { heal(20, 55); gainExp(20); return "古着の 山を かきわける ワクワク…！\n掘り出しものは なかったけど、目が たのしかった。MP +55！"; } },
+        { label: "▶ 掘り出しものを さがす 🛍️", act: function() { heal(20, 55); var ft = reduceFatigue(10); return "古着の 山を かきわける ワクワク…！\n掘り出しものは なかったけど、目が たのしかった。MP +55、" + fatText(ft) + ""; } },
         { label: "▶ きょうは やめておく", act: function() { return "「また こんど！」と 店を あとにした。"; } }
       ]
     },
@@ -1751,16 +2173,17 @@
       choices: [
         { label: "▶ 1ステージ ドラムで 助っ人（+¥10,000）🥁", act: function() {
             addMoney(10000); state.mp = Math.max(0, state.mp - 40); heal(0, 45); gainExp(60);
-            return "スネアを ひと打ちしたら 空気が かわった！\nハイハットで 8ビート、サビで 一発 クラッシュ—— 会場が わいた！\n💰 +10,000円！ けいけんち +60！（MP -40、でも ごきげん アップ）";
+            var st = workStrain(30);
+            return "スネアを ひと打ちしたら 空気が かわった！\nハイハットで 8ビート、サビで 一発 クラッシュ—— 会場が わいた！\n💰 +10,000円！ けいけんち +60！（MP -40、でも ごきげん アップ）\n" + st;
           } },
-        { label: "▶ リハだけ 手伝う（+¥3,000）🎵", act: function() { addMoney(3000); state.mp = Math.max(0, state.mp - 15); gainExp(30); return "機材の セッティングと リハを 手伝った。\n「助かったー！」と ドリンクまで ごちそうに。\n💰 +3,000円！ けいけんち +30！"; } },
-        { label: "▶ 客席で 音を あびる 🎧", act: function() { heal(20, 90); gainExp(25); return "でっかい音で ライブを 体感！\n低音が おなかに ズンズン くる。生きかえった！ MP +90！"; } }
+        { label: "▶ リハだけ 手伝う（+¥3,000）🎵", act: function() { addMoney(3000); state.mp = Math.max(0, state.mp - 15); gainExp(30); var st = workStrain(15); return "機材の セッティングと リハを 手伝った。\n「助かったー！」と ドリンクまで ごちそうに。\n💰 +3,000円！ けいけんち +30！\n" + st; } },
+        { label: "▶ 客席で 音を あびる 🎧", act: function() { heal(20, 90); gainExp(25); var ft = reduceFatigue(20); return "でっかい音で ライブを 体感！\n低音が おなかに ズンズン くる。生きかえった！ MP +90、" + fatText(ft) + ""; } }
       ]
     },
     kasegu: {
       badge: "おかねを かせぐ・かせぎかた いろいろ",
       emoji: "💰",
-      text: "おかねを ふやす ほうほう、いくつか あるよ！\nじぶんに あった かせぎかたを えらぼう。",
+      text: "おかねを ふやす ほうほう、いくつか あるよ！\n※ はたらくたびに 「つかれ」が たまるよ。つかれすぎると 病気に なっちゃうから、休みながら かせごう！\nじぶんに あった かせぎかたを えらぼう。",
       choices: [
         { label: "▶ 荷役の しごと（13tで 稼ぐ）🚛", act: function() { setTimeout(function() { runEventByKey("shigoto", state.fromMap); }, 0); return ""; } },
         { label: "▶ Web記事・旅レポを 書く ✍️", act: function() { setTimeout(function() { runEventByKey("writer", state.fromMap); }, 0); return ""; } },
@@ -1778,13 +2201,15 @@
         { label: "▶ 旅レポを 1本 書きあげる（+¥15,000〜30,000）📝", act: function() {
             var fee = 15000 + Math.floor(Math.random() * 4) * 5000;
             addMoney(fee); state.hp = Math.max(30, state.hp - dmg(40)); state.mp = Math.max(0, state.mp - 30); gainExp(55);
-            return "写真を ならべて、ことばを えらんで… 気づけば 2時間。\n「読みやすい！ また おねがいします」と メッセージが きた！\n💰 +" + moneyStr(fee) + "円！ けいけんち +55！（HP -40、MP -30）";
+            var st = workStrain(30);
+            return "写真を ならべて、ことばを えらんで… 気づけば 2時間。\n「読みやすい！ また おねがいします」と メッセージが きた！\n💰 +" + moneyStr(fee) + "円！ けいけんち +55！（HP -40、MP -30）\n" + st;
           } },
         { label: "▶ ハーブ・お香の コラムを 書く（+¥8,000）🌿", act: function() {
             addMoney(8000); state.mp = Math.max(0, state.mp - 20); gainExp(35);
-            return "すきな ことを 書くのは やっぱり たのしい！\n下書きが そのまま 1本に なった。\n💰 +8,000円！ けいけんち +35！";
+            var st = workStrain(15);
+            return "すきな ことを 書くのは やっぱり たのしい！\n下書きが そのまま 1本に なった。\n💰 +8,000円！ けいけんち +35！\n" + st;
           } },
-        { label: "▶ きょうは 書かない", act: function() { heal(25, 25); return "むりに しぼりださない。それが いちばん。\nお茶を いれて ひとやすみ。HP・MP +25！"; } }
+        { label: "▶ きょうは 書かない", act: function() { heal(25, 25); var ft = reduceFatigue(15); return "むりに しぼりださない。それが いちばん。\nお茶を いれて ひとやすみ。HP・MP +25、" + fatText(ft) + ""; } }
       ]
     },
     pointkatsu: {
@@ -1795,9 +2220,10 @@
         { label: "▶ セルフバックを まとめて 申請（+¥5,000〜15,000）", act: function() {
             var v = 5000 + Math.floor(Math.random() * 3) * 5000;
             addMoney(v); state.mp = Math.max(0, state.mp - 10); gainExp(30);
-            return "条件を ひとつずつ 確認して、ぽちぽち 申請。\nちりも つもれば… ちゃんと おかねに なる！\n💰 +" + moneyStr(v) + "円！ けいけんち +30！";
+            var st = workStrain(10);
+            return "条件を ひとつずつ 確認して、ぽちぽち 申請。\nちりも つもれば… ちゃんと おかねに なる！\n💰 +" + moneyStr(v) + "円！ けいけんち +30！\n" + st;
           } },
-        { label: "▶ ポイントを 現金に かえる（+¥3,000）", act: function() { addMoney(3000); gainExp(20); return "たまった ポイントを 現金に 交換！\nじわじわ うれしい。💰 +3,000円！"; } },
+        { label: "▶ ポイントを 現金に かえる（+¥3,000）", act: function() { addMoney(3000); gainExp(20); var st = workStrain(5); return "たまった ポイントを 現金に 交換！\nじわじわ うれしい。💰 +3,000円！\n" + st; } },
         { label: "▶ きょうは やめとく", act: function() { return "「また こんど まとめて やろう」。"; } }
       ]
     },
@@ -1892,20 +2318,28 @@
         { label: "▶ 宿坊の 御膳を いただきます 🍚", act: function() {
             setStage("興雲閣・宿坊の 御膳", "🍚", "mt_shokubo_meal.jpg", null);
             heal(140, 60); gainExp(45);
-            return "川魚は 香ばしく、山菜は ほろ苦く、お櫃の ごはんは つやつや。\nお銚子を ちびり… しみる〜！ HP +140、MP +60！";
+            var ft = reduceFatigue(20);
+            return "川魚は 香ばしく、山菜は ほろ苦く、お櫃の ごはんは つやつや。\nお銚子を ちびり… しみる〜！ HP +140、MP +60、" + fatText(ft) + "";
           } },
-        { label: "▶ 朝まで ぐっすり ねる 🛌", act: function() {
-            state.hp = state.maxHp; state.mp = state.maxMp; gainExp(50);
+        { label: "▶ 朝まで ぐっすり ねる 🛌（1泊 3,000円）", act: function() {
+            if (state.money < 3000) { return "宿坊は 1泊 3,000円… おさいふが たりない！\n（おうちで ねるか、御膳だけ いただこう）"; }
+            spendMoney(3000);
+            state.hp = state.maxHp; state.mp = state.maxMp; state.fatigue = 0;
+            var ilk = getIllness();
+            state.illness = "";
+            gainExp(50); saveState(); updateAdvHeader();
+            var kfc = ilk ? ("\n" + ilk.emoji + " " + ilk.name + "も すっかり よくなった！") : "";
             if (Math.random() < 0.5) {
               setStage("興雲閣・雲海の 朝", "🌅", "mt_kounkaku.jpg", null);
-              return "障子を あけたら… 雲海！！\n鐘楼の 屋根の むこう、山が ぜんぶ 雲の 海に しずんでいる。\nHP・MP ぜんかい！ けいけんち +50！";
+              return "障子を あけたら… 雲海！！\n鐘楼の 屋根の むこう、山が ぜんぶ 雲の 海に しずんでいる。\nHP・MP ぜんかい！ つかれ 0！ けいけんち +50！\n💰 -3,000円" + kfc;
             }
             setStage("興雲閣・雪の 朝", "❄️", "mt_snow.jpg", null);
-            return "障子を あけたら… 雪！！\n杉の 枝に ふんわり つもって、音が ぜんぶ すわれてしまった みたい。\nHP・MP ぜんかい！ けいけんち +50！";
+            return "障子を あけたら… 雪！！\n杉の 枝に ふんわり つもって、音が ぜんぶ すわれてしまった みたい。\nHP・MP ぜんかい！ つかれ 0！ けいけんち +50！\n💰 -3,000円" + kfc;
           } },
         { label: "▶ 朝の ご祈祷に 参加する 🙏", act: function() {
             state.mp = state.maxMp; gainExp(40);
-            return "寒い 本堂で、お経と 太鼓の 音。\n背筋が シャンと して、心の ざわつきが しずまった。MP ぜんかい！";
+            var ft = reduceFatigue(10);
+            return "寒い 本堂で、お経と 太鼓の 音。\n背筋が シャンと して、心の ざわつきが しずまった。MP ぜんかい！ " + fatText(ft) + "";
           } },
         { label: "▶ 山を おりる 🚶", act: function() { return "名残りおしいけど、下山。\n「また きます」と 鳥居に 一礼した。"; } }
       ]
@@ -2067,7 +2501,7 @@
       bg: "tsuda_scene.jpg",
       text: "看板娘「あの… 猿が お櫃を かついで 走ってました」\n津田「それ 早く 言ってよ！」\nみなみかわ「これで 2の世界が つながりましたね」\nプロデューサー「カメラ まわしてるよ〜」",
       choices: [
-        { label: "▶ 猿が お櫃を かついで 走っていた 🐒", act: function() { addMoney(30000); state.mp = state.maxMp; gainExp(90); setStage("名探偵津田・解決！", "🚨", "tsuda_scene.jpg", "tsuda_detective.jpg"); setTimeout(function() { runEventByKey("tsuda_clear", state.fromMap); }, 1600); return "津田「犯人 お前やろ！」\n猿「キーッ（バレた）」\nプロデューサー「はい カットー！ おもしろかった！」\n💰 解決謝礼 +30,000円！ MP ぜんかい！ ごきげん 大アップ！ けいけんち +90！"; } },
+        { label: "▶ 猿が お櫃を かついで 走っていた 🐒", act: function() { addMoney(30000); state.mp = state.maxMp; gainExp(90); var st = workStrain(15); setStage("名探偵津田・解決！", "🚨", "tsuda_scene.jpg", "tsuda_detective.jpg"); setTimeout(function() { runEventByKey("tsuda_clear", state.fromMap); }, 1600); return "津田「犯人 お前やろ！」\n猿「キーッ（バレた）」\nプロデューサー「はい カットー！ おもしろかった！」\n💰 解決謝礼 +30,000円！ MP ぜんかい！ ごきげん 大アップ！ けいけんち +90！\n" + st; } },
         { label: "▶ みなみかわが 口元に ごはんつぶ 🍚", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(40)); gainExp(20); return "ダダーン！\nみなみかわ「失礼すぎますよ」。\n津田「長袖が ない…！」 プロデューサー「ごめんなさいね〜！」"; } },
         { label: "▶ なんとなく 津田の 推理 🕵️", act: function() { playOutSe(); state.hp = Math.max(20, state.hp - dmg(40)); gainExp(20); return "ダダーン！\n「なんとなく」は 推理じゃ ないですよ…。\n津田「長袖が ない…！」"; } }
       ]
@@ -2111,7 +2545,7 @@
       bg: "tsuda_scene.jpg",
       text: "影の 主は 大道具さん！\n「時計、壊れてたので 直してました」\n津田「それ 先に 言うて！」\nプロデューサー「はい、CM明け いきまーす！」\nみなみかわ「事件は 解決。本番は 続きます」",
       choices: [
-        { label: "▶ 生放送で 解決謝礼（+¥20,000）📺", act: function() { addMoney(20000); state.mp = state.maxMp; gainExp(75); return "津田「犯人 お前やろ！」（大道具さん）\nスタジオ 大爆笑。CM明けの 視聴率 うなぎのぼり！\n💰 謝礼 +20,000円！ MP ぜんかい！ ごきげん 大アップ！ けいけんち +75！"; } },
+        { label: "▶ 生放送で 解決謝礼（+¥20,000）📺", act: function() { addMoney(20000); state.mp = state.maxMp; gainExp(75); var st = workStrain(15); return "津田「犯人 お前やろ！」（大道具さん）\nスタジオ 大爆笑。CM明けの 視聴率 うなぎのぼり！\n💰 謝礼 +20,000円！ MP ぜんかい！ ごきげん 大アップ！ けいけんち +75！\n" + st; } },
         { label: "▶ 長袖を ちゃんと もらう 👕", act: function() { state.hp = state.maxHp; heal(0, 70); gainExp(30); return "スタッフさんが 長袖を もってきてくれた！\n「これで 寒くない…」。HP ぜんかい！ MP +70！"; } },
         { label: "▶ また 事件が 起きる 予感…🕵️", act: function() { setTimeout(function() { runEventByKey("tsuda", state.fromMap); }, 0); return ""; } }
       ]
@@ -2154,6 +2588,75 @@
     if (stMoney) {
       stMoney.innerHTML = "💰 所持金 ： <strong>" + moneyStr(state.money) + "</strong> 円"
         + (state.money < 0 ? "（💳 リボの のこり）" : "");
+    }
+    updateConditionUi();
+  }
+
+  // つかれ・病気（体調）の表示を ぜんがめんに 反映する
+  function updateConditionUi() {
+    if (state.hp < 0) state.hp = 0;
+    var lv = fatigueLevel();
+    var il = getIllness();
+    var f = state.fatigue;
+
+    // ステータス画面
+    var sfBar = document.getElementById("st-fatigue-bar");
+    if (sfBar) {
+      sfBar.style.width = f + "%";
+      sfBar.style.background = lv.color;
+    }
+    var sfText = document.getElementById("st-fatigue-text");
+    if (sfText) sfText.textContent = f + "/100";
+    var sfState = document.getElementById("st-fatigue-state");
+    if (sfState) {
+      sfState.textContent = lv.emoji;
+      sfState.style.color = lv.color;
+    }
+    var condBox = document.getElementById("st-cond-box");
+    if (condBox) {
+      if (il) {
+        condBox.className = "cond-box sick";
+        condBox.innerHTML = il.emoji + " <strong>体調：" + il.name + "</strong>（おしごと おやすみ中）<br>" + il.desc + "<br>💡 " + il.advice;
+      } else if (lv.id === "genki" || lv.id === "chotto") {
+        condBox.className = "cond-box";
+        condBox.innerHTML = lv.emoji + " 体調：<strong>" + lv.label + "</strong>（つかれ " + f + "/100）";
+      } else {
+        condBox.className = "cond-box tired";
+        condBox.innerHTML = lv.emoji + " 体調：<strong>" + lv.label + "</strong>（つかれ " + f + "/100）<br>"
+          + (lv.id === "limit" ? "🛑 このままでは はたらけない！ まず 休んで なおそう。" : "💡 むりを つづけると 病気に なりそう。温泉・ごはん・ねる で 休もう。");
+      }
+    }
+
+    // ぼうけん画面の 上部バー
+    var gf = document.getElementById("gm-fatigue");
+    if (gf) {
+      gf.textContent = f;
+      gf.style.color = lv.color;
+    }
+    var gchip = document.getElementById("gm-illness-chip");
+    if (gchip) {
+      if (il) {
+        gchip.style.display = "";
+        gchip.textContent = il.emoji + " " + il.name;
+      } else {
+        gchip.style.display = "none";
+      }
+    }
+
+    // マップ画面の 上部バー
+    var mf = document.getElementById("mp-fatigue");
+    if (mf) {
+      mf.textContent = f;
+      mf.style.color = lv.color;
+    }
+    var mchip = document.getElementById("mp-illness-chip");
+    if (mchip) {
+      if (il) {
+        mchip.style.display = "";
+        mchip.textContent = il.emoji + " " + il.name;
+      } else {
+        mchip.style.display = "none";
+      }
     }
   }
 
@@ -2929,14 +3432,16 @@
     var mpDmg = 20 + Math.floor(Math.random() * 21); // MP -20〜40
     state.hp = Math.max(10, state.hp - dmg);
     state.mp = Math.max(0, state.mp - mpDmg);
+    state.illness = "balibel";
     saveState();
     updateAdvHeader();
     setStage("ワルンで お腹を下した！", "🤢", null, "bali_bg.jpg");
     playOutSe();
     setDialog(partyText() + "\n……と思ったら、お腹が グルグル ゴロゴロッ！！\n"
       + "ワルンで お腹を 下した！（バリ腹！！）\n"
+      + "🤢 バリ腹に なっちゃった！ なおるまで だいじにね。\n"
       + "急いで BIMC病院行きや〜！（HP -" + dmg + "、MP -" + mpDmg + "）\n"
-      + "※バリの ごはんは おいしいけど、たまに あたる！ BIMC病院で 治そう！");
+      + "※バリの ごはんは おいしいけど、たまに あたる！ BIMC病院・ジャムウ・ホテルで 休んで 治そう！");
     renderCommands([
       { label: "▶ 急いで BIMC病院へ 🏥", full: true, onClick: function() { openBaliSub("bimc"); } },
       { label: "▶ そのまま バリを つづける 🌴", full: true, onClick: function() { renderAfterBali(); } }
@@ -3423,16 +3928,16 @@
           label: "▶ バイキングの朝食を食べる 🥐",
           onClick: function() {
             if (maybeBaliBelly()) return;
-            playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n南国フルーツに ナシゴレン、オムレツまで バイキング食べ放題！\nおなかいっぱいで HP ぜんかい！ けいけんち +30！");
+            playBeep(920, 0.09); gainExp(30); state.hp = state.maxHp; var ft = reduceFatigue(15); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n南国フルーツに ナシゴレン、オムレツまで バイキング食べ放題！\nおなかいっぱいで HP ぜんかい！ " + fatText(ft) + " けいけんち +30！");
             renderAfterBali();
           }
         },
         {
           label: "▶ プールサイドでのんびり 🏊",
           onClick: function() {
-            playBeep(880, 0.09); gainExp(25); state.mp = state.maxMp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n木かげの ビーチベッドで のんびり ぷかぷか！\n南国の 空に いやされて MP ぜんかい！");
+            playBeep(880, 0.09); gainExp(25); state.mp = state.maxMp; var ft = reduceFatigue(20); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n木かげの ビーチベッドで のんびり ぷかぷか！\n南国の 空に いやされて MP ぜんかい！ " + fatText(ft) + "");
             renderAfterBali();
           }
         },
@@ -3450,8 +3955,11 @@
           label: "▶ お部屋でゴロゴロする",
           full: true,
           onClick: function() {
-            playBeep(784, 0.08); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nなにも しない 贅沢…！\nHP・MPが ぜんかいした！");
+            playBeep(784, 0.08); state.hp = state.maxHp; state.mp = state.maxMp;
+            var ft = reduceFatigue(60);
+            var ilh = cureBy("sleep");
+            saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nなにも しない 贅沢…！ ホテルの ベッドで ぐっすり休んだ。\nHP・MPが ぜんかいした！ " + fatText(ft) + "" + ilh);
             renderAfterBali();
           }
         }
@@ -3686,8 +4194,11 @@
           label: "▶ 聖なる泉で沐浴する 💧",
           onClick: function() {
             setStage("ティルタエンプル・沐浴場", "💧", null, "bali_tirta_spring.jpg");
-            playBeep(1046, 0.1); gainExp(45); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nサロンを まとい、湧き水の 注ぎ口を ひとつずつ くぐって 身を清めた。\n冷たい お水が すーっと しみて、心も 体も リセット！ HP・MP ぜんかい！ けいけんち +45！");
+            playBeep(1046, 0.1); gainExp(45); state.hp = state.maxHp; state.mp = state.maxMp;
+            var ft = reduceFatigue(40);
+            var ilt = cureBy("onsen");
+            saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nサロンを まとい、湧き水の 注ぎ口を ひとつずつ くぐって 身を清めた。\n冷たい お水が すーっと しみて、心も 体も リセット！ HP・MP ぜんかい！ " + fatText(ft) + " けいけんち +45！" + ilt);
             renderAfterBali();
           }
         },
@@ -3778,20 +4289,24 @@
     } else if (area === "bimc") {
       setStage("BIMC病院", "🏥", null, "px_bali_bimc_bag.jpg");
       playOutSe();
-      setDialog(partyText() + "バリで ちょっと 咳が 出る……\nクツツさんに きいたら 国際病院の BIMCを おしえてくれた。");
+      var bimcIll = getIllness();
+      setDialog(partyText() + (bimcIll ? bimcIll.emoji + " " + bimcIll.name + "で つらい……\n" : "バリで ちょっと 咳が 出る……\n") + "クツツさんに きいたら 国際病院の BIMCを おしえてくれた。");
       renderCommands([
         {
           label: "▶ ちゃんと 診察＋点滴（¥12,000）🏥",
           onClick: function() {
             if (state.money < 12000) {
-              setDialog(partyText() + "\nお会計は 12,000円…！ おさいふが たりない。\n（海外は 医療費が たかい。保険の 書類は とっておこう）");
+              setDialog(partyText() + "\nお会計は 12,000円…！ おさいふが たりない。\n（海外は 医療費が たかい。保険の 書類は とっておこう）\n※おかねが ないときは ホテルで ねて なおそう。");
               renderAfterBali();
               return;
             }
             spendMoney(12000);
             setStage("BIMC病院・診察と 点滴", "💉", null, "px_bali_bimc_bag.jpg");
-            playBeep(920, 0.09); gainExp(35); state.hp = state.maxHp; state.mp = state.maxMp; saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nまず ちゃんと 診察。症状に 合った お薬と、栄養の 点滴を うってもらった。\n咳止めシロップで なんでも なおる わけじゃ ないんよね…。\n💰 -12,000円／HP・MP ぜんかい！ けいけんち +35！");
+            playBeep(920, 0.09); gainExp(35);
+            var ilc = cureAllIllness();
+            state.hp = state.maxHp; state.mp = state.maxMp; state.fatigue = 0;
+            saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nまず ちゃんと 診察。症状に 合った お薬と、栄養の 点滴を うってもらった。\n咳止めシロップで なんでも なおる わけじゃ ないんよね…。\n💰 -12,000円／HP・MP ぜんかい！ つかれ 0！ けいけんち +35！" + ilc);
             renderAfterBali();
           }
         },
@@ -3805,16 +4320,22 @@
             }
             spendMoney(3500);
             setStage("BIMC病院・診察", "🩺", null, "px_bali_bimc_pack.jpg");
-            playBeep(880, 0.09); gainExp(20); heal(120, 60); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n先生に 診てもらって、症状に 合った お薬を だしてもらった。\n咳止めシロップじゃ なくて、ちゃんと 原因から。\n💰 -3,500円／HP +120、MP +60！");
+            playBeep(880, 0.09); gainExp(20); heal(120, 60);
+            var ft = reduceFatigue(40);
+            var ilc2 = cureBy("jamu");
+            saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n先生に 診てもらって、症状に 合った お薬を だしてもらった。\n咳止めシロップじゃ なくて、ちゃんと 原因から。\n💰 -3,500円／HP +120、MP +60、" + fatText(ft) + "" + ilc2);
             renderAfterBali();
           }
         },
         {
           label: "▶ ホテルで ねて なおす 🛌",
           onClick: function() {
-            playBeep(760, 0.08); heal(50, 30); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n水を たくさん のんで、ホテルで ぐっすり。\nおかねは かからないけど、ちゃんと 診てもらう ほうが 安心だね。HP +50！");
+            playBeep(760, 0.08); heal(50, 30);
+            var ft = reduceFatigue(40);
+            var ilc3 = cureBy("sleep");
+            saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n水を たくさん のんで、ホテルで ぐっすり。\nおかねは かからないけど、ちゃんと 診てもらう ほうが 安心だね。HP +50、" + fatText(ft) + "" + ilc3);
             renderAfterBali();
           }
         }
@@ -3829,8 +4350,11 @@
             if (state.money < 1200) { setDialog(partyText() + "\nおさいふが たりない…！（ジャムウは また こんど）"); renderAfterBali(); return; }
             spendMoney(1200);
             setStage("ハーブ薬局・ターメリックジャムウ", "🌿", null, "jamu_shop.jpg");
-            playBeep(880, 0.09); heal(120, 80); gainExp(30); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\nウコンと しょうがの ジャムウを ぐいっ！\nスパイスが じんわり ひろがって、体の 内がわから あったまる。\n💰 -1,200円／HP +120、MP +80！");
+            playBeep(880, 0.09); heal(120, 80); gainExp(30);
+            var ft = reduceFatigue(20);
+            var ilj = cureBy("jamu");
+            saveState(); updateAdvHeader();
+            setDialog(partyText() + "\nウコンと しょうがの ジャムウを ぐいっ！\nスパイスが じんわり ひろがって、体の 内がわから あったまる。\n💰 -1,200円／HP +120、MP +80、" + fatText(ft) + "" + ilj);
             renderAfterBali();
           }
         },
@@ -3840,8 +4364,11 @@
             if (state.money < 2000) { setDialog(partyText() + "\nブレンドは 2,000円…。おさいふが たりない！"); renderAfterBali(); return; }
             spendMoney(2000);
             setStage("ハーブ薬局・オーダーメイドの ジャムウ", "✨", null, "jamu_shop.jpg");
-            playBeep(920, 0.09); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(45); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n「ねむりは どう？」「胃は？」と きかれながら、その日の 体に あわせて ブレンド。\nショウガ、ターメリック、ハチミツ、ライム… ちゃんと 効く 味が する！\n💰 -2,000円／HP・MP ぜんかい！ けいけんち +45！");
+            playBeep(920, 0.09); state.hp = state.maxHp; state.mp = state.maxMp; gainExp(45);
+            var ft = reduceFatigue(60);
+            var ilb = cureBy("blend");
+            saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n「ねむりは どう？」「胃は？」と きかれながら、その日の 体に あわせて ブレンド。\nショウガ、ターメリック、ハチミツ、ライム… ちゃんと 効く 味が する！\n💰 -2,000円／HP・MP ぜんかい！ " + fatText(ft) + " けいけんち +45！" + ilb);
             renderAfterBali();
           }
         },
@@ -3850,7 +4377,7 @@
           onClick: function() {
             if (state.money < 3000) { setDialog(partyText() + "\n瓶は 3,000円…。また こんどに しよう。"); renderAfterBali(); return; }
             spendMoney(3000);
-            playBeep(880, 0.09); gainExp(25); heal(40, 40); saveState(); updateAdvHeader();
+            playBeep(880, 0.09); gainExp(25); heal(40, 40); reduceFatigue(5); saveState(); updateAdvHeader();
             setDialog(partyText() + "\nおみやげに ジャムウの 瓶を 2本。\n重いけど、家で のむのが たのしみ！ 💰 -3,000円／けいけんち +25！");
             renderAfterBali();
           }
@@ -3867,14 +4394,19 @@
             if (state.money < 300) { setDialog(partyText() + "\n300円も ない…！"); renderAfterBali(); return; }
             spendMoney(300);
             if (Math.random() < 0.68) {
-              playBeep(920, 0.09); state.hp = state.maxHp; heal(0, 120); gainExp(40); saveState(); updateAdvHeader();
+              playBeep(920, 0.09); state.hp = state.maxHp; heal(0, 120); gainExp(40);
+              var ft = reduceFatigue(15);
+              var ils = cureBy("jamu");
+              saveState(); updateAdvHeader();
               setStage("屋台の ジャムウ・大当たり", "🥚", null, "jamu_stall.jpg");
-              setDialog(partyText() + "\nおばちゃんが 生卵を 問答無用で わって 混ぜた！ ごくっ…\nあ、これ 効く！ 体の すみまで 元気が めざめる！\n💰 -300円／HP ぜんかい！ MP +120！ けいけんち +40！");
+              setDialog(partyText() + "\nおばちゃんが 生卵を 問答無用で わって 混ぜた！ ごくっ…\nあ、これ 効く！ 体の すみまで 元気が めざめる！\n💰 -300円／HP ぜんかい！ MP +120！ " + fatText(ft) + " けいけんち +40！" + ils);
             } else {
               playOutSe();
-              state.hp = Math.max(20, state.hp - dmg(70)); saveState(); updateAdvHeader();
+              state.hp = Math.max(20, state.hp - dmg(70));
+              state.illness = "balibel";
+              saveState(); updateAdvHeader();
               setStage("屋台の ジャムウ・ダダーン！", "💥", null, "jamu_stall.jpg");
-              setDialog(partyText() + "\nダダーン！\n生卵の ジャムウが あたった…！ おなかが ゴロゴロ してきた。\n💰 -300円／HP -" + dmg(70) + "…（屋台は 自己責任で！）");
+              setDialog(partyText() + "\nダダーン！\n生卵の ジャムウが あたった…！ おなかが ゴロゴロ してきた。\n🤢 バリ腹に なっちゃった！ BIMC病院か ホテルで 休んで なおそう。\n💰 -300円／HP -" + dmg(70) + "…（屋台は 自己責任で！）");
             }
             renderAfterBali();
           }
@@ -3882,8 +4414,8 @@
         {
           label: "▶ ジャムウの 話を きくだけ 🗣️",
           onClick: function() {
-            playBeep(760, 0.08); heal(15, 45); gainExp(20); saveState(); updateAdvHeader();
-            setDialog(partyText() + "\n「これは 母から 教わった レシピ」と おばちゃん。\nバリの 人は 毎朝 ジャムウを のむんだって。MP +45！");
+            playBeep(760, 0.08); heal(15, 45); gainExp(20); var ft = reduceFatigue(5); saveState(); updateAdvHeader();
+            setDialog(partyText() + "\n「これは 母から 教わった レシピ」と おばちゃん。\nバリの 人は 毎朝 ジャムウを のむんだって。MP +45、" + fatText(ft) + "");
             renderAfterBali();
           }
         },
@@ -3971,6 +4503,10 @@
 
   function renderAfterBali() {
     var cmds = [];
+    if (state.illness) {
+      cmds.push({ label: "▶ 体調が わるい… BIMC病院へ 🏥", full: true, onClick: function() { openBaliSub("bimc"); } });
+      cmds.push({ label: "▶ ホテル（ヴィラ）で ゆっくり休む 🛏️", full: true, onClick: function() { openBaliSub("villa"); } });
+    }
     if (currentBaliArea === "negara") {
       cmds.push({ label: "▶ アニキのところ（ヌガラ）にもどる 🕶️", full: true, onClick: function() { openBaliSub("negara"); } });
       cmds.push({ label: "▶ バリ本島の別の場所へいく 🏝️", full: true, onClick: function() { runEventByKey("bali", false); } });
@@ -4270,14 +4806,20 @@
     playBeep(784, 0.08);
     showScreen(screenAdv);
     updateAdvHeader();
+    var ill = getIllness();
+    var lvv = fatigueLevel();
     setStage("おつかれ癒やしメニュー", "♨️", null);
-    setDialog(partyText() + "つかれたね…！\nどこの お風呂・温泉で 癒やされようか？");
+    setDialog(partyText() + "つかれ " + state.fatigue + "/100（" + lvv.emoji + " " + lvv.label + "）"
+      + (ill ? "　" + ill.emoji + " " + ill.name : "")
+      + "\nつかれたね…！ どこの お風呂・病院で 癒やされようか？");
     renderCommands([
-      { label: "▶ ふつうの温泉(有馬) ♨️", onClick: function() { playBeep(880, 0.09); runEventByKey("arima", false); } },
-      { label: "▶ ラジウム温泉 💎", onClick: function() { playBeep(880, 0.09); runEventByKey("radium", false); } },
-      { label: "▶ スーパー銭湯 🧖‍♀️", onClick: function() { playBeep(880, 0.09); runEventByKey("sento", false); } },
-      { label: "▶ ならけん(泊) 🛌", onClick: function() { playBeep(880, 0.09); runEventByKey("naraken", false); } },
-      { label: "▶ おうちソマチ風呂 🏠", full: true, onClick: function() { playBeep(880, 0.09); runEventByKey("home", false); } },
+      { label: "▶ 有馬温泉 ♨️（入湯料 800円）", onClick: function() { playBeep(880, 0.09); runEventByKey("arima", false); } },
+      { label: "▶ ラジウム温泉 💎（500円）", onClick: function() { playBeep(880, 0.09); runEventByKey("radium", false); } },
+      { label: "▶ スーパー銭湯 🧖‍♀️（850円）", onClick: function() { playBeep(880, 0.09); runEventByKey("sento", false); } },
+      { label: "▶ ならけん(泊) 🛌（2,500円）", onClick: function() { playBeep(880, 0.09); runEventByKey("naraken", false); } },
+      { label: "▶ おうちソマチ風呂 🏠（無料）", onClick: function() { playBeep(880, 0.09); runEventByKey("home", false); } },
+      { label: "▶ 病院にいく 🏥", onClick: function() { playBeep(880, 0.09); runEventByKey("clinic", false); } },
+      { label: "▶ おうちで ねる 🛏️（無料）", full: true, onClick: doRestAtHomeAndRender },
       { label: "▶ もどる", full: true, onClick: showIdle }
     ]);
   }
@@ -4416,6 +4958,7 @@
       { label: "▶ 大島屋・わらじかつ 🍖", onClick: function() { playBeep(1046, 0.1); runEventByKey("warajikatsu", false); } },
       { label: "▶ 安田屋・わらじかつ（小鹿野）🍱", onClick: function() { playBeep(1046, 0.1); runEventByKey("yasudaya", false); } },
       { label: "▶ ならけん 🛌", onClick: function() { playBeep(1046, 0.1); runEventByKey("naraken", false); } },
+      { label: "▶ 神戸の病院 🏥", onClick: function() { playBeep(1046, 0.1); runEventByKey("clinic", false); } },
       { label: "▶ ラジウム温泉 💎", onClick: function() { playBeep(1046, 0.1); runEventByKey("radium", false); } },
       { label: "▶ 有馬温泉 ♨️", onClick: function() { playBeep(1046, 0.1); runEventByKey("arima", false); } },
       { label: "▶ ハーバーランド 🎡", onClick: function() { playBeep(1046, 0.1); runEventByKey("harborland", false); } },
@@ -4437,12 +4980,27 @@
     setMusicScene("kobe");
     updateAdvHeader();
     setStage("ピンクの大型トラック・巡航中", null, "pink_truck.png");
-    setDialog(partyText() + "ピンクのトラックで 80km/h 巡航中！\nつぎは どこへ すすもう？");
-    renderCommands([
+    var ill = getIllness();
+    var lvv = fatigueLevel();
+    if (ill) {
+      setDialog(partyText() + ill.emoji + " " + ill.name + "で 体調が わるい…！\nおしごとは おやすみ。まず なおそう！\n💡 " + ill.advice);
+    } else if (lvv.id === "hetoheto" || lvv.id === "limit") {
+      setDialog(partyText() + lvv.emoji + " つかれが " + state.fatigue + "/100（" + lvv.label + "）！\nこのまま おしごとを つづけたら 病気に なりそう…\n温泉・ごはん・おうちで ねる で 休もう！");
+    } else if (lvv.id === "tsukare") {
+      setDialog(partyText() + "ピンクのトラックで 80km/h 巡航中！\n" + lvv.emoji + " つかれ " + state.fatigue + "/100（" + lvv.label + "）。そろそろ 休む？");
+    } else {
+      setDialog(partyText() + "ピンクのトラックで 80km/h 巡航中！\nつぎは どこへ すすもう？");
+    }
+    var cmds = [];
+    if (ill) {
+      cmds.push({ label: "▶ おうちで ねる 🛏️", onClick: doRestAtHomeAndRender });
+      cmds.push({ label: "▶ 病院にいく 🏥", onClick: function() { playBeep(880, 0.09); runEventByKey("clinic", false); } });
+    }
+    cmds.push(
       { label: "▶ すすむ", onClick: triggerRandomEvent },
       { label: "▶ まちにいく", onClick: openMapScreen },
       { label: "▶ どこかへ行きたい", onClick: openWarpMenu },
-      { label: "▶ 疲れた（温泉えらぶ）", onClick: openOnsenMenu },
+      { label: "▶ 疲れた（温泉・病院えらぶ）", onClick: openOnsenMenu },
       { label: "▶ ひこうきにのりたい ✈️", onClick: function() { openFlightMenu(false); } },
       { label: "▶ しごと（荷役）で おかねを かせぐ 💰", onClick: function() { playBeep(760, 0.07); runEventByKey("shigoto", false); } },
       { label: "▶ かせぎかたを えらぶ（副業メニュー）💡", onClick: function() { playBeep(820, 0.07); runEventByKey("kasegu", false); } },
@@ -4453,10 +5011,11 @@
         onClick: function() {
           playBeep(784, 0.08);
           state.hp = state.maxHp;
+          var wf = reduceFatigue(10);
           saveState();
           updateAdvHeader();
           setStage("助手席の相棒", null, "wolf_chibi.png");
-          setDialog("もふもふ！ しろいオオカミは うれしそうに 目を細めた。\nしょこにゃの HPが ぜんかいした！");
+          setDialog("もふもふ！ しろいオオカミは うれしそうに 目を細めた。\nしょこにゃの HPが ぜんかいした！" + (wf > 0 ? "（つかれ -" + wf + "）" : "") + "\n「つかれは お風呂か ねるので ちゃんと とってね」と 言っている。");
         }
       },
       {
@@ -4468,7 +5027,8 @@
           renderStatus();
         }
       }
-    ]);
+    );
+    renderCommands(cmds);
   }
 
   function runEventByKey(key, fromMap) {
@@ -4478,16 +5038,35 @@
     showScreen(screenAdv);
     setMusicScene(sceneForKey(key));
     updateAdvHeader();
+    // 体調が わるいあいだは おしごと系が できない（チート防止！）
+    if (isWorkKey(key) && (state.illness || state.fatigue >= 100)) {
+      showIllnessBlock();
+      return;
+    }
+    var evChoices = (typeof ev.getChoices === "function") ? ev.getChoices() : ev.choices;
+    var evText = (typeof ev.text === "function") ? ev.text() : ev.text;
     setStage(ev.badge, ev.emoji || null, ev.img || null, ev.bg || null);
-    setDialog(ev.text);
+    setDialog(evText);
 
-    var cmds = ev.choices.map(function(ch) {
+    var cmds = evChoices.map(function(ch) {
       return {
         label: ch.label,
         onClick: function() {
           playBeep(880, 0.09);
           var prevLv = state.lv;
+          var hpBefore = state.hp, mpBefore = state.mp, fatBefore = state.fatigue;
           var msg = ch.act();
+          // 回復しただけの行動には ちょっとだけ つかれ回復を おまけ
+          if (state.fatigue === fatBefore && msg !== "") {
+            var healed = Math.max(0, state.hp - hpBefore) + Math.max(0, state.mp - mpBefore);
+            if (healed > 0) {
+              var bonus = Math.min(15, Math.floor(healed / 30));
+              if (bonus > 0) {
+                reduceFatigue(bonus);
+                msg += "\n（ひとやすみで つかれ -" + bonus + "）";
+              }
+            }
+          }
           var n = (state.playerName || "").trim();
           if (n && msg.indexOf(n) < 0) {
             msg = partyText() + "\n" + msg;
@@ -4495,30 +5074,41 @@
           if (state.lv > prevLv) {
             msg += "\n🎉 " + partyShort() + "の レベルが " + state.lv + " に あがった！";
           }
+          // HPが 0 になっても データは 消えない。やさしく 復帰！
+          if (state.hp <= 0) {
+            state.hp = 0;
+            if (!state.illness) state.illness = "karoshi";
+            msg += "\n\n😵 ガクッ… 目の前が まっしろに なった…！\n気がつくと、しろいオオカミが そばで 見まもってくれていた。\n「ワォーン…（むりしちゃ だめだよ）」\nHP 0…！ でも しんぱい いらない。おうちで ねるか 病院に いけば 復帰できるよ！（データは そのまま のこってるよ）";
+          }
+          if (state.fatigue >= 100 && !state.illness) state.illness = "karoshi";
           saveState();
           updateAdvHeader();
           setDialog(msg);
           var stayBtn = { label: "▶ まだここにいる（つづけて楽しむ）", full: true, onClick: function() { runEventByKey(key, state.fromMap); } };
+          var illBtns = illRecoveryCmds();
+          var follow2;
           if (["bali", "taiwan", "hongkong", "thailand"].indexOf(key) >= 0) {
-            renderCommands([
+            follow2 = [
               stayBtn,
               { label: "▶ 日本にかえる ✈️", onClick: function() { openFlightMenu(true); } },
               { label: "▶ 別の海外へワープ", onClick: openWarpMenu },
               { label: "▶ まちの地図へ", full: true, onClick: openMapScreen }
-            ]);
+            ];
           } else if (state.fromMap) {
-            renderCommands([
+            follow2 = [
               stayBtn,
               { label: "▶ まちの地図にもどる", onClick: openMapScreen },
               { label: "▶ トラックですすむ", onClick: triggerRandomEvent }
-            ]);
+            ];
           } else {
-            renderCommands([
+            follow2 = [
               stayBtn,
               { label: "▶ さらに すすむ", onClick: triggerRandomEvent },
               { label: "▶ まちにいく（全体図）", onClick: openMapScreen }
-            ]);
+            ];
           }
+          if (illBtns.length) follow2 = [follow2[0]].concat(illBtns, follow2.slice(1));
+          renderCommands(follow2);
         }
       };
     });
@@ -4547,13 +5137,13 @@
   var worldMaps = {
     kobe: {
       title: "🗺️ こうべ全体マップ",
-      legend: "🏠おうち 🐈くろねこ 🧶曼荼羅 🌿お香 🍝パスタ 🍛カレー<br>🧖‍♀️スパ銭 ♨️有馬 🎡ハーバー 🗼タワー 🔮石 🪘カホン",
+      legend: "🏠おうち 🐈くろねこ 🧶曼荼羅 🌿お香 🍝パスタ 🍛カレー 🏥病院<br>🧖‍♀️スパ銭 ♨️有馬 🎡ハーバー 🗼タワー 🔮石 🪘カホン",
       walkMsg: "てくてく…。こうべの まちを さんぽ中。",
       waterMsg: "🌊 神戸の海だ！ キラキラ 光っている。",
       treeMsg: "🌲 六甲の山あいだ。マイナスイオンが いっぱい！",
       grid: [
         ["T", "arima", "G", "shrine", "P", "temple", "G", "radium", "T"],
-        ["T", "stone", "P", "P", "P", "P", "G", "cajon", "T"],
+        ["T", "stone", "P", "P", "P", "P", "clinic", "cajon", "T"],
         ["G", "sento", "P", "wolf", "P", "pasta", "P", "G", "G"],
         ["G", "P", "mandara", "P", "P", "P", "curry", "P", "G"],
         ["P", "P", "kuroneko", "P", "P", "home", "P", "incense", "P"],
@@ -4634,6 +5224,7 @@
     "mandara": { cls: "spot", icon: "🧶", block: true, event: "mandara", name: "糸掛曼荼羅" },
     "stone": { cls: "spot", icon: "🔮", block: true, event: "stone", name: "まほうの石" },
     "home": { cls: "spot", icon: "🏠", block: true, event: "home", name: "おうち(ソマチ風呂)" },
+    "clinic": { cls: "spot", icon: "🏥", block: true, event: "clinic", name: "まちの病院" },
     "mitsumine": { cls: "spot", icon: "🐾", block: true, event: "mitsumine", name: "三峯神社" },
     "arima": { cls: "spot", icon: "♨️", block: true, event: "arima", name: "ふつうの温泉" },
     "radium": { cls: "spot", icon: "💎", block: true, event: "radium", name: "ラジウム温泉" },
@@ -4676,6 +5267,7 @@
     document.getElementById("map-legend").innerHTML = mInfo.legend;
     document.getElementById("mp-lv").textContent = state.lv;
     document.getElementById("mp-hp").textContent = state.hp;
+    updateConditionUi();
     var grid = document.getElementById("map-grid");
     var html = "";
     for (var y = 0; y < 7; y++) {
