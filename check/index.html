@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3ecff">
+<meta name="format-detection" content="telephone=no">
+<title>はすす・はすぴ セルフチェック（全40問）</title>
+<style>
+  :root{
+    --bg1:#f3ecff;
+    --bg2:#fff8ec;
+    --ink:#4a4059;
+    --ink-soft:#7a6f8c;
+    --line:#e4d8f5;
+    --card:#ffffffd9;
+    --a:#8e7cc3;
+    --a-soft:#efe8ff;
+    --b:#e0996a;
+    --b-soft:#fff0df;
+    --c:#c97b9e;
+    --c-soft:#fdeaf2;
+    --cream:#fdf6e8;
+    --shadow:0 6px 18px rgba(120,100,160,.12);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    background:
+      radial-gradient(circle at 15% 0%, #eadfff 0%, transparent 45%),
+      radial-gradient(circle at 90% 20%, #fff1d6 0%, transparent 40%),
+      linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    background-attachment:fixed;
+    padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 14px;}
+
+  /* ---------- ヘッダー ---------- */
+  header{padding:26px 4px 10px;text-align:center;}
+  .head-emoji{font-size:30px;line-height:1;}
+  h1{
+    font-size:clamp(21px,5.6vw,26px);
+    margin:8px 0 4px;
+    letter-spacing:.04em;
+    font-weight:800;
+    color:#574a73;
+  }
+  .sub{font-size:14px;color:var(--ink-soft);margin:0;}
+  .note{
+    display:inline-block;margin-top:10px;font-size:12.5px;color:#7c7190;
+    background:#ffffffa8;border:1px solid var(--line);border-radius:999px;
+    padding:5px 14px;
+  }
+
+  /* ---------- スティッキー集計バー ---------- */
+  .countbar{
+    position:sticky;top:0;z-index:30;
+    margin:12px -14px 0;padding:8px 14px;
+    padding-top:calc(8px + env(safe-area-inset-top));
+    background:rgba(248,243,255,.88);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .counts{display:flex;gap:7px;}
+  .pill{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border-radius:14px;padding:5px 3px 6px;line-height:1.25;
+    background:#fff;border:1.5px solid var(--line);
+  }
+  .pill .pl{font-size:11px;font-weight:700;letter-spacing:.02em;}
+  .pill .pv{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
+  .pill.pa{border-color:#d6c9f2;background:linear-gradient(180deg,#f6f1ff,#ffffff);} .pill.pa .pl,.pill.pa .pv{color:var(--a);}
+  .pill.pb{border-color:#f2d5b8;background:linear-gradient(180deg,#fff6ea,#ffffff);} .pill.pb .pl,.pill.pb .pv{color:#c97f45;}
+  .pill.pc{border-color:#f2c9dc;background:linear-gradient(180deg,#fff0f6,#ffffff);} .pill.pc .pl,.pill.pc .pv{color:var(--c);}
+  .pill .pv.done{transform:scale(1.06);transition:transform .15s;}
+
+  /* ---------- パート見出し ---------- */
+  section.part{margin-top:26px;}
+  .part-head{display:flex;align-items:flex-start;gap:11px;margin:0 4px 12px;}
+  .part-badge{
+    flex:0 0 auto;width:40px;height:40px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:19px;color:#fff;
+  }
+  .part-a .part-badge{background:linear-gradient(135deg,#a794d8,#8e7cc3);}
+  .part-b .part-badge{background:linear-gradient(135deg,#f0b586,#e0996a);}
+  .part-c .part-badge{background:linear-gradient(135deg,#e29ab9,#c97b9e);}
+  .part-head h2{font-size:17px;margin:1px 0 2px;font-weight:800;letter-spacing:.02em;}
+  .part-head p{margin:0;font-size:12.5px;color:var(--ink-soft);}
+
+  /* ---------- カード ---------- */
+  .cards{display:flex;flex-direction:column;gap:9px;}
+  .card{
+    appearance:none;-webkit-appearance:none;
+    width:100%;min-height:64px;
+    display:flex;align-items:flex-start;gap:11px;
+    text-align:left;font:inherit;color:var(--ink);
+    padding:13px 14px;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 2px 6px rgba(120,100,160,.06);
+    cursor:pointer;
+    transition:background .18s, border-color .18s, box-shadow .18s, transform .08s;
+    touch-action:manipulation;
+  }
+  .card:active{transform:scale(.985);}
+  .card .num{
+    flex:0 0 auto;min-width:26px;height:26px;padding:0 5px;
+    border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    background:var(--a-soft);color:var(--a);margin-top:1px;
+  }
+  .part-b .card .num{background:var(--b-soft);color:#c97f45;}
+  .part-c .card .num{background:var(--c-soft);color:var(--c);}
+  .card .body{flex:1 1 auto;min-width:0;font-size:15px;line-height:1.6;}
+  .card .t{font-weight:800;}
+  .card .t::after{content:"：";font-weight:600;}
+  .card .d{font-weight:400;color:#584d6b;}
+  .card .mark{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    border:2px solid #d7cdea;background:#fff;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .18s,border-color .18s;
+  }
+  .card .mark svg{width:15px;height:15px;opacity:0;transform:scale(.5);transition:opacity .18s,transform .18s;}
+  .card[aria-checked="true"]{
+    background:linear-gradient(135deg,#f1e9ff 0%,#fff6e6 100%);
+    border-color:#a992dc;
+    box-shadow:0 5px 14px rgba(142,124,195,.20);
+  }
+  .card[aria-checked="true"] .mark{background:var(--a);border-color:var(--a);}
+  .part-b .card[aria-checked="true"]{background:linear-gradient(135deg,#fff2e2 0%,#fff9ef 100%);border-color:#e8ad7d;box-shadow:0 5px 14px rgba(224,153,106,.20);}
+  .part-b .card[aria-checked="true"] .mark{background:var(--b);border-color:var(--b);}
+  .part-c .card[aria-checked="true"]{background:linear-gradient(135deg,#ffeef5 0%,#fff6fb 100%);border-color:#de8fb4;box-shadow:0 5px 14px rgba(201,123,158,.20);}
+  .part-c .card[aria-checked="true"] .mark{background:var(--c);border-color:var(--c);}
+  .card[aria-checked="true"] .mark svg{opacity:1;transform:scale(1);}
+  .card[aria-checked="true"] .num{background:#ffffffcc;}
+
+  /* ---------- 結果を見るボタン（下部固定） ---------- */
+  .actionbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(255,248,236,0),rgba(255,248,236,.92) 32%,rgba(255,248,236,.98));
+    pointer-events:none;
+  }
+  .actionbar .inner{max-width:620px;margin:0 auto;display:flex;gap:9px;pointer-events:auto;}
+  .btn{
+    appearance:none;-webkit-appearance:none;
+    font:inherit;font-weight:800;border-radius:16px;border:none;cursor:pointer;
+    touch-action:manipulation;transition:transform .08s, box-shadow .18s, opacity .18s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-main{
+    flex:1;padding:15px 12px;font-size:16.5px;letter-spacing:.03em;color:#fff;
+    background:linear-gradient(135deg,#9a86d0 0%,#b79be0 55%,#e6b98f 120%);
+    box-shadow:0 6px 16px rgba(142,124,195,.38);
+  }
+  .btn-reset{
+    flex:0 0 auto;padding:0 16px;font-size:13.5px;color:#7a6f8c;
+    background:#fffffff2;border:1.5px solid var(--line);
+  }
+
+  /* ---------- 結果セクション ---------- */
+  #result{scroll-margin-top:96px;margin-top:34px;}
+  #result[hidden]{display:none;}
+  .result-card{
+    background:#fffffff2;border:1.5px solid #d9cdf1;border-radius:24px;
+    box-shadow:var(--shadow);padding:20px 16px 18px;
+  }
+  .result-title{font-size:18px;font-weight:800;margin:0 0 2px;text-align:center;letter-spacing:.03em;}
+  .result-date{text-align:center;font-size:12px;color:var(--ink-soft);margin:0 0 16px;}
+  .score-row{margin-bottom:14px;}
+  .score-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px;}
+  .score-name{font-size:14.5px;font-weight:800;}
+  .score-name small{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-left:5px;}
+  .score-val{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
+  .score-val small{font-size:12px;font-weight:600;color:var(--ink-soft);}
+  .bar{height:13px;border-radius:999px;background:#efe9f7;overflow:hidden;}
+  .bar span{display:block;height:100%;width:0;border-radius:999px;transition:width .7s cubic-bezier(.22,.9,.3,1);}
+  .bar-a span{background:linear-gradient(90deg,#b3a0e0,#8e7cc3);}
+  .bar-b span{background:linear-gradient(90deg,#f3c297,#e0996a);}
+  .bar-c span{background:linear-gradient(90deg,#e8a8c4,#c97b9e);}
+  .score-row.sa .score-name,.score-row.sa .score-val{color:var(--a);}
+  .score-row.sb .score-name,.score-row.sb .score-val{color:#c97f45;}
+  .score-row.sc .score-name,.score-row.sc .score-val{color:var(--c);}
+
+  .type-box{
+    margin-top:18px;padding:16px 14px;border-radius:18px;
+    background:linear-gradient(135deg,#f5efff 0%,#fff7e9 100%);
+    border:1.5px solid #e2d5f5;
+  }
+  .type-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#8e7cc3;background:#fff;border:1px solid #ddd0f3;border-radius:999px;padding:3px 10px;margin-bottom:8px;}
+  .type-name{font-size:18.5px;font-weight:800;margin:0 0 6px;line-height:1.45;}
+  .type-sub{display:inline-block;font-size:12px;font-weight:700;color:#6d5b9b;background:#ede4ff;border-radius:8px;padding:1px 8px;margin-left:4px;vertical-align:2px;white-space:nowrap;}
+  .type-desc{margin:0;font-size:14px;line-height:1.8;color:#564b69;}
+  .type-extra{margin:8px 0 0;font-size:13px;color:#756a88;}
+  .disclaimer{font-size:11.5px;color:#8a7f9b;text-align:center;margin:14px 4px 0;line-height:1.6;}
+
+  .btn-copy{
+    display:block;width:100%;margin-top:16px;padding:15px 12px;font-size:16px;
+    color:#fff;border-radius:16px;
+    background:linear-gradient(135deg,#7f6bbd 0%,#9c82d2 60%,#d9a97d 130%);
+    box-shadow:0 6px 16px rgba(127,107,189,.35);
+  }
+  .btn-copy .ic{margin-right:4px;}
+  .manual-copy{margin-top:12px;display:none;}
+  .manual-copy p{font-size:12.5px;color:#7a6f8c;margin:0 0 6px;text-align:center;}
+  .manual-copy textarea{
+    width:100%;min-height:170px;font:inherit;font-size:13px;line-height:1.6;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;resize:vertical;
+  }
+  .result-foot{display:flex;justify-content:center;gap:18px;margin-top:14px;flex-wrap:wrap;}
+  .linkish{
+    appearance:none;background:none;border:none;font:inherit;font-size:13px;color:#8579a0;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px;
+  }
+
+  /* ---------- トースト ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    z-index:60;max-width:calc(100% - 32px);
+    background:#4f4468ed;color:#fff;font-size:13.5px;font-weight:700;
+    padding:11px 18px;border-radius:14px;box-shadow:0 8px 22px rgba(60,45,90,.30);
+    transition:opacity .25s, transform .25s;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  footer{text-align:center;font-size:11.5px;color:#9388a4;padding:26px 10px 10px;}
+
+  @media (min-width:640px){
+    body{padding-bottom:96px;}
+    .card .body{font-size:15.5px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="head-emoji" aria-hidden="true">🌙✨</div>
+    <h1>はすす・はすぴ セルフチェック</h1>
+    <p class="sub">全40問 ── 当てはまるものだなと思ったら、カードをタップ</p>
+    <span class="note">診断ではなく、今の自分を知るための目安です</span>
+  </header>
+
+  <div class="countbar" id="countbar">
+    <div class="counts" aria-live="polite" aria-atomic="true">
+      <div class="pill pa"><span class="pl">A はすぴ度</span><span class="pv" id="countA">0/15</span></div>
+      <div class="pill pb"><span class="pl">B はすす度</span><span class="pv" id="countB">0/15</span></div>
+      <div class="pill pc"><span class="pl">C 矛盾サイン</span><span class="pv" id="countC">0/10</span></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="part part-a" id="partA" aria-labelledby="hA">
+      <div class="part-head">
+        <div class="part-badge" aria-hidden="true">A</div>
+        <div>
+          <h2 id="hA">はすぴ（HSP／繊細さん）チェック</h2>
+          <p>感受性の高さ・繊細さ 15問</p>
+        </div>
+      </div>
+      <div class="cards" id="cardsA"></div>
+    </section>
+
+    <section class="part part-b" id="partB" aria-labelledby="hB">
+      <div class="part-head">
+        <div class="part-badge" aria-hidden="true">B</div>
+        <div>
+          <h2 id="hB">はすす（HSS／刺激追求）チェック</h2>
+          <p>好奇心・刺激を求める力 15問</p>
+        </div>
+      </div>
+      <div class="cards" id="cardsB"></div>
+    </section>
+
+    <section class="part part-c" id="partC" aria-labelledby="hC">
+      <div class="part-head">
+        <div class="part-badge" aria-hidden="true">C</div>
+        <div>
+          <h2 id="hC">はすすはすぴ特有の「矛盾サイン」</h2>
+          <p>両方を持つ人ならではのゆらぎ 10問</p>
+        </div>
+      </div>
+      <div class="cards" id="cardsC"></div>
+    </section>
+
+    <section id="result" hidden aria-live="polite">
+      <div class="result-card">
+        <h2 class="result-title">✨ セルフチェック結果 ✨</h2>
+        <p class="result-date" id="resultDate"></p>
+
+        <div class="score-row sa">
+          <div class="score-top">
+            <span class="score-name">A はすぴ度 <small>繊細さん度</small></span>
+            <span class="score-val"><span id="rA">0</span><small> / 15</small></span>
+          </div>
+          <div class="bar bar-a"><span id="barA"></span></div>
+        </div>
+        <div class="score-row sb">
+          <div class="score-top">
+            <span class="score-name">B はすす度 <small>刺激追求度</small></span>
+            <span class="score-val"><span id="rB">0</span><small> / 15</small></span>
+          </div>
+          <div class="bar bar-b"><span id="barB"></span></div>
+        </div>
+        <div class="score-row sc">
+          <div class="score-top">
+            <span class="score-name">C 矛盾サイン <small>はすすはすぴ度</small></span>
+            <span class="score-val"><span id="rC">0</span><small> / 10</small></span>
+          </div>
+          <div class="bar bar-c"><span id="barC"></span></div>
+        </div>
+
+        <div class="type-box">
+          <span class="type-tag">ざっくりタイプ判定</span>
+          <h3 class="type-name" id="typeName"></h3>
+          <p class="type-desc" id="typeDesc"></p>
+          <p class="type-extra" id="typeExtra"></p>
+        </div>
+
+        <button type="button" class="btn btn-copy" id="copyBtn">
+          <span class="ic" aria-hidden="true">📋</span>結果をコピーしてちょろに送る
+        </button>
+        <div class="manual-copy" id="manualCopy">
+          <p>下の文章を長押しして「コピー」してください</p>
+          <textarea id="manualText" readonly></textarea>
+        </div>
+
+        <div class="result-foot">
+          <button type="button" class="linkish" id="topLink">↑ チェックリストに戻る</button>
+          <button type="button" class="linkish" id="resetLink">最初からやり直す</button>
+        </div>
+
+        <p class="disclaimer">※ このチェックは医学的な診断ではありません。<br>「そうかも」と思う項目がいくつあるかで、自分の傾向をやさしく眺めてみましょう。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>はすす・はすぴ セルフチェック ／ GREEDY SHOKO</footer>
+</div>
+
+<div class="actionbar" aria-hidden="false">
+  <div class="inner">
+    <button type="button" class="btn btn-main" id="showResultBtn">結果を見る</button>
+    <button type="button" class="btn btn-reset" id="resetBtn">リセット</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ 全40問（文言・番号はそのまま） ============ */
+  var ITEMS = [
+    /* ---- パートA：はすぴ（HSP／繊細さん）15問 ---- */
+    {n:1,  part:"A", title:"音や光",         desc:"突然の大きな音、電子音、眩しい光に人一倍びっくりしたり疲れたりする。"},
+    {n:2,  part:"A", title:"匂いや肌触り",   desc:"香水・タバコ・人工的な香料、静電気やチクチクする服、寒さが苦手。"},
+    {n:3,  part:"A", title:"空気の察知",     desc:"部屋に入った瞬間、その場の空気や誰かの機嫌（ピリピリ・落ち込み）がすぐわかる。"},
+    {n:4,  part:"A", title:"顔色とキャラ",   desc:"相手の期待や顔色を読みすぎて、無意識に明るいキャラや気遣い役を演じてしまう。"},
+    {n:5,  part:"A", title:"感情移入",       desc:"ニュースや映画・ドラマ、人の悲しい話に強く感情移入して、しばらく引きずる。"},
+    {n:6,  part:"A", title:"気疲れ",         desc:"楽しい集まりでも、相手の反応を細かく見ているため後からどっと疲れる。"},
+    {n:7,  part:"A", title:"ひとり時間",     desc:"誰とも話さず「ぼーっと何もしない時間」がないと、心の電池が切れてしまう。"},
+    {n:8,  part:"A", title:"自分のせい",     desc:"何かトラブルや行き違いがあると、まず「自分が悪かったかも」と考えてしまう。"},
+    {n:9,  part:"A", title:"深い思考",       desc:"ひとつの出来事や言葉の裏の意味を、夜までじっくり考え続けてしまう。"},
+    {n:10, part:"A", title:"急かされ苦手",   desc:"監視されたり「早くして」と急かされたりすると、普段できることでもミスしやすい。"},
+    {n:11, part:"A", title:"芸術・自然",     desc:"音楽や香り、美しい景色、神社や自然の空気感に深く感動しやすい。"},
+    {n:12, part:"A", title:"嘘や違和感",     desc:"相手のちょっとした声のトーンや言葉の矛盾・嘘にすぐ気づいてしまう。"},
+    {n:13, part:"A", title:"同時作業",       desc:"一度にいくつものことを頼まれると、頭がパンクしそうになる。"},
+    {n:14, part:"A", title:"体調への影響",   desc:"ストレスや疲れが、胃腸・睡眠・肌の不調など体に出やすい。"},
+    {n:15, part:"A", title:"本音の隠し",     desc:"「大丈夫？」と聞かれると、しんどくても反射的に「大丈夫！」と笑ってしまう。"},
+
+    /* ---- パートB：はすす（HSS／刺激追求）15問 ---- */
+    {n:16, part:"B", title:"やりたいこと",   desc:"「あれもこれもやりたい！」が頭の中に常に山ほど浮かんでいる。"},
+    {n:17, part:"B", title:"退屈が苦手",     desc:"毎日同じことの繰り返しや、変化のないルーティンワークだと飽きてしまう。"},
+    {n:18, part:"B", title:"思い立ったら即", desc:"気になったお店・場所・グッズ・学びを見つけると、まず試してみたくなる。"},
+    {n:19, part:"B", title:"知らない場所",   desc:"旅行や初めての街、海外の文化など、未知の世界に触れるとワクワクする。"},
+    {n:20, part:"B", title:"多趣味",         desc:"音楽・創作・香り・本・旅など、興味のあるジャンルがいくつもある。"},
+    {n:21, part:"B", title:"人当たり",       desc:"初対面の人とも明るく話せて、周りからは「社交的で元気な人」に見られやすい。"},
+    {n:22, part:"B", title:"ライブや熱気",   desc:"大きな音は苦手でも、好きな音楽のライブや楽しいお祭りの熱気は大好き。"},
+    {n:23, part:"B", title:"新しいもの好き", desc:"新しいツールやアプリ、面白そうなサービスが出るととりあえず触ってみる。"},
+    {n:24, part:"B", title:"探究心",         desc:"「これってどういうこと？」「ほんまなん？」と気になると、徹底的に調べたくなる。"},
+    {n:25, part:"B", title:"クリエイティブ", desc:"ただ受け取るだけでなく、自分で書く・作る・組み合わせるのが好き。"},
+    {n:26, part:"B", title:"リスクも楽しむ", desc:"「失敗したらどうしよう」と思いつつも、面白そうなら一歩踏み出したくなる。"},
+    {n:27, part:"B", title:"予定を詰めがち", desc:"お休みの日にやりたいことを全部詰め込みたくなって、時間が足りなくなる。"},
+    {n:28, part:"B", title:"ユーモア",       desc:"面白いこと・大喜利・冗談が大好きで、人を笑わせたり一緒に笑ったりしたい。"},
+    {n:29, part:"B", title:"成長意欲",       desc:"今の自分より「もっと面白い生き方・働き方があるはず」と常に模索している。"},
+    {n:30, part:"B", title:"熱しやすく…",    desc:"ハマったときの集中力はすごいが、一通り満足すると次の興味に移るのも早い。"},
+
+    /* ---- パートC：はすすはすぴ特有の「矛盾サイン」10問 ---- */
+    {n:31, part:"C", title:"楽しみなのに億劫",   desc:"自分で楽しみに予定を入れたのに、直前になると「行くのちょっとしんどいかも…」と思う。"},
+    {n:32, part:"C", title:"帰宅後の電池切れ",   desc:"外ではノリよく楽しそうに振る舞うので、家に帰った瞬間に電源が落ちたように動けなくなる。"},
+    {n:33, part:"C", title:"大胆なのに小心",     desc:"新しいことにポンと飛び込む大胆さがあるのに、あとから「変なこと言ったかな」と一人反省会をする。"},
+    {n:34, part:"C", title:"音への矛盾",         desc:"日常の生活音や電子音にはイライラするのに、好きな音楽やライブの爆音は癒やしになる。"},
+    {n:35, part:"C", title:"下調べの鬼",         desc:"衝動で動いているように見えて、実は行く前にルートや口コミを細かく調べ尽くしている。"},
+    {n:36, part:"C", title:"人は好きでも一人が必要", desc:"人と話すのは大好きなのに、ずっと誰かと一緒にいると息苦しくなって一人の空間が欲しくなる。"},
+    {n:37, part:"C", title:"ギャップに驚かれる", desc:"周りから「ポジティブで強い人」と思われがちで、実は繊細で傷つきやすいと驚かれる。"},
+    {n:38, part:"C", title:"飽き性×こだわり",   desc:"すぐ次の興味に飛ぶこともあるのに、気に入った香り・音・言葉へのこだわりは異常に強い。"},
+    {n:39, part:"C", title:"理想と疲労",         desc:"「もっとこうしたい！」という理想が高いぶん、自分の体力の限界に気づくのが遅れがち。"},
+    {n:40, part:"C", title:"回復のスイッチ",     desc:"ただ寝るだけでなく、「好きな香り・音楽・お水・自然」が揃うと一気に回復ペースが上がる。"}
+  ];
+
+  var TOTALS = {A:15, B:15, C:10};
+  var STORAGE_KEY = "hasusu_hasupisu_check_v1";
+
+  /* ============ 状態 ============ */
+  var checked = {};
+  var resultShown = false;
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var arr = JSON.parse(raw);
+      if(Array.isArray(arr)){
+        arr.forEach(function(n){
+          if(typeof n === "number" && n >= 1 && n <= 40) checked[n] = true;
+        });
+      }
+    }catch(e){ /* localStorageが使えない環境でも動くように */ }
+  }
+  function save(){
+    try{
+      var arr = Object.keys(checked).filter(function(k){ return checked[k]; }).map(Number).sort(function(a,b){return a-b;});
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    }catch(e){}
+  }
+
+  function counts(){
+    var c = {A:0, B:0, C:0};
+    ITEMS.forEach(function(it){ if(checked[it.n]) c[it.part]++; });
+    return c;
+  }
+
+  /* ============ 描画 ============ */
+  var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5 12.5 10 18 19.5 6.5"/></svg>';
+
+  function buildCards(){
+    var map = {A:"cardsA", B:"cardsB", C:"cardsC"};
+    ITEMS.forEach(function(it){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "card";
+      btn.setAttribute("role", "checkbox");
+      btn.setAttribute("aria-checked", "false");
+      btn.setAttribute("data-n", String(it.n));
+      btn.setAttribute("data-part", it.part);
+      btn.innerHTML =
+        '<span class="num">' + it.n + '</span>' +
+        '<span class="body"><span class="t">' + it.title + '</span><span class="d">' + it.desc + '</span></span>' +
+        '<span class="mark" aria-hidden="true">' + CHECK_SVG + '</span>';
+      btn.addEventListener("click", function(){ toggle(it.n, btn); });
+      document.getElementById(map[it.part]).appendChild(btn);
+    });
+  }
+
+  function toggle(n, btn){
+    checked[n] = !checked[n];
+    if(!checked[n]) delete checked[n];
+    var on = !!checked[n];
+    btn.setAttribute("aria-checked", on ? "true" : "false");
+    save();
+    updateCounts();
+    if(resultShown) renderResult(false);
+  }
+
+  function updateCounts(){
+    var c = counts();
+    var elA = document.getElementById("countA");
+    var elB = document.getElementById("countB");
+    var elC = document.getElementById("countC");
+    elA.textContent = c.A + "/15";
+    elB.textContent = c.B + "/15";
+    elC.textContent = c.C + "/10";
+    [elA, elB, elC].forEach(function(el){
+      el.classList.remove("done");
+      void el.offsetWidth;
+      el.classList.add("done");
+      setTimeout(function(){ el.classList.remove("done"); }, 180);
+    });
+  }
+
+  /* ============ タイプ判定 ============ */
+  function judge(a, b, c){
+    var highA = a >= 8, highB = b >= 8;
+    if(highA && highB) return "hsshsp";
+    if((a >= 10 && b >= 6) || (b >= 10 && a >= 6)) return "hsshsp";
+    if(highA) return "hsp";
+    if(highB) return "hss";
+    if(c >= 5) return "hidden";
+    return "balance";
+  }
+
+  var TYPES = {
+    hsshsp: {
+      name: "典型的な「はすすはすぴ（HSS型HSP）」タイプ",
+      desc: "繊細さ（はすぴ）と好奇心（はすす）の両方を高く持っているタイプ。刺激を求めて飛び込む一方で、音や空気、人の顔色からたくさん受け取って疲れやすい人です。楽しみにしていた予定の直前に「しんどいかも」と思ったり、集まりのあとにどっと疲れたりするのは、わがままではなく“両方ある”から。ひとりの回復時間をちゃんと確保すると、持ち味がぐっと生きやすくなります。"
+    },
+    hsp: {
+      name: "繊細で穏やかな「純はすぴ（HSP）」タイプ",
+      desc: "人の気持ちや場の空気を細やかに感じ取る、やさしい繊細さんタイプ。静かな環境やひとりの時間でしっかり回復でき、落ち着いた暮らしや少人数の関係の中で力を発揮しやすいです。刺激を追うより、安心できるペースと居場所を大切にすると、のびのび過ごせます。"
+    },
+    hss: {
+      name: "好奇心全開「純はすす（HSS）」タイプ",
+      desc: "新しいことや面白そうなことへのアンテナが高く、思い立ったらすぐ動ける刺激追求タイプ。変化の少ない毎日に飽きやすく、挑戦や出会いがあるほど元気になれます。予定を詰め込みすぎて後からぐったりしないよう、休む時間もセットで予定に入れると◎。"
+    },
+    hidden: {
+      name: "じわじわ気づく「隠れはすすはすぴ」タイプ",
+      desc: "はすぴ・はすすの点数はそこそこでも、矛盾サインが多めに出ています。外では元気に見られやすいのに、実は繊細さもちゃんと持っているタイプ。「なんだか両方あるみたい」と気づけたら、無理にどちらかに決めず、その時々の自分のペースを優先してみてください。"
+    },
+    balance: {
+      name: "バランス・マイペースタイプ",
+      desc: "繊細さも刺激追求もほどよく、その時々でうまく切り替えながら生きられるバランス型。気分や体調に合わせて無理のないペースを選べるのが強みです。チェックの数が少ないからといって「当てはまらない」わけではなく、今の自分は落ち着いている、という見方もできます。"
+    }
+  };
+
+  function extraText(key, a, b, c){
+    var lines = [];
+    if(key === "hsshsp"){
+      if(a - b >= 4) lines.push("今回は「はすぴ（繊細さ）」がやや強めに出ています。");
+      else if(b - a >= 4) lines.push("今回は「はすす（好奇心）」がやや強めに出ています。");
+      else lines.push("今回は はすぴ・はすす が両方しっかり高めに出ています。");
+    }
+    if(c >= 6) lines.push("矛盾サイン C が多め：外とのギャップや、楽しみなのに億劫になる感じが強めのようです。");
+    else if(c >= 3) lines.push("矛盾サイン C はほどほど：はすすはすぴらしい揺れが少し見られます。");
+    else lines.push("矛盾サイン C は少なめ：今は気持ちと体の折り合いがつきやすい状態かも。");
+    return lines.join(" ");
+  }
+
+  /* ============ 結果表示 ============ */
+  function renderResult(animated){
+    var c = counts();
+    document.getElementById("rA").textContent = c.A;
+    document.getElementById("rB").textContent = c.B;
+    document.getElementById("rC").textContent = c.C;
+
+    var key = judge(c.A, c.B, c.C);
+    var t = TYPES[key];
+    document.getElementById("typeName").textContent = t.name;
+    document.getElementById("typeDesc").textContent = t.desc;
+    document.getElementById("typeExtra").textContent = extraText(key, c.A, c.B, c.C);
+
+    var now = new Date();
+    document.getElementById("resultDate").textContent =
+      now.getFullYear() + "年" + (now.getMonth()+1) + "月" + now.getDate() + "日 時点";
+
+    var setBar = function(id, v, max){
+      var el = document.getElementById(id);
+      var pct = Math.round((v / max) * 100);
+      if(animated){
+        el.style.width = "0%";
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){ el.style.width = pct + "%"; });
+        });
+      }else{
+        el.style.width = pct + "%";
+      }
+    };
+    setBar("barA", c.A, 15);
+    setBar("barB", c.B, 15);
+    setBar("barC", c.C, 10);
+
+    document.getElementById("manualCopy").style.display = "none";
+    return c;
+  }
+
+  function showResult(scroll){
+    resultShown = true;
+    var sec = document.getElementById("result");
+    sec.hidden = false;
+    renderResult(true);
+    if(scroll){
+      setTimeout(function(){
+        sec.scrollIntoView({behavior:"smooth", block:"start"});
+      }, 30);
+    }
+  }
+
+  /* ============ コピー用テキスト ============ */
+  function buildCopyText(){
+    var c = counts();
+    var key = judge(c.A, c.B, c.C);
+    var lines = [];
+    lines.push("【はすすはすぴセルフチェック結果】");
+    lines.push("・A（はすぴ度）：" + c.A + "/15");
+    lines.push("・B（はすす度）：" + c.B + "/15");
+    lines.push("・C（矛盾サイン）：" + c.C + "/10");
+    lines.push("・タイプ：" + TYPES[key].name);
+    lines.push("▼チェックした項目");
+    ["A","B","C"].forEach(function(part){
+      var picked = ITEMS.filter(function(it){ return it.part === part && checked[it.n]; });
+      if(picked.length){
+        lines.push("[" + part + "] " + picked.map(function(it){ return it.n + ". " + it.title; }).join(" / "));
+      }else{
+        lines.push("[" + part + "] （なし）");
+      }
+    });
+    return lines.join("\n");
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.border = "none";
+    ta.style.outline = "none";
+    ta.style.boxShadow = "none";
+    ta.style.background = "transparent";
+    ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+    }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function showManual(text){
+    var box = document.getElementById("manualCopy");
+    var area = document.getElementById("manualText");
+    area.value = text;
+    box.style.display = "block";
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+    try{ area.focus(); area.select(); area.setSelectionRange(0, text.length); }catch(e){}
+  }
+
+  function copyResult(){
+    var text = buildCopyText();
+    var done = function(){
+      showToast("コピーしました！ちょろに送ってね ✨");
+    };
+    var fail = function(){
+      if(legacyCopy(text)){ done(); }
+      else { showManual(text); showToast("うまくコピーできなかったみたい。文章を長押しでコピーしてね"); }
+    };
+    if(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fail);
+    }else{
+      fail();
+    }
+  }
+
+  var toastTimer = null;
+  function showToast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  /* ============ リセット ============ */
+  function resetAll(){
+    if(!window.confirm("チェックをぜんぶ消して、最初に戻りますか？")) return;
+    checked = {};
+    save();
+    document.querySelectorAll(".card").forEach(function(el){
+      el.setAttribute("aria-checked", "false");
+    });
+    updateCounts();
+    resultShown = false;
+    document.getElementById("result").hidden = true;
+    window.scrollTo({top:0, behavior:"smooth"});
+    showToast("リセットしました");
+  }
+
+  /* ============ 起動 ============ */
+  function init(){
+    load();
+    buildCards();
+    document.querySelectorAll(".card").forEach(function(el){
+      var n = Number(el.getAttribute("data-n"));
+      if(checked[n]) el.setAttribute("aria-checked", "true");
+    });
+    updateCounts();
+
+    document.getElementById("showResultBtn").addEventListener("click", function(){ showResult(true); });
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+    document.getElementById("resetLink").addEventListener("click", resetAll);
+    document.getElementById("copyBtn").addEventListener("click", copyResult);
+    document.getElementById("topLink").addEventListener("click", function(){
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  }else{
+    init();
+  }
+})();
+</script>
+</body>
+</html>
