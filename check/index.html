@@ -1,26 +1,33 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-wide>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f3ecff">
 <meta name="format-detection" content="telephone=no">
-<title>はすす・はすぴ セルフチェック（全40問）</title>
+<title>HSS型HSP・HSE 本格セルフチェック（全30問）</title>
 <style>
   :root{
+    color-scheme: light;
     --bg1:#f3ecff;
     --bg2:#fff8ec;
     --ink:#4a4059;
-    --ink-soft:#7a6f8c;
+    --ink-soft:#756a88;
     --line:#e4d8f5;
     --card:#ffffffd9;
     --a:#8e7cc3;
+    --a-ink:#6a58a6;
     --a-soft:#efe8ff;
     --b:#e0996a;
+    --b-ink:#9c5a25;
     --b-soft:#fff0df;
     --c:#c97b9e;
+    --c-ink:#a34e77;
     --c-soft:#fdeaf2;
+    --d:#5a9e94;
+    --d-ink:#2f7a70;
+    --d-soft:#e4f4f1;
     --cream:#fdf6e8;
     --shadow:0 6px 18px rgba(120,100,160,.12);
     --radius:18px;
@@ -37,7 +44,7 @@
       radial-gradient(circle at 90% 20%, #fff1d6 0%, transparent 40%),
       linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
     background-attachment:fixed;
-    padding-bottom:calc(104px + env(safe-area-inset-bottom));
+    padding-bottom:calc(56px + env(safe-area-inset-bottom));
   }
   .wrap{max-width:620px;margin:0 auto;padding:0 14px;}
 
@@ -45,186 +52,260 @@
   header{padding:26px 4px 10px;text-align:center;}
   .head-emoji{font-size:30px;line-height:1;}
   h1{
-    font-size:clamp(21px,5.6vw,26px);
+    font-size:clamp(20px,5.4vw,25px);
     margin:8px 0 4px;
-    letter-spacing:.04em;
+    letter-spacing:.03em;
     font-weight:800;
     color:#574a73;
   }
   .sub{font-size:14px;color:var(--ink-soft);margin:0;}
   .note{
-    display:inline-block;margin-top:10px;font-size:12.5px;color:#7c7190;
+    display:inline-block;margin-top:10px;font-size:12.5px;color:#74688a;
     background:#ffffffa8;border:1px solid var(--line);border-radius:999px;
     padding:5px 14px;
   }
 
-  /* ---------- スティッキー集計バー ---------- */
-  .countbar{
+  /* ---------- ステップバー（固定） ---------- */
+  .stepbar{
     position:sticky;top:0;z-index:30;
-    margin:12px -14px 0;padding:8px 14px;
-    padding-top:calc(8px + env(safe-area-inset-top));
-    background:rgba(248,243,255,.88);
+    margin:12px -14px 0;padding:10px 14px 10px;
+    padding-top:calc(10px + env(safe-area-inset-top));
+    background:rgba(248,243,255,.9);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line);
   }
-  .counts{display:flex;gap:7px;}
-  .pill{
-    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    border-radius:14px;padding:5px 3px 6px;line-height:1.25;
-    background:#fff;border:1.5px solid var(--line);
+  .stepbar-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px;}
+  .step-count{font-size:14.5px;font-weight:800;letter-spacing:.03em;color:#574a73;font-variant-numeric:tabular-nums;}
+  .step-picked{font-size:12px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .progress{height:12px;border-radius:999px;background:#e9e2f5;overflow:hidden;box-shadow:inset 0 1px 2px rgba(90,70,130,.08);}
+  .progress span{
+    display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#9a86d0 0%,#c290ba 55%,#e6b98f 100%);
+    transition:width .35s ease;
   }
-  .pill .pl{font-size:11px;font-weight:700;letter-spacing:.02em;}
-  .pill .pv{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
-  .pill.pa{border-color:#d6c9f2;background:linear-gradient(180deg,#f6f1ff,#ffffff);} .pill.pa .pl,.pill.pa .pv{color:var(--a);}
-  .pill.pb{border-color:#f2d5b8;background:linear-gradient(180deg,#fff6ea,#ffffff);} .pill.pb .pl,.pill.pb .pv{color:#c97f45;}
-  .pill.pc{border-color:#f2c9dc;background:linear-gradient(180deg,#fff0f6,#ffffff);} .pill.pc .pl,.pill.pc .pv{color:var(--c);}
-  .pill .pv.done{transform:scale(1.06);transition:transform .15s;}
 
-  /* ---------- パート見出し ---------- */
-  section.part{margin-top:26px;}
-  .part-head{display:flex;align-items:flex-start;gap:11px;margin:0 4px 12px;}
-  .part-badge{
-    flex:0 0 auto;width:40px;height:40px;border-radius:13px;
+  /* ---------- ステップ見出し ---------- */
+  .step-head{display:flex;align-items:flex-start;gap:11px;margin:20px 4px 14px;}
+  .step-badge{
+    flex:0 0 auto;width:46px;height:46px;border-radius:15px;
     display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:19px;color:#fff;
+    font-weight:800;font-size:19px;color:#fff;font-variant-numeric:tabular-nums;
+    box-shadow:0 4px 10px rgba(120,100,160,.22);
   }
-  .part-a .part-badge{background:linear-gradient(135deg,#a794d8,#8e7cc3);}
-  .part-b .part-badge{background:linear-gradient(135deg,#f0b586,#e0996a);}
-  .part-c .part-badge{background:linear-gradient(135deg,#e29ab9,#c97b9e);}
-  .part-head h2{font-size:17px;margin:1px 0 2px;font-weight:800;letter-spacing:.02em;}
-  .part-head p{margin:0;font-size:12.5px;color:var(--ink-soft);}
+  .step-head h2{font-size:17px;margin:0 0 3px;font-weight:800;letter-spacing:.01em;line-height:1.45;}
+  .step-head p{margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
 
-  /* ---------- カード ---------- */
-  .cards{display:flex;flex-direction:column;gap:9px;}
+  /* ---------- テーマ色 ---------- */
+  #quiz.theme-a{--acc:var(--a);--acc-ink:var(--a-ink);--acc-soft:var(--a-soft);--acc-grad:linear-gradient(135deg,#f1e9ff 0%,#fff6e6 100%);--acc-border:#a992dc;--acc-shadow:rgba(142,124,195,.20);}
+  #quiz.theme-b{--acc:var(--b);--acc-ink:var(--b-ink);--acc-soft:var(--b-soft);--acc-grad:linear-gradient(135deg,#fff2e2 0%,#fff9ef 100%);--acc-border:#e8ad7d;--acc-shadow:rgba(224,153,106,.20);}
+  #quiz.theme-c{--acc:var(--c);--acc-ink:var(--c-ink);--acc-soft:var(--c-soft);--acc-grad:linear-gradient(135deg,#ffeef5 0%,#fff6fb 100%);--acc-border:#de8fb4;--acc-shadow:rgba(201,123,158,.20);}
+  #quiz.theme-d{--acc:var(--d);--acc-ink:var(--d-ink);--acc-soft:var(--d-soft);--acc-grad:linear-gradient(135deg,#e6f6f3 0%,#f3fbf6 100%);--acc-border:#8cc4bb;--acc-shadow:rgba(90,158,148,.20);}
+  #quiz.theme-a .step-badge{background:linear-gradient(135deg,#a794d8,#8e7cc3);}
+  #quiz.theme-b .step-badge{background:linear-gradient(135deg,#efb183,#dd955f);}
+  #quiz.theme-c .step-badge{background:linear-gradient(135deg,#e29ab9,#c97b9e);}
+  #quiz.theme-d .step-badge{background:linear-gradient(135deg,#83c2b9,#5a9e94);}
+
+  /* ---------- 設問カード ---------- */
+  .cards{display:flex;flex-direction:column;gap:10px;}
   .card{
     appearance:none;-webkit-appearance:none;
     width:100%;min-height:64px;
     display:flex;align-items:flex-start;gap:11px;
     text-align:left;font:inherit;color:var(--ink);
-    padding:13px 14px;
+    padding:14px 13px;
     background:var(--card);
     border:1.5px solid var(--line);
     border-radius:var(--radius);
     box-shadow:0 2px 6px rgba(120,100,160,.06);
     cursor:pointer;
-    transition:background .18s, border-color .18s, box-shadow .18s, transform .08s;
+    transition:background .2s, border-color .2s, box-shadow .2s, transform .08s;
     touch-action:manipulation;
   }
   .card:active{transform:scale(.985);}
   .card .num{
-    flex:0 0 auto;min-width:26px;height:26px;padding:0 5px;
-    border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 auto;min-width:28px;height:28px;padding:0 5px;
+    border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
     font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;
-    background:var(--a-soft);color:var(--a);margin-top:1px;
+    background:var(--acc-soft);color:var(--acc-ink);margin-top:1px;
+    transition:background .2s, color .2s;
   }
-  .part-b .card .num{background:var(--b-soft);color:#c97f45;}
-  .part-c .card .num{background:var(--c-soft);color:var(--c);}
-  .card .body{flex:1 1 auto;min-width:0;font-size:15px;line-height:1.6;}
-  .card .t{font-weight:800;}
-  .card .t::after{content:"：";font-weight:600;}
-  .card .d{font-weight:400;color:#584d6b;}
+  .card .body{flex:1 1 auto;min-width:0;font-size:15px;line-height:1.65;font-weight:500;}
   .card .mark{
     flex:0 0 auto;width:26px;height:26px;border-radius:50%;
     border:2px solid #d7cdea;background:#fff;margin-top:1px;
     display:flex;align-items:center;justify-content:center;
-    transition:background .18s,border-color .18s;
+    transition:background .2s,border-color .2s;
   }
-  .card .mark svg{width:15px;height:15px;opacity:0;transform:scale(.5);transition:opacity .18s,transform .18s;}
+  .card .mark svg{width:15px;height:15px;opacity:0;transform:scale(.5);transition:opacity .2s,transform .2s;}
   .card[aria-checked="true"]{
-    background:linear-gradient(135deg,#f1e9ff 0%,#fff6e6 100%);
-    border-color:#a992dc;
-    box-shadow:0 5px 14px rgba(142,124,195,.20);
+    background:var(--acc-grad);
+    border-color:var(--acc-border);
+    box-shadow:0 5px 14px var(--acc-shadow);
   }
-  .card[aria-checked="true"] .mark{background:var(--a);border-color:var(--a);}
-  .part-b .card[aria-checked="true"]{background:linear-gradient(135deg,#fff2e2 0%,#fff9ef 100%);border-color:#e8ad7d;box-shadow:0 5px 14px rgba(224,153,106,.20);}
-  .part-b .card[aria-checked="true"] .mark{background:var(--b);border-color:var(--b);}
-  .part-c .card[aria-checked="true"]{background:linear-gradient(135deg,#ffeef5 0%,#fff6fb 100%);border-color:#de8fb4;box-shadow:0 5px 14px rgba(201,123,158,.20);}
-  .part-c .card[aria-checked="true"] .mark{background:var(--c);border-color:var(--c);}
+  .card[aria-checked="true"] .mark{background:var(--acc);border-color:var(--acc);}
   .card[aria-checked="true"] .mark svg{opacity:1;transform:scale(1);}
-  .card[aria-checked="true"] .num{background:#ffffffcc;}
+  .card[aria-checked="true"] .num{background:#ffffffd0;color:var(--acc-ink);}
+  .card[aria-checked="true"] .body{color:#3f3552;}
 
-  /* ---------- 結果を見るボタン（下部固定） ---------- */
-  .actionbar{
-    position:fixed;left:0;right:0;bottom:0;z-index:40;
-    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg,rgba(255,248,236,0),rgba(255,248,236,.92) 32%,rgba(255,248,236,.98));
-    pointer-events:none;
-  }
-  .actionbar .inner{max-width:620px;margin:0 auto;display:flex;gap:9px;pointer-events:auto;}
+  /* ---------- ナビゲーション ---------- */
+  .nav{display:flex;gap:10px;margin-top:22px;}
   .btn{
     appearance:none;-webkit-appearance:none;
     font:inherit;font-weight:800;border-radius:16px;border:none;cursor:pointer;
     touch-action:manipulation;transition:transform .08s, box-shadow .18s, opacity .18s;
+    min-height:52px;
   }
   .btn:active{transform:scale(.97);}
-  .btn-main{
+  .btn-back{
+    flex:0 0 auto;min-width:112px;padding:15px 14px;font-size:15.5px;
+    color:#6b6084;background:#fffffff2;border:1.5px solid var(--line);
+  }
+  .btn-back:disabled{opacity:.32;cursor:default;}
+  .btn-next{
     flex:1;padding:15px 12px;font-size:16.5px;letter-spacing:.03em;color:#fff;
     background:linear-gradient(135deg,#9a86d0 0%,#b79be0 55%,#e6b98f 120%);
     box-shadow:0 6px 16px rgba(142,124,195,.38);
   }
-  .btn-reset{
-    flex:0 0 auto;padding:0 16px;font-size:13.5px;color:#7a6f8c;
-    background:#fffffff2;border:1.5px solid var(--line);
+  .quiz-foot{text-align:center;margin-top:12px;}
+
+  .linkish{
+    appearance:none;background:none;border:none;font:inherit;font-size:13px;color:#6f6488;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+    padding:12px 14px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+    border-radius:10px;
   }
 
-  /* ---------- 結果セクション ---------- */
-  #result{scroll-margin-top:96px;margin-top:34px;}
+  /* ---------- 結果画面 ---------- */
+  #result{margin-top:6px;scroll-margin-top:96px;}
   #result[hidden]{display:none;}
   .result-card{
     background:#fffffff2;border:1.5px solid #d9cdf1;border-radius:24px;
-    box-shadow:var(--shadow);padding:20px 16px 18px;
+    box-shadow:var(--shadow);padding:22px 16px 20px;
   }
-  .result-title{font-size:18px;font-weight:800;margin:0 0 2px;text-align:center;letter-spacing:.03em;}
+  .result-title{font-size:19px;font-weight:800;margin:0 0 2px;text-align:center;letter-spacing:.03em;}
   .result-date{text-align:center;font-size:12px;color:var(--ink-soft);margin:0 0 16px;}
+
+  .total-box{
+    margin:0 0 16px;padding:14px 12px 13px;border-radius:18px;
+    background:linear-gradient(135deg,#f5efff 0%,#fff7e9 100%);
+    border:1.5px solid #e2d5f5;text-align:center;
+  }
+  .total-label{font-size:12.5px;font-weight:700;color:#756a88;letter-spacing:.05em;margin:0 0 2px;}
+  .total-val{font-size:36px;font-weight:800;color:#574a73;font-variant-numeric:tabular-nums;line-height:1.15;margin:0;}
+  .total-val small{font-size:15px;color:var(--ink-soft);font-weight:700;}
+  .total-memo{font-size:12.5px;font-weight:700;color:#6a58a6;margin:6px 0 0;}
+
   .score-row{margin-bottom:14px;}
   .score-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px;}
-  .score-name{font-size:14.5px;font-weight:800;}
+  .score-name{font-size:14px;font-weight:800;}
   .score-name small{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-left:5px;}
-  .score-val{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
+  .score-val{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
   .score-val small{font-size:12px;font-weight:600;color:var(--ink-soft);}
   .bar{height:13px;border-radius:999px;background:#efe9f7;overflow:hidden;}
   .bar span{display:block;height:100%;width:0;border-radius:999px;transition:width .7s cubic-bezier(.22,.9,.3,1);}
+  .score-row.sa .score-name,.score-row.sa .score-val{color:var(--a-ink);}
+  .score-row.sb .score-name,.score-row.sb .score-val{color:var(--b-ink);}
+  .score-row.sc .score-name,.score-row.sc .score-val{color:var(--c-ink);}
+  .score-row.sd .score-name,.score-row.sd .score-val{color:var(--d-ink);}
   .bar-a span{background:linear-gradient(90deg,#b3a0e0,#8e7cc3);}
   .bar-b span{background:linear-gradient(90deg,#f3c297,#e0996a);}
   .bar-c span{background:linear-gradient(90deg,#e8a8c4,#c97b9e);}
-  .score-row.sa .score-name,.score-row.sa .score-val{color:var(--a);}
-  .score-row.sb .score-name,.score-row.sb .score-val{color:#c97f45;}
-  .score-row.sc .score-name,.score-row.sc .score-val{color:var(--c);}
+  .bar-d span{background:linear-gradient(90deg,#9ed1c9,#5a9e94);}
 
   .type-box{
-    margin-top:18px;padding:16px 14px;border-radius:18px;
+    margin-top:18px;padding:18px 15px 17px;border-radius:20px;
     background:linear-gradient(135deg,#f5efff 0%,#fff7e9 100%);
     border:1.5px solid #e2d5f5;
   }
-  .type-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#8e7cc3;background:#fff;border:1px solid #ddd0f3;border-radius:999px;padding:3px 10px;margin-bottom:8px;}
-  .type-name{font-size:18.5px;font-weight:800;margin:0 0 6px;line-height:1.45;}
-  .type-sub{display:inline-block;font-size:12px;font-weight:700;color:#6d5b9b;background:#ede4ff;border-radius:8px;padding:1px 8px;margin-left:4px;vertical-align:2px;white-space:nowrap;}
-  .type-desc{margin:0;font-size:14px;line-height:1.8;color:#564b69;}
-  .type-extra{margin:8px 0 0;font-size:13px;color:#756a88;}
-  .disclaimer{font-size:11.5px;color:#8a7f9b;text-align:center;margin:14px 4px 0;line-height:1.6;}
+  .type-box.is-full{border-color:#e6b98f;background:linear-gradient(135deg,#f7edff 0%,#fff0d9 100%);}
+  .type-tag{
+    display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;
+    color:#5b4a8f;background:#fff;border:1px solid #ddd0f3;border-radius:999px;
+    padding:3px 10px;margin-bottom:10px;
+  }
+  .type-nick{font-size:20px;font-weight:800;margin:0 0 10px;line-height:1.5;color:#42365f;letter-spacing:.01em;}
+  .type-name{
+    display:inline-block;font-size:13.5px;font-weight:800;color:#5b4a8f;
+    background:#fff;border:1.5px solid #b9a6e0;border-radius:999px;padding:4px 12px;line-height:1.5;
+  }
+  .type-catch{font-size:14.5px;font-weight:800;color:#6a58a6;margin:12px 0 6px;line-height:1.65;}
+  .type-desc{margin:0;font-size:14px;line-height:1.85;color:#564b69;}
+  .full-note{
+    margin:11px 0 0;padding:9px 12px;border-radius:12px;
+    background:#fff3e0;border:1px solid #f2d5b8;
+    font-size:13px;font-weight:700;color:#9c5a25;line-height:1.65;
+  }
+
+  .r-sec{margin-top:24px;}
+  .r-sec h3{
+    font-size:15.5px;font-weight:800;margin:0 0 10px;color:#574a73;
+    display:flex;align-items:center;gap:6px;letter-spacing:.02em;
+  }
+  .trait-list,.tips-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;}
+  .trait-list li{
+    background:#fff;border:1.5px solid #ece4f7;border-radius:14px;
+    padding:11px 13px;font-size:13.5px;line-height:1.75;color:#564b69;
+  }
+  .trait-list li strong{display:block;font-size:13.5px;font-weight:800;color:#42365f;margin-bottom:2px;line-height:1.55;}
+  .simple-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+  .simple-list li{
+    position:relative;padding-left:22px;font-size:13.5px;line-height:1.75;color:#564b69;
+  }
+  .simple-list li::before{
+    content:"";position:absolute;left:6px;top:.68em;width:7px;height:7px;border-radius:50%;
+    background:var(--dot,#b8a6dd);
+  }
+  .simple-list.habits{--dot:#d48aa8;}
+  .simple-list.aruaru{--dot:#e3a878;}
+  .simple-list.merits{--dot:#6fb38f;}
+  .simple-list.demerits{--dot:#d48aa8;}
+  .simple-list.careers{--dot:#8e7cc3;}
+  .simple-list.rewards{--dot:#e3a878;}
+  .tips-list li{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid #ece4f7;border-radius:14px;padding:11px 13px;}
+  .tip-num{
+    flex:0 0 auto;width:27px;height:27px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;color:#fff;margin-top:1px;
+    background:linear-gradient(135deg,#9a86d0,#e0996a);
+  }
+  .tip-body{flex:1 1 auto;min-width:0;font-size:13.5px;line-height:1.75;color:#564b69;}
+  .tip-body strong{display:block;font-size:13.5px;font-weight:800;color:#42365f;margin-bottom:2px;line-height:1.55;}
+
+  .ratio-list{display:flex;flex-direction:column;gap:10px;}
+  .ratio-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;font-size:12.5px;font-weight:700;color:#564b69;}
+  .ratio-head .r-pct{font-variant-numeric:tabular-nums;white-space:nowrap;color:#6b6084;}
+  .ratio-row.you .ratio-head{color:#42365f;font-weight:800;}
+  .ratio-bar{height:12px;border-radius:999px;background:#efe9f7;overflow:hidden;}
+  .ratio-bar span{display:block;height:100%;width:0;border-radius:999px;min-width:6px;transition:width .7s cubic-bezier(.22,.9,.3,1);}
+  .ratio-row.you .ratio-bar{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #b9a6e0;}
+  .you-tag{
+    display:inline-block;font-size:10.5px;font-weight:800;color:#fff;background:#8e7cc3;
+    border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px;white-space:nowrap;
+  }
+  .ratio-note{font-size:11.5px;color:#7a6f8c;margin:11px 0 0;line-height:1.7;}
 
   .btn-copy{
-    display:block;width:100%;margin-top:16px;padding:15px 12px;font-size:16px;
-    color:#fff;border-radius:16px;
+    display:block;width:100%;margin-top:20px;padding:16px 12px;font-size:16px;
+    color:#fff;border-radius:16px;border:none;cursor:pointer;font-weight:800;
     background:linear-gradient(135deg,#7f6bbd 0%,#9c82d2 60%,#d9a97d 130%);
     box-shadow:0 6px 16px rgba(127,107,189,.35);
+    appearance:none;-webkit-appearance:none;touch-action:manipulation;transition:transform .08s;
   }
+  .btn-copy:active{transform:scale(.98);}
   .btn-copy .ic{margin-right:4px;}
   .manual-copy{margin-top:12px;display:none;}
-  .manual-copy p{font-size:12.5px;color:#7a6f8c;margin:0 0 6px;text-align:center;}
+  .manual-copy p{font-size:12.5px;color:#6f6488;margin:0 0 6px;text-align:center;}
   .manual-copy textarea{
-    width:100%;min-height:170px;font:inherit;font-size:13px;line-height:1.6;color:var(--ink);
+    width:100%;min-height:190px;font:inherit;font-size:16px;line-height:1.65;color:var(--ink);
     border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;resize:vertical;
+    -webkit-user-select:text;user-select:text;
   }
-  .result-foot{display:flex;justify-content:center;gap:18px;margin-top:14px;flex-wrap:wrap;}
-  .linkish{
-    appearance:none;background:none;border:none;font:inherit;font-size:13px;color:#8579a0;
-    text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px;
-  }
+  .result-foot{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap;}
+  .disclaimer{font-size:11.5px;color:#7a6f8c;text-align:center;margin:16px 4px 0;line-height:1.7;}
 
   /* ---------- トースト ---------- */
   .toast{
-    position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));
+    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
     transform:translate(-50%,14px);opacity:0;pointer-events:none;
     z-index:60;max-width:calc(100% - 32px);
     background:#4f4468ed;color:#fff;font-size:13.5px;font-weight:700;
@@ -233,10 +314,10 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
 
-  footer{text-align:center;font-size:11.5px;color:#9388a4;padding:26px 10px 10px;}
+  footer{text-align:center;font-size:11.5px;color:#857a98;padding:26px 10px 10px;}
 
   @media (min-width:640px){
-    body{padding-bottom:96px;}
+    body{padding-bottom:64px;}
     .card .body{font-size:15.5px;}
   }
   @media (prefers-reduced-motion: reduce){
@@ -250,113 +331,155 @@
 
   <header>
     <div class="head-emoji" aria-hidden="true">🌙✨</div>
-    <h1>はすす・はすぴ セルフチェック</h1>
-    <p class="sub">全40問 ── 当てはまるものだなと思ったら、カードをタップ</p>
+    <h1>HSS型HSP・HSE 本格セルフチェック</h1>
+    <p class="sub">全30問 ── 5問ずつ、6ステップで進みます</p>
     <span class="note">診断ではなく、今の自分を知るための目安です</span>
   </header>
 
-  <div class="countbar" id="countbar">
-    <div class="counts" aria-live="polite" aria-atomic="true">
-      <div class="pill pa"><span class="pl">A はすぴ度</span><span class="pv" id="countA">0/15</span></div>
-      <div class="pill pb"><span class="pl">B はすす度</span><span class="pv" id="countB">0/15</span></div>
-      <div class="pill pc"><span class="pl">C 矛盾サイン</span><span class="pv" id="countC">0/10</span></div>
+  <!-- ============ チェック画面 ============ -->
+  <section id="quiz" class="theme-a" aria-label="セルフチェック">
+    <div class="stepbar" id="stepbar">
+      <div class="stepbar-top">
+        <span class="step-count" id="stepCount">ステップ 1 / 6</span>
+        <span class="step-picked" id="stepPicked">このステップ 0 / 5 こ</span>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="全体の進み具合"><span id="progressFill"></span></div>
     </div>
-  </div>
 
-  <main>
-    <section class="part part-a" id="partA" aria-labelledby="hA">
-      <div class="part-head">
-        <div class="part-badge" aria-hidden="true">A</div>
-        <div>
-          <h2 id="hA">はすぴ（HSP／繊細さん）チェック</h2>
-          <p>感受性の高さ・繊細さ 15問</p>
-        </div>
+    <div class="step-head">
+      <div class="step-badge" id="stepBadge" aria-hidden="true">1</div>
+      <div>
+        <h2 id="stepTitle">HSP①：D（深く考える）＆ O（刺激で疲れる）</h2>
+        <p id="stepHint">当てはまるものだなと思ったら、カードをタップ（0〜5個・選ばなくてもそのまま進めます）</p>
       </div>
-      <div class="cards" id="cardsA"></div>
-    </section>
+    </div>
 
-    <section class="part part-b" id="partB" aria-labelledby="hB">
-      <div class="part-head">
-        <div class="part-badge" aria-hidden="true">B</div>
-        <div>
-          <h2 id="hB">はすす（HSS／刺激追求）チェック</h2>
-          <p>好奇心・刺激を求める力 15問</p>
-        </div>
+    <div class="cards" id="cards"></div>
+
+    <div class="nav">
+      <button type="button" class="btn btn-back" id="backBtn">← もどる</button>
+      <button type="button" class="btn btn-next" id="nextBtn">つぎへ →</button>
+    </div>
+    <div class="quiz-foot">
+      <button type="button" class="linkish" id="resetLink">最初からやり直す</button>
+    </div>
+  </section>
+
+  <!-- ============ 結果画面 ============ -->
+  <section id="result" hidden aria-live="polite" aria-label="診断結果">
+    <div class="result-card">
+      <h2 class="result-title">✨ 本格診断結果 ✨</h2>
+      <p class="result-date" id="resultDate"></p>
+
+      <div class="total-box">
+        <p class="total-label">合計スコア</p>
+        <p class="total-val"><span id="totalVal">0</span><small> / 30</small></p>
+        <p class="total-memo" id="totalMemo"></p>
       </div>
-      <div class="cards" id="cardsB"></div>
-    </section>
 
-    <section class="part part-c" id="partC" aria-labelledby="hC">
-      <div class="part-head">
-        <div class="part-badge" aria-hidden="true">C</div>
-        <div>
-          <h2 id="hC">はすすはすぴ特有の「矛盾サイン」</h2>
-          <p>両方を持つ人ならではのゆらぎ 10問</p>
+      <div class="score-row sa">
+        <div class="score-top">
+          <span class="score-name">HSP軸 <small>繊細さ</small></span>
+          <span class="score-val"><span id="rHsp">0</span><small> / 10</small></span>
         </div>
+        <div class="bar bar-a"><span id="barHsp"></span></div>
       </div>
-      <div class="cards" id="cardsC"></div>
-    </section>
-
-    <section id="result" hidden aria-live="polite">
-      <div class="result-card">
-        <h2 class="result-title">✨ セルフチェック結果 ✨</h2>
-        <p class="result-date" id="resultDate"></p>
-
-        <div class="score-row sa">
-          <div class="score-top">
-            <span class="score-name">A はすぴ度 <small>繊細さん度</small></span>
-            <span class="score-val"><span id="rA">0</span><small> / 15</small></span>
-          </div>
-          <div class="bar bar-a"><span id="barA"></span></div>
+      <div class="score-row sb">
+        <div class="score-top">
+          <span class="score-name">HSS軸 <small>刺激・好奇心</small></span>
+          <span class="score-val"><span id="rHss">0</span><small> / 10</small></span>
         </div>
-        <div class="score-row sb">
-          <div class="score-top">
-            <span class="score-name">B はすす度 <small>刺激追求度</small></span>
-            <span class="score-val"><span id="rB">0</span><small> / 15</small></span>
-          </div>
-          <div class="bar bar-b"><span id="barB"></span></div>
-        </div>
-        <div class="score-row sc">
-          <div class="score-top">
-            <span class="score-name">C 矛盾サイン <small>はすすはすぴ度</small></span>
-            <span class="score-val"><span id="rC">0</span><small> / 10</small></span>
-          </div>
-          <div class="bar bar-c"><span id="barC"></span></div>
-        </div>
-
-        <div class="type-box">
-          <span class="type-tag">ざっくりタイプ判定</span>
-          <h3 class="type-name" id="typeName"></h3>
-          <p class="type-desc" id="typeDesc"></p>
-          <p class="type-extra" id="typeExtra"></p>
-        </div>
-
-        <button type="button" class="btn btn-copy" id="copyBtn">
-          <span class="ic" aria-hidden="true">📋</span>結果をコピーしてちょろに送る
-        </button>
-        <div class="manual-copy" id="manualCopy">
-          <p>下の文章を長押しして「コピー」してください</p>
-          <textarea id="manualText" readonly></textarea>
-        </div>
-
-        <div class="result-foot">
-          <button type="button" class="linkish" id="topLink">↑ チェックリストに戻る</button>
-          <button type="button" class="linkish" id="resetLink">最初からやり直す</button>
-        </div>
-
-        <p class="disclaimer">※ このチェックは医学的な診断ではありません。<br>「そうかも」と思う項目がいくつあるかで、自分の傾向をやさしく眺めてみましょう。</p>
+        <div class="bar bar-b"><span id="barHss"></span></div>
       </div>
-    </section>
-  </main>
+      <div class="score-row sc">
+        <div class="score-top">
+          <span class="score-name">HSE軸 <small>外向性</small></span>
+          <span class="score-val"><span id="rHse">0</span><small> / 5</small></span>
+        </div>
+        <div class="bar bar-c"><span id="barHse"></span></div>
+      </div>
+      <div class="score-row sd">
+        <div class="score-top">
+          <span class="score-name">アクセル×ブレーキ矛盾軸 <small>ゆらぎ</small></span>
+          <span class="score-val"><span id="rContra">0</span><small> / 5</small></span>
+        </div>
+        <div class="bar bar-d"><span id="barContra"></span></div>
+      </div>
 
-  <footer>はすす・はすぴ セルフチェック ／ GREEDY SHOKO</footer>
-</div>
+      <div class="type-box" id="typeBox">
+        <span class="type-tag">あなたのタイプ</span>
+        <p class="type-nick" id="typeNick"></p>
+        <div><span class="type-name" id="typeName"></span></div>
+        <p class="type-catch" id="typeCatch"></p>
+        <p class="type-desc" id="typeSummary"></p>
+        <p class="full-note" id="fullNote" hidden></p>
+      </div>
 
-<div class="actionbar" aria-hidden="false">
-  <div class="inner">
-    <button type="button" class="btn btn-main" id="showResultBtn">結果を見る</button>
-    <button type="button" class="btn btn-reset" id="resetBtn">リセット</button>
-  </div>
+      <div class="r-sec">
+        <h3><span aria-hidden="true">💫</span>性格の特徴</h3>
+        <ul class="trait-list" id="traitList"></ul>
+      </div>
+
+      <div class="r-sec">
+        <h3><span aria-hidden="true">🌟</span>メリット（強み）</h3>
+        <ul class="simple-list merits" id="meritList"></ul>
+      </div>
+
+      <div class="r-sec">
+        <h3><span aria-hidden="true">🌧️</span>デメリット（しんどくなりやすい点）</h3>
+        <ul class="simple-list demerits" id="demeritList"></ul>
+      </div>
+
+      <div class="r-sec">
+        <h3><span aria-hidden="true">🌀</span>やりがちなクセ</h3>
+        <ul class="simple-list habits" id="habitList"></ul>
+      </div>
+
+      <div class="r-sec">
+        <h3><span aria-hidden="true">🏠</span>日常あるある</h3>
+        <ul class="simple-list aruaru" id="aruaruList"></ul>
+      </div>
+
+      <div class="r-sec">
+        <h3><span aria-hidden="true">💼</span>向いている仕事・働き方（適職）</h3>
+        <ul class="simple-list careers" id="careerList"></ul>
+      </div>
+
+      <div class="r-sec">
+        <h3><span aria-hidden="true">🎁</span>疲れた時の「自分へのご褒美」おすすめ</h3>
+        <ul class="simple-list rewards" id="rewardList"></ul>
+      </div>
+
+      <div class="r-sec">
+        <h3><span aria-hidden="true">🔋</span>ラクに生きるコツ・充電方法</h3>
+        <ol class="tips-list" id="tipList"></ol>
+      </div>
+
+      <div class="r-sec">
+        <h3><span aria-hidden="true">📊</span>人口の中の希少度（4タイプ割合）</h3>
+        <div class="ratio-list" id="ratioList"></div>
+        <p class="ratio-note" id="rarityNote"></p>
+        <p class="ratio-note">※ 割合は諸説ある一般的な目安です。「HSS型HSP 約6%」のなかに「外向的HSS型HSP 約2%前後」が含まれる、という見方もあります。</p>
+      </div>
+
+      <button type="button" class="btn-copy" id="copyBtn">
+        <span class="ic" aria-hidden="true">📋</span>結果をコピーして友だちに送る
+      </button>
+      <div class="manual-copy" id="manualCopy">
+        <p>下の文章を長押しして「コピー」してください</p>
+        <textarea id="manualText" readonly></textarea>
+      </div>
+
+      <div class="result-foot">
+        <button type="button" class="linkish" id="editLink">↑ 回答を見直す</button>
+        <button type="button" class="linkish" id="resetLink2">最初からやり直す</button>
+      </div>
+
+      <p class="disclaimer">※ このチェックは医学的な診断ではありません。<br>「そうかも」と思う項目がいくつあるかで、自分の傾向をやさしく眺めてみましょう。</p>
+    </div>
+  </section>
+
+  <footer>HSS型HSP・HSE 本格セルフチェック ／ GREEDY SHOKO</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -365,250 +488,817 @@
 (function(){
   "use strict";
 
-  /* ============ 全40問（文言・番号はそのまま） ============ */
-  var ITEMS = [
-    /* ---- パートA：はすぴ（HSP／繊細さん）15問 ---- */
-    {n:1,  part:"A", title:"音や光",         desc:"突然の大きな音、電子音、眩しい光に人一倍びっくりしたり疲れたりする。"},
-    {n:2,  part:"A", title:"匂いや肌触り",   desc:"香水・タバコ・人工的な香料、静電気やチクチクする服、寒さが苦手。"},
-    {n:3,  part:"A", title:"空気の察知",     desc:"部屋に入った瞬間、その場の空気や誰かの機嫌（ピリピリ・落ち込み）がすぐわかる。"},
-    {n:4,  part:"A", title:"顔色とキャラ",   desc:"相手の期待や顔色を読みすぎて、無意識に明るいキャラや気遣い役を演じてしまう。"},
-    {n:5,  part:"A", title:"感情移入",       desc:"ニュースや映画・ドラマ、人の悲しい話に強く感情移入して、しばらく引きずる。"},
-    {n:6,  part:"A", title:"気疲れ",         desc:"楽しい集まりでも、相手の反応を細かく見ているため後からどっと疲れる。"},
-    {n:7,  part:"A", title:"ひとり時間",     desc:"誰とも話さず「ぼーっと何もしない時間」がないと、心の電池が切れてしまう。"},
-    {n:8,  part:"A", title:"自分のせい",     desc:"何かトラブルや行き違いがあると、まず「自分が悪かったかも」と考えてしまう。"},
-    {n:9,  part:"A", title:"深い思考",       desc:"ひとつの出来事や言葉の裏の意味を、夜までじっくり考え続けてしまう。"},
-    {n:10, part:"A", title:"急かされ苦手",   desc:"監視されたり「早くして」と急かされたりすると、普段できることでもミスしやすい。"},
-    {n:11, part:"A", title:"芸術・自然",     desc:"音楽や香り、美しい景色、神社や自然の空気感に深く感動しやすい。"},
-    {n:12, part:"A", title:"嘘や違和感",     desc:"相手のちょっとした声のトーンや言葉の矛盾・嘘にすぐ気づいてしまう。"},
-    {n:13, part:"A", title:"同時作業",       desc:"一度にいくつものことを頼まれると、頭がパンクしそうになる。"},
-    {n:14, part:"A", title:"体調への影響",   desc:"ストレスや疲れが、胃腸・睡眠・肌の不調など体に出やすい。"},
-    {n:15, part:"A", title:"本音の隠し",     desc:"「大丈夫？」と聞かれると、しんどくても反射的に「大丈夫！」と笑ってしまう。"},
-
-    /* ---- パートB：はすす（HSS／刺激追求）15問 ---- */
-    {n:16, part:"B", title:"やりたいこと",   desc:"「あれもこれもやりたい！」が頭の中に常に山ほど浮かんでいる。"},
-    {n:17, part:"B", title:"退屈が苦手",     desc:"毎日同じことの繰り返しや、変化のないルーティンワークだと飽きてしまう。"},
-    {n:18, part:"B", title:"思い立ったら即", desc:"気になったお店・場所・グッズ・学びを見つけると、まず試してみたくなる。"},
-    {n:19, part:"B", title:"知らない場所",   desc:"旅行や初めての街、海外の文化など、未知の世界に触れるとワクワクする。"},
-    {n:20, part:"B", title:"多趣味",         desc:"音楽・創作・香り・本・旅など、興味のあるジャンルがいくつもある。"},
-    {n:21, part:"B", title:"人当たり",       desc:"初対面の人とも明るく話せて、周りからは「社交的で元気な人」に見られやすい。"},
-    {n:22, part:"B", title:"ライブや熱気",   desc:"大きな音は苦手でも、好きな音楽のライブや楽しいお祭りの熱気は大好き。"},
-    {n:23, part:"B", title:"新しいもの好き", desc:"新しいツールやアプリ、面白そうなサービスが出るととりあえず触ってみる。"},
-    {n:24, part:"B", title:"探究心",         desc:"「これってどういうこと？」「ほんまなん？」と気になると、徹底的に調べたくなる。"},
-    {n:25, part:"B", title:"クリエイティブ", desc:"ただ受け取るだけでなく、自分で書く・作る・組み合わせるのが好き。"},
-    {n:26, part:"B", title:"リスクも楽しむ", desc:"「失敗したらどうしよう」と思いつつも、面白そうなら一歩踏み出したくなる。"},
-    {n:27, part:"B", title:"予定を詰めがち", desc:"お休みの日にやりたいことを全部詰め込みたくなって、時間が足りなくなる。"},
-    {n:28, part:"B", title:"ユーモア",       desc:"面白いこと・大喜利・冗談が大好きで、人を笑わせたり一緒に笑ったりしたい。"},
-    {n:29, part:"B", title:"成長意欲",       desc:"今の自分より「もっと面白い生き方・働き方があるはず」と常に模索している。"},
-    {n:30, part:"B", title:"熱しやすく…",    desc:"ハマったときの集中力はすごいが、一通り満足すると次の興味に移るのも早い。"},
-
-    /* ---- パートC：はすすはすぴ特有の「矛盾サイン」10問 ---- */
-    {n:31, part:"C", title:"楽しみなのに億劫",   desc:"自分で楽しみに予定を入れたのに、直前になると「行くのちょっとしんどいかも…」と思う。"},
-    {n:32, part:"C", title:"帰宅後の電池切れ",   desc:"外ではノリよく楽しそうに振る舞うので、家に帰った瞬間に電源が落ちたように動けなくなる。"},
-    {n:33, part:"C", title:"大胆なのに小心",     desc:"新しいことにポンと飛び込む大胆さがあるのに、あとから「変なこと言ったかな」と一人反省会をする。"},
-    {n:34, part:"C", title:"音への矛盾",         desc:"日常の生活音や電子音にはイライラするのに、好きな音楽やライブの爆音は癒やしになる。"},
-    {n:35, part:"C", title:"下調べの鬼",         desc:"衝動で動いているように見えて、実は行く前にルートや口コミを細かく調べ尽くしている。"},
-    {n:36, part:"C", title:"人は好きでも一人が必要", desc:"人と話すのは大好きなのに、ずっと誰かと一緒にいると息苦しくなって一人の空間が欲しくなる。"},
-    {n:37, part:"C", title:"ギャップに驚かれる", desc:"周りから「ポジティブで強い人」と思われがちで、実は繊細で傷つきやすいと驚かれる。"},
-    {n:38, part:"C", title:"飽き性×こだわり",   desc:"すぐ次の興味に飛ぶこともあるのに、気に入った香り・音・言葉へのこだわりは異常に強い。"},
-    {n:39, part:"C", title:"理想と疲労",         desc:"「もっとこうしたい！」という理想が高いぶん、自分の体力の限界に気づくのが遅れがち。"},
-    {n:40, part:"C", title:"回復のスイッチ",     desc:"ただ寝るだけでなく、「好きな香り・音楽・お水・自然」が揃うと一気に回復ペースが上がる。"}
+  /* ============ 全30問（文言はそのまま・5問×6ステップ） ============ */
+  var STEPS = [
+    {
+      theme: "a",
+      title: "HSP①：D（深く考える）＆ O（刺激で疲れる）",
+      items: [
+        "決断や行動の前に、いろんな可能性を考えすぎて時間がかかる",
+        "些細な失敗や人の一言の裏の意味を、夜まで何度も反芻する",
+        "騒がしい場所や人混みにいると、短時間でもぐったり消耗する",
+        "一度に複数のことを頼まれたり、急かされたりすると頭が真っ白になる",
+        "忙しい日が続くと、暗い部屋や一人の空間に引きこもりたくなる"
+      ]
+    },
+    {
+      theme: "a",
+      title: "HSP②：E（共感・感情の波）＆ S（微細な感覚の鋭さ）",
+      items: [
+        "相手の表情・声のトーン・部屋の空気の変化に一瞬で気づいてしまう",
+        "周りの人の機嫌や、ニュース・映画の悲しい場面に強く心を揺さぶられる",
+        "強い光・突然の音・電子音・人工香料・寒さ・静電気などの刺激がつらい",
+        "音楽・香り・自然・芸術など、美しいものや繊細な違いに深く感動する",
+        "カフェインや薬の効き目、空腹や寝不足など、体の変化に人より敏感だ"
+      ]
+    },
+    {
+      theme: "b",
+      title: "HSS①：経験の追求（未知・感性）＆ 退屈しやすさ",
+      items: [
+        "旅・知らない街・新しいお店や文化など、未知の体験に強くワクワクする",
+        "毎日同じことの繰り返しや、変化のないルーティンだと強い退屈を感じる",
+        "気になった本・音楽・趣味・サービスを見つけると、まず試してみたくなる",
+        "「なんで？」「ほんまなん？」と気になると、とことん調べて探究したくなる",
+        "自分の頭の中に「あれもやりたい！これもやりたい！」が常に山ほどある"
+      ]
+    },
+    {
+      theme: "b",
+      title: "HSS②：スリル・冒険 ＆ 脱抑制（解放感・ノリ）",
+      items: [
+        "少しリスクや不安があっても、「面白そう！」と思ったら一歩踏み出したくなる",
+        "ライブやお祭りなど、熱気やエネルギーがあふれる場で気持ちを解放するのが好き",
+        "予定をぎっしり詰め込んだり、思いつきでいきなり動いたりすることがある",
+        "面白いこと・冗談・大喜利のようなノリで、場を盛り上げたり笑ったりしたい",
+        "ハマったときの集中力はすごいが、一通り満足すると次の興味へ移るのも早い"
+      ]
+    },
+    {
+      theme: "c",
+      title: "外向性・社会性（HSEかどうか）のチェック",
+      items: [
+        "初対面の人とも明るく話せて、周りからは「社交的で元気な人」に見られやすい",
+        "人の顔色や期待を読みすぎて、無意識に「明るいキャラ・気遣い役」を演じがち",
+        "誰かと一緒にワクワクを共有したり、おしゃべりしたりする時間は純粋に好き",
+        "「大丈夫？」と聞かれると、しんどくても反射的に「大丈夫！」と笑ってしまう",
+        "人と会ったあとは楽しくてもどっと疲れ、誰とも話さない回復時間が絶対いる"
+      ]
+    },
+    {
+      theme: "d",
+      title: "HSS型HSP／HSE特有の「アクセル×ブレーキ矛盾」チェック",
+      items: [
+        "楽しみで予定を入れたのに、直前になると「行くのちょっと億劫かも…」と思う",
+        "外では明るく振る舞うのに、家に帰った瞬間に電源が落ちたように動けなくなる",
+        "新しいことに飛び込む大胆さがある一方、あとで「変なこと言ったかな」と反省する",
+        "日常の生活音や電子音はしんどいのに、好きな音楽やライブの爆音は癒やしになる",
+        "「飽き性で行動派」に見られるが、好きな香り・音・言葉へのこだわりは異常に強い"
+      ]
+    }
   ];
 
-  var TOTALS = {A:15, B:15, C:10};
-  var STORAGE_KEY = "hasusu_hasupisu_check_v1";
+  /* ============ タイプ別の読み解き ============ */
+  var TYPES = {
+    hse_hss: {
+      nick: "人も刺激も大好き！アクセル全開のアクティブ繊細さん",
+      name: "外向的HSS型HSP（HSS型HSE）",
+      fullName: "特濃フルスペック・外向的HSS型HSP（HSS型HSE）",
+      catch: "みんなでワクワク、ひとりで充電。アクセルもブレーキもフル装備。",
+      summary: "好奇心（HSS）と繊細さ（HSP）、そして人と関わるのが好きな外向性（HSE）を併せ持つタイプ。初対面でも明るく話せて、場を盛り上げるのも得意です。でも内側では人の表情や空気を細かく読み、音や光にも敏感で、帰宅した瞬間に電池が切れるようにぐったり。外からは「元気でタフな人」に見られやすいけれど、ひとりで静かに回復する時間が絶対に必要な、とても豊かな気質です。",
+      fullNote: "今回は合計27点以上の「特濃フルスペック」！ 繊細さ・好奇心・外向性のすべてが高く動いている、レア中のレアなタイプです。",
+      traits: [
+        { h:"「面白そう！」のアクセル全開", d:"好奇心のアンテナが高く、旅・新しいお店・学び・出会いなど未知のものに強くワクワク。思いついたらすぐ動きたくなる行動派です。" },
+        { h:"人の気持ちが手に取るようにわかる高性能センサー", d:"表情・声のトーン・部屋の空気の変化に一瞬で気づき、相手の機嫌や悲しみに強く揺さぶられます。共感力が高く、誰かが困っていると放っておけません。" },
+        { h:"明るさの裏でフル稼働する気遣い", d:"周りからは「社交的で元気」に見られ、その期待に応えて明るいキャラ・気遣い役を無意識に演じがち。でも本当はひとり反省会をしたり、疲れを引きずったりしやすいのです。" },
+        { h:"五感の解像度が高い", d:"音楽・香り・自然・言葉の繊細な違いに深く感動する一方、生活音・電子音・強い光・寒さ・静電気などはしんどい。好きな刺激と苦手な刺激の差が大きいのも特徴です。" }
+      ],
+      habits: [
+        "楽しみにしていた予定の直前になって「ちょっと億劫かも…」と思う",
+        "「大丈夫？」と聞かれると、しんどくても反射的に「大丈夫！」と笑ってしまう",
+        "家に帰った瞬間、電源が落ちたように動けなくなる",
+        "新しいことに飛び込んだあとで「変なこと言ったかな」と夜も反省する",
+        "予定を詰め込みがちで、気づいたら体力の限界を越えている"
+      ],
+      aruaru: [
+        "飲み会やイベントでは盛り上げ役なのに、帰り道の電車では無言になっている",
+        "旅行の計画はワクワク止まらないのに、直前になって荷造りが重く感じる",
+        "好きなライブの爆音は心地いいのに、隣の席のスマホ通知音はしんどい",
+        "相手のちょっとした表情の変化にすぐ気づいて、家に帰ってから「あれ、なんか気に障ったかな」と考える",
+        "「疲れてそう」と心配されると「全然！」と元気に振る舞って、あとでどっと疲れる"
+      ],
+      tips: [
+        { h:"「予定＋充電タイム」をセットで入れる", d:"楽しい予定や人と会う日のあとには、あらかじめ「何もしない時間」を予定として組み込んでおく。翌日に予定を入れないだけでも全然ちがいます。" },
+        { h:"ひとり回復ブースターを持つ", d:"好きな音楽・お香や塗香・おいしいお水・ハーブティー・静かな部屋など、五感でホッとできる回復アイテムを用意して、疲れたら理屈より先に体をリセット。" },
+        { h:"「両方フル稼働でえらい」と自分を労う", d:"楽しみたい気持ちと疲れやすさが両方あるのは矛盾ではなく、高性能なアクセルとブレーキの仕様。無理にどちらかを消さず、今日も両方で頑張ったな、と電源オフを許してあげましょう。" }
+      ],
+      merits: [
+        "人を惹きつける明るさと共感力：初対面でも自然に打ち解け、相手の気持ちに寄り添えるので、信頼されやすい。",
+        "行動力と好奇心：「面白そう！」と思ったらすぐ動ける。新しいことを始めるのが得意で、場に新鮮な風を入れられる。",
+        "感性とセンスのよさ：音楽・香り・言葉・美しいものへの解像度が高く、人の心を動かすアイデアや表現を生み出せる。",
+        "気配りと段取り力：場の空気を読んで先回りできるので、人が集まる場の調整役・盛り上げ役として頼りにされる。"
+      ],
+      demerits: [
+        "電池切れしやすい：楽しい場でも気を張ってしまうため、帰宅後にどっと疲れて何もできなくなりがち。",
+        "頼まれごとを断りにくい：気遣いから「大丈夫！」と引き受けてしまい、予定やキャパがオーバーしやすい。",
+        "一人反省会をしやすい：言葉や表情の細かい変化を気にして、夜も「あれでよかったかな」と反芻しがち。",
+        "刺激の取捨選択が難しい：好きな音楽やライブは癒やしになるのに、生活音や電子音はつらいなど、疲れの原因が人に伝わりにくい。"
+      ],
+      careers: [
+        "接客・販売・イベント運営・広報など、人と関わりながら場を盛り上げる仕事",
+        "講師・ファシリテーター・カウンセラーなど、共感力と表現力を活かす仕事",
+        "ライター・編集・クリエイターなど、感性と好奇心を形にする仕事",
+        "ハーブ・アロマ・お香・美容・ウェルネスなど、五感のよさを伝える仕事",
+        "企画・マーケティングなど、アイデアを出して人を巻き込む仕事",
+        "コツ：人と関わる時間と、ひとりで集中する時間を分けられる働き方が◎"
+      ],
+      rewards: [
+        "お気に入りの香りや入浴剤で、ゆっくりお風呂タイム（湯船でスマホから離れる）",
+        "静かな部屋で好きな音楽やお香を焚きながら、温かいハーブティーを一杯",
+        "おいしいお水や季節のスイーツなど、五感で味わうひとりカフェ時間",
+        "朝寝坊OKの予定なしデー、または気の合う人との少人数のおしゃべり",
+        "新しいお店や旅先を調べる「ワクワクの下調べタイム」"
+      ],
+      ratioKey: "hse_hss",
+      rarityNote: "5人に4人が非HSPといわれるなか、HSP（繊細さん）約10〜14%のうち外向型（HSE）は約3割ほど。そこに好奇心（HSS）まで重なった人口の約2%前後ともいわれるレアタイプです。"
+    },
+    intro_hss: {
+      nick: "好奇心は冒険家、ひとりで整う静かなる情熱繊細さん",
+      name: "内向的HSS型HSP（HSS型HSP）",
+      catch: "頭の中は冒険だらけ。でも本命は、静かなおうち時間。",
+      summary: "好奇心（HSS）と繊細さ（HSP）を併せ持つ、HSS型HSPの内向寄りタイプ。頭の中は「あれもやりたい！これも知りたい！」というアイデアと探究心でいっぱいで、旅や音楽・お笑い・新しいことへのワクワクも人一倍です。ただ、人との関わりは1対1や少人数の深い関係がいちばん心地よく、大人数や初対面の場ではエネルギーを使います。動きたい自分と家にいたい自分がいつも会議中。その揺れごと、このタイプの味方です。",
+      traits: [
+        { h:"好奇心はあるのに、動く前は石橋を叩く慎重派", d:"新しいものにワクワクしても、あれこれ考えてから動くタイプ。だからこそ始めたことへの集中力はすごく、探究心も深いのです。" },
+        { h:"少人数・1対1の濃い関係が好き", d:"気の合う人との深い話や、一緒にワクワクを共有する時間は本当に好き。でも大人数の場や知らない人ばかりの集まりは、行く前から少し疲れてしまいます。" },
+        { h:"繊細さは隠れずしっかりある", d:"人の表情や場の空気、音や香りへの敏感さは高め。外では平気そうに見えても、家に戻ってほっとした瞬間にどっと疲れが出ます。" },
+        { h:"想像力と探究心の旅人", d:"気になったことは納得いくまで調べたり、本や音楽・旅の世界に深く入り込んだりする。ひとりの時間が、新しいワクワクを育てる源になります。" }
+      ],
+      habits: [
+        "ワクワクして予定を入れたのに、直前になると「迷うな…」と気持ちが揺れる",
+        "SNSやネットで気になったことを夜遅くまで調べ続けてしまう",
+        "「面白そう！」と一歩踏み出したあと、「あれでよかったかな」と一人で振り返る",
+        "誘われたら嬉しいのに、返事をするまで少し時間が必要",
+        "ひとりで気になるお店や旅先を調べて、実際に出かける前に満足してしまうことも"
+      ],
+      aruaru: [
+        "頭の中の「やりたいことリスト」は常に満載で、時間がいくらあっても足りない",
+        "映画や音楽で泣いたり鳥肌が立ったりして、その余韻をしばらくひとりで味わいたい",
+        "大人数の飲み会より、お気に入りの人と静かなお店でゆっくり話すほうが好き",
+        "家に帰って自分の部屋のドアを閉めた瞬間、やっと「ほっ」と息が出る",
+        "気になった本や音楽・趣味を、まずひとりでこっそり試してみる"
+      ],
+      tips: [
+        { h:"「ひとり会議」の時間を先に決めておく", d:"迷いや不安を考え切るために、考える時間を短く区切って先に確保する。時間が来たら「保留！」と紙に書いて、あとは動いてみましょう。" },
+        { h:"少人数・深い関係を大切にする", d:"大人数で無理に輪に入らなくて大丈夫。気の合う1〜2人と深く話せる関係が、このタイプのいちばんのエネルギー源です。" },
+        { h:"ワクワクの種を育てるひとり時間を惜しまない", d:"本・音楽・旅の情報を集める静かな時間は、無駄ではなく充電。ひとりで興味を深堀りする時間を、カレンダーに守ってあげましょう。" }
+      ],
+      merits: [
+        "深い探究心：興味を持ったことはとことん調べるので、知識やこだわりが深く、専門性につながる。",
+        "豊かな想像力と発想力：ひとりの時間にアイデアを育てるのが得意。ユニークな視点や面白い企画を生み出せる。",
+        "少人数に深く寄り添う誠実さ：気の合う相手にはとことん優しい。信頼の厚い友人・同僚になれる。",
+        "慎重さと行動力の両方：石橋を叩いてから動くのでミスが少なく、決めたあとの集中力はすごい。"
+      ],
+      demerits: [
+        "動くまでに時間がかかる：あれこれ考えすぎて、せっかくのワクワクを逃してしまうことがある。",
+        "ひとりで抱え込みやすい：悩みや不安を人に話す前に自分の中で処理しようとして、疲れがたまりがち。",
+        "大人数の場で消耗しやすい：飲み会や知らない人ばかりの場では気を張ってしまい、帰宅後にぐったり。",
+        "興味が多すぎて手が回らない：「あれもやりたい」が多く、中途半端に終わってしまい自己嫌悪になりやすい。"
+      ],
+      careers: [
+        "ライター・編集・翻訳・リサーチなど、ひとりでじっくり深掘りできる仕事",
+        "デザイン・イラスト・音楽・動画制作など、想像力と感性を活かすクリエイティブ職",
+        "少人数のチームや1対1でじっくり関わる仕事（相談員、講師、カウンセラーなど）",
+        "在宅ワーク・フリーランスなど、自分のペースと静かな環境を保ちやすい働き方",
+        "図書館・研究・データ分析など、探究心と集中力を活かせる仕事"
+      ],
+      rewards: [
+        "誰にも邪魔されないおこもり時間で、気になっていた本や映画をじっくり味わう",
+        "新しい本・音楽・お香・雑貨など、前から気になっていた「ワクワクの種」を少しだけ手に入れる",
+        "静かなカフェや図書館で、お気に入りの一杯とともにひとり時間を満喫",
+        "お気に入りの音楽を聴きながらのんびり散歩、または星空や夕焼けを見に行く",
+        "お風呂や布団の中で、好きな香りや音楽に包まれて何もしない時間をとる"
+      ],
+      ratioKey: "hss_hsp",
+      rarityNote: "HSS型HSPは約6%。「静かなのは人見知りだから」ではなく、好奇心も繊細さも両方持つレアな気質です。"
+    },
+    social_hsp: {
+      nick: "みんなと笑い合うのが好きな、社交的な繊細さん",
+      name: "外向型HSP（HSE・社交的HSP）",
+      catch: "人と話すのは大好き。でも、ひとりにならないと電池は満タンにならない。",
+      summary: "繊細さん（HSP）のなかでも、外向型（HSE）のタイプ。人の気持ちや場の空気を細やかに感じ取り、共感力も高いけれど、誰かとおしゃべりをしたり、一緒にワクワクを共有したりする時間が純粋に好きです。初対面でも明るく振る舞えるので「社交的で元気な人」に見られやすいです。一方で、刺激を次々に追うより、安心できる人・場所・ペースを大切にする。人と会ったあとは楽しくてもどっと疲れて、誰とも話さない回復時間が必須の、やさしい社交派です。",
+      traits: [
+        { h:"共感力の高い、あたたかい聞き上手", d:"相手の表情や声のトーンから気持ちを細かに読み取り、寄り添うのが自然にできる。相談されることも多いタイプです。" },
+        { h:"人との時間が好きな外向型の繊細さん", d:"初対面の人とも明るく話せて、おしゃべりやワクワクの共有が好き。でもそれは「刺激が欲しい」からではなく、「人とつながっていたい」からなのです。" },
+        { h:"周りの空気を読みすぎる気遣い屋", d:"場の空気や機嫌の変化に敏感で、無意識に「明るいキャラ・気遣い役」を演じがち。家に帰るとぐったり疲れています。" },
+        { h:"安心できるルーティンと環境が力の源", d:"急な変更や騒がしい場所は苦手。好きな香り・音楽・食卓・静かな夜など、いつもの安心を丁寧に味わうことで元気を取り戻します。" }
+      ],
+      habits: [
+        "「大丈夫？」と聞かれると、しんどくても反射的に「大丈夫！」と笑ってしまう",
+        "人と会った日は楽しかったのに、帰宅後にどっと疲れて何もできない",
+        "無意識に「明るいキャラ・気遣い役」を演じてしまう",
+        "急な予定変更や、知らない人ばかりの場でぐったりする",
+        "今日の自分の気持ちより、相手の顔色を優先してしまう"
+      ],
+      aruaru: [
+        "友人とのランチは最高に楽しいのに、帰りの電車で「あー疲れた…」と無言になる",
+        "初対面の人にも自然に笑顔で話せるけど、家に着くとソファから動けない",
+        "「大丈夫？」の言葉に、反射で「大丈夫！」と笑顔で返している",
+        "自分の好きな香りや音楽に包まれると、しーんと心が落ち着く",
+        "人から相談されるのは嬉しいけど、あとでその人のことまで一緒に考えてしまう"
+      ],
+      tips: [
+        { h:"「人と会う日」のあとは予定を空ける", d:"楽しい予定のあとに何も入れない時間を確保する。カレンダーに「充電」と書いてしまうのがおすすめです。" },
+        { h:"ひとりになれる安心の場所を決めておく", d:"静かな部屋・お気に入りのお風呂・好きな香りや音楽など、ひとりで必ず戻れる場所を持つ。部屋の隅や、一駅歩くだけでもOK。" },
+        { h:"「大丈夫？」と聞かれたら、正直に「ちょっと疲れた」と言ってみる", d:"笑顔でごまかすのがクセになっているなら、信頼できる人にだけでも本音をこぼす練習を。それだけで肩の力がふっと抜けます。" }
+      ],
+      merits: [
+        "あたたかい共感力：相手の気持ちを細やかにくみ取り、自然に寄り添えるので、相談相手として頼りにされる。",
+        "人を癒やす明るい笑顔：初対面でも和やかに話せるので、場の空気をやわらげ、人をつなぐ力がある。",
+        "誠実さと気配り：相手を大切に思うからこそ、細かいところまで気がつく。信頼関係をじっくり築ける。",
+        "五感で日常を楽しむ力：好きな香り・音楽・食べ物など、小さな幸せを丁寧に味わえる豊かな感受性。"
+      ],
+      demerits: [
+        "人と会ったあとの疲労感：楽しくても気を遣い続けるため、帰宅後はどっと疲れて動けなくなる。",
+        "顔色をうかがいすぎる：相手の期待を読んで「明るいキャラ・気遣い役」を演じてしまい、本音を見失いやすい。",
+        "断れない・無理をしやすい：「大丈夫！」と笑って引き受けてしまうので、気づいたらキャパオーバー。",
+        "急な変化や騒がしい場がつらい：予定変更や人混みで心身がぐったりして、切り替えに時間がかかる。"
+      ],
+      careers: [
+        "人とじっくり関わる接客・販売・受付・保育・介護など、共感力を活かす仕事",
+        "カウンセラー・コーチ・講師・相談員など、人の話を聞いて寄り添う仕事",
+        "広報・人事・コミュニティ運営など、人と人をつなぐ仕事",
+        "ハーブ・アロマ・お香・カフェ・美容など、心地よさを届ける仕事",
+        "事務・制作など、少人数で落ち着いて取り組める仕事との組み合わせも◎"
+      ],
+      rewards: [
+        "お気に入りの香りや入浴剤を入れた、ゆったりお風呂タイム",
+        "好きな音楽やお香に包まれて、誰にも会わないひとりの夜を過ごす",
+        "気の合う友人との少人数ランチやお茶（終わったあとは予定を空けるのがコツ）",
+        "おいしいスイーツやハーブティーなど、五感でほっとするごほうび",
+        "静かな場所へのひとり散歩や、お気に入りの本をゆっくり読む時間"
+      ],
+      ratioKey: "pure_hsp",
+      rarityNote: "HSP（繊細さん）は約10〜14%。そのなかでも外向型（HSE）は約3割ほどといわれる、人との時間を楽しめる繊細なタイプです。"
+    },
+    pure_hsp: {
+      nick: "ひとりの時間を深く味わう、王道の繊細さん",
+      name: "内向型HSP（HSP）",
+      catch: "静かなひとり時間が、いちばんのごちそう。",
+      summary: "繊細さ（HSP）がしっかり高く、刺激追求（HSS）は控えめな内向型HSPのタイプ。人の気持ちや場の空気、音・光・香り・肌触りのわずかな違いを細やかに感じ取り、深く考える力も高いです。大きな刺激や急な変化より、安心できる場所と決まったペース、少人数の関係を大切にします。人混みや騒がしい場所は短時間でもぐったり消耗しやすく、ひとりで静かに回復する時間が酸素レベルで必要。やさしくて、誠実で、じっくり関わるほど味わい深いタイプです。",
+      traits: [
+        { h:"細やかな感覚と深い思考", d:"音・光・香り・肌触り、人の声のトーンや言葉の裏の意味までよく気づき、夜までじっくり考える。想像力も豊かです。" },
+        { h:"共感力が高く、人の悲しみをスポンジのように吸う", d:"映画やニュース、身近な人の悲しさに強く心を揺さぶられ、しばらく引きずることも。やさしさの裏返しの感受性です。" },
+        { h:"安心とルーティンが大好き", d:"急な予定変更や初めての場所はドキドキしやすく、いつもの道・お店・時間が安心の源。ぬくもりのある居場所で力を発揮します。" },
+        { h:"少人数の深い関係に力を注ぐ", d:"友だちは多くなくても、信頼した人との静かで誠実な関係をすごく大切にする。一度心を開いた相手にはとことん優しいです。" }
+      ],
+      habits: [
+        "些細な失敗や人の一言を、夜まで何度も反芻してしまう",
+        "忙しい日が続くと、暗い部屋やひとりの空間に引きこもりたくなる",
+        "騒がしい場所や人混みに行くと、短時間でもぐったり疲れる",
+        "「大丈夫？」と聞かれると、しんどくても反射的に「大丈夫！」と笑ってしまう",
+        "急かされたり一度に複数のことを頼まれたりすると、頭が真っ白になる"
+      ],
+      aruaru: [
+        "買い物するとき、いろんな可能性を考えすぎてなかなか決められない",
+        "映画やニュースの悲しい場面を見たあと、しばらく気持ちが沈んでしまう",
+        "人が多いイベントは好きでも、帰り道はもうぐったり",
+        "好きな香り・音楽・お水など、いつもの小さな快適グッズに癒やされる",
+        "予定が急に変わると、心の中でちょっと慌てる"
+      ],
+      tips: [
+        { h:"ひとりの回復時間を「予定」として守る", d:"誰とも話さず何もしない時間を、1日の中に先に確保する。それはわがままではなく、このタイプのエネルギー補充です。" },
+        { h:"刺激を足すより、刺激を減らす工夫を", d:"静かな音楽・やわらかい照明・好きな香り・楽な服など、五感がほっとする環境を整える。予定は詰め込まず、余白を残しましょう。" },
+        { h:"考えすぎたときは、体に戻る", d:"頭の中でぐるぐる考え始めたら、温かい飲み物・手のぬくもり・お気に入りの香りなど、五感に意識を向けてストップ。「今ここ」に戻ると気持ちが軽くなります。" }
+      ],
+      merits: [
+        "深い共感力とやさしさ：人の痛みや喜びを自分のことのように感じられ、寄り添う力が高い。",
+        "細やかな観察眼と感受性：音・光・香り・表情のわずかな違いに気づき、美しいものに深く感動できる。",
+        "丁寧で誠実な仕事ぶり：慎重に考え、ミスを少なくしようとするので、任せると安心できる。",
+        "深く考える力：物事を多角的に捉えてじっくり考えるので、本質を見抜く洞察力がある。"
+      ],
+      demerits: [
+        "疲れやすく回復に時間がかかる：人混みや騒がしい場所で短時間でもぐったり、ひとりで長めの充電が必要。",
+        "考えすぎ・反省しすぎ：些細な失敗や人の一言を夜まで反芻し、自分を責めやすい。",
+        "急かされると実力を出せない：マルチタスクや急な予定変更が苦手で、頭が真っ白になりやすい。",
+        "我慢しやすい：「大丈夫！」と本音を隠してしまい、しんどさを周りに気づいてもらいにくい。"
+      ],
+      careers: [
+        "事務・経理・データ入力・校正など、静かな環境で集中して取り組める仕事",
+        "ライター・翻訳・イラスト・デザインなど、ひとりで丁寧に仕上げる仕事",
+        "ハンドメイド・陶芸・ものづくりなど、繊細な感覚を活かす仕事",
+        "図書館・研究・医療・福祉など、落ち着いて人や知識に向き合う仕事",
+        "在宅ワークや在宅中心の働き方など、自分のペースを守りやすい環境が◎"
+      ],
+      rewards: [
+        "静かな部屋で、好きな香りに包まれながらゆっくり湯船に浸かる",
+        "お気に入りの音楽やお香、温かいハーブティーで過ごす「何もしない時間」",
+        "好きな本や映画を、誰にも急かされずにじっくり味わう",
+        "自然の中をのんびり散歩したり、おいしいお水やスイーツを味わう",
+        "お気に入りの寝具でたっぷり眠る・朝寝坊できる休日"
+      ],
+      ratioKey: "pure_hsp",
+      rarityNote: "HSP（繊細さん）は約10〜14%。5人に4人が非HSPといわれるなか、世界を繊細に味わえる少数派のやさしいセンサーです。"
+    },
+    pure_hss: {
+      nick: "直感で飛び込む！タフな冒険チャレンジャー",
+      name: "非HSP・HSS型（刺激追求型）",
+      catch: "「面白そう！」は、迷うより先に体が動く。",
+      summary: "刺激追求（HSS）が高く、繊細さ（HSP）は控えめな、非HSPのHSSタイプ。新しいこと・未知の場所・面白そうな人やサービスへのアンテナが抜群に高く、「これだ！」と思ったら細かいことを気にせずすぐ飛び込める天性の開拓者です。変化のない毎日は退屈しやすく、挑戦や出会い、ライブやお祭りの熱気があるほど元気になれます。多少のトラブルや失敗も引きずらず、切り替えが早いところも強み。周りからは「一緒にいると楽しい人」「行動力のある人」として頼られる存在です。",
+      traits: [
+        { h:"好奇心と行動力が止まらない", d:"未知の体験・旅・新しいお店やサービス・面白い人を見つけると、まず試してみたくなる。「やってみなわからん！」の精神です。" },
+        { h:"退屈が苦手で変化を楽しむ", d:"同じことの繰り返しやルーティンは苦手。予定をぎっしり詰めたり、思いつきで出かけたりするのも日常です。" },
+        { h:"探究心と集中力がすごい", d:"気になったことはとことん調べる。ハマったときの集中力はすごいけれど、満足すると次の興味へ移るのも早いのです。" },
+        { h:"熱気とノリが大好き", d:"ライブ・お祭り・友だちとのわちゃわちゃ・冗談や大喜利のようなノリで場が盛り上がるのが大好き。多少のことは寝たら忘れられる切り替えの早さも魅力です。" }
+      ],
+      habits: [
+        "興味が次々移って、家にためた趣味グッズが増えていく",
+        "予定を詰め込みすぎて、あとで「今日はもう動けん…」となりがち",
+        "ふと思いついて夜中に予約や調べ物を始めてしまう",
+        "気になったことはとりあえず試さないと気が済まない",
+        "相手のちょっとした気持ちの揺れより、場の楽しさを優先しがち"
+      ],
+      aruaru: [
+        "旅行の話になると、行き先を調べ始める手が止まらない",
+        "新しいお店ができたと聞くと、オープン初日に行ってみたくなる",
+        "ライブやお祭りで全力で騒いだあと、ケロッとしている",
+        "「これどう？」と新しいものを人に勧めるのが好き",
+        "ハマっていた趣味の道具が、別の新しい趣味の隣で眠っている"
+      ],
+      tips: [
+        { h:"予定は「8割」にしておく", d:"詰め込むのが得意なぶん、あえて空き時間を残しておく。疲れを感じる前に休むと、好奇心を長く元気に保てます。" },
+        { h:"ひとつの興味の「卒業」を責めない", d:"次々移るのは飽き性ではなく好奇心の証拠。やってみたこと・出会えたことをメモしておくと、自分の引き出しが増えていきます。" },
+        { h:"ひとりの静かな時間も味わってみる", d:"刺激いっぱいの毎日のなかに、空を見る・湯船に浸かる・静かな音楽を聴くなど、ひとりの落ち着く時間を少しだけ足すと、気づかない疲れもすっきり抜けます。" }
+      ],
+      merits: [
+        "抜群の行動力：面白そうと思ったらすぐ動ける。新しいことを始めるスピードが速い。",
+        "好奇心と探究心：気になったことはとことん調べ、次々と新しいことを吸収できる。",
+        "明るいノリと切り替えの早さ：多少の失敗も引きずらず、場を明るくするムードメーカー。",
+        "フットワークの軽さ：思いつきで旅に出たり、新しい人や環境に飛び込んだりできる開拓者精神。"
+      ],
+      demerits: [
+        "飽きっぽく続かないことも：興味が次々移るので、物事が中途半端に終わりやすい。",
+        "詰め込みすぎてオーバーヒート：予定をいっぱい入れて、あとで「動けん…」となることがある。",
+        "細かい気配りが後回しになりがち：自分のペースを優先して、相手の気持ちの揺れに気づくのが遅れることも。",
+        "衝動買い・散財しやすい：「面白そう！」で飛びつくので、気づくと趣味グッズが溜まっている。"
+      ],
+      careers: [
+        "営業・販売・イベント企画・広報など、行動力と人当たりを活かす仕事",
+        "旅行・観光・飲食・エンタメなど、ワクワクを届ける仕事",
+        "新規事業開発・マーケティングなど、新しいことを切り開く仕事",
+        "フリーランス・起業など、自分の好奇心をそのまま仕事にできる働き方",
+        "現場のリーダーやムードメーカーとして、チームを引っ張る役割も向いている"
+      ],
+      rewards: [
+        "気になっていたライブやフェス、お祭りに思いきって参加する",
+        "新しいお店や旅行先を開拓する「初めて」の体験",
+        "おいしいものを思いきり味わう外食や、新しい趣味の道具をひとつ買う",
+        "仲のいい友人とわいわい過ごす時間、またはひとり旅",
+        "思い出を写真や記録に残して、次の「やってみたい」を計画する時間"
+      ],
+      ratioKey: "nonhsp",
+      rarityNote: "非HSPは約80〜85%。そのなかでも刺激追求（HSS）が高い人は少数派で、好奇心と身軽さで人生を楽しむタイプです。"
+    },
+    balance: {
+      nick: "マイペースに安定して歩ける、穏やかバランス型",
+      name: "穏やかバランス型（非HSP・非HSS）",
+      catch: "刺激はほどほど、心地よいペースがいちばん。",
+      summary: "繊細さ（HSP）も刺激追求（HSS）も、どちらも控えめなバランス型。繊細さんやHSS型HSPの人から見ると「鋼のメンタル」に見えることもありますが、良い意味でいろんなことへ振り回されにくく、落ち着いて日々を過ごせるタイプです。騒がしい場所でも眠れるし、急な予定変更にもわりと平気。大きな刺激を追いかけるより、今の暮らし・身近な人・心地よいペースを楽しめるのが強みです。人からすると「一緒にいるとなんだか落ち着く」「頼りになる」という安心の存在です。",
+      traits: [
+        { h:"感情的にも刺激的にも穏やか", d:"周りの顔色や音に振り回されにくく、心の波が小さい。多少のトラブルがあっても「まあいっか」と切り替えやすいです。" },
+        { h:"今の暮らしを素直に楽しめる", d:"無理に新しい刺激を追わなくても、日常や身近な人との時間から安定した満足を得られる。それは大きな強みです。" },
+        { h:"人との関わりはゆるく気楽に", d:"深く考えすぎず、その場のノリや人の言葉を気楽に受け流せる。その軽やかさが周りの空気をやわらげます。" },
+        { h:"でも「当てはまらない」わけではない", d:"チェックが少なめでも、状況や体調によって敏感さや好奇心が出てくることはもちろんある。今の自分は落ち着いている、という見方もできます。" }
+      ],
+      habits: [
+        "気づいたらぼーっとしていて、周りから「マイペースだね」と言われる",
+        "寝ると機嫌が直るタイプで、悩みを引きずりにくい",
+        "細かいことを気にしないぶん、つい人の気遣いに甘えてしまうことも",
+        "強い刺激を求めるより、いつもの快適を選びがち",
+        "人の繊細な気持ちを、つい「大丈夫でしょ」と軽く受け取ってしまうことがある"
+      ],
+      aruaru: [
+        "人混みや騒がしい場所でも、普通に眠れてしまう",
+        "予定が急に変わっても「まあそれでいいか」とすぐ切り替わる",
+        "周りの人が気にしている細かいことが、自分にはあまり気にならない",
+        "HSS型HSPの人の話を聞いて「そんなにいろいろ考えとるんや…」と驚く",
+        "困っている人がいると、自然と「なんとかなるやろ」と声をかける"
+      ],
+      tips: [
+        { h:"自分のペースを大切にしながら、刺激も少し足してみる", d:"穏やかな毎日は強み。たまに新しいお店や旅に出ると、日々がもっと彩られます。" },
+        { h:"繊細な人との関わりでは、ひと呼吸おいて聞く", d:"相手が顔色をうかがっていたり、言葉を選んでいたりするときは、「どう思う？」とゆっくり聞いてあげると、安心してもらいやすいです。" },
+        { h:"健康と睡眠を味方に", d:"メンタルが安定しているうちは、体も元気。睡眠・食事・体を動かすことを土台にしておくと、もし大変なことがあっても立て直しやすいです。" }
+      ],
+      merits: [
+        "安定したメンタル：多少のことでは動じず、切り替えが早い。周りにも安心感を与える。",
+        "マイペースな強さ：周りに流されすぎず、自分の心地よいペースを保てる。",
+        "気楽で付き合いやすい：細かいことを気にしすぎないので、一緒にいてラクな存在。",
+        "日常を楽しむ素直さ：特別な刺激がなくても、今の暮らしに満足を見いだせる。"
+      ],
+      demerits: [
+        "相手の細やかな気持ちに気づきにくい：繊細な人の「大丈夫」の裏を見落としてしまうことがある。",
+        "刺激が少ないとマンネリを感じることも：穏やかすぎる毎日に、ふと物足りなさを覚えることがある。",
+        "気遣いに甘えやすい：人の優しさに慣れて、感謝を忘れてしまわないよう注意。",
+        "「自分はこう」と決めつけやすい：穏やかなぶん、急な変化への柔軟さを意識すると◎。"
+      ],
+      careers: [
+        "事務・管理・総務など、落ち着いて安定して取り組める仕事",
+        "営業・接客など、気楽な付き合いやすさを活かす仕事",
+        "物流・製造・技術職など、コツコツ続ける力が活きる仕事",
+        "公務員・インフラ・教育など、安定した環境で長く働ける仕事",
+        "チームの調整役・サポート役として、周りを支えるポジションも◎"
+      ],
+      rewards: [
+        "お気に入りのおいしいご飯やスイーツをゆっくり楽しむ",
+        "ぐっすり眠れる休日、または好きなことをのんびりする時間",
+        "友人や家族と気楽におしゃべりして笑う時間",
+        "温泉やお風呂、軽い運動など、体をほぐしてリフレッシュ",
+        "たまには新しいお店やちょっとした旅に挑戦して、新鮮な気分を味わう"
+      ],
+      ratioKey: "nonhsp",
+      rarityNote: "非HSPは約80〜85%。いちばん多数派の落ち着いたタイプで、あなたの穏やかさが周りの安心にもなっています。"
+    }
+  };
 
-  /* ============ 状態 ============ */
-  var checked = {};
+  /* ============ 4タイプ割合（目安） ============ */
+  var RATIOS = [
+    { key:"nonhsp",  name:"非HSP（非HSP・非HSS）",               pct:"約80〜85%", width:85, fill:"linear-gradient(90deg,#c9c2d8,#b3aac6)" },
+    { key:"pure_hsp", name:"内向型HSP（HSP）",                    pct:"約10〜14%", width:14, fill:"linear-gradient(90deg,#b3a0e0,#8e7cc3)" },
+    { key:"hss_hsp",  name:"HSS型HSP",                            pct:"約6%",      width:6,  fill:"linear-gradient(90deg,#f3c297,#e0996a)" },
+    { key:"hse_hss",  name:"外向的HSS型HSP（HSS型HSE）",          pct:"約2%前後",  width:2,  fill:"linear-gradient(135deg,#e8a8c4,#c97b9e)" }
+  ];
+
+  /* ============ 保存キー（設問ごとに別キー） ============ */
+  var PREFIX = "hsshsp_hse_check30_";
+  var STEP_KEY = PREFIX + "step";
+  var DONE_KEY = PREFIX + "done";
+  function answerKey(n){ return PREFIX + "a" + n; }
+
+  var answers = {};
+  var currentStep = 0;
   var resultShown = false;
 
-  function load(){
-    try{
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if(!raw) return;
-      var arr = JSON.parse(raw);
-      if(Array.isArray(arr)){
-        arr.forEach(function(n){
-          if(typeof n === "number" && n >= 1 && n <= 40) checked[n] = true;
-        });
-      }
-    }catch(e){ /* localStorageが使えない環境でも動くように */ }
+  function safeGet(key){
+    try{ return localStorage.getItem(key); }catch(e){ return null; }
   }
-  function save(){
-    try{
-      var arr = Object.keys(checked).filter(function(k){ return checked[k]; }).map(Number).sort(function(a,b){return a-b;});
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-    }catch(e){}
+  function safeSet(key, val){
+    try{ localStorage.setItem(key, val); }catch(e){}
+  }
+  function safeRemove(key){
+    try{ localStorage.removeItem(key); }catch(e){}
   }
 
-  function counts(){
-    var c = {A:0, B:0, C:0};
-    ITEMS.forEach(function(it){ if(checked[it.n]) c[it.part]++; });
+  function load(){
+    for(var n = 1; n <= 30; n++){
+      if(safeGet(answerKey(n)) === "1") answers[n] = true;
+    }
+    var s = parseInt(safeGet(STEP_KEY), 10);
+    if(!isNaN(s) && s >= 0 && s <= 5) currentStep = s;
+  }
+  function saveAnswer(n, on){
+    if(on) safeSet(answerKey(n), "1");
+    else safeRemove(answerKey(n));
+  }
+  function saveStep(){
+    safeSet(STEP_KEY, String(currentStep));
+  }
+
+  function stepItemNumber(stepIndex, itemIndex){
+    return stepIndex * 5 + itemIndex + 1;
+  }
+
+  function countInStep(stepIndex){
+    var c = 0;
+    for(var i = 0; i < 5; i++){
+      if(answers[stepItemNumber(stepIndex, i)]) c++;
+    }
     return c;
   }
 
-  /* ============ 描画 ============ */
+  function scores(){
+    var hsp = 0, hss = 0, hse = 0, contra = 0;
+    for(var n = 1; n <= 30; n++){
+      if(!answers[n]) continue;
+      if(n <= 10) hsp++;
+      else if(n <= 20) hss++;
+      else if(n <= 25) hse++;
+      else contra++;
+    }
+    return { hsp: hsp, hss: hss, hse: hse, contra: contra, total: hsp + hss + hse + contra };
+  }
+
+  /* ============ タイプ判定 ============ */
+  function judge(s){
+    if(s.hsp >= 5 && s.hss >= 5){
+      if(s.hse >= 4) return { key: "hse_hss", full: s.total >= 27 };
+      return { key: "intro_hss", full: false };
+    }
+    if(s.hsp >= 5 && s.hss <= 4){
+      if(s.hse >= 4) return { key: "social_hsp", full: false };
+      return { key: "pure_hsp", full: false };
+    }
+    if(s.hsp <= 4 && s.hss >= 5) return { key: "pure_hss", full: false };
+    return { key: "balance", full: false };
+  }
+
+  function displayName(t, full){
+    return (full && t.fullName) ? t.fullName : t.name;
+  }
+
+  /* ============ ステップ描画 ============ */
   var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5 12.5 10 18 19.5 6.5"/></svg>';
 
-  function buildCards(){
-    var map = {A:"cardsA", B:"cardsB", C:"cardsC"};
-    ITEMS.forEach(function(it){
+  function renderStep(index){
+    currentStep = index;
+    saveStep();
+    var step = STEPS[index];
+    var quiz = document.getElementById("quiz");
+    quiz.className = "theme-" + step.theme;
+
+    document.getElementById("stepCount").textContent = "ステップ " + (index + 1) + " / 6";
+    document.getElementById("stepBadge").textContent = String(index + 1);
+    document.getElementById("stepTitle").textContent = step.title;
+
+    var progress = document.getElementById("progress");
+    progress.setAttribute("aria-valuenow", String(index + 1));
+    progress.setAttribute("aria-valuetext", "ステップ " + (index + 1) + " / 6");
+    document.getElementById("progressFill").style.width = Math.round(((index + 1) / 6) * 100) + "%";
+
+    var cardsEl = document.getElementById("cards");
+    cardsEl.innerHTML = "";
+    step.items.forEach(function(text, i){
+      var n = stepItemNumber(index, i);
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "card";
       btn.setAttribute("role", "checkbox");
-      btn.setAttribute("aria-checked", "false");
-      btn.setAttribute("data-n", String(it.n));
-      btn.setAttribute("data-part", it.part);
+      btn.setAttribute("aria-checked", answers[n] ? "true" : "false");
+      btn.setAttribute("data-n", String(n));
       btn.innerHTML =
-        '<span class="num">' + it.n + '</span>' +
-        '<span class="body"><span class="t">' + it.title + '</span><span class="d">' + it.desc + '</span></span>' +
+        '<span class="num">' + n + '</span>' +
+        '<span class="body">' + text + '</span>' +
         '<span class="mark" aria-hidden="true">' + CHECK_SVG + '</span>';
-      btn.addEventListener("click", function(){ toggle(it.n, btn); });
-      document.getElementById(map[it.part]).appendChild(btn);
+      btn.addEventListener("click", function(){ toggleCard(n, btn); });
+      cardsEl.appendChild(btn);
     });
+
+    var backBtn = document.getElementById("backBtn");
+    backBtn.disabled = (index === 0);
+    document.getElementById("nextBtn").textContent = (index === 5) ? "結果を見る！✨" : "つぎへ →";
+
+    updatePicked();
   }
 
-  function toggle(n, btn){
-    checked[n] = !checked[n];
-    if(!checked[n]) delete checked[n];
-    var on = !!checked[n];
+  function toggleCard(n, btn){
+    answers[n] = !answers[n];
+    if(!answers[n]) delete answers[n];
+    var on = !!answers[n];
     btn.setAttribute("aria-checked", on ? "true" : "false");
-    save();
-    updateCounts();
-    if(resultShown) renderResult(false);
+    saveAnswer(n, on);
+    updatePicked();
   }
 
-  function updateCounts(){
-    var c = counts();
-    var elA = document.getElementById("countA");
-    var elB = document.getElementById("countB");
-    var elC = document.getElementById("countC");
-    elA.textContent = c.A + "/15";
-    elB.textContent = c.B + "/15";
-    elC.textContent = c.C + "/10";
-    [elA, elB, elC].forEach(function(el){
-      el.classList.remove("done");
-      void el.offsetWidth;
-      el.classList.add("done");
-      setTimeout(function(){ el.classList.remove("done"); }, 180);
-    });
+  function updatePicked(){
+    var el = document.getElementById("stepPicked");
+    el.textContent = "このステップ " + countInStep(currentStep) + " / 5 こ";
   }
 
-  /* ============ タイプ判定 ============ */
-  function judge(a, b, c){
-    var highA = a >= 8, highB = b >= 8;
-    if(highA && highB) return "hsshsp";
-    if((a >= 10 && b >= 6) || (b >= 10 && a >= 6)) return "hsshsp";
-    if(highA) return "hsp";
-    if(highB) return "hss";
-    if(c >= 5) return "hidden";
-    return "balance";
+  function gotoStep(index){
+    if(index < 0 || index > 5) return;
+    resultShown = false;
+    document.getElementById("result").hidden = true;
+    document.getElementById("quiz").hidden = false;
+    renderStep(index);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  var TYPES = {
-    hsshsp: {
-      name: "典型的な「はすすはすぴ（HSS型HSP）」タイプ",
-      desc: "繊細さ（はすぴ）と好奇心（はすす）の両方を高く持っているタイプ。刺激を求めて飛び込む一方で、音や空気、人の顔色からたくさん受け取って疲れやすい人です。楽しみにしていた予定の直前に「しんどいかも」と思ったり、集まりのあとにどっと疲れたりするのは、わがままではなく“両方ある”から。ひとりの回復時間をちゃんと確保すると、持ち味がぐっと生きやすくなります。"
-    },
-    hsp: {
-      name: "繊細で穏やかな「純はすぴ（HSP）」タイプ",
-      desc: "人の気持ちや場の空気を細やかに感じ取る、やさしい繊細さんタイプ。静かな環境やひとりの時間でしっかり回復でき、落ち着いた暮らしや少人数の関係の中で力を発揮しやすいです。刺激を追うより、安心できるペースと居場所を大切にすると、のびのび過ごせます。"
-    },
-    hss: {
-      name: "好奇心全開「純はすす（HSS）」タイプ",
-      desc: "新しいことや面白そうなことへのアンテナが高く、思い立ったらすぐ動ける刺激追求タイプ。変化の少ない毎日に飽きやすく、挑戦や出会いがあるほど元気になれます。予定を詰め込みすぎて後からぐったりしないよう、休む時間もセットで予定に入れると◎。"
-    },
-    hidden: {
-      name: "じわじわ気づく「隠れはすすはすぴ」タイプ",
-      desc: "はすぴ・はすすの点数はそこそこでも、矛盾サインが多めに出ています。外では元気に見られやすいのに、実は繊細さもちゃんと持っているタイプ。「なんだか両方あるみたい」と気づけたら、無理にどちらかに決めず、その時々の自分のペースを優先してみてください。"
-    },
-    balance: {
-      name: "バランス・マイペースタイプ",
-      desc: "繊細さも刺激追求もほどよく、その時々でうまく切り替えながら生きられるバランス型。気分や体調に合わせて無理のないペースを選べるのが強みです。チェックの数が少ないからといって「当てはまらない」わけではなく、今の自分は落ち着いている、という見方もできます。"
+  /* ============ 結果描画 ============ */
+  function setBar(id, v, max, animated){
+    var el = document.getElementById(id);
+    var pct = max > 0 ? Math.round((v / max) * 100) : 0;
+    if(animated){
+      el.style.width = "0%";
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){ el.style.width = pct + "%"; });
+      });
+    }else{
+      el.style.width = pct + "%";
     }
-  };
-
-  function extraText(key, a, b, c){
-    var lines = [];
-    if(key === "hsshsp"){
-      if(a - b >= 4) lines.push("今回は「はすぴ（繊細さ）」がやや強めに出ています。");
-      else if(b - a >= 4) lines.push("今回は「はすす（好奇心）」がやや強めに出ています。");
-      else lines.push("今回は はすぴ・はすす が両方しっかり高めに出ています。");
-    }
-    if(c >= 6) lines.push("矛盾サイン C が多め：外とのギャップや、楽しみなのに億劫になる感じが強めのようです。");
-    else if(c >= 3) lines.push("矛盾サイン C はほどほど：はすすはすぴらしい揺れが少し見られます。");
-    else lines.push("矛盾サイン C は少なめ：今は気持ちと体の折り合いがつきやすい状態かも。");
-    return lines.join(" ");
   }
 
-  /* ============ 結果表示 ============ */
-  function renderResult(animated){
-    var c = counts();
-    document.getElementById("rA").textContent = c.A;
-    document.getElementById("rB").textContent = c.B;
-    document.getElementById("rC").textContent = c.C;
+  function topAxisMemo(s){
+    var axes = [
+      { label: "HSP軸（繊細さ）", v: s.hsp / 10 },
+      { label: "HSS軸（刺激・好奇心）", v: s.hss / 10 },
+      { label: "HSE軸（外向性）", v: s.hse / 5 },
+      { label: "アクセル×ブレーキ矛盾軸", v: s.contra / 5 }
+    ];
+    var max = 0;
+    axes.forEach(function(a){ if(a.v > max) max = a.v; });
+    if(max === 0) return "どの軸も控えめ：穏やかバランス型";
+    var names = axes.filter(function(a){ return a.v === max; }).map(function(a){ return a.label; });
+    return "いちばん高かった軸：" + names.join("・");
+  }
 
-    var key = judge(c.A, c.B, c.C);
-    var t = TYPES[key];
-    document.getElementById("typeName").textContent = t.name;
-    document.getElementById("typeDesc").textContent = t.desc;
-    document.getElementById("typeExtra").textContent = extraText(key, c.A, c.B, c.C);
+  function renderResult(animated, j){
+    var s = scores();
+    if(!j) j = judge(s);
+    var t = TYPES[j.key];
 
-    var now = new Date();
     document.getElementById("resultDate").textContent =
-      now.getFullYear() + "年" + (now.getMonth()+1) + "月" + now.getDate() + "日 時点";
+      (function(){
+        var now = new Date();
+        return now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日 時点";
+      })();
 
-    var setBar = function(id, v, max){
-      var el = document.getElementById(id);
-      var pct = Math.round((v / max) * 100);
-      if(animated){
-        el.style.width = "0%";
-        requestAnimationFrame(function(){
-          requestAnimationFrame(function(){ el.style.width = pct + "%"; });
-        });
-      }else{
-        el.style.width = pct + "%";
+    document.getElementById("totalVal").textContent = String(s.total);
+    document.getElementById("totalMemo").textContent = j.full ? "🔥 合計27点以上：特濃フルスペック！" : topAxisMemo(s);
+
+    document.getElementById("rHsp").textContent = String(s.hsp);
+    document.getElementById("rHss").textContent = String(s.hss);
+    document.getElementById("rHse").textContent = String(s.hse);
+    document.getElementById("rContra").textContent = String(s.contra);
+    setBar("barHsp", s.hsp, 10, animated);
+    setBar("barHss", s.hss, 10, animated);
+    setBar("barHse", s.hse, 5, animated);
+    setBar("barContra", s.contra, 5, animated);
+
+    var typeBox = document.getElementById("typeBox");
+    if(j.full) typeBox.classList.add("is-full"); else typeBox.classList.remove("is-full");
+
+    document.getElementById("typeNick").textContent = t.nick;
+    document.getElementById("typeName").textContent = displayName(t, j.full);
+    document.getElementById("typeCatch").textContent = t.catch;
+    document.getElementById("typeSummary").textContent = t.summary;
+
+    var fullNote = document.getElementById("fullNote");
+    if(j.full && t.fullNote){
+      fullNote.hidden = false;
+      fullNote.textContent = t.fullNote;
+    }else{
+      fullNote.hidden = true;
+      fullNote.textContent = "";
+    }
+
+    /* 性格の特徴 */
+    var traitList = document.getElementById("traitList");
+    traitList.innerHTML = "";
+    t.traits.forEach(function(tr){
+      var li = document.createElement("li");
+      var strong = document.createElement("strong");
+      strong.textContent = tr.h;
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(tr.d));
+      traitList.appendChild(li);
+    });
+
+    /* メリット（強み） */
+    var meritList = document.getElementById("meritList");
+    meritList.innerHTML = "";
+    t.merits.forEach(function(text){
+      var li = document.createElement("li");
+      li.textContent = text;
+      meritList.appendChild(li);
+    });
+
+    /* デメリット（しんどくなりやすい点） */
+    var demeritList = document.getElementById("demeritList");
+    demeritList.innerHTML = "";
+    t.demerits.forEach(function(text){
+      var li = document.createElement("li");
+      li.textContent = text;
+      demeritList.appendChild(li);
+    });
+
+    /* やりがちなクセ */
+    var habitList = document.getElementById("habitList");
+    habitList.innerHTML = "";
+    t.habits.forEach(function(text){
+      var li = document.createElement("li");
+      li.textContent = text;
+      habitList.appendChild(li);
+    });
+
+    /* 日常あるある */
+    var aruaruList = document.getElementById("aruaruList");
+    aruaruList.innerHTML = "";
+    t.aruaru.forEach(function(text){
+      var li = document.createElement("li");
+      li.textContent = text;
+      aruaruList.appendChild(li);
+    });
+
+    /* 向いている仕事・働き方（適職） */
+    var careerList = document.getElementById("careerList");
+    careerList.innerHTML = "";
+    t.careers.forEach(function(text){
+      var li = document.createElement("li");
+      li.textContent = text;
+      careerList.appendChild(li);
+    });
+
+    /* 疲れた時の「自分へのご褒美」おすすめ */
+    var rewardList = document.getElementById("rewardList");
+    rewardList.innerHTML = "";
+    t.rewards.forEach(function(text){
+      var li = document.createElement("li");
+      li.textContent = text;
+      rewardList.appendChild(li);
+    });
+
+    /* ラクに生きるコツ */
+    var tipList = document.getElementById("tipList");
+    tipList.innerHTML = "";
+    t.tips.forEach(function(tip, i){
+      var li = document.createElement("li");
+      var num = document.createElement("span");
+      num.className = "tip-num";
+      num.setAttribute("aria-hidden", "true");
+      num.textContent = String(i + 1);
+      var body = document.createElement("div");
+      body.className = "tip-body";
+      var strong = document.createElement("strong");
+      strong.textContent = tip.h;
+      body.appendChild(strong);
+      body.appendChild(document.createTextNode(tip.d));
+      li.appendChild(num);
+      li.appendChild(body);
+      tipList.appendChild(li);
+    });
+
+    /* 4タイプ割合 */
+    var ratioList = document.getElementById("ratioList");
+    ratioList.innerHTML = "";
+    RATIOS.forEach(function(r){
+      var row = document.createElement("div");
+      row.className = "ratio-row" + (r.key === t.ratioKey ? " you" : "");
+      var head = document.createElement("div");
+      head.className = "ratio-head";
+      var name = document.createElement("span");
+      name.textContent = r.name;
+      if(r.key === t.ratioKey){
+        var tag = document.createElement("span");
+        tag.className = "you-tag";
+        tag.textContent = "あなた";
+        name.appendChild(tag);
       }
-    };
-    setBar("barA", c.A, 15);
-    setBar("barB", c.B, 15);
-    setBar("barC", c.C, 10);
+      var pct = document.createElement("span");
+      pct.className = "r-pct";
+      pct.textContent = r.pct;
+      head.appendChild(name);
+      head.appendChild(pct);
+      var bar = document.createElement("div");
+      bar.className = "ratio-bar";
+      var fill = document.createElement("span");
+      fill.style.background = r.fill;
+      if(animated){
+        fill.style.width = "0%";
+        (function(el, w){
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){ el.style.width = w + "%"; });
+          });
+        })(fill, r.width);
+      }else{
+        fill.style.width = r.width + "%";
+      }
+      bar.appendChild(fill);
+      row.appendChild(head);
+      row.appendChild(bar);
+      ratioList.appendChild(row);
+    });
+
+    document.getElementById("rarityNote").textContent = t.rarityNote;
 
     document.getElementById("manualCopy").style.display = "none";
-    return c;
+    return s;
   }
 
-  function showResult(scroll){
+  function showResult(){
     resultShown = true;
+    safeSet(DONE_KEY, "1");
+    document.getElementById("quiz").hidden = true;
     var sec = document.getElementById("result");
     sec.hidden = false;
     renderResult(true);
-    if(scroll){
-      setTimeout(function(){
-        sec.scrollIntoView({behavior:"smooth", block:"start"});
-      }, 30);
-    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   /* ============ コピー用テキスト ============ */
   function buildCopyText(){
-    var c = counts();
-    var key = judge(c.A, c.B, c.C);
-    var lines = [];
-    lines.push("【はすすはすぴセルフチェック結果】");
-    lines.push("・A（はすぴ度）：" + c.A + "/15");
-    lines.push("・B（はすす度）：" + c.B + "/15");
-    lines.push("・C（矛盾サイン）：" + c.C + "/10");
-    lines.push("・タイプ：" + TYPES[key].name);
-    lines.push("▼チェックした項目");
-    ["A","B","C"].forEach(function(part){
-      var picked = ITEMS.filter(function(it){ return it.part === part && checked[it.n]; });
-      if(picked.length){
-        lines.push("[" + part + "] " + picked.map(function(it){ return it.n + ". " + it.title; }).join(" / "));
-      }else{
-        lines.push("[" + part + "] （なし）");
-      }
-    });
+    var s = scores();
+    var j = judge(s);
+    var t = TYPES[j.key];
+    var lines = [
+      "【HSS型HSP・HSE 本格セルフチェック 結果】",
+      "タイプ：" + displayName(t, j.full),
+      "愛称：" + t.nick,
+      "合計：" + s.total + " / 30",
+      "・HSP軸（繊細さ）：" + s.hsp + " / 10",
+      "・HSS軸（刺激・好奇心）：" + s.hss + " / 10",
+      "・HSE軸（外向性）：" + s.hse + " / 5",
+      "・アクセル×ブレーキ矛盾軸：" + s.contra + " / 5",
+      "ひとこと：" + t.catch,
+      "URL：https://shokonya.github.io/greedy-shoko/check/"
+    ];
     return lines.join("\n");
   }
 
@@ -644,21 +1334,30 @@
     var area = document.getElementById("manualText");
     area.value = text;
     box.style.display = "block";
-    box.scrollIntoView({behavior:"smooth", block:"center"});
-    try{ area.focus(); area.select(); area.setSelectionRange(0, text.length); }catch(e){}
+    if(box.scrollIntoView){
+      try{ box.scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+    }
   }
 
   function copyResult(){
     var text = buildCopyText();
     var done = function(){
-      showToast("コピーしました！ちょろに送ってね ✨");
+      showManual(text);
+      showToast("コピーしました！友だちに送ってね ✨");
     };
     var fail = function(){
-      if(legacyCopy(text)){ done(); }
-      else { showManual(text); showToast("うまくコピーできなかったみたい。文章を長押しでコピーしてね"); }
+      /* コピーボタンが使えない画面（アプリ内ミニアプリ等）では、
+         選択可能な文章を下に表示して長押しコピーしてもらう */
+      legacyCopy(text);
+      showManual(text);
+      showToast("下の文章を長押しして「コピー」してね");
     };
     if(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(fail);
+      try{
+        var p = navigator.clipboard.writeText(text);
+        if(p && p.then){ p.then(done).catch(fail); }
+        else{ done(); }
+      }catch(e){ fail(); }
     }else{
       fail();
     }
@@ -673,38 +1372,76 @@
     toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
   }
 
-  /* ============ リセット ============ */
-  function resetAll(){
-    if(!window.confirm("チェックをぜんぶ消して、最初に戻りますか？")) return;
-    checked = {};
-    save();
-    document.querySelectorAll(".card").forEach(function(el){
-      el.setAttribute("aria-checked", "false");
-    });
-    updateCounts();
+  /* ============ 最初からやり直す（2回タップ式・ダイアログ不使用） ============ */
+  var resetTimers = {};
+
+  function doReset(){
+    for(var n = 1; n <= 30; n++){
+      safeRemove(answerKey(n));
+    }
+    safeRemove(STEP_KEY);
+    safeRemove(DONE_KEY);
+    answers = {};
+    currentStep = 0;
     resultShown = false;
     document.getElementById("result").hidden = true;
-    window.scrollTo({top:0, behavior:"smooth"});
-    showToast("リセットしました");
+    document.getElementById("quiz").hidden = false;
+    document.getElementById("manualCopy").style.display = "none";
+    renderStep(0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast("最初からやり直しました");
+  }
+
+  function armReset(btn){
+    if(btn.getAttribute("data-armed") === "1"){
+      btn.removeAttribute("data-armed");
+      btn.textContent = btn.getAttribute("data-orig") || btn.textContent;
+      clearTimeout(resetTimers[btn.id]);
+      doReset();
+      return;
+    }
+    var orig = btn.getAttribute("data-orig") || btn.textContent;
+    btn.setAttribute("data-orig", orig);
+    btn.setAttribute("data-armed", "1");
+    btn.textContent = "もう一度タップでやり直す";
+    clearTimeout(resetTimers[btn.id]);
+    resetTimers[btn.id] = setTimeout(function(){
+      btn.removeAttribute("data-armed");
+      btn.textContent = orig;
+    }, 4000);
   }
 
   /* ============ 起動 ============ */
   function init(){
     load();
-    buildCards();
-    document.querySelectorAll(".card").forEach(function(el){
-      var n = Number(el.getAttribute("data-n"));
-      if(checked[n]) el.setAttribute("aria-checked", "true");
-    });
-    updateCounts();
 
-    document.getElementById("showResultBtn").addEventListener("click", function(){ showResult(true); });
-    document.getElementById("resetBtn").addEventListener("click", resetAll);
-    document.getElementById("resetLink").addEventListener("click", resetAll);
-    document.getElementById("copyBtn").addEventListener("click", copyResult);
-    document.getElementById("topLink").addEventListener("click", function(){
-      window.scrollTo({top:0, behavior:"smooth"});
+    document.getElementById("backBtn").addEventListener("click", function(){
+      if(currentStep > 0) gotoStep(currentStep - 1);
     });
+    document.getElementById("nextBtn").addEventListener("click", function(){
+      if(currentStep < 5) gotoStep(currentStep + 1);
+      else showResult();
+    });
+    document.getElementById("resetLink").addEventListener("click", function(){
+      armReset(this);
+    });
+    document.getElementById("resetLink2").addEventListener("click", function(){
+      armReset(this);
+    });
+    document.getElementById("editLink").addEventListener("click", function(){
+      safeRemove(DONE_KEY);
+      gotoStep(5);
+    });
+    document.getElementById("copyBtn").addEventListener("click", copyResult);
+
+    if(safeGet(DONE_KEY) === "1"){
+      resultShown = true;
+      document.getElementById("quiz").hidden = true;
+      document.getElementById("result").hidden = false;
+      renderResult(false);
+    }else{
+      renderStep(currentStep);
+    }
   }
 
   if(document.readyState === "loading"){
