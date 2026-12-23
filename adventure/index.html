@@ -776,7 +776,7 @@
         </div>
         <div class="action-col">
           <button class="cmd-btn full" id="btn-map-talk">▶ はいる ／ しらべる</button>
-          <button class="cmd-btn full" id="btn-map-area" style="border-color:var(--gold);color:var(--gold);">▶ 街をかえる（大阪・アジア・聖地） 🗺️</button>
+          <button class="cmd-btn full" id="btn-map-area" style="border-color:var(--gold);color:var(--gold);">▶ 街をかえる（播磨・大阪・アジア・聖地） 🗺️</button>
           <button class="cmd-btn full" id="btn-map-warp" style="border-color:var(--cyan);color:var(--cyan);">▶ どこかへ行きたい</button>
           <div class="map-legend" id="map-legend">🐾三峯 ⛰️高野山 ♨️温泉 💎ラジウム 🛌ならけん<br>⛩️神社 🛕お寺 🧖‍♀️スパ銭 🎡ハーバー 🗼タワー 🏝️バリ島</div>
         </div>
@@ -2112,6 +2112,54 @@
         { label: "▶ きょうは やめておく", act: function() { return "「また くるね！」と 手をふって 店を あとにした。"; } }
       ]
     },
+    // ================= 播磨・西脇 =================
+    moco: {
+      badge: "兵庫・西脇 spicecurry moco",
+      emoji: "🍛",
+      bg: "moco_shop.jpg",
+      text: "西脇市和田町、西脇市駅から 歩いて10分ほどの スパイスカレー店『spicecurry moco』。\nアンティークと ランプの 灯りが ゆらめく「カレーの研究所」に おじゃましまーす！\nきょうの カレーは mocoチキンに、岩津ねぎの 山椒ココナツキーマ。そして 自家製梅酒の ポークビンダル！",
+      choices: [
+        {
+          label: "▶ 3種のあいがけカレー（¥1,850）🍛",
+          act: function() {
+            if (state.money < 1850) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
+            spendMoney(1850);
+            setStage("spicecurry moco・3種のあいがけカレー", "🍛", "moco_curry.jpg", "moco_shop.jpg");
+            state.hp = state.maxHp; state.mp = state.maxMp; gainExp(60);
+            return "2種のあいがけ（1,650円）に、梅酒のポークビンダル（ミニ +200円）を プラスした ぜいたく 3種あいがけ！\n真ん中に きれいな 山の 黄色い ターメリックライス。まわりに mocoチキン、岩津ねぎの 山椒ココナツキーマ、自家製梅酒の ポークビンダル。\nキャロットラペに サラダ、アチャールも のって、彩りまんてん！\nひとくち すくって… 3つとも ぜんぶ おいしいいいっ！！ 💰 -1,850円／HP・MP ぜんかい！ けいけんち +60！";
+          }
+        },
+        {
+          label: "▶ 2種のあいがけカレー（¥1,650）🍛",
+          act: function() {
+            if (state.money < 1650) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！\n（おかねを かせいで 出直そう）"; }
+            spendMoney(1650);
+            setStage("spicecurry moco・2種のあいがけカレー", "🍛", "moco_curry.jpg", "moco_shop.jpg");
+            state.hp = state.maxHp; heal(0, 90); gainExp(50);
+            return "mocoチキンに、週替わりの 岩津ねぎの 山椒ココナツキーマ。\n紅茶と 野菜出汁の やさしい チキンカレーと、山椒の しびれが きいた キーマの ハーモニー！\n💰 -1,650円／HP ぜんかい、MP +90！ けいけんち +50！";
+          }
+        },
+        {
+          label: "▶ 西脇産いちごのラッシー（LIMITED・¥600）🍓",
+          act: function() {
+            if (state.money < 600) { return "おさいふを みたら " + moneyStr(state.money) + "円しか ない…！"; }
+            spendMoney(600);
+            setStage("spicecurry moco・西脇産いちごのラッシー", "🍓", "moco_lassi.jpg", "moco_shop.jpg");
+            heal(30, 110); gainExp(35);
+            return "限定メニューの 西脇産いちごの ラッシー！ 左藤果実工房さんの いちご。\nうすいピンクの 甘酸っぱい ラッシーが、スパイスの あとを さっぱり リセット！\n💰 -600円／HP +30、MP +110！ けいけんち +35！";
+          }
+        },
+        {
+          label: "▶ 店主さんと スパイス談義 🌿",
+          act: function() {
+            setStage("spicecurry moco・カレーの研究所", "🌿", "moco_spice.jpg", "moco_shop.jpg");
+            heal(30, 80); gainExp(40);
+            return "「mocoチキンは 紅茶と 野菜出汁が ベースなんよ」と 店主さん。\n常備してある 15種ほどの スパイスから、毎回 10種ほどを ブレンド。ポークビンダルの 梅酒も 自家製！\n懐中電灯や 三角フラスコが ならぶ「カレーの研究所」の おはなしに 耳が のはる… HP +30、MP +80！ けいけんち +40！";
+          }
+        },
+        { label: "▶ きょうは やめておく", act: function() { return "「また くるね！」と 手をふって 店を あとにした。"; } }
+      ]
+    },
     dotonbori: {
       badge: "大阪・道頓堀",
       emoji: "🎡",
@@ -2792,7 +2840,11 @@
     "oku_stones.jpg": ["atlas32.jpg", 3],
     "tsuda_detective.jpg": ["atlas33.jpg", 0],
     "tsuda_scene.jpg": ["atlas33.jpg", 1],
-    "tsuda_heroine.jpg": ["atlas33.jpg", 2]
+    "tsuda_heroine.jpg": ["atlas33.jpg", 2],
+    "moco_curry.jpg": ["atlas34.jpg", 0],
+    "moco_shop.jpg": ["atlas34.jpg", 1],
+    "moco_lassi.jpg": ["atlas34.jpg", 2],
+    "moco_spice.jpg": ["atlas34.jpg", 3]
   };
   // 縦長の写真は アトラスに入れず、そのまま contain で表示する
   var CONTAIN_IMGS = {"mt_endo.jpg": true, "mt_inugami.jpg": true, "mt_kangetsu.jpg": true, "mt_kangetsu_priest.jpg": true, "mt_kimamori.jpg": true, "mt_kimamori_back.jpg": true, "mt_meishi.jpg": true, "mt_ofuda.jpg": true, "mt_ryu_sign.jpg": true, "mt_ryu_stone.jpg": true, "mt_ryuhei.jpg": true, "mt_waraji_view.jpg": true, "aniki_bg.jpg": true, "bali_airport_vishnu.jpg": true, "bali_kutut_bg.jpg": true, "bali_ogohogoh.jpg": true, "oki_gyokusendo_ginbashira.jpg": true, "oki_kinokame.jpg": true, "oki_naminoue_honden.jpg": true, "oki_sanshin.jpg": true, "px_bali_bimc_bag.jpg": true, "px_bali_bimc_pack.jpg": true, "px_bali_peacock2.jpg": true, "px_bali_sakai.jpg": true, "px_bali_sakai_meat.jpg": true};
@@ -4953,6 +5005,7 @@
       { label: "▶ タイ 🐘", onClick: function() { playBeep(1046, 0.1); runEventByKey("thailand", false); } },
       { label: "▶ こうやさん ⛰️", onClick: function() { playBeep(1046, 0.1); runEventByKey("koyasan", false); } },
       { label: "▶ 大阪・ミナミ（スパイスアンドフレンズ）🍛", onClick: function() { playBeep(1046, 0.1); runEventByKey("spicefriends", false); } },
+      { label: "▶ 播磨・西脇（spicecurry moco）🍛", onClick: function() { playBeep(1046, 0.1); runEventByKey("moco", false); } },
       { label: "▶ 三峯神社 🐾", onClick: function() { playBeep(1046, 0.1); runEventByKey("mitsumine", false); } },
       { label: "▶ 奥宮（妙法ヶ岳）⛰️", onClick: function() { playBeep(1046, 0.1); runEventByKey("okumiya", false); } },
       { label: "▶ 大島屋・わらじかつ 🍖", onClick: function() { playBeep(1046, 0.1); runEventByKey("warajikatsu", false); } },
@@ -5151,6 +5204,22 @@
         ["W", "W", "W", "W", "W", "W", "W", "W", "W"]
       ]
     },
+    harima: {
+      title: "🍛 播磨・西脇マップ",
+      legend: "🍛spicecurry moco（西脇のスパイスカレー）<br>「カレーの研究所」の アンティークな お店",
+      walkMsg: "てくてく…。カレーの スパイスの いい かおりが してきた！",
+      waterMsg: "🌊 西脇の 川べりは のどかだ！",
+      treeMsg: "🌲 播磨の 里山の 風が きもちいい！",
+      grid: [
+        ["T", "T", "G", "G", "P", "G", "G", "T", "T"],
+        ["G", "G", "P", "P", "P", "P", "P", "G", "T"],
+        ["G", "P", "P", "P", "moco", "P", "P", "P", "G"],
+        ["P", "P", "P", "P", "P", "P", "P", "P", "P"],
+        ["G", "P", "P", "P", "P", "P", "P", "P", "G"],
+        ["T", "G", "P", "P", "P", "P", "P", "G", "T"],
+        ["T", "T", "G", "P", "P", "P", "G", "T", "T"]
+      ]
+    },
     osaka: {
       title: "🍛 大阪・ミナミマップ",
       legend: "🍛スパイスアンドフレンズ 🐙たこ焼き 🎡道頓堀 💎古着・買取 🥁ライブハウス",
@@ -5250,7 +5319,8 @@
     "yasudaya": { cls: "spot", icon: "🍱", block: true, event: "yasudaya", name: "安田屋・わらじかつ" },
     "okumiya": { cls: "spot", icon: "⛰️", block: true, event: "okumiya", name: "奥宮（妙法ヶ岳）" },
     "jamu": { cls: "spot", icon: "🌿", block: true, event: "jamu", name: "ジャムウ屋（店）" },
-    "jamu_stall": { cls: "spot", icon: "🥚", block: true, event: "jamu_stall", name: "ジャムウ屋台" }
+    "jamu_stall": { cls: "spot", icon: "🥚", block: true, event: "jamu_stall", name: "ジャムウ屋台" },
+    "moco": { cls: "spot", icon: "🍛", block: true, event: "moco", name: "spicecurry moco（西脇）" }
   };
 
   function openMapScreen() {
@@ -5380,7 +5450,7 @@
 
   document.getElementById("btn-map-area").addEventListener("click", function() {
     playBeep(760, 0.07);
-    var order = ["kobe", "osaka", "asia", "sacred"];
+    var order = ["kobe", "harima", "osaka", "asia", "sacred"];
     var idx = order.indexOf(activeMapKey);
     activeMapKey = order[(idx + 1) % order.length];
     state.px = 4;
