@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5ecd4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a102b" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<title>ビッグファイブ性格診断（全50問）</title>
+<style>
+/* =====================================================================
+   MOTIF SEARCH — このページは「5つの星の配置」を読む診断
+   ---------------------------------------------------------------------
+   1) 真鍮の方位磁針盤（アンティーク・コンパス）
+      焦げ茶の革ケースに真鍮のリング、5方向へ伸びる目盛り。
+   2) ガラスプリズムの分光器
+      黒い実験台の上で、一筋の光が5色の光条に分かれる。
+   3) 星図の天文盤（古い星図と夜空のプラネタリウム）
+      深い夜空に5つの星が五角形を結び、金の糸でつながれた星座盤。
+   ---------------------------------------------------------------------
+   → 採用: 3)「五つの星を結ぶ星図の天文盤（セレスティアル・コンパス）」。
+      5因子＝5つの星。受検者のスコアが5つの星を五角形に結ぶ＝
+      このページの主役であるレーダーチャートそのものになる。
+      ライト: 古い星図の紙（生成り〜淡い砂色 #f5ecd4）に濃藍のインクと
+              金の罫。見出しは明朝系、本文はシステムのゴシック。
+      ダーク: 同じ星図を夜空に透かした色（深い藍 #0a102b）に、
+              生成りの文字と金の星あかりを灯す。
+      カードは紙を重ねた「星図のカード」、ボタンは星図の目盛りの金。
+      5因子の色は5つの星の色（珊瑚・薔薇・翡翠・空・菫）として統一する。
+   ===================================================================== */
+  :root{
+    color-scheme: light dark;
+
+    --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    --font-display: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif CJK JP", "Noto Serif JP", "Noto Serif CJK KR", serif;
+
+    --bg: #f5ecd4;
+    --bg-2: #ecdfc0;
+    --card: #fffbf0;
+    --card-soft: #faf3e1;
+    --ink: #1c2247;
+    --ink-soft: #454b76;
+    --ink-faint: #5d6288;
+    --gold: #755610;
+    --gold-bright: #8f6a17;
+    --line: rgba(117,86,16,.30);
+    --line-soft: rgba(117,86,16,.16);
+    --line-strong: rgba(117,86,16,.58);
+    --shadow: 0 10px 26px rgba(70,52,12,.10);
+    --bar-bg: rgba(245,236,212,.92);
+    --radar-fill: rgba(117,86,16,.16);
+    --radar-stroke: #7d5b13;
+    --star: rgba(117,86,16,.34);
+
+    --btn-bg1: #6d4f10;
+    --btn-bg2: #87631a;
+    --btn-ink: #fff8e6;
+    --sel-bg: #1c2247;
+    --sel-ink: #fff8e6;
+    --sel-sub: #e3d5ab;
+    --toast-bg: #1c2247;
+    --toast-ink: #fff8e6;
+
+    /* 5因子の星の色 */
+    --c-e: #a3341a; /* 外向性 — 珊瑚 */
+    --c-a: #912853; /* 協調性 — 薔薇 */
+    --c-c: #176347; /* 誠実性 — 翡翠 */
+    --c-n: #17548a; /* 神経症傾向（感受性） — 空 */
+    --c-o: #4f3ba0; /* 開放性 — 菫 */
+
+    --opt-sel-bg: var(--sel-bg);
+    --opt-sel-ink: var(--sel-ink);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #0a102b;
+      --bg-2: #060a1c;
+      --card: #121b3f;
+      --card-soft: #0f1737;
+      --ink: #f5ecd5;
+      --ink-soft: #c9bfa3;
+      --ink-faint: #a79f8b;
+      --gold: #e9c474;
+      --gold-bright: #f4d58c;
+      --line: rgba(233,196,116,.30);
+      --line-soft: rgba(233,196,116,.14);
+      --line-strong: rgba(233,196,116,.58);
+      --shadow: 0 12px 30px rgba(0,0,0,.36);
+      --bar-bg: rgba(10,16,43,.90);
+      --radar-fill: rgba(233,196,116,.18);
+      --radar-stroke: #e9c474;
+      --star: rgba(245,236,213,.55);
+
+      --btn-bg1: #e9c474;
+      --btn-bg2: #d6ab52;
+      --btn-ink: #12183a;
+      --sel-bg: #e9c474;
+      --sel-ink: #12183a;
+      --sel-sub: #4a3c14;
+      --toast-bg: #f5ecd5;
+      --toast-ink: #12183a;
+
+      --c-e: #ff9e76;
+      --c-a: #ff93bb;
+      --c-c: #72dcb2;
+      --c-n: #82c8ff;
+      --c-o: #bda9ff;
+
+      --opt-sel-bg: var(--sel-bg);
+      --opt-sel-ink: var(--sel-ink);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink);
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 14% 4%, rgba(155,118,38,.12), transparent 44%),
+      radial-gradient(circle at 90% 10%, rgba(70,80,160,.09), transparent 42%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding-bottom:calc(44px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color:transparent;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle at 18% 22%, var(--star) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 72% 48%, var(--star) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 42% 78%, var(--star) 0 1.2px, transparent 1.8px),
+      radial-gradient(circle at 88% 86%, var(--star) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 60% 8%, var(--star) 0 .9px, transparent 1.4px);
+    background-size:260px 260px;
+    opacity:.5;
+  }
+  [hidden]{display:none !important;}
+  button,input,textarea{font:inherit;color:inherit;}
+  button{cursor:pointer;}
+  small{font-size:.72em;}
+  .wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:0 14px;}
+
+  /* ================= ホーム ================= */
+  .hero{
+    text-align:center;
+    padding:calc(14px + env(safe-area-inset-top)) 6px 4px;
+  }
+  .hero-art{
+    display:block;
+    width:min(250px,68vw);
+    height:auto;
+    margin:0 auto 0;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(25px,6.9vw,34px);
+    line-height:1.32;
+    letter-spacing:.07em;
+    margin:2px 0 6px;
+  }
+  .hero-sub{
+    font-size:14px;
+    color:var(--ink-soft);
+    letter-spacing:.05em;
+    margin:0 0 10px;
+  }
+  .hero-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.05em;
+    color:var(--gold);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--card-soft);
+    line-height:1.5;
+  }
+
+  .panel{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:18px 16px 16px;
+    box-shadow:var(--shadow);
+    margin-top:14px;
+  }
+  .panel-title{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:.05em;
+    line-height:1.45;
+    margin:0 0 2px;
+  }
+  .panel-sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0 0 12px;
+    line-height:1.65;
+  }
+
+  .people-list{display:flex;flex-direction:column;gap:10px;}
+  .person-card{
+    appearance:none;-webkit-appearance:none;
+    width:100%;
+    min-height:68px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    background:var(--card-soft);
+    border:1.5px solid var(--line);
+    border-radius:18px;
+    padding:9px 12px;
+    color:var(--ink);
+    transition:transform .08s, border-color .2s, box-shadow .2s;
+    touch-action:manipulation;
+  }
+  .person-card:active{transform:scale(.985);}
+  .person-card:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;}
+  .person-mini{
+    flex:0 0 auto;
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:var(--card);
+    border:1px solid var(--line-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .person-mini svg{width:44px;height:46px;display:block;}
+  .person-info{
+    flex:1 1 auto;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+  }
+  .person-name{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:17.5px;
+    letter-spacing:.03em;
+    line-height:1.4;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .person-meta{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .person-arrow{
+    flex:0 0 auto;
+    font-family:var(--font-display);
+    font-size:24px;
+    line-height:1;
+    color:var(--gold);
+    opacity:.85;
+  }
+
+  .field-label{
+    display:block;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .name-input{
+    display:block;
+    width:100%;
+    min-height:52px;
+    padding:12px 14px;
+    font-size:17px;
+    color:var(--ink);
+    background:var(--card-soft);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    appearance:none;-webkit-appearance:none;
+  }
+  .name-input::placeholder{color:var(--ink-faint);opacity:1;}
+  .name-input:focus{outline:3px solid var(--gold-bright);outline-offset:1px;border-color:var(--gold);}
+  .field-hint{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.65;
+    margin:8px 0 14px;
+  }
+
+  .btn-primary{
+    appearance:none;-webkit-appearance:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    min-height:54px;
+    padding:13px 16px;
+    border:none;
+    border-radius:16px;
+    font-size:16.5px;
+    font-weight:800;
+    letter-spacing:.04em;
+    line-height:1.4;
+    color:var(--btn-ink);
+    background:linear-gradient(135deg, var(--btn-bg1) 0%, var(--btn-bg2) 100%);
+    box-shadow:0 6px 16px rgba(0,0,0,.16);
+    transition:transform .08s, filter .2s;
+    touch-action:manipulation;
+  }
+  .btn-primary:active{transform:scale(.985);}
+  .btn-primary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;}
+  .btn-secondary{
+    appearance:none;-webkit-appearance:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:50px;
+    padding:12px 14px;
+    border:1.5px solid var(--line);
+    border-radius:16px;
+    background:var(--card-soft);
+    color:var(--ink);
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.4;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .btn-secondary:active{transform:scale(.985);}
+  .btn-secondary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;}
+  .start-meta{
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:12px 0 0;
+    letter-spacing:.02em;
+  }
+
+  .same-panel{border-color:var(--gold);background:var(--card-soft);}
+  .same-msg{
+    font-size:14.5px;
+    font-weight:700;
+    line-height:1.7;
+    margin:0 0 12px;
+  }
+  .same-actions{display:flex;flex-direction:column;gap:9px;}
+
+  .about-panel{background:var(--card-soft);}
+  .about-panel summary{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-height:44px;
+    padding:2px 2px;
+    cursor:pointer;
+    font-family:var(--font-display);
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.03em;
+    line-height:1.5;
+  }
+  .about-panel summary::-webkit-details-marker{display:none;}
+  .about-panel summary::after{
+    content:"＋";
+    flex:0 0 auto;
+    font-family:var(--font-body);
+    color:var(--gold);
+    font-size:18px;
+    line-height:1;
+  }
+  .about-panel[open] summary::after{content:"−";}
+  .about-body p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.85;
+    margin:10px 0;
+  }
+  .about-body p strong{color:var(--ink);}
+
+  .footer-note{
+    text-align:center;
+    font-size:11.5px;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+    margin:18px 0 6px;
+  }
+
+  /* ================= 質問 ================= */
+  .quiz-narrow{max-width:620px;margin:0 auto;}
+  .qbar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    margin:0 -14px;
+    padding:10px 16px 9px;
+    padding-top:calc(10px + env(safe-area-inset-top));
+    background:var(--bar-bg);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .qbar-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .ghost-btn{
+    appearance:none;-webkit-appearance:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    flex:0 0 auto;
+    min-height:44px;
+    padding:8px 12px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--card-soft);
+    color:var(--ink-soft);
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.3;
+    white-space:nowrap;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .ghost-btn:active{transform:scale(.97);}
+  .ghost-btn:disabled{opacity:.38;cursor:default;}
+  .ghost-btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;}
+  .q-person{
+    flex:1 1 auto;
+    min-width:0;
+    text-align:center;
+    font-family:var(--font-display);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.03em;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .q-count{
+    flex:0 0 auto;
+    min-width:62px;
+    text-align:right;
+    font-size:14px;
+    font-weight:800;
+    color:var(--gold);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.02em;
+  }
+  .qprog{
+    height:8px;
+    margin-top:8px;
+    border-radius:999px;
+    background:var(--line-soft);
+    overflow:hidden;
+  }
+  .qprog span{
+    display:block;
+    height:100%;
+    width:0;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 60%, var(--gold) 100%);
+    transition:width .3s ease;
+  }
+  .quiz-note{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    margin:14px 4px 0;
+  }
+  .qcard{
+    margin-top:10px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:20px 16px 14px;
+  }
+  .qnum{
+    font-family:var(--font-display);
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.16em;
+    color:var(--gold);
+    margin:0 0 6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .qtext{
+    font-family:var(--font-display);
+    font-size:clamp(20px,5.6vw,24px);
+    font-weight:600;
+    line-height:1.55;
+    letter-spacing:.03em;
+    margin:0 0 18px;
+    min-height:2.9em;
+    overflow-wrap:anywhere;
+  }
+  .opts{display:flex;flex-direction:column;gap:9px;}
+  .opt{
+    appearance:none;-webkit-appearance:none;
+    width:100%;
+    min-height:56px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    padding:9px 13px;
+    border-radius:16px;
+    border:1.5px solid var(--line);
+    background:var(--card-soft);
+    color:var(--ink);
+    font-size:15.5px;
+    font-weight:600;
+    letter-spacing:.02em;
+    line-height:1.45;
+    transition:transform .08s, background .18s, border-color .18s, color .18s;
+    touch-action:manipulation;
+  }
+  .opt:active{transform:scale(.985);}
+  .opt:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;}
+  .opt-num{
+    flex:0 0 auto;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-display);
+    font-size:16px;
+    font-weight:700;
+    line-height:1;
+    border:1.5px solid var(--line);
+    color:var(--gold);
+    background:var(--card);
+    font-variant-numeric:tabular-nums;
+    transition:background .18s, color .18s, border-color .18s;
+  }
+  .opt-label{flex:1 1 auto;min-width:0;}
+  .opt-marks{flex:0 0 auto;display:flex;gap:3px;}
+  .opt-marks .pip{
+    display:block;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--line);
+    transition:background .18s;
+  }
+  .opt[data-v="1"] .pip:nth-child(-n+1),
+  .opt[data-v="2"] .pip:nth-child(-n+2),
+  .opt[data-v="3"] .pip:nth-child(-n+3),
+  .opt[data-v="4"] .pip:nth-child(-n+4),
+  .opt[data-v="5"] .pip:nth-child(-n+5){background:var(--gold);}
+  .opt.selected{
+    background:var(--sel-bg);
+    border-color:var(--sel-bg);
+    color:var(--sel-ink);
+    box-shadow:0 6px 16px rgba(0,0,0,.18);
+  }
+  .opt.selected .opt-num{
+    background:var(--sel-ink);
+    color:var(--sel-bg);
+    border-color:var(--sel-ink);
+  }
+  .opt.selected .pip{background:var(--sel-ink);}
+  .qfoot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:16px;
+    min-height:44px;
+  }
+  .linkish{
+    appearance:none;-webkit-appearance:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:8px 12px;
+    border:none;
+    border-radius:12px;
+    background:none;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    line-height:1.4;
+    touch-action:manipulation;
+  }
+  .linkish:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;}
+
+  /* ================= 結果 ================= */
+  .res-topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding-top:calc(8px + env(safe-area-inset-top));
+    padding-bottom:2px;
+  }
+  .res-top-name{
+    min-width:0;
+    font-family:var(--font-display);
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.03em;
+    color:var(--ink-soft);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .result-card{
+    margin-top:8px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:26px;
+    box-shadow:var(--shadow);
+    padding:22px 16px 20px;
+  }
+  .res-name{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(24px,6.6vw,32px);
+    line-height:1.35;
+    letter-spacing:.04em;
+    text-align:center;
+    margin:2px 0 4px;
+    overflow-wrap:anywhere;
+  }
+  .res-sub{
+    text-align:center;
+    font-size:13px;
+    color:var(--ink-soft);
+    letter-spacing:.03em;
+    margin:0 0 16px;
+    line-height:1.6;
+  }
+
+  .res-grid{display:flex;flex-direction:column;gap:14px;}
+  .radar-wrap{
+    background:var(--card-soft);
+    border:1px solid var(--line-soft);
+    border-radius:20px;
+    padding:4px 2px 0;
+    display:flex;
+    justify-content:center;
+  }
+  #radar{
+    display:block;
+    width:100%;
+    max-width:400px;
+    height:auto;
+  }
+  .rd-ring{fill:none;stroke:var(--line);stroke-width:1;}
+  .rd-ring-outer{stroke:var(--line-strong);stroke-width:1.2;}
+  .rd-spoke{stroke:var(--line);stroke-width:1;}
+  .rd-shape{
+    fill:var(--radar-fill);
+    stroke:var(--radar-stroke);
+    stroke-width:2.6;
+    stroke-linejoin:round;
+    transform-origin:180px 168px;
+    animation:radarPop .7s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes radarPop{
+    from{transform:scale(.2);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+  }
+  .rd-dot{stroke:var(--card);stroke-width:1.6;}
+  .rd-center{fill:var(--gold-bright);}
+  .rd-label{
+    font-family:var(--font-display);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.02em;
+    fill:var(--ink);
+  }
+  .rd-mid{
+    font-family:var(--font-body);
+    font-size:10.5px;
+    font-weight:600;
+    fill:var(--ink-soft);
+  }
+  .rd-pct{
+    font-family:var(--font-display);
+    font-size:13.5px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .top-star{
+    text-align:center;
+    margin-top:10px;
+    padding:10px 12px 11px;
+    border-radius:16px;
+    border:1px solid var(--line-soft);
+    background:var(--card-soft);
+  }
+  .ts-label{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+    margin:0 0 2px;
+  }
+  .ts-value{
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:.03em;
+    line-height:1.45;
+    margin:0;
+    color:var(--gold);
+    overflow-wrap:anywhere;
+  }
+  .ts-note{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:2px 0 0;
+    line-height:1.6;
+  }
+
+  .sec-title{
+    font-family:var(--font-display);
+    font-size:17px;
+    font-weight:600;
+    letter-spacing:.05em;
+    line-height:1.5;
+    margin:16px 2px 8px;
+  }
+  .detail-col .sec-title{margin-top:2px;}
+  .score-list{
+    list-style:none;
+    margin:0;
+    padding:4px 4px 2px;
+    border:1px solid var(--line-soft);
+    border-radius:18px;
+    background:var(--card-soft);
+  }
+  .score-row{
+    padding:9px 6px 10px;
+    border-bottom:1px dashed var(--line-soft);
+  }
+  .score-row:last-child{border-bottom:none;}
+  .score-top{
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  .s-dot{
+    flex:0 0 auto;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--fc);
+    box-shadow:0 0 0 2px var(--card-soft);
+  }
+  .s-name{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:14.5px;
+    font-weight:800;
+    letter-spacing:.03em;
+    line-height:1.4;
+  }
+  .s-band{
+    flex:0 0 auto;
+    font-size:12px;
+    font-weight:700;
+    color:var(--fc);
+    white-space:nowrap;
+    line-height:1.4;
+  }
+  .s-pct{
+    flex:0 0 auto;
+    min-width:50px;
+    text-align:right;
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:700;
+    line-height:1.2;
+    color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .s-pct small{font-size:.6em;font-weight:600;margin-left:1px;}
+  .s-bar{
+    height:8px;
+    border-radius:999px;
+    background:var(--line-soft);
+    margin-top:6px;
+    overflow:hidden;
+  }
+  .s-bar span{
+    display:block;
+    height:100%;
+    border-radius:999px;
+    background:var(--fc);
+  }
+
+  .factor-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .factor-detail{
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:15px 14px 13px;
+    background:var(--card-soft);
+  }
+  .fd-head{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px 8px;
+    margin-bottom:8px;
+  }
+  .fd-star{
+    flex:0 0 auto;
+    width:17px;
+    height:17px;
+    color:var(--fc);
+  }
+  .fd-name{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:.04em;
+    line-height:1.4;
+    margin:0;
+  }
+  .fd-tag{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    border:1px solid var(--line-soft);
+    border-radius:999px;
+    padding:1px 8px;
+    line-height:1.6;
+    white-space:nowrap;
+  }
+  .fd-score{
+    margin-left:auto;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.02em;
+    color:var(--fc);
+    white-space:nowrap;
+    line-height:1.5;
+    font-variant-numeric:tabular-nums;
+  }
+  .fd-about{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.75;
+    margin:0 0 8px;
+  }
+  .fd-text{
+    font-size:15px;
+    line-height:1.88;
+    margin:0;
+    color:var(--ink);
+  }
+  .fd-raw{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin:9px 0 0;
+    letter-spacing:.02em;
+  }
+
+  .memo-card{
+    margin-top:16px;
+    padding:17px 15px 15px;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:var(--card-soft);
+  }
+  .memo-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-display);
+    font-size:17.5px;
+    font-weight:600;
+    letter-spacing:.03em;
+    line-height:1.5;
+    margin:0 0 9px;
+  }
+  .memo-ic{
+    flex:0 0 auto;
+    width:17px;
+    height:17px;
+    color:var(--gold);
+  }
+  .memo-chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:0 0 10px;
+  }
+  .memo-chip{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:2px 9px;
+    background:var(--card);
+    line-height:1.7;
+    white-space:nowrap;
+  }
+  .memo-chip b{color:var(--fc);font-weight:800;}
+  .memo-p{
+    font-size:14.5px;
+    line-height:1.9;
+    margin:8px 0 0;
+  }
+  .memo-note{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.75;
+    margin:12px 0 0;
+    padding-top:10px;
+    border-top:1px dashed var(--line-soft);
+  }
+
+  .actions{
+    display:flex;
+    flex-wrap:wrap;
+    flex-direction:column;
+    gap:10px;
+    margin-top:18px;
+  }
+  .btn-copy,.btn-prompt{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    min-height:54px;
+    padding:12px 14px;
+    border-radius:16px;
+    font-size:15.5px;
+    font-weight:800;
+    letter-spacing:.03em;
+    line-height:1.45;
+    text-align:center;
+    text-decoration:none;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .btn-copy{
+    appearance:none;-webkit-appearance:none;
+    border:none;
+    background:var(--sel-bg);
+    color:var(--sel-ink);
+    box-shadow:0 6px 16px rgba(0,0,0,.18);
+  }
+  .btn-prompt{
+    border:1.5px solid var(--gold);
+    background:var(--card);
+    color:var(--gold);
+  }
+  .btn-copy:active,.btn-prompt:active{transform:scale(.985);}
+  .btn-copy:focus-visible,.btn-prompt:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;}
+  .btn-ic{flex:0 0 auto;width:18px;height:18px;}
+  .web-hint{
+    font-size:12.5px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin:2px 0 0;
+    text-align:center;
+  }
+  .manual-copy{width:100%;}
+  .manual-copy p{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:2px 0 6px;
+    text-align:center;
+  }
+  .manual-copy textarea{
+    display:block;
+    width:100%;
+    min-height:210px;
+    padding:10px 12px;
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink);
+    background:var(--card-soft);
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    resize:vertical;
+  }
+  .result-foot{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:2px 10px;
+    margin-top:10px;
+  }
+  .disclaimer{
+    font-size:11.5px;
+    line-height:1.8;
+    color:var(--ink-soft);
+    margin:14px 0 0;
+    padding-top:12px;
+    border-top:1px dashed var(--line-soft);
+  }
+
+  .toast{
+    position:fixed;
+    left:0;
+    right:0;
+    margin:0 auto;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translateY(8px);
+    z-index:50;
+    width:fit-content;
+    max-width:calc(100vw - 40px);
+    padding:10px 18px;
+    border-radius:999px;
+    background:var(--toast-bg);
+    color:var(--toast-ink);
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.5;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    box-shadow:0 8px 22px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .rd-shape{animation:none;}
+    .qprog span,.toast{transition:none;}
+  }
+
+  /* ================= 広い画面（タブレット・PC） ================= */
+  @media (min-width: 900px){
+    .wrap{max-width:980px;padding:0 28px;}
+    .home-narrow{max-width:720px;margin:0 auto;}
+    .hero{padding-top:calc(22px + env(safe-area-inset-top));}
+    .hero-art{width:300px;}
+    .result-card{padding:26px 26px 22px;}
+    .res-grid{
+      display:grid;
+      grid-template-columns:380px minmax(0,1fr);
+      gap:22px;
+      align-items:start;
+    }
+    .radar-col{position:sticky;top:18px;}
+    .factor-grid{grid-template-columns:1fr 1fr;gap:14px;}
+    .actions{flex-direction:row;}
+    .actions .btn-copy,.actions .btn-prompt{flex:1 1 0;}
+    .actions .manual-copy{flex:1 1 100%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============================== ホーム ============================== -->
+  <section id="screen-home" class="screen" aria-label="ホーム">
+    <div class="home-narrow">
+      <header class="hero">
+        <svg class="hero-art" viewBox="0 0 280 150" aria-hidden="true" focusable="false">
+          <g fill="var(--star)">
+            <circle cx="24" cy="28" r="1.4"/><circle cx="52" cy="112" r="1"/><circle cx="248" cy="34" r="1.3"/>
+            <circle cx="262" cy="104" r="1"/><circle cx="228" cy="132" r="1.2"/><circle cx="36" cy="66" r="1"/>
+            <circle cx="214" cy="16" r="1"/><circle cx="70" cy="18" r="1.1"/><circle cx="200" cy="140" r="1"/>
+            <circle cx="12" cy="86" r="1"/><circle cx="270" cy="66" r="1"/>
+          </g>
+          <g fill="none" stroke="var(--line-strong)" stroke-width="1">
+            <circle cx="140" cy="76" r="58"/>
+            <circle cx="140" cy="76" r="50" stroke="var(--line)" stroke-dasharray="2 5"/>
+          </g>
+          <g stroke="var(--line-strong)" stroke-width="1.2" stroke-linecap="round">
+            <line x1="140" y1="18" x2="140" y2="13"/>
+            <line x1="195.2" y1="58.1" x2="200.9" y2="56.2"/>
+            <line x1="174.1" y1="122.9" x2="177.6" y2="127.8"/>
+            <line x1="105.9" y1="122.9" x2="102.4" y2="127.8"/>
+            <line x1="84.8" y1="58.1" x2="79.1" y2="56.2"/>
+          </g>
+          <g stroke="var(--gold)" stroke-width="1" stroke-dasharray="2 3" opacity=".5">
+            <line x1="140" y1="76" x2="140" y2="24"/>
+            <line x1="140" y1="76" x2="189.5" y2="59.9"/>
+            <line x1="140" y1="76" x2="170.6" y2="118.1"/>
+            <line x1="140" y1="76" x2="109.4" y2="118.1"/>
+            <line x1="140" y1="76" x2="90.5" y2="59.9"/>
+          </g>
+          <polygon points="140,24 189.5,59.9 170.6,118.1 109.4,118.1 90.5,59.9" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round"/>
+          <g>
+            <path d="M140 17 Q140 24 147 24 Q140 24 140 31 Q140 24 133 24 Q140 24 140 17 Z" fill="var(--c-e)"/>
+            <path d="M189.5 52.9 Q189.5 59.9 196.5 59.9 Q189.5 59.9 189.5 66.9 Q189.5 59.9 182.5 59.9 Q189.5 59.9 189.5 52.9 Z" fill="var(--c-a)"/>
+            <path d="M170.6 111.1 Q170.6 118.1 177.6 118.1 Q170.6 118.1 170.6 125.1 Q170.6 118.1 163.6 118.1 Q170.6 118.1 170.6 111.1 Z" fill="var(--c-c)"/>
+            <path d="M109.4 111.1 Q109.4 118.1 116.4 118.1 Q109.4 118.1 109.4 125.1 Q109.4 118.1 102.4 118.1 Q109.4 118.1 109.4 111.1 Z" fill="var(--c-n)"/>
+            <path d="M90.5 52.9 Q90.5 59.9 97.5 59.9 Q90.5 59.9 90.5 66.9 Q90.5 59.9 83.5 59.9 Q90.5 59.9 90.5 52.9 Z" fill="var(--c-o)"/>
+          </g>
+          <circle cx="140" cy="76" r="9" fill="none" stroke="var(--gold)" stroke-width="1" stroke-dasharray="1 3"/>
+          <circle cx="140" cy="76" r="3.4" fill="var(--gold-bright)"/>
+        </svg>
+        <h1>ビッグファイブ性格診断</h1>
+        <p class="hero-sub">5つの星が結ぶ、わたしの星座盤</p>
+        <span class="hero-pill">IPIP-50準拠 ・ 全50問</span>
+      </header>
+
+      <section id="peopleSection" class="panel" hidden aria-labelledby="peopleTitle">
+        <h2 class="panel-title" id="peopleTitle">これまでの星図</h2>
+        <p class="panel-sub">タップすると結果を開きます。途中のものは続きから答えられます。</p>
+        <div id="peopleList" class="people-list"></div>
+      </section>
+
+      <form id="startForm" class="panel start-panel" autocomplete="off" novalidate>
+        <h2 class="panel-title">だれの星図を調べる？</h2>
+        <label class="field-label" for="nameInput">名前（ニックネームでOK）</label>
+        <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="例：あゆちゃん" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="field-hint">家族や友だちの名前も入れれば、結果を分けて保存できます。</p>
+        <button type="submit" class="btn-primary" id="startBtn">この名前で診断をはじめる</button>
+        <p class="start-meta">全50問 ・ 約6〜8分 ・ 1問ごとに自動保存</p>
+      </form>
+
+      <div id="samePanel" class="panel same-panel" hidden>
+        <p class="same-msg" id="sameMsg"></p>
+        <div class="same-actions">
+          <button type="button" class="btn-primary" id="samePrimary">結果を見る</button>
+          <button type="button" class="btn-secondary" id="sameRestart">もう一度はじめる（回答をクリア）</button>
+        </div>
+        <div style="text-align:center;margin-top:6px;">
+          <button type="button" class="linkish" id="sameCancel">キャンセル</button>
+        </div>
+      </div>
+
+      <details class="panel about-panel">
+        <summary>ビッグファイブって？ 診断の中身</summary>
+        <div class="about-body">
+          <p><strong>ビッグファイブ（Big Five）</strong>は、人の性格を5つの大きな特性で表す、心理学で最も広く使われているモデルのひとつです。</p>
+          <p>この診断は、ゴールドバーグ（1992）が作ったパブリックドメインの50項目版「<strong>IPIP-50</strong>」を使っています。5つの特性ごとに10問ずつ、正方向・逆方向の項目を合わせて採点します。</p>
+          <p><strong>5つの星</strong>：外向性 ／ 協調性 ／ 誠実性 ／ 神経症傾向（感受性） ／ 開放性</p>
+          <p>「神経症傾向」という名前は少しこわく聞こえますが、この診断では「心のセンサー＝感受性」と呼んでいます。感情の揺れやすさや刺激への敏感さは、細やかに感じ取れる力でもあります。</p>
+          <p>日本語の項目文は、中山実氏による IPIP 公開の日本語訳を使用しています（Apple &amp; Neff, 2012 で検証）。</p>
+          <p>※ 結果は「いまの自分の見え方」を写した鏡のようなもの。点数の高い・低いで良し悪しを決めるものではありません。</p>
+        </div>
+      </details>
+
+      <p class="footer-note">ビッグファイブ性格診断（IPIP-50） ／ GREEDY SHOKO</p>
+    </div>
+  </section>
+
+  <!-- ============================== 質問 ============================== -->
+  <section id="screen-quiz" class="screen" aria-label="質問" hidden>
+    <div class="quiz-narrow">
+      <div class="qbar">
+        <div class="qbar-row">
+          <button type="button" class="ghost-btn" id="quizHome">← ホーム</button>
+          <span class="q-person" id="qPerson"></span>
+          <span class="q-count" id="qCount" aria-live="polite">1 / 50</span>
+        </div>
+        <div class="qprog" aria-hidden="true"><span id="qprogFill"></span></div>
+      </div>
+      <p class="quiz-note">なりたい自分ではなく、ふだんの自分にどれくらい当てはまるかで答えてください。タップすると次の質問へ進みます。</p>
+      <div class="qcard">
+        <p class="qnum" id="qNum">Q.1</p>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+        <div class="qfoot">
+          <button type="button" class="ghost-btn" id="prevBtn">← ひとつ前へ</button>
+          <button type="button" class="linkish" id="toResultBtn" hidden>結果へ戻る</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 結果 ============================== -->
+  <section id="screen-result" class="screen" aria-label="結果" hidden>
+    <div class="res-topbar">
+      <button type="button" class="ghost-btn" id="resHome">← ホーム</button>
+      <span class="res-top-name" id="resTopName"></span>
+    </div>
+    <article class="result-card" id="resultCard">
+      <h2 class="res-name" id="resName"></h2>
+      <p class="res-sub" id="resSub"></p>
+
+      <div class="res-grid">
+        <div class="radar-col">
+          <div class="radar-wrap">
+            <svg id="radar" viewBox="0 0 360 300" role="img" aria-labelledby="radarTitle radarDesc"></svg>
+          </div>
+          <div class="top-star">
+            <p class="ts-label">いちばん輝いている星</p>
+            <p class="ts-value" id="tsValue"></p>
+            <p class="ts-note" id="tsNote"></p>
+          </div>
+        </div>
+        <div class="detail-col">
+          <h3 class="sec-title">5つの星のスコア</h3>
+          <ul class="score-list" id="scoreList"></ul>
+        </div>
+      </div>
+
+      <section class="r-sec" aria-labelledby="fdTitle">
+        <h3 class="sec-title" id="fdTitle">5つの星それぞれの読み解き</h3>
+        <div class="factor-grid" id="factorList"></div>
+      </section>
+
+      <section class="memo-card" aria-labelledby="memoTitle">
+        <h3 class="memo-title" id="memoTitle">
+          <svg class="memo-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 Q10 10 18.5 10 Q10 10 10 18.5 Q10 10 1.5 10 Q10 10 10 1.5 Z" fill="currentColor"/></svg>
+          はすすはすぴ（HSS型HSP）とのつながりメモ
+        </h3>
+        <div class="memo-chips" id="memoChips"></div>
+        <div id="memoBody"></div>
+        <p class="memo-note">※ はすすはすぴ（HSS型HSP）は、別の30問チェックで見る気質の見方です。ビッグファイブは心理学の標準モデルで、測り方が別。ここでは「開放性＝好奇心」「神経症傾向（感受性）＝繊細さ」「外向性＝人へ向かうエネルギー」として、3つの星から眺めた重なりをメモにしています（医学的な診断ではありません）。</p>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn-copy" id="copyBtn">
+          <svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="11" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9"/></svg>
+          結果をコピーしてLINEなどで送る
+        </button>
+        <p class="web-hint">結果はこの端末のブラウザに名前ごとに保存されます。<br>送るには、ボタンを押して出てくる文章をコピーしてね。</p>
+        <div class="manual-copy" id="manualCopy" hidden>
+          <p>下の文章を長押しして「コピー」してください</p>
+          <textarea id="manualText" readonly aria-label="コピー用の結果テキスト"></textarea>
+        </div>
+      </div>
+
+      <div class="result-foot">
+        <button type="button" class="linkish" id="editLink">回答を見直す</button>
+        <button type="button" class="linkish" id="homeLink2">別の人・ホームへ</button>
+      </div>
+
+      <p class="disclaimer">※ この診断は IPIP（国際パーソナリティ項目プール）の50項目版（Goldberg, 1992）に基づく自己チェックです。日本語訳は中山実氏による IPIP 公開訳を使用しています（Apple &amp; Neff, 2012 で検証）。スコアは10〜50点の自己報告を0〜100%に換算したもので、他の人との比較（偏差値やパーセンタイル）ではありません。医学的な診断や採用・適性の判断には使えません。</p>
+    </article>
+    <p class="footer-note">ビッグファイブ性格診断（IPIP-50） ／ GREEDY SHOKO</p>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     IPIP-50（Goldberg, 1992）— 5因子マーカー50項目
+     日本語訳: 中山実（IPIP公開: ipip.ori.org JapaneseBig-FiveFactorMarkers）
+     各項目: [文, 因子, 向き]
+       向き +1 … 「とても当てはまる(5)」が因子の高さを表す（正方向）
+       向き -1 … 「とても当てはまる(5)」が因子の低さを表す（逆方向 → 6 - 回答）
+     因子の向きは、公式キーの「情緒安定性」を反転した
+     神経症傾向（感受性）で統一している。
+     ============================================================ */
+  var ITEMS = [
+    ["盛り上げ役である", "E", 1],
+    ["他人を気づかうことはない", "A", -1],
+    ["いつも用意周到である", "C", 1],
+    ["すぐにストレスがたまってしまう", "N", 1],
+    ["語彙が豊富である", "O", 1],
+    ["おしゃべりではない", "E", -1],
+    ["他人に興味がある", "A", 1],
+    ["持ち物が整理できないほうだ", "C", -1],
+    ["いつもリラックスしていることが多い", "N", -1],
+    ["抽象的な考えを理解するのが苦手だ", "O", -1],
+    ["人前でもあがらない", "E", 1],
+    ["人を馬鹿にするほうだ", "A", -1],
+    ["細かいことに気がつく", "C", 1],
+    ["心配性である", "N", 1],
+    ["想像力が豊かである", "O", 1],
+    ["引っ込み思案である", "E", -1],
+    ["人に共感しやすい", "A", 1],
+    ["無茶なことをする", "C", -1],
+    ["落ち込むことはめったにない", "N", -1],
+    ["抽象的な考えには興味がない", "O", -1],
+    ["自分から話しかけるほうである", "E", 1],
+    ["他人の問題には興味がない", "A", -1],
+    ["すぐに雑用を済ませる", "C", 1],
+    ["動揺しやすい", "N", 1],
+    ["素晴らしいアイディアを持っている", "O", 1],
+    ["あまり話すことがない", "E", -1],
+    ["優しい心を持っている", "A", 1],
+    ["整理整頓を怠りがち", "C", -1],
+    ["慌てやすい", "N", 1],
+    ["アイディアが乏しいほうだ", "O", -1],
+    ["パーティでは色々な人と話すほうだ", "E", 1],
+    ["他人にはまったく興味がない", "A", -1],
+    ["整頓するのが好きである", "C", 1],
+    ["気分をコロコロ変える", "N", 1],
+    ["ものわかりが良いほうだ", "O", 1],
+    ["人から注目を浴びるのは好きではない", "E", -1],
+    ["他の人のために時間を割くほうだ", "A", 1],
+    ["仕事や学習をさぼることが多い", "C", -1],
+    ["気分が著しく変化するほうだ", "N", 1],
+    ["難しい言葉を使うほうだ", "O", 1],
+    ["注目の的になるのは嫌ではない", "E", 1],
+    ["他の人の気持ちがわかる", "A", 1],
+    ["予定に従うほうだ", "C", 1],
+    ["イライラしやすい", "N", 1],
+    ["いろんなことを反省しては時間を過ごす", "O", 1],
+    ["人見知りする", "E", -1],
+    ["人を安心させる", "A", 1],
+    ["張り切って仕事や学習に取り組むほうだ", "C", 1],
+    ["落ち込むことが多い", "N", 1],
+    ["アイディアが豊富である", "O", 1]
+  ];
+
+  var ORDER = ["E", "A", "C", "N", "O"];
+  var BAND_LABELS = ["かなり低め", "やや低め", "ふつう", "やや高め", "かなり高め"];
+
+  var OPTIONS = [
+    { v: 1, label: "全く当てはまらない" },
+    { v: 2, label: "あまり当てはまらない" },
+    { v: 3, label: "どちらともいえない" },
+    { v: 4, label: "やや当てはまる" },
+    { v: 5, label: "とても当てはまる" }
+  ];
+
+  /* ============================================================
+     5因子の読み解き（丁寧で温かみのある解説）
+     ============================================================ */
+  var FACTORS = {
+    E: {
+      rowName: "外向性", displayName: "外向性", radarName: "外向性",
+      tag: "ひととの関わり", star: "人とのつながりで輝く星", cvar: "--c-e",
+      about: "人との時間でエネルギーをもらうか、ひとりで静かに充電するか。人と関わる力と、場を楽しむエネルギーの星です。",
+      bands: [
+        "静かな場やひとりの時間で元気を回復するタイプ。大勢の輪の中心より、少人数と深くじっくり関わるほうが心地よく、落ち着いて物事を見つめる力があります。",
+        "人との時間は大切にしつつも、ひとりに戻る時間が欠かせないタイプ。自分からぐいぐい前に出るより、心を許した相手との会話で本領を発揮します。",
+        "場や気分に合わせて、人と過ごす時間もひとりの時間も臨機応変に楽しめるタイプ。無理に目立とうとせず、自然な距離感で人とつながれます。",
+        "人と会って話すことで元気が湧くタイプ。明るい雰囲気づくりや話の輪への参加が自然で、新しい人との出会いにも抵抗が少ないでしょう。",
+        "人との関わりがエネルギーの源。初対面でも自分から話しかけ、場を明るくする力があります。にぎやかさのあとに、ひとりで静かに戻る時間があるとさらに心地よく過ごせます。"
+      ]
+    },
+    A: {
+      rowName: "協調性", displayName: "協調性", radarName: "協調性",
+      tag: "思いやりと調和", star: "思いやりで人を包む星", cvar: "--c-a",
+      about: "人とのあいだで、どれだけ相手の気持ちに寄り添い、協力を大切にするか。優しさと率直さのバランスを見る星です。",
+      bands: [
+        "自分の考えや本音を曲げずに通す、率直で独立心のあるタイプ。空気に合わせるより、納得できるかどうかを大切にします。言葉を少しやわらげると、誠実さがより伝わりやすくなります。",
+        "基本は自分の軸を持ちつつ、必要な場面では相手に合わせる柔軟さを備えたタイプ。率直な意見が言える一方で、相手の気持ちに配慮する余白も持っています。",
+        "相手の立場を想像しながら、自分の意見もほどよく伝えられるタイプ。譲れるところは譲り、ここぞという場ではしっかり主張できる、バランスのよい協調性があります。",
+        "相手の気持ちに敏感で、自然に思いやりのある行動がとれるタイプ。まわりの人を安心させる温かさがあり、困っている人がいると放っておけません。",
+        "人の気持ちをわがことのように感じる、思いやりの塊のようなタイプ。人を安心させる包容力があります。そのぶん他人の期待に合わせすぎないよう、自分の「こうしたい」も大切にしてあげてください。"
+      ]
+    },
+    C: {
+      rowName: "誠実性", displayName: "誠実性", radarName: "誠実性",
+      tag: "段取りと継続", star: "コツコツ積み上げる星", cvar: "--c-c",
+      about: "計画を立ててコツコツ続ける力、責任感、整理整頓の傾向。目標へ向かう粘り強さの星です。",
+      bands: [
+        "決まった段取りより、そのときの気分やひらめきで動く自由なタイプ。枠にとらわれない発想ができる反面、締め切りや整理は工夫が必要。小さな仕組みをつくると、気楽に続けられます。",
+        "やるときはやるけれど、気分や勢いに左右されやすいタイプ。完璧を目指さず、ざっくりとした目安を立てるくらいが、自分のペースに合っています。",
+        "やるべきことはおおむねこなしつつ、休むときはしっかり休むタイプ。無理なく続けられる自分のリズムを持っていて、予定通りにいかないときも柔軟に対応できます。",
+        "約束や期限を守り、コツコツ積み上げる力のあるタイプ。身の回りを整えるのが苦にならず、任された仕事は安心して任せられる印象を与えます。",
+        "高い責任感と計画性で、物事をきっちり仕上げるタイプ。細部まで目が届き、周りからの信頼も厚いでしょう。そのぶん自分にも厳しくなりがちなので、手を抜く日があってもよいのです。"
+      ]
+    },
+    N: {
+      rowName: "感受性", displayName: "神経症傾向（感受性）", radarName: "神経症傾向",
+      tag: "心のセンサー", star: "細やかに感じ取るセンサーの星", cvar: "--c-n",
+      about: "「神経症傾向」という名前は少しこわく聞こえますが、ここでは「心のセンサー＝感受性」と呼んでいます。うれしい・悲しい・不安などの感情の揺れやすさ、刺激への敏感さを見る星です。高いことは弱さではなく、細やかに感じ取れる力。低いことは、感情の波が穏やかなどっしりした心を表します。",
+      bands: [
+        "感情の波が穏やかで、多少のことでは動じにくいタイプ。落ち着いた空気をまわりに与え、ピンチでも冷静に対処しやすいでしょう。自分の本心の感情に意識を向けると、またちがう豊かさも見えてきます。",
+        "基本的に落ち着いていて、不安やストレスを引きずりにくいタイプ。感情の起伏はゆるやかで、安心感のある存在です。大切な場面では、少しだけ丁寧に気持ちを確かめると安心できます。",
+        "うれしいときは喜び、しんどいときは落ち込む、ごく自然な心の動きをするタイプ。ストレスを感じたら、早めに休む・話すなど自分なりのケアを心がけると整いやすくなります。",
+        "人の表情や場の空気、小さな変化によく気づく、心のセンサーの鋭いタイプ。共感力が高く、先回りして気づけるのが強み。眠ることや静かな時間で、こまめにセンサーを休ませてあげてください。",
+        "とても繊細で、刺激や感情の波を深く受け取るタイプ。これは「弱さ」ではなく、細やかなことを感じ取れる高性能なセンサーです。疲れやすいぶん、静かな環境・安心できる人・自分をいたわる時間が大きな味方になります。"
+      ]
+    },
+    O: {
+      rowName: "開放性", displayName: "開放性", radarName: "開放性",
+      tag: "好奇心と想像力", star: "好奇心と想像力きらめく星", cvar: "--c-o",
+      about: "新しい考えや抽象的なテーマ、美しいもの・不思議なものへの心の開き。学びや創造へのワクワクを見る星です。",
+      bands: [
+        "目に見える現実や実用的なことを大切にする、地に足のついたタイプ。抽象的な話や新しいやり方より、慣れた確かなものを好む傾向があります。そんな中でも「これは好き」と思える小さな好奇心を育てると、毎日が少し広がります。",
+        "新しいものに興味はあるけれど、無理に背伸びはしない現実的なタイプ。自分の世界と普段の暮らしをバランスよく大切にしています。",
+        "新しいことへの興味と、いつもの安定のバランスがとれたタイプ。気になることには軽く触れてみて、自分に合うものだけを選んで取り入れられます。",
+        "好奇心が豊かで、知らない世界や美しいもの、考えたこともない発想に心が動くタイプ。旅・本・音楽・学びなど、心に火がつくものを見つけると、ぐんぐん世界が広がります。",
+        "想像力と好奇心がとても豊かで、新しい考えや抽象的なテーマ、芸術や不思議な世界を心から楽しめるタイプ。枠にとらわれない発想で、まわりに新鮮な風を運びます。"
+      ]
+    }
+  };
+
+  /* ============================================================
+     はすすはすぴ（HSS型HSP）とのつながりメモ
+     開放性（O）× 神経症傾向・感受性（N）× 外向性（E）から見る
+     水準: H = 高め（61%以上） / M = ふつう（41〜60%） / L = 低め（40%以下）
+     ============================================================ */
+  var HSS_PAIR = {
+    HH: "好奇心のアンテナ（開放性）と、細やかな心のセンサー（感受性）がどちらも高く輝いています。新しいものにワクワクする気持ちと、人の表情や場の空気を細かく感じ取る繊細さが、同時に動いている配置です。",
+    HM: "好奇心のアンテナ（開放性）は高く、心のセンサー（感受性）はほどほど。新しい世界へ踏み出すワクワクが前に出やすく、感情の波はわりと自分で整えられる配置です。",
+    HL: "好奇心のアンテナ（開放性）は高く、心のセンサー（感受性）は落ち着いています。新しいことへの興味が旺盛で、多少の刺激では動じにくい、軽やかな探究心の持ち主です。",
+    MH: "心のセンサー（感受性）が高く、好奇心（開放性）はほどほど。新しい刺激を追いかけるよりも、身の回りの変化や人の気持ちを細やかに感じ取る繊細さが光る配置です。",
+    MM: "好奇心（開放性）も心のセンサー（感受性）もほどほどで、バランスのとれた配置。特別に刺激を求めずとも、日々の中の小さな発見や人の気持ちを自然に受け取れます。",
+    ML: "好奇心（開放性）はほどほど、心のセンサー（感受性）は落ち着いています。落ち着いた現実感覚で、目の前のことを着実に楽しめる配置です。",
+    LH: "好奇心（開放性）は控えめで、心のセンサー（感受性）が高く輝いています。新しい刺激を追うより、慣れた安心できる環境でこそ力を発揮するタイプ。小さな変化によく気づき、人の気持ちに寄り添えます。",
+    LM: "好奇心（開放性）は控えめで、心のセンサー（感受性）はほどほど。新しい刺激より、慣れた環境で落ち着きを楽しむタイプ。日々の小さな変化には、自然と気づけるほうです。",
+    LL: "好奇心（開放性）も心のセンサー（感受性）も控えめで、落ち着いた現実的な配置。目に見える確かなことを大切にし、毎日の暮らしを安定して積み重ねる力があります。"
+  };
+  var HSS_EXTRA = {
+    H: "外向性も高めなので、人との関わりそのものがエネルギーの源。にぎやかな場や新しい出会いも楽しめます。",
+    M: "外向性は中くらいなので、人と過ごす時間とひとりで静かに過ごす時間、どちらもバランスよく楽しめます。",
+    L: "外向性は控えめなので、少人数やひとりの時間でじっくり心を満たすタイプ。静かな回復時間が何よりの充電になります。"
+  };
+  var HSS_BRIDGE = {
+    HHH: "はすすはすぴ（HSS型HSP）の見方でいうと、外からは「明るくて行動的」に見えやすく、内側では繊細なセンサーがフル稼働している「外向的HSS型HSP（HSS型HSE）」の景色に重なりやすい配置です。ワクワクも人との時間も楽しみながら、帰宅後にどっと疲れやすい――そんな両面に心当たりがあるかもしれません。",
+    HHM: "はすすはすぴ（HSS型HSP）の見方でいうと、好奇心のアクセルと繊細なブレーキの両方を備えた「HSS型HSP」の特性が、真ん中あたりで光る配置。人と会うのは好きでも、ひとりに戻る時間を確保するとぐっと安定します。",
+    HHL: "はすすはすぴ（HSS型HSP）の見方でいうと、好奇心と繊細さは高いけれど、外へ出るエネルギーは控えめ。ひとりの世界で深く探究し、心を許した相手にだけそっと見せる、静かなHSP寄りの配置です。",
+    HMH: "はすすはすぴ（HSS型HSP）の見方でいうと、新しいものへ飛び込む好奇心と人へのエネルギーが前に出て、刺激を楽しむHSS的な面が光る配置。心のセンサーも働いているので、疲れを感じたら早めに休むと長く楽しめます。",
+    HMM: "はすすはすぴ（HSS型HSP）の見方でいうと、HSS的なワクワクを無理なく日常に取り入れられる配置。気になったことはまず試してみて、自分に合うものだけを残していけます。",
+    HML: "はすすはすぴ（HSS型HSP）の見方でいうと、好奇心は旺盛でも、それを外に発揮するより、ひとりの時間に本や音楽、旅の計画などで静かに深めるタイプ。自分のペースで味わう刺激が一番合っています。",
+    HLH: "はすすはすぴ（HSS型HSP）の見方でいうと、好奇心のままに新しいことや人へ飛び込み、多少のことでは動じにくい、HSS的なアクセルの軽やかさが特徴。挑戦を楽しめるタイプです。",
+    HLM: "はすすはすぴ（HSS型HSP）の見方でいうと、好奇心は旺盛だけれど感情の波には振り回されにくい配置。新しい世界をのぞいて、心地よく取り入れられます。",
+    HLL: "はすすはすぴ（HSS型HSP）の見方でいうと、ひとりでじっくり想像力や探究心をふくらませる静かな探索者。外向きのエネルギーは小さくても、内側の世界はとても豊かです。",
+    MHH: "はすすはすぴ（HSS型HSP）の見方でいうと、人前では明るく振る舞いながら内側では繊細なセンサーが働きやすい、HSS型HSP的な両面が垣間見える配置。にぎやかな場のあとは、意識して静かな時間をつくると整います。",
+    MHM: "はすすはすぴ（HSS型HSP）の見方でいうと、新しい刺激を追うより、安心できる人や場でこそ繊細さと探究心を発揮するHSP寄りの配置。落ち着いた環境が力を引き出します。",
+    MHL: "はすすはすぴ（HSS型HSP）の見方でいうと、ひとりの静かな時間でこそ力が満ちる、HSPの繊細さが際立つ配置。刺激を無理に求めず、自分のペースを守ることが大切です。",
+    MMH: "はすすはすぴ（HSS型HSP）の見方では、外向性が高めなので人との時間を楽しみつつ、疲れたら早めに休むことでバランスが取れます。",
+    MMM: "はすすはすぴ（HSS型HSP）の見方では、刺激を求めすぎず、安心できる場でこそ力を発揮する穏やかな配置です。",
+    MML: "はすすはすぴ（HSS型HSP）の見方では、ひとりの時間を大切にしながら、心を許した人とじっくり関わるスタイルが合います。",
+    MLH: "はすすはすぴ（HSS型HSP）の見方では、外向性が高めで人との関わりは好きだけど、刺激を追いすぎず落ち着いた環境を好む配置。地に足のついた行動力が強みです。",
+    MLM: "はすすはすぴ（HSS型HSP）の見方では、落ち着いた好奇心とほどよい外向性で、日常をバランスよく楽しめる配置です。",
+    MLL: "はすすはすぴ（HSS型HSP）の見方では、静かな環境でじっくり自分のペースを保てる配置。大きな刺激より、小さな安心の積み重ねが力になります。",
+    LHH: "はすすはすぴ（HSS型HSP）の見方でいうと、人との関わりの中で刺激を受けやすく、にぎやかな場のあとはひとりで静かに回復する時間が必要なタイプ。慣れた環境でこそ、繊細なセンサーと気配りが光ります。",
+    LHM: "はすすはすぴ（HSS型HSP）の見方でいうと、新しい刺激より、慣れた安心できる人と場でこそ力を発揮するHSP寄りの配置。小さな変化に気づける繊細さが強みです。",
+    LHL: "はすすはすぴ（HSS型HSP）の見方でいうと、ひとりの静かな時間が何よりの充電。刺激を無理に求めず、安心できる環境でこそ繊細なセンサーが生きてきます。",
+    LMH: "はすすはすぴ（HSS型HSP）の見方では、外向性が高めで人との時間を楽しみつつ、落ち着いた環境でこそ力を発揮する配置です。",
+    LMM: "はすすはすぴ（HSS型HSP）の見方では、ほどよい外向性と落ち着いた感受性で、安心できる場を大切にする配置です。",
+    LML: "はすすはすぴ（HSS型HSP）の見方では、ひとりの時間と安心できる少人数の関係を大切にする、静かな配置です。",
+    LLH: "はすすはすぴ（HSS型HSP）の見方では、外向性が高めなので人との時間を楽しみつつ、現実的で地に足のついた行動力が強みになる配置です。",
+    LLM: "はすすはすぴ（HSS型HSP）の見方では、刺激を求めすぎず、落ち着いた日常を自分のペースで大切にできる配置です。",
+    LLL: "はすすはすぴ（HSS型HSP）の見方では、静かな環境で落ち着いて過ごすことを好み、安心できる少人数の関係をゆっくり育てるタイプです。"
+  };
+
+  /* ============================================================
+     保存キー（1人・1問ごとに別キー）
+       bf5_v1_person_<pid>   受検者の名前 {id,name,created,createdStr}
+       bf5_v1_ans_<pid>_<n>  各回答 "1".."5"（n = 1..50）
+       bf5_v1_step_<pid>     次に答える設問の位置（0..50）
+       bf5_v1_result_<pid>   結果のキャッシュ {name,date,savedAt,scores}
+       bf5_v1_current        いま開いている受検者の pid
+       bf5_v1_latest         最後に開いた結果の読み解き用サマリー
+     ============================================================ */
+  var PREFIX = "bf5_v1_";
+  var K_PERSON = PREFIX + "person_";
+  var K_ANS = PREFIX + "ans_";
+  var K_STEP = PREFIX + "step_";
+  var K_RESULT = PREFIX + "result_";
+  var K_CURRENT = PREFIX + "current";
+  var K_LATEST = PREFIX + "latest";
+
+  function ansKey(pid, idx0){ return K_ANS + pid + "_" + (idx0 + 1); }
+  function stepKey(pid){ return K_STEP + pid; }
+  function resultKey(pid){ return K_RESULT + pid; }
+  function personKey(pid){ return K_PERSON + pid; }
+
+  /* localStorage が使えない画面（プライベートブラウズ等）でも、
+     その場で最後まで受けられるよう、メモリにも控える */
+  var memStore = {};
+  function safeGet(key){
+    try{ return localStorage.getItem(key); }catch(e){}
+    return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+  }
+  function safeSet(key, val){
+    try{ localStorage.setItem(key, val); return; }catch(e){}
+    memStore[key] = String(val);
+  }
+  function safeRemove(key){
+    try{ localStorage.removeItem(key); }catch(e){}
+    delete memStore[key];
+  }
+  function parseJSON(s){
+    if(!s) return null;
+    try{ return JSON.parse(s); }catch(e){ return null; }
+  }
+
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function slashDate(iso){ return iso ? String(iso).replace(/-/g, "/") : ""; }
+  function jpDate(iso){
+    var p = String(iso || "").split("-");
+    if(p.length === 3){ return (+p[0]) + "年" + (+p[1]) + "月" + (+p[2]) + "日"; }
+    return iso || "";
+  }
+
+  function newPid(){
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* ============ 受検者 ============ */
+  function getPerson(pid){
+    var p = parseJSON(safeGet(personKey(pid)));
+    if(p && p.id && p.name){ return p; }
+    return null;
+  }
+  function listPeople(){
+    var out = [];
+    var seen = {};
+    function addKey(k){
+      if(!k || k.indexOf(K_PERSON) !== 0){ return; }
+      var p = parseJSON(safeGet(k));
+      if(p && p.id && p.name && !seen[p.id]){
+        seen[p.id] = true;
+        out.push(p);
+      }
+    }
+    try{
+      for(var i = 0; i < localStorage.length; i++){ addKey(localStorage.key(i)); }
+    }catch(e){}
+    for(var mk in memStore){
+      if(Object.prototype.hasOwnProperty.call(memStore, mk)){ addKey(mk); }
+    }
+    out.sort(function(a, b){ return (b.created || 0) - (a.created || 0); });
+    return out;
+  }
+  function findPersonByName(name){
+    var people = listPeople();
+    for(var i = 0; i < people.length; i++){
+      if(people[i].name === name){ return people[i]; }
+    }
+    return null;
+  }
+
+  /* ============ 回答 ============ */
+  function getAnswers(pid){
+    var arr = [];
+    for(var i = 0; i < ITEMS.length; i++){ arr.push(safeGet(ansKey(pid, i))); }
+    return arr;
+  }
+  function isAnswered(pid, idx){ return safeGet(ansKey(pid, idx)) !== null; }
+  function answeredCount(pid){
+    var c = 0;
+    for(var i = 0; i < ITEMS.length; i++){ if(isAnswered(pid, i)){ c++; } }
+    return c;
+  }
+  function allAnswered(pid){ return answeredCount(pid) === ITEMS.length; }
+  function firstUnanswered(pid){
+    for(var i = 0; i < ITEMS.length; i++){ if(!isAnswered(pid, i)){ return i; } }
+    return -1;
+  }
+  function parseResult(pid){ return parseJSON(safeGet(resultKey(pid))); }
+
+  /* ============ 採点（各因子10問 / 10〜50点 / 0〜100%換算） ============ */
+  function computeScores(ans){
+    var raw = { E: 0, A: 0, C: 0, N: 0, O: 0 };
+    for(var i = 0; i < ITEMS.length; i++){
+      var v = parseInt(ans[i], 10);
+      if(isNaN(v) || v < 1 || v > 5){ v = 3; }
+      var it = ITEMS[i];
+      raw[it[1]] += (it[2] > 0 ? v : 6 - v);
+    }
+    var out = {};
+    for(var j = 0; j < ORDER.length; j++){
+      var k = ORDER[j];
+      var r = raw[k];
+      var pct = Math.round((r - 10) / 40 * 100);
+      var band = pct < 21 ? 0 : pct < 41 ? 1 : pct < 61 ? 2 : pct < 81 ? 3 : 4;
+      out[k] = { raw: r, pct: pct, band: band };
+    }
+    return out;
+  }
+  function lvl(p){ return p >= 61 ? "H" : (p <= 40 ? "L" : "M"); }
+  function topFactor(scores){
+    var best = ORDER[0];
+    for(var i = 1; i < ORDER.length; i++){
+      if(scores[ORDER[i]].pct > scores[best].pct){ best = ORDER[i]; }
+    }
+    return best;
+  }
+
+  /* ============ 画面状態 ============ */
+  var state = {
+    pid: null,
+    qIndex: 0,
+    result: null,
+    samePid: null,
+    advancing: false
+  };
+  var advTimer = null;
+  var toastTimer = null;
+
+  function $(id){ return document.getElementById(id); }
+
+  function showScreen(name){
+    $("screen-home").hidden = (name !== "home");
+    $("screen-quiz").hidden = (name !== "quiz");
+    $("screen-result").hidden = (name !== "result");
+  }
+
+  function showToast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+  }
+
+  /* ============ ホーム描画 ============ */
+  function miniRadarSvg(scores){
+    var cx = 22, cy = 23, R = 15;
+    var pts = [], dpts = [];
+    for(var i = 0; i < 5; i++){
+      var a = (-90 + 72 * i) * Math.PI / 180;
+      pts.push(round1(cx + R * Math.cos(a)) + "," + round1(cy + R * Math.sin(a)));
+      var rr = Math.max(2, R * (scores[ORDER[i]].pct / 100));
+      dpts.push(round1(cx + rr * Math.cos(a)) + "," + round1(cy + rr * Math.sin(a)));
+    }
+    var top = topFactor(scores);
+    var col = "var(" + FACTORS[top].cvar + ")";
+    return '<svg viewBox="0 0 44 46" aria-hidden="true">'
+      + '<polygon points="' + pts.join(" ") + '" fill="none" stroke="var(--line)" stroke-width="1"/>'
+      + '<polygon points="' + dpts.join(" ") + '" style="fill:' + col + ';fill-opacity:.26;stroke:' + col + ';stroke-width:1.4;stroke-linejoin:round;"/>'
+      + '</svg>';
+  }
+  function round1(n){ return Math.round(n * 10) / 10; }
+
+  function renderPeople(){
+    var people = listPeople();
+    var sec = $("peopleSection");
+    var list = $("peopleList");
+    list.innerHTML = "";
+    if(!people.length){
+      sec.hidden = true;
+      return;
+    }
+    sec.hidden = false;
+    for(var i = 0; i < people.length; i++){
+      (function(p){
+        var count = answeredCount(p.id);
+        var complete = (count === ITEMS.length);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "person-card";
+
+        var mini = document.createElement("span");
+        mini.className = "person-mini";
+
+        var info = document.createElement("span");
+        info.className = "person-info";
+        var nm = document.createElement("span");
+        nm.className = "person-name";
+        nm.textContent = p.name;
+        var meta = document.createElement("span");
+        meta.className = "person-meta";
+
+        if(complete){
+          var res = parseResult(p.id);
+          var scores = (res && res.scores) ? res.scores : computeScores(getAnswers(p.id));
+          mini.innerHTML = miniRadarSvg(scores);
+          var d = res && res.date ? res.date : (p.createdStr || "");
+          meta.textContent = "受検日 " + slashDate(d) + " ・ 完了";
+          btn.setAttribute("aria-label", p.name + " の結果を開く");
+        }else{
+          mini.innerHTML = '<svg viewBox="0 0 44 46" aria-hidden="true"><polygon points="22,8 36.3,18.4 30.8,35.2 13.2,35.2 7.7,18.4" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="22" cy="23" r="1.8" fill="var(--gold)"/></svg>';
+          var cd = p.createdStr ? slashDate(p.createdStr) + " 開始 ・ " : "";
+          meta.textContent = cd + count + " / 50問";
+          btn.setAttribute("aria-label", p.name + " の続きから答える");
+        }
+        info.appendChild(nm);
+        info.appendChild(meta);
+        var arrow = document.createElement("span");
+        arrow.className = "person-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+        btn.appendChild(mini);
+        btn.appendChild(info);
+        btn.appendChild(arrow);
+        btn.addEventListener("click", function(){ openPerson(p.id); });
+        list.appendChild(btn);
+      })(people[i]);
+    }
+  }
+
+  function setStartInputDefault(){
+    var people = listPeople();
+    var input = $("nameInput");
+    if(!people.length){
+      input.value = "しょこさん";
+      input.placeholder = "例：しょこさん";
+    }else{
+      input.value = "";
+      input.placeholder = "例：あゆちゃん";
+    }
+  }
+
+  function hideSamePanel(){
+    $("samePanel").hidden = true;
+    state.samePid = null;
+  }
+
+  function showSamePanel(person){
+    state.samePid = person.id;
+    var count = answeredCount(person.id);
+    var complete = (count === ITEMS.length);
+    var msg = $("sameMsg");
+    var primary = $("samePrimary");
+    var restart = $("sameRestart");
+    if(complete){
+      var res = parseResult(person.id);
+      var d = res && res.date ? slashDate(res.date) : "";
+      msg.textContent = "「" + person.name + "」の星図はすでにあります" + (d ? "（" + d + " 受検）" : "") + "。";
+      primary.textContent = "結果を見る";
+      primary.setAttribute("data-act", "view");
+      restart.textContent = "もう一度はじめる（回答をクリア）";
+    }else{
+      msg.textContent = "「" + person.name + "」の回答が途中（" + count + " / 50問）あります。";
+      primary.textContent = "続きから（" + (Math.min(count + 1, 50)) + "問目）";
+      primary.setAttribute("data-act", "resume");
+      restart.textContent = "最初からはじめる（回答をクリア）";
+    }
+    $("samePanel").hidden = false;
+    try{ $("samePanel").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+  }
+
+  function startFlow(rawName){
+    var name = String(rawName || "").replace(/^\s+|\s+$/g, "");
+    if(!name){
+      showToast("名前を入れてください");
+      $("nameInput").focus();
+      return;
+    }
+    var existing = findPersonByName(name);
+    if(existing){
+      showSamePanel(existing);
+      return;
+    }
+    var pid = newPid();
+    var person = { id: pid, name: name, created: Date.now(), createdStr: todayStr() };
+    safeSet(personKey(pid), JSON.stringify(person));
+    safeSet(K_CURRENT, pid);
+    safeSet(stepKey(pid), "0");
+    hideSamePanel();
+    renderPeople();
+    state.pid = pid;
+    state.qIndex = 0;
+    state.result = null;
+    $("nameInput").value = "";
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  function clearAnswers(pid){
+    for(var i = 0; i < ITEMS.length; i++){ safeRemove(ansKey(pid, i)); }
+    safeRemove(stepKey(pid));
+    safeRemove(resultKey(pid));
+    var p = getPerson(pid);
+    var latest = safeGet(K_LATEST) || "";
+    if(p && latest.indexOf("名前: " + p.name + "\n") >= 0){ safeRemove(K_LATEST); }
+  }
+
+  function openPerson(pid){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    if(allAnswered(pid)){
+      showResult(pid, false);
+    }else{
+      resumeQuiz(pid);
+    }
+  }
+
+  function resumeQuiz(pid){
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    var saved = parseInt(safeGet(stepKey(pid)), 10);
+    var un = firstUnanswered(pid);
+    var idx = 0;
+    if(!isNaN(saved) && saved >= 0 && saved <= 49){
+      idx = saved;
+    }else if(un >= 0){
+      idx = un;
+    }
+    if(un >= 0 && isAnswered(pid, idx)){
+      idx = un;
+    }
+    state.qIndex = idx;
+    state.result = null;
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ 質問画面 ============ */
+  function renderQuestion(){
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    var person = getPerson(pid);
+    $("qPerson").textContent = person ? person.name : "";
+    $("qCount").textContent = (idx + 1) + " / 50";
+    $("qprogFill").style.width = Math.round(((idx + 1) / ITEMS.length) * 100) + "%";
+    $("qNum").textContent = "Q." + (idx + 1);
+    $("qText").textContent = ITEMS[idx][0];
+
+    var cur = safeGet(ansKey(pid, idx));
+    var opts = $("opts");
+    opts.innerHTML = "";
+    for(var i = 0; i < OPTIONS.length; i++){
+      (function(o){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.setAttribute("data-v", String(o.v));
+        b.setAttribute("role", "radio");
+        var sel = (cur === String(o.v));
+        b.setAttribute("aria-checked", sel ? "true" : "false");
+        if(sel){ b.classList.add("selected"); }
+
+        var num = document.createElement("span");
+        num.className = "opt-num";
+        num.textContent = String(o.v);
+        var lab = document.createElement("span");
+        lab.className = "opt-label";
+        lab.textContent = o.label;
+        var marks = document.createElement("span");
+        marks.className = "opt-marks";
+        marks.setAttribute("aria-hidden", "true");
+        for(var j = 0; j < 5; j++){
+          var pip = document.createElement("i");
+          pip.className = "pip";
+          marks.appendChild(pip);
+        }
+        b.appendChild(num);
+        b.appendChild(lab);
+        b.appendChild(marks);
+        b.addEventListener("click", function(){ selectOption(o.v); });
+        opts.appendChild(b);
+      })(OPTIONS[i]);
+    }
+    $("prevBtn").disabled = (idx === 0);
+    var canBack = allAnswered(pid) && !!parseResult(pid);
+    $("toResultBtn").hidden = !canBack;
+  }
+
+  function markSelected(v){
+    var btns = $("opts").querySelectorAll(".opt");
+    for(var i = 0; i < btns.length; i++){
+      var on = (btns[i].getAttribute("data-v") === String(v));
+      btns[i].classList.toggle("selected", on);
+      btns[i].setAttribute("aria-checked", on ? "true" : "false");
+    }
+  }
+
+  function selectOption(v){
+    if(state.advancing){ return; }
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    safeSet(ansKey(pid, idx), String(v));
+    markSelected(v);
+    state.advancing = true;
+    clearTimeout(advTimer);
+    advTimer = setTimeout(function(){
+      state.advancing = false;
+      if(idx < ITEMS.length - 1){
+        var next = idx + 1;
+        state.qIndex = next;
+        safeSet(stepKey(pid), String(next));
+        renderQuestion();
+        window.scrollTo(0, 0);
+      }else{
+        safeSet(stepKey(pid), "50");
+        if(allAnswered(pid)){
+          finishQuiz();
+        }else{
+          var un = firstUnanswered(pid);
+          state.qIndex = (un >= 0 ? un : idx);
+          renderQuestion();
+          window.scrollTo(0, 0);
+        }
+      }
+    }, 230);
+  }
+
+  function prevQuestion(){
+    if(state.advancing){ return; }
+    if(state.qIndex <= 0){ return; }
+    state.qIndex = state.qIndex - 1;
+    safeSet(stepKey(state.pid), String(state.qIndex));
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function editAnswers(){
+    if(!state.pid){ return; }
+    state.qIndex = 0;
+    safeSet(stepKey(state.pid), "0");
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  function finishQuiz(){
+    showResult(state.pid, true);
+    showToast("50問、おつかれさま！星図ができました");
+  }
+
+  /* ============ 結果画面 ============ */
+  function showResult(pid, isNew){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    var ans = getAnswers(pid);
+    var scores = computeScores(ans);
+    var prev = parseResult(pid);
+    var today = todayStr();
+    var date = (prev && prev.date) ? prev.date : today;
+    if(isNew || !prev){ date = today; }
+    var res = {
+      name: person.name,
+      date: date,
+      savedAt: Date.now(),
+      scores: scores
+    };
+    safeSet(resultKey(pid), JSON.stringify(res));
+    safeSet(K_CURRENT, pid);
+    var latest = buildLatestText(res);
+    if(safeGet(K_LATEST) !== latest){ safeSet(K_LATEST, latest); }
+    state.pid = pid;
+    state.result = res;
+    renderResult(res);
+    showScreen("result");
+    window.scrollTo(0, 0);
+  }
+
+  function radarSvgInner(scores){
+    var cx = 180, cy = 168, R = 100;
+    function P(i, r){
+      var a = (-90 + 72 * i) * Math.PI / 180;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+    function f1(n){ return String(Math.round(n * 10) / 10); }
+    var out = "";
+    out += '<title id="radarTitle">5因子のレーダーチャート</title>';
+    var desc = "";
+    for(var i = 0; i < ORDER.length; i++){
+      if(i){ desc += "、"; }
+      desc += FACTORS[ORDER[i]].rowName + " " + scores[ORDER[i]].pct + "%";
+    }
+    out += '<desc id="radarDesc">' + desc + '</desc>';
+
+    var rings = [0.2, 0.4, 0.6, 0.8, 1];
+    for(var r = 0; r < rings.length; r++){
+      var pts = [];
+      for(var j = 0; j < 5; j++){
+        var p = P(j, R * rings[r]);
+        pts.push(f1(p[0]) + "," + f1(p[1]));
+      }
+      out += '<polygon class="rd-ring' + (rings[r] === 1 ? ' rd-ring-outer' : '') + '" points="' + pts.join(" ") + '"/>';
+    }
+    for(var s = 0; s < 5; s++){
+      var sp = P(s, R);
+      out += '<line class="rd-spoke" x1="' + cx + '" y1="' + cy + '" x2="' + f1(sp[0]) + '" y2="' + f1(sp[1]) + '"/>';
+    }
+    var dpts = [], vpts = [];
+    for(var k = 0; k < 5; k++){
+      var rr = Math.max(4, R * scores[ORDER[k]].pct / 100);
+      var dp = P(k, rr);
+      vpts.push(dp);
+      dpts.push(f1(dp[0]) + "," + f1(dp[1]));
+    }
+    out += '<polygon class="rd-shape" points="' + dpts.join(" ") + '"/>';
+    for(var d = 0; d < 5; d++){
+      var fk = ORDER[d];
+      out += '<circle class="rd-dot" cx="' + f1(vpts[d][0]) + '" cy="' + f1(vpts[d][1]) + '" r="4.6" style="fill:var(' + FACTORS[fk].cvar + ')"/>';
+    }
+    out += '<circle class="rd-center" cx="' + cx + '" cy="' + cy + '" r="2.4"/>';
+
+    var L = [
+      { k: "E", x: 180, y: 45, anchor: "middle", pctY: 28 },
+      { k: "A", x: 291, y: 133, anchor: "start", pctY: 150 },
+      { k: "C", x: 255, y: 256, anchor: "start", pctY: 273 },
+      { k: "N", x: 105, y: 246, anchor: "end", pctY: 281, mid: "（感受性）", midY: 262 },
+      { k: "O", x: 69, y: 133, anchor: "end", pctY: 150 }
+    ];
+    for(var l = 0; l < L.length; l++){
+      var q = L[l];
+      out += '<text class="rd-label" x="' + q.x + '" y="' + q.y + '" text-anchor="' + q.anchor + '">' + FACTORS[q.k].radarName + '</text>';
+      if(q.mid){
+        out += '<text class="rd-mid" x="' + q.x + '" y="' + q.midY + '" text-anchor="' + q.anchor + '">' + q.mid + '</text>';
+      }
+      out += '<text class="rd-pct" x="' + q.x + '" y="' + q.pctY + '" text-anchor="' + q.anchor + '" style="fill:var(' + FACTORS[q.k].cvar + ')">' + scores[q.k].pct + '%</text>';
+    }
+    return out;
+  }
+
+  function scoreRowHtml(k){
+    var f = FACTORS[k];
+    var sc = state.result.scores[k];
+    return '<li class="score-row" style="--fc:var(' + f.cvar + ')">'
+      + '<div class="score-top">'
+      + '<span class="s-dot" aria-hidden="true"></span>'
+      + '<span class="s-name">' + f.rowName + '</span>'
+      + '<span class="s-band">' + BAND_LABELS[sc.band] + '</span>'
+      + '<span class="s-pct">' + sc.pct + '<small>%</small></span>'
+      + '</div>'
+      + '<div class="s-bar" aria-hidden="true"><span style="width:' + sc.pct + '%"></span></div>'
+      + '</li>';
+  }
+
+  function detailHtml(k){
+    var f = FACTORS[k];
+    var sc = state.result.scores[k];
+    return '<article class="factor-detail" style="--fc:var(' + f.cvar + ')">'
+      + '<header class="fd-head">'
+      + '<svg class="fd-star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 Q10 10 18.5 10 Q10 10 10 18.5 Q10 10 1.5 10 Q10 10 10 1.5 Z" fill="currentColor"/></svg>'
+      + '<h3 class="fd-name">' + f.displayName + '</h3>'
+      + '<span class="fd-tag">' + f.tag + '</span>'
+      + '<span class="fd-score">' + sc.pct + '% ・ ' + BAND_LABELS[sc.band] + '</span>'
+      + '</header>'
+      + '<p class="fd-about">' + f.about + '</p>'
+      + '<p class="fd-text">' + f.bands[sc.band] + '</p>'
+      + '<p class="fd-raw">' + sc.raw + ' / 50点（10〜50点の範囲）</p>'
+      + '</article>';
+  }
+
+  function renderResult(res){
+    var s = res.scores;
+    $("resName").textContent = res.name + " の星図";
+    $("resSub").textContent = "ビッグファイブ性格診断 ・ " + jpDate(res.date);
+    $("resTopName").textContent = res.name;
+    $("radar").innerHTML = radarSvgInner(s);
+
+    var top = topFactor(s);
+    var tsValue = $("tsValue");
+    tsValue.textContent = FACTORS[top].displayName + " ・ " + BAND_LABELS[s[top].band];
+    tsValue.style.setProperty("--fc", "var(" + FACTORS[top].cvar + ")");
+    $("tsNote").textContent = FACTORS[top].star;
+
+    $("scoreList").innerHTML = ORDER.map(scoreRowHtml).join("");
+    $("factorList").innerHTML = ORDER.map(detailHtml).join("");
+
+    var oL = lvl(s.O.pct), nL = lvl(s.N.pct), eL = lvl(s.E.pct);
+    var chips = [
+      { k: "O", label: "開放性" },
+      { k: "N", label: "感受性" },
+      { k: "E", label: "外向性" }
+    ];
+    $("memoChips").innerHTML = chips.map(function(c){
+      return '<span class="memo-chip" style="--fc:var(' + FACTORS[c.k].cvar + ')">' + c.label + ' <b>' + BAND_LABELS[s[c.k].band] + '</b></span>';
+    }).join("");
+
+    var paras = [
+      HSS_PAIR[oL + nL] || "",
+      HSS_EXTRA[eL] || "",
+      HSS_BRIDGE[oL + nL + eL] || ""
+    ];
+    $("memoBody").innerHTML = paras.map(function(t){ return '<p class="memo-p">' + t + '</p>'; }).join("");
+
+    $("manualCopy").hidden = true;
+    $("manualText").value = "";
+  }
+
+  /* ============ コピー用テキスト ============ */
+  function buildLineText(res){
+    var s = res.scores;
+    var lines = [
+      "🧭 ビッグファイブ性格診断（IPIP-50）",
+      res.name + " の星図 ／ " + slashDate(res.date),
+      ""
+    ];
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      var f = FACTORS[k];
+      var sc = s[k];
+      lines.push("・" + f.rowName + "　" + sc.pct + "%（" + sc.raw + "/50点・" + BAND_LABELS[sc.band] + "）");
+    }
+    var top = topFactor(s);
+    lines.push("");
+    lines.push("いちばん輝いている星：" + FACTORS[top].displayName + "（" + FACTORS[top].star + "）");
+    lines.push("※ 5因子それぞれ10問・10〜50点を0〜100%に換算した、自分のためのスコアです。");
+    return lines.join("\n");
+  }
+
+  function buildLatestText(res){
+    var s = res.scores;
+    var lines = [
+      "【ビッグファイブ性格診断（IPIP-50） 最新結果】",
+      "名前: " + res.name,
+      "受検日: " + res.date
+    ];
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      var f = FACTORS[k];
+      var sc = s[k];
+      lines.push(f.displayName + ": " + sc.raw + "/50点（" + sc.pct + "%・" + BAND_LABELS[sc.band] + "）");
+    }
+    var top = topFactor(s);
+    lines.push("いちばん輝いている星: " + FACTORS[top].displayName);
+    lines.push("はすすはすぴメモ用の3因子: 開放性 " + s.O.pct + "% ／ 感受性 " + s.N.pct + "% ／ 外向性 " + s.E.pct + "%");
+    lines.push("※ 各因子10問の自己報告スコア（10〜50点、0〜100%換算）。母集団比較や医学的診断ではありません。");
+    return lines.join("\n");
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+    }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyResult(){
+    if(!state.result){ return; }
+    var text = buildLineText(state.result);
+    /* ミニアプリの画面（iPhone等）ではブラウザのクリップボード書き込みが使えないため、
+       コピー用の文章を選択できるテキスト欄に必ず表示し、
+       旧式のコピーが使える環境ではあわせてクリップボードへも入れる */
+    var ok = false;
+    try{ ok = legacyCopy(text); }catch(e){ ok = false; }
+    $("manualText").value = text;
+    $("manualCopy").hidden = false;
+    try{ $("manualCopy").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+    if(ok){ showToast("コピーしました！LINEに貼ってね"); }
+    else{ showToast("下の文章を長押しして「コピー」してね"); }
+  }
+
+  /* ============ ナビゲーション ============ */
+  function goHome(){
+    hideSamePanel();
+    renderPeople();
+    setStartInputDefault();
+    state.result = null;
+    showScreen("home");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ イベント ============ */
+  $("startForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    startFlow($("nameInput").value);
+  });
+  $("nameInput").addEventListener("input", function(){
+    if(!$("samePanel").hidden){ hideSamePanel(); }
+  });
+  $("samePrimary").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    var act = this.getAttribute("data-act");
+    hideSamePanel();
+    if(act === "view"){ openPerson(pid); }
+    else{ resumeQuiz(pid); }
+  });
+  $("sameRestart").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    clearAnswers(pid);
+    hideSamePanel();
+    resumeQuiz(pid);
+    showToast("最初からはじめます");
+  });
+  $("sameCancel").addEventListener("click", hideSamePanel);
+
+  $("quizHome").addEventListener("click", goHome);
+  $("prevBtn").addEventListener("click", prevQuestion);
+  $("toResultBtn").addEventListener("click", function(){
+    if(state.pid && allAnswered(state.pid)){ showResult(state.pid, false); }
+  });
+
+  $("resHome").addEventListener("click", goHome);
+  $("homeLink2").addEventListener("click", goHome);
+  $("editLink").addEventListener("click", editAnswers);
+  $("copyBtn").addEventListener("click", copyResult);
+
+  window.addEventListener("keydown", function(e){
+    if($("screen-quiz").hidden){ return; }
+    if(e.metaKey || e.ctrlKey || e.altKey){ return; }
+    var t = e.target;
+    if(t && t.tagName && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")){ return; }
+    var k = e.key;
+    if(k >= "1" && k <= "5"){
+      e.preventDefault();
+      selectOption(parseInt(k, 10));
+    }else if(k === "ArrowLeft"){
+      e.preventDefault();
+      prevQuestion();
+    }
+  });
+
+  /* ============ 初期化（読み込み時は保存データを書き換えない） ============ */
+  renderPeople();
+  setStartInputDefault();
+  showScreen("home");
+
+})();
+</script>
+</body>
+</html>
