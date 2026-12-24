@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3e8d6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#120e20">
+<meta name="format-detection" content="telephone=no">
+<title>24の強み診断</title>
+<style>
+/*
+  ── 24の強み診断：ルックの検討 ──────────────────────────────────────
+  この画面が「何そのもの」になるか。3案：
+  1) 真鍮の縁とガラス蓋のついた「宝石標本箱（ジュエリー・トレイ）」
+     ── シャンパン色のスエードを敷いた箱に、24のカット石が美徳ごとの列で収まる。
+        設問は1枚ずつ取り出す象牙色の「鑑定カード」。答えは5つの切子の点。
+        結果は、箱から取り出した石を並べた「持ち主の鑑定書」。
+  2) 夜更けの「星座早見盤」── 紺の天球に24の星、回答とともに線が結ばれる。
+  3) アンティーク薬問屋の「標本引き出し」── 生成りのラベルと押し花、紙の世界。
+  採用：1) 宝石標本箱。24の強み＝自分の中の24の石、というこの診断の中身そのものだから。
+  地の色は 昼＝シャンパン色のスエード #f3e8d6、夜＝深い夜色のベルベット #120e20。
+  真鍮の細い枠（--gold / --line）が箱の縁。美徳の6色は石の色そのもの
+  （知恵=サファイア／勇気=ルビー／人間性=ローズ／正義=エメラルド／節制=アクアマリン／超越性=アメジスト）。
+  文字は地の色に合わせて濃い同系色（--vi）を使い、コントラスト4.5:1以上を保つ。
+  ──────────────────────────────────────────────────────────────── */
+  :root{
+    color-scheme: light dark;
+    --font-disp:"Hahmlet","Hiragino Mincho ProN","Yu Mincho","Hiragino Mincho Pro",serif;
+    --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    --font-num:"Bodoni Moda","Didot","Times New Roman",serif;
+
+    --bg:#f3e8d6;
+    --bg-top:#fdf7ec;
+    --bg-bot:#e6d4b5;
+    --bg-blur:rgba(243,232,214,.88);
+    --ink:#2b2132;
+    --ink-2:#5a4d62;
+    --ink-3:#6d6073;
+    --card:#fffaf1;
+    --card-2:#f8efdf;
+    --card-edge:rgba(150,112,48,.46);
+    --line:rgba(126,95,45,.26);
+    --gold:#a57d36;
+    --gold-2:#c69d55;
+    --gold-ink:#74541a;
+    --gold-soft:#f6e7c4;
+    --sel:#fff0cf;
+    --shadow:0 10px 26px rgba(96,70,28,.12), 0 1px 2px rgba(96,70,28,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#120e20;
+      --bg-top:#251b40;
+      --bg-bot:#0b0816;
+      --bg-blur:rgba(18,14,32,.82);
+      --ink:#f4ead9;
+      --ink-2:#cdc0da;
+      --ink-3:#a99ebb;
+      --card:#1e1733;
+      --card-2:#292044;
+      --card-edge:rgba(224,189,120,.36);
+      --line:rgba(224,189,120,.20);
+      --gold:#e0bd78;
+      --gold-2:#f0d59b;
+      --gold-ink:#e9cb8c;
+      --gold-soft:#33284a;
+      --sel:#33284a;
+      --shadow:0 12px 28px rgba(0,0,0,.46);
+    }
+  }
+
+  /* 美徳の6色（石の色）。文字用は --vi、淡地は --vs */
+  .v-wisdom{--v:#2f63c8;--vi:#1c3f8a;--vs:#e3ecff;--vb:rgba(47,99,200,.5);}
+  .v-courage{--v:#c23a50;--vi:#8e2236;--vs:#fde4e8;--vb:rgba(194,58,80,.5);}
+  .v-humanity{--v:#c24d7e;--vi:#8e3159;--vs:#fce3ee;--vb:rgba(194,77,126,.5);}
+  .v-justice{--v:#17866a;--vi:#0f5f4a;--vs:#dbf4ec;--vb:rgba(23,134,106,.5);}
+  .v-temperance{--v:#1b7f92;--vi:#105d6d;--vs:#dbf2f5;--vb:rgba(27,127,146,.5);}
+  .v-transcendence{--v:#6f4fc2;--vi:#4e3399;--vs:#ebe3fb;--vb:rgba(111,79,194,.5);}
+  @media (prefers-color-scheme: dark){
+    .v-wisdom{--v:#8fb4ff;--vi:#c4d7ff;--vs:#1d2a4d;--vb:rgba(143,180,255,.55);}
+    .v-courage{--v:#ff8d9f;--vi:#ffc2cc;--vs:#3a1c26;--vb:rgba(255,141,159,.55);}
+    .v-humanity{--v:#f58ab8;--vi:#ffc2dc;--vs:#3a1f31;--vb:rgba(245,138,184,.55);}
+    .v-justice{--v:#64d6b4;--vi:#a6f0d9;--vs:#12332b;--vb:rgba(100,214,180,.55);}
+    .v-temperance{--v:#6ccadc;--vi:#aee7f2;--vs:#12303a;--vb:rgba(108,202,220,.55);}
+    .v-transcendence{--v:#b79cff;--vi:#dccfff;--vs:#2a2148;--vb:rgba(183,156,255,.55);}
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    line-height:1.7;
+    background:
+      radial-gradient(110% 55% at 50% -8%, var(--bg-top) 0%, transparent 62%),
+      radial-gradient(90% 50% at 50% 108%, var(--bg-bot) 0%, transparent 70%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom));
+    font-size:16px;
+  }
+  button{font-family:inherit;}
+  button:focus-visible, a:focus-visible, input:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px;}
+  .screen[hidden]{display:none !important;}
+  [hidden]{display:none !important;}
+
+  /* ───── ホーム ───── */
+  .hero{padding:calc(22px + env(safe-area-inset-top)) 4px 6px;text-align:center;}
+  .herotray{
+    display:inline-block;margin:0 auto 16px;padding:14px 20px;
+    border-radius:18px;
+    background:linear-gradient(180deg, var(--card-2) 0%, var(--card) 100%);
+    border:1px solid var(--card-edge);
+    box-shadow:var(--shadow), inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--line);
+  }
+  .trow{display:flex;justify-content:center;gap:9px;}
+  .trow + .trow{margin-top:5px;}
+  .trow .gem{filter:drop-shadow(0 2px 3px rgba(0,0,0,.22));}
+  h1{
+    font-family:var(--font-disp);
+    font-size:clamp(27px,7.6vw,36px);
+    line-height:1.3;margin:0 0 6px;font-weight:700;letter-spacing:.08em;color:var(--ink);
+  }
+  .hero-sub{margin:0;font-size:14.5px;color:var(--ink-2);letter-spacing:.04em;}
+  .hero-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;max-width:240px;color:var(--gold);}
+  .hero-rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2));}
+  .hero-rule i:last-child{background:linear-gradient(90deg,var(--gold-2),transparent);}
+  .hero-rule svg{display:block;}
+
+  .panel{
+    position:relative;margin-top:18px;background:var(--card);
+    border:1px solid var(--card-edge);border-radius:24px;
+    padding:22px 18px 20px;box-shadow:var(--shadow);
+  }
+  .panel::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:18px;pointer-events:none;}
+  .lead{margin:0 0 16px;font-size:15px;line-height:1.85;color:var(--ink);}
+  .lbl{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--gold-ink);margin-bottom:6px;}
+  .name-row{display:flex;margin-bottom:12px;}
+  input[type=text]{
+    width:100%;min-height:52px;padding:10px 14px;font:inherit;font-size:17px;font-weight:700;
+    color:var(--ink);background:var(--card-2);border:1.5px solid var(--line);border-radius:16px;
+    -webkit-appearance:none;appearance:none;color-scheme:light dark;
+  }
+  input[type=text]::placeholder{color:var(--ink-3);font-weight:400;}
+  input[type=text]:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(197,157,85,.28);}
+
+  .btn{
+    appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:12px 18px;border-radius:16px;border:1px solid transparent;
+    font:inherit;font-size:16px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none;
+    cursor:pointer;transition:transform .08s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{transform:translateY(1px) scale(.99);}
+  .btn-gold{
+    background:linear-gradient(180deg,#dcb770 0%,#bb9249 100%);color:#2a1c05;border-color:#98722f;
+    box-shadow:0 6px 16px rgba(122,90,30,.24), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-big{width:100%;min-height:58px;font-size:17.5px;letter-spacing:.05em;}
+  .btn-ghost{background:var(--card-2);color:var(--gold-ink);border-color:var(--card-edge);}
+  .btn-ghost:active{background:var(--sel);}
+  .btn-prompt{background:var(--card);color:var(--ink);border-color:var(--gold);box-shadow:0 4px 14px rgba(122,90,30,.14);}
+  .btn-prompt svg{flex:0 0 auto;}
+  .hint{margin:10px 2px 0;font-size:12.5px;line-height:1.7;color:var(--ink-2);text-align:center;}
+
+  .sec-h{
+    font-family:var(--font-disp);font-size:18px;font-weight:700;letter-spacing:.06em;
+    margin:2px 0 12px;color:var(--ink);display:flex;align-items:center;gap:8px;
+  }
+  .sec-h::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--gold-2);border-radius:1px;flex:0 0 auto;}
+  .people{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .person{
+    width:100%;min-height:60px;display:flex;align-items:center;gap:12px;text-align:left;
+    padding:10px 12px;border-radius:16px;background:var(--card-2);border:1.5px solid var(--line);
+    color:var(--ink);font:inherit;cursor:pointer;
+  }
+  .person:active{background:var(--sel);}
+  .person.is-cur{border-color:var(--gold);}
+  .p-main{flex:1;min-width:0;}
+  .p-name{display:block;font-size:16.5px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .p-stat{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:1px;}
+  .p-go{flex:0 0 auto;color:var(--gold-ink);font-size:12.5px;font-weight:700;}
+  .foot{margin:22px 6px 0;font-size:12px;line-height:1.75;color:var(--ink-2);text-align:center;}
+
+  /* ───── 設問 ───── */
+  .qtop{
+    position:sticky;top:0;z-index:20;margin:0 -16px;padding:calc(8px + env(safe-area-inset-top)) 16px 10px;
+    background:var(--bg-blur);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .qtop-row{display:flex;align-items:center;gap:10px;}
+  .back{
+    flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+    background:var(--card);border:1px solid var(--card-edge);color:var(--gold-ink);cursor:pointer;
+  }
+  .back:active{background:var(--sel);}
+  .qmeta{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+  .qwho{font-size:15px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .qnum{font-family:var(--font-num);font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--gold-ink);font-variant-numeric:tabular-nums;flex:0 0 auto;}
+  .trayprog{display:flex;align-items:center;gap:2px;height:14px;margin-top:8px;padding:0 1px;}
+  .trayprog i{flex:1;max-width:7px;aspect-ratio:1;transform:rotate(45deg);border-radius:1.2px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);}
+  .trayprog i.on{background:linear-gradient(135deg,var(--gold-2),var(--gold));box-shadow:none;}
+  .trayprog i.cur{box-shadow:0 0 0 2px rgba(197,157,85,.4);}
+  .trayprog i.on.cur{box-shadow:0 0 0 2px var(--gold-2);}
+
+  .qcard{
+    position:relative;margin:18px 0 0;padding:28px 18px 26px;
+    background:var(--card);border:1px solid var(--card-edge);border-radius:24px;box-shadow:var(--shadow);
+    animation:cardin .26s ease both;
+  }
+  .qcard::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:18px;pointer-events:none;}
+  @keyframes cardin{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .qno{font-family:var(--font-num);font-size:14px;font-weight:600;letter-spacing:.14em;color:var(--gold-ink);text-align:center;}
+  .qorn{display:flex;justify-content:center;margin:6px 0 10px;color:var(--gold-2);}
+  .qtext{
+    margin:0;font-size:clamp(18px,5.1vw,21px);font-weight:700;line-height:1.85;letter-spacing:.02em;
+    color:var(--ink);min-height:5.55em;text-align:left;
+  }
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:16px;}
+  .opt{
+    width:100%;min-height:56px;display:flex;align-items:center;gap:14px;padding:10px 14px;
+    border-radius:16px;background:var(--card);border:1.5px solid var(--line);
+    color:var(--ink);font:inherit;font-size:16.5px;font-weight:600;text-align:left;cursor:pointer;
+    transition:transform .08s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .opt:active{transform:scale(.985);background:var(--sel);}
+  .opt.is-sel{background:var(--sel);border-color:var(--gold);box-shadow:0 0 0 2px rgba(197,157,85,.34);}
+  .dots{display:flex;gap:5px;flex:0 0 auto;}
+  .dot{width:9px;height:9px;transform:rotate(45deg);border-radius:1.5px;border:1.5px solid var(--gold-2);background:transparent;}
+  .opt.is-sel .dot{border-color:var(--gold-ink);}
+  .opt .dot.on{background:var(--gold-2);border-color:var(--gold-2);}
+  .opt.is-sel .dot.on{background:var(--gold-ink);border-color:var(--gold-ink);}
+  .qfoot{margin:14px 0 0;font-size:12.5px;color:var(--ink-2);text-align:center;line-height:1.7;}
+
+  /* ───── 結果 ───── */
+  .res-head{padding:calc(20px + env(safe-area-inset-top)) 4px 2px;text-align:center;}
+  .res-head .who{font-size:14px;color:var(--ink-2);letter-spacing:.05em;margin:0;}
+  .res-head h1{font-size:clamp(24px,6.6vw,31px);margin:4px 0 4px;}
+  .res-head .date{font-size:12.5px;color:var(--ink-2);margin:0;}
+  .res-top{display:flex;justify-content:center;margin:4px 0 0;}
+  .block{margin-top:26px;}
+  .block-h{display:flex;align-items:baseline;gap:10px;margin:0 2px 12px;}
+  .block-h h2{
+    font-family:var(--font-disp);font-size:20px;font-weight:700;letter-spacing:.05em;margin:0;color:var(--ink);
+  }
+  .block-h span{font-size:12.5px;color:var(--ink-2);}
+  .num{font-family:var(--font-num);}
+
+  .topcards{display:flex;flex-direction:column;gap:16px;}
+  .topcard{
+    position:relative;background:var(--card);border:1px solid var(--card-edge);border-radius:24px;
+    padding:20px 16px 18px;box-shadow:var(--shadow), 0 0 46px -24px var(--v);
+  }
+  .topcard::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:18px;pointer-events:none;}
+  .tc-head{display:flex;gap:12px;align-items:center;}
+  .tc-gem{flex:0 0 auto;width:86px;height:86px;display:grid;place-items:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22));}
+  .tc-info{flex:1;min-width:0;}
+  .tc-rank{display:flex;align-items:baseline;gap:5px;color:var(--vi);line-height:1;}
+  .tc-rank .n{font-family:var(--font-num);font-size:36px;font-weight:600;}
+  .tc-rank .l{font-size:13px;font-weight:700;}
+  .tc-name{font-family:var(--font-disp);font-size:25px;font-weight:700;letter-spacing:.05em;margin:3px 0 7px;color:var(--ink);line-height:1.25;}
+  .vchip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--vi);background:var(--vs);padding:4px 10px;border-radius:999px;line-height:1.4;}
+  .tc-tag{margin:12px 0 0;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.6;}
+  .tc-desc{margin:8px 0 0;font-size:15px;line-height:1.9;color:var(--ink);}
+  .tips{margin:12px 0 0;display:flex;flex-direction:column;gap:8px;}
+  .tip{background:var(--vs);border-radius:14px;padding:10px 12px;}
+  .tip dt{font-size:12.5px;font-weight:800;color:var(--vi);letter-spacing:.04em;}
+  .tip dd{margin:2px 0 0;font-size:14.5px;line-height:1.8;color:var(--ink);}
+  .tip.care{background:transparent;border:1px dashed var(--line);}
+  .tip.care dt{color:var(--gold-ink);}
+
+  .chart{position:relative;background:var(--card);border:1px solid var(--card-edge);border-radius:24px;padding:14px 10px 14px;box-shadow:var(--shadow);}
+  .chart::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:18px;pointer-events:none;}
+  .chart svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;}
+  .vlist{list-style:none;margin:6px 14px 4px;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .vlist li{display:flex;align-items:center;gap:10px;font-size:14.5px;line-height:1.3;}
+  .vdot{width:11px;height:11px;border-radius:2.5px;background:var(--v);flex:0 0 auto;}
+  .vname{width:4.4em;font-weight:700;color:var(--vi);flex:0 0 auto;}
+  .vbar{flex:1;height:8px;border-radius:99px;background:var(--vs);overflow:hidden;min-width:0;}
+  .vbar span{display:block;height:100%;border-radius:99px;background:var(--v);}
+  .vpct{width:3.4em;text-align:right;font-family:var(--font-num);font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;flex:0 0 auto;}
+
+  .ranklist{display:flex;flex-direction:column;gap:6px;}
+  .ritem{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .ritem.is-top{border-color:var(--card-edge);}
+  .rrow{
+    width:100%;min-height:58px;display:flex;align-items:center;gap:8px;padding:8px 10px;
+    background:transparent;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;
+  }
+  .rrow:active{background:var(--sel);}
+  .rnum{flex:0 0 auto;width:26px;text-align:right;font-family:var(--font-num);font-size:21px;font-weight:600;line-height:1;color:var(--vi);font-variant-numeric:tabular-nums;}
+  .rgem{flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;}
+  .rmain{flex:1;min-width:0;}
+  .rname{display:block;font-size:16px;font-weight:700;line-height:1.3;letter-spacing:.02em;}
+  .rsub{display:flex;align-items:center;gap:8px;margin-top:4px;}
+  .rvname{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--vi);background:var(--vs);border-radius:99px;padding:1px 7px;line-height:1.5;}
+  .rbar{flex:1;height:5px;border-radius:99px;background:var(--vs);overflow:hidden;min-width:0;}
+  .rbar span{display:block;height:100%;border-radius:99px;background:var(--v);}
+  .rscore{flex:0 0 auto;width:40px;text-align:right;font-family:var(--font-num);font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums;}
+  .rchev{flex:0 0 auto;color:var(--ink-3);transition:transform .2s ease;display:grid;place-items:center;width:24px;height:24px;}
+  .rrow[aria-expanded="true"] .rchev{transform:rotate(180deg);}
+  .rdetail{padding:2px 14px 14px 54px;}
+  .rdetail .rd-tag{font-weight:700;font-size:14.5px;margin:0 0 4px;color:var(--ink);}
+  .rdetail .rd-desc{font-size:14px;line-height:1.8;margin:0 0 6px;color:var(--ink);}
+  .rdetail .rd-tip{font-size:13.5px;line-height:1.75;margin:0;color:var(--ink-2);}
+  .rdetail .rd-tip b{color:var(--gold-ink);font-weight:700;}
+
+  .actions{margin-top:26px;display:flex;flex-direction:column;gap:10px;}
+  .act-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .act-row .btn{font-size:14.5px;padding:10px 10px;min-height:54px;}
+  .web-hint{
+    font-size:12.5px;
+    line-height:1.75;
+    color:var(--ink-2);
+    margin:2px 0 0;
+    text-align:center;
+  }
+
+  .sheet{position:fixed;inset:0;z-index:65;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,12,30,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+  .sheet-box{width:100%;max-width:560px;background:var(--card);border:1px solid var(--card-edge);border-bottom:0;border-radius:24px 24px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.32);display:flex;flex-direction:column;max-height:90vh;}
+  .sheet-box h3{font-family:var(--font-disp);font-size:19px;margin:0 0 6px;font-weight:700;letter-spacing:.04em;color:var(--ink);}
+  .sheet-note{margin:0 0 10px;font-size:13px;line-height:1.75;color:var(--ink-2);}
+  .sheet-note.ok{color:var(--gold-ink);font-weight:700;}
+  #shareTa{
+    width:100%;height:38vh;min-height:180px;max-height:300px;padding:12px 12px;
+    font:inherit;font-size:15px;line-height:1.8;color:var(--ink);
+    background:var(--card-2);border:1.5px solid var(--line);border-radius:16px;resize:none;
+    user-select:text;-webkit-user-select:text;white-space:pre-wrap;
+  }
+  .sheet-btns{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;margin-top:12px;}
+  .sheet-btns .btn{font-size:15px;padding:10px 8px;}
+  @media (min-width:700px){
+    .sheet{align-items:center;padding:20px;}
+    .sheet-box{border-radius:24px;border-bottom:1px solid var(--card-edge);padding-bottom:18px;}
+  }
+
+  /* ───── モーダル・トースト ───── */
+  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(20,12,30,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+  .modal-box{width:100%;max-width:380px;background:var(--card);border:1px solid var(--card-edge);border-radius:24px;padding:22px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);}
+  .modal-box h3{font-family:var(--font-disp);font-size:18px;margin:0 0 8px;font-weight:700;letter-spacing:.03em;color:var(--ink);line-height:1.5;}
+  .modal-box p{margin:0 0 16px;font-size:14.5px;line-height:1.8;color:var(--ink);}
+  .modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .modal-btns .btn{padding:10px 8px;font-size:14.5px;min-height:52px;}
+  #toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    z-index:70;background:#2b2132;color:#fffaf1;font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;max-width:calc(100% - 32px);text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (min-width:700px){
+    .wrap{max-width:720px;}
+    .topcards{display:grid;grid-template-columns:1fr 1fr;align-items:start;}
+    .topcards .topcard:first-child{grid-column:1 / -1;}
+    .people{display:grid;grid-template-columns:1fr 1fr;}
+    .qcard,.opts,.qfoot{max-width:600px;margin-left:auto;margin-right:auto;}
+    .qcard{margin-top:18px;}
+    .rrow{padding:8px 14px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<svg id="gdefs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;left:0;top:0;overflow:hidden"></svg>
+
+<main class="wrap">
+
+  <!-- ========== ホーム ========== -->
+  <section id="screen-home" class="screen">
+    <header class="hero">
+      <div class="herotray" id="heroTray" aria-hidden="true"></div>
+      <h1>24の強み診断</h1>
+      <p class="hero-sub">あなたの中の、24つの宝石を見つける</p>
+      <div class="hero-rule" aria-hidden="true"><i></i><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0 L12 6 L6 12 L0 6 Z" fill="currentColor"/></svg><i></i></div>
+    </header>
+
+    <div class="panel">
+      <p class="lead">ポジティブ心理学の「24の性格的強み」をもとにした、全48問のセルフチェックです。2問ずつで1つの強みを測り、最後に24の強みを1位〜24位で並べます。当てはまる度合いを、直感で選んでください。</p>
+      <label class="lbl" for="nameInput">お名前（ニックネームでOK）</label>
+      <div class="name-row">
+        <input id="nameInput" type="text" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：しょこ" enterkeyhint="done">
+      </div>
+      <button id="startBtn" class="btn btn-gold btn-big">診断をはじめる</button>
+      <p class="hint">48問・約8分。途中でやめても大丈夫。次に開いたとき、続きから再開できます。</p>
+    </div>
+
+    <section id="peopleSec" class="panel" hidden>
+      <h2 class="sec-h">これまでの記録</h2>
+      <ul id="peopleList" class="people"></ul>
+      <p class="hint">同じ端末なら、上の名前を書きかえるだけで、家族や友だちも受けられます。</p>
+    </section>
+
+    <footer class="foot">
+      ※ ポジティブ心理学のVIA-IS（24の性格的強み・6つの美徳）の枠組みをもとに作ったオリジナル設問のセルフチェックです。公式の診断ではなく、医学的な診断でもありません。結果は「いまの自分をどう見ているか」の手がかりとして、楽しんで受け取ってください。
+    </footer>
+  </section>
+
+  <!-- ========== 設問 ========== -->
+  <section id="screen-quiz" class="screen" hidden>
+    <div class="qtop">
+      <div class="qtop-row">
+        <button id="backBtn" class="back" aria-label="前の設問にもどる">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L6 10 L12 16"/></svg>
+        </button>
+        <div class="qmeta">
+          <span class="qwho" id="qWho"></span>
+          <span class="qnum" id="qNum"></span>
+        </div>
+      </div>
+      <div class="trayprog" id="trayProg" aria-hidden="true"></div>
+    </div>
+
+    <div class="qcard" id="qCard">
+      <div class="qno" id="qNo">Q.01</div>
+      <div class="qorn" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0 L9.5 4.5 L14 7 L9.5 9.5 L7 14 L4.5 9.5 L0 7 L4.5 4.5 Z" fill="currentColor"/></svg>
+      </div>
+      <p class="qtext" id="qText"></p>
+    </div>
+
+    <div class="opts" id="opts" role="group" aria-label="当てはまる度合いを選ぶ"></div>
+    <p class="qfoot">いちばん近いものを、ひとつ。</p>
+  </section>
+
+  <!-- ========== 結果 ========== -->
+  <section id="screen-result" class="screen" hidden>
+    <header class="res-head">
+      <div class="res-top" id="resTop" aria-hidden="true"></div>
+      <p class="who" id="resWho"></p>
+      <h1>24の強み</h1>
+      <p class="date" id="resDate"></p>
+    </header>
+
+    <section class="block" aria-labelledby="h-top5">
+      <div class="block-h"><h2 id="h-top5">あなたの代表的な強み</h2><span>TOP 5</span></div>
+      <div class="topcards" id="top5"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-virtues">
+      <div class="block-h"><h2 id="h-virtues">6つの美徳バランス</h2><span>あなたの中での割合</span></div>
+      <div class="chart">
+        <div id="radar"></div>
+        <ul class="vlist" id="vlist"></ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-rank">
+      <div class="block-h"><h2 id="h-rank">全24の強みランキング</h2><span>タップで解説</span></div>
+      <div class="ranklist" id="ranking"></div>
+    </section>
+
+    <div class="actions">
+      <button id="copyBtn" class="btn btn-gold">結果をコピーしてLINEなどで送る</button>
+      <p class="web-hint">結果はこの端末のブラウザに名前ごとに保存されます。<br>送るには、ボタンを押して出てくる文章をコピーしてね。</p>
+      <div class="act-row">
+        <button id="againBtn" class="btn btn-ghost">同じ名前でもう一度</button>
+        <button id="homeBtn2" class="btn btn-ghost">トップへ（別の人に）</button>
+      </div>
+    </div>
+
+    <footer class="foot">
+      ※ この診断は、ポジティブ心理学のVIA-IS（24の性格的強み・6つの美徳）の枠組みをもとにしたオリジナル設問によるセルフチェックです。公式の診断ではなく、医学的な診断でもありません。下位の強みは「弱み」ではなく、まだ使う機会が少ないだけ、という見方をしてみてください。
+    </footer>
+  </section>
+
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mText">
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <div class="modal-btns">
+      <button id="mCancel" class="btn btn-ghost"></button>
+      <button id="mOk" class="btn btn-gold"></button>
+    </div>
+  </div>
+</div>
+<div id="copySheet" class="sheet" hidden>
+  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="csTitle">
+    <h3 id="csTitle">LINE用テキスト</h3>
+    <p id="csNote" class="sheet-note"></p>
+    <textarea id="shareTa" readonly spellcheck="false" aria-label="LINE用の結果テキスト"></textarea>
+    <div class="sheet-btns">
+      <button id="csSelect" class="btn btn-ghost" type="button">全部を選ぶ</button>
+      <button id="csClose" class="btn btn-gold" type="button">とじる</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ════════════ データ ════════════ */
+var VIRTUES = [
+  {key:'wisdom',       name:'知恵'},
+  {key:'courage',      name:'勇気'},
+  {key:'humanity',     name:'人間性'},
+  {key:'justice',      name:'正義'},
+  {key:'temperance',   name:'節制'},
+  {key:'transcendence',name:'超越性'}
+];
+
+var STRENGTHS = [
+  /* ── 知恵 ── */
+  {id:'creativity', name:'創造性', v:'wisdom', gem:'オパール', cut:'oval', c:['#f2fbff','#a9cdf7','#7f7fd0'],
+   tag:'まだないものを、形にする人',
+   desc:'いつもと違う見方や新しい組み合わせから、まだ形のないものを生み出す力です。あなたの頭の中には、既存の枠にとらわれないアイデアの泉があります。',
+   work:'企画や段取りを考える場面で、前例のないやり方をひとつ試してみると、いきいきと力が出ます。',
+   life:'手を動かす創作（文章・写真・手仕事・部屋づくり）に、定期的な時間を用意してあげて。',
+   care:'アイデアは多くても、形にするには忍耐力や仲間の力を借りると、彩りが増します。',
+   q:['いつもと違うやり方や、誰も思いつかないアイデアを考えるのが好きだ。',
+      '物を作ったり、書き物をしたり、新しい何かを形にする時間が好きだ。']},
+  {id:'curiosity', name:'好奇心', v:'wisdom', gem:'アクアマリン', cut:'round', c:['#dcf8ff','#7fd2ea','#2e86a8'],
+   tag:'知りたがりの、冒険者',
+   desc:'未知のものに心が動き、もっと知りたいと自然に思える力です。興味のアンテナが広く、世界をいつも新鮮に映しています。',
+   work:'新しい案件や担当外の分野に「まずやってみる」姿勢を出すと、思わぬ強みが見つかります。',
+   life:'気になったことはその日のうちにメモ。小さな探究が、毎日の楽しみになります。',
+   care:'あれこれ手を広げすぎたときは、今夜いちばん惹かれたひとつに絞ると満たされます。',
+   q:['知らないことや珍しいものを見聞きすると、すぐに知りたくなる。',
+      '新しい場所や新しいテーマに、自然と心が向くほうだ。']},
+  {id:'judgment', name:'判断力', v:'wisdom', gem:'サファイア', cut:'emerald', c:['#d4e2ff','#4f7fdd','#233f8f'],
+   tag:'物事を両面から見る、冷静な目',
+   desc:'感情に流されず、いろいろな立場や根拠を照らし合わせて考えられる力です。すぐに決めつけず、本質を見抜こうとします。',
+   work:'大事な選択の前に「別の見方はないか」と一度立ち止まる場面で、あなたの力が最も光ります。',
+   life:'迷ったときは、損得だけでなく「自分が大事にしたいもの」も判断の材料にしてみて。',
+   care:'考えすぎて動けなくなる時は、期限を決めると心が軽くなります。',
+   q:['決めつけず、いろいろな立場から物事を考え直せる。',
+      '大事な判断は、感情だけでなく根拠や情報も確かめてから決める。']},
+  {id:'learning', name:'向学心', v:'wisdom', gem:'ラピスラズリ', cut:'cushion', c:['#c9d8ff','#3f5fc0','#1c2a72'],
+   tag:'学ぶことそのものが、喜びの人',
+   desc:'興味を持ったことを、じっくり深く学び続けられる力です。知らなかったことが分かっていく過程そのものを楽しめます。',
+   work:'新しいスキルや資格に挑戦するとき、学んだことを誰かに教えると、さらに身につきます。',
+   life:'本・講座・散歩しながらの調べもの。学びの時間を予定に入れておくと、心が満ちます。',
+   care:'学びっぱなしで疲れたら、学んだことを一度だけ誰かに話して区切りに。',
+   q:['興味を持ったことは、時間をかけて深く学び続けるほうだ。',
+      '本や講座など、新しい知識を身につけることが楽しくて好きだ。']},
+  {id:'perspective', name:'大局観', v:'wisdom', gem:'スターサファイア', cut:'marquise', c:['#bccfff','#2f55b8','#14245f'],
+   tag:'遠くを見通す、年輪の知恵',
+   desc:'目の前の出来事に振り回されず、全体像や長い目で物事をとらえる力です。経験から得た知恵を、人に伝えることもできます。',
+   work:'みんなが細部で迷っているとき、目的に立ち返る視点をひとこと添えると、場が整います。',
+   life:'迷ったら「一年後の自分はどう見るか」と、自分に問いかけてみて。',
+   care:'先を見すぎて今を味わいそびれないよう、小さな楽しみにも目を向けて。',
+   q:['目の前のことに振り回されず、全体像や先のことを見通そうとする。',
+      '経験から得たものを、誰かの役に立つ形で伝えることができる。']},
+
+  /* ── 勇気 ── */
+  {id:'bravery', name:'勇敢さ', v:'courage', gem:'ルビー', cut:'trillion', c:['#ffd6dc','#e04860','#8f1d33'],
+   tag:'怖さを知った上で、踏み出す人',
+   desc:'不安や反対があっても、正しいと思ったことのために一歩を踏み出せる力です。恐れがないのではなく、恐れを抱えたまま行動できるのがあなたです。',
+   work:'新しい役割や、意見を言いにくい場面で、最初のひとことが言えるのは強みです。',
+   life:'「気になるけど怖い」ことは、いちばん小さい一歩から試してみて。',
+   care:'頑張りすぎたら休むことも勇気のうち。誰かに「助けて」と言うのも勇敢さです。',
+   q:['不安や反対があっても、正しいと思ったことには手を挙げられる。',
+      '困難や恐れに気づきながらも、行動に移すことができる。']},
+  {id:'perseverance', name:'忍耐力', v:'courage', gem:'ガーネット', cut:'emerald', c:['#ffcdc6','#b8324a','#6b1226'],
+   tag:'やり抜く、しなやかな根',
+   desc:'思うように進まなくても、目標に向かって続けられる力です。面倒なことでも、最後までやり遂げられます。',
+   work:'長い作業や地道な積み重ねが必要な場面で、あなたの粘りは信頼になります。',
+   life:'続けている習慣を「もう少しだけ」と積むとき、自分を小さく褒めてあげて。',
+   care:'限界まで我慢する前に、休むタイミングも計画に入れておくと、長く走れます。',
+   q:['思うように進まなくても、諦めずにやり抜くほうだ。',
+      '面倒なことでも、きちんと終わらせるまで手を抜かずに続ける。']},
+  {id:'honesty', name:'誠実さ', v:'courage', gem:'カーネリアン', cut:'cushion', c:['#ffd3c2','#d85f4a','#8a2a1f'],
+   tag:'まっすぐで、裏表のない人',
+   desc:'相手に気に入られようと自分を飾らず、本当のことを伝えられる力です。失敗も素直に認められます。',
+   work:'「報告・連絡・相談」を誠実にすることは、職場での信頼を少しずつ積み重ねます。',
+   life:'素直な言葉は、親しい人との関係を深くします。感謝もそのまま伝えて。',
+   care:'正直さが時につらく響く場面では、伝え方もやわらかく整えて。',
+   q:['相手に気に入られようと、自分を偽ったり話を盛ったりしない。',
+      '失敗や都合の悪いことも、正直に伝えられる。']},
+  {id:'zest', name:'熱意', v:'courage', gem:'トパーズ', cut:'pear', c:['#ffeab8','#e8952e','#96520c'],
+   tag:'その場をぱっと明るくする、エネルギー',
+   desc:'やることへの意欲と元気いっぱいで臨める力です。あなたがいると、場の空気が前向きになります。',
+   work:'新しいことはじめや、みんなが少し疲れている場面で、あなたの前向きさが力になります。',
+   life:'体を動かすことや外に出ることで、あなたのエネルギーの泉はさらに湧きます。',
+   care:'元気な分、燃え尽きやすい面も。休息を先に予定に入れておくと安心です。',
+   q:['やることは、いきいきとエネルギーを込めて取り組むほうだ。',
+      '朝に「今日はどんな一日になるだろう」とわくわくする。']},
+
+  /* ── 人間性 ── */
+  {id:'love', name:'愛情', v:'humanity', gem:'ローズクォーツ', cut:'round', c:['#ffe4ec','#e684a8','#a83f6a'],
+   tag:'深く、あたたかく結びつく力',
+   desc:'大切な人と心を許し合える関係を築き、また人の親身さを素直に受け取れる力です。近しい人との絆を大切にします。',
+   work:'職場でも、信頼関係を丁寧に築くことが、チームの土台になります。',
+   life:'大切な人とは、短い時間でも「何を感じているか」を分かち合うと、絆が深まります。',
+   care:'相手を大切にするのと同じくらい、自分も大切にすることを忘れずに。',
+   q:['大切な人と、深く心を許し合える関係を築けている。',
+      '人の親身さや好意を、素直に受け取ることができる。']},
+  {id:'kindness', name:'親切心', v:'humanity', gem:'モルガナイト', cut:'pear', c:['#ffe6ec','#e59ab6','#ad5b7c'],
+   tag:'気づけば手を貸している人',
+   desc:'目の前の人が困っていたら放っておけない、思いやりの力です。見返りを求めず、人のために動けます。',
+   work:'誰かが困っているときのさりげない気配りが、職場の空気をあたたかくします。',
+   life:'小さな親切は自分にも返ってきます。今日ひとつ、無理のない親切を。',
+   care:'人のために頑張りすぎたら、「今日はここまで」と優しく区切って。',
+   q:['目の前の人が困っていたら、見て見ぬふりはできない。',
+      '頼まれなくても、人のために手を貸したいと思う。']},
+  {id:'social', name:'社会的知性', v:'humanity', gem:'クンツァイト', cut:'oval', c:['#f3d8ff','#bf7ad8','#7a3f96'],
+   tag:'空気を読む、心のアンテナ',
+   desc:'その場の空気や、相手の気持ちの細やかな動きを感じ取れる力です。人と人との間をほどよく整えることもできます。',
+   work:'会議や接客など、相手の反応を見ながら進める場面で力を発揮します。',
+   life:'「今、この人はどう感じているんだろう」と想像する時間が、関係をやわらかくします。',
+   care:'人の気持ちを感じすぎて疲れたら、ひとりの時間でアンテナを休ませて。',
+   q:['その場の空気や、相手の気持ちの動きを感じ取るのがうまい。',
+      '人との間で気まずさが生じても、ほどよく関係を整えられる。']},
+
+  /* ── 正義 ── */
+  {id:'teamwork', name:'チームワーク', v:'justice', gem:'エメラルド', cut:'emerald', c:['#cbf6e3','#2aa883','#0f5a45'],
+   tag:'共にやると、力が出る人',
+   desc:'仲間と力を合わせ、共通の目標に向かって協力できる力です。チームの和を大切にし、自分の役割をしっかり果たします。',
+   work:'誰かと組む仕事でこそ、あなたの持ち味が生きています。',
+   life:'家族や友人と何かを「一緒にやる」機会をつくると、楽しく続きます。',
+   care:'全体を気遣うあまり、自分の意見を飲み込みすぎないように。',
+   q:['ひとりでやるより、仲間と力を合わせると力を発揮できる。',
+      'チームの決めごとは、自分の好みより全体の和を大切にする。']},
+  {id:'fairness', name:'公平さ', v:'justice', gem:'ジェイド', cut:'cushion', c:['#d5f3e1','#3d9f7d','#185c48'],
+   tag:'偏らない、まっすぐなものさし',
+   desc:'好き嫌いや立場によって人を差別せず、誰に対しても同じものさしで考える力です。みんなが納得できるやり方を大切にします。',
+   work:'ルールや割り振りを決める場で、公平な視点は信頼されます。',
+   life:'誰かが不当な扱いを受けていたら、そっと声を上げられるあなたでいて。',
+   care:'公平さを求めすぎて自分を後回しにしないよう、自分の分も大切に。',
+   q:['好き・嫌いや立場によって、人への接し方を変えないようにしている。',
+      '判断をするとき、誰にとっても同じものさしで考えようとする。']},
+  {id:'leadership', name:'リーダーシップ', v:'justice', gem:'マラカイト', cut:'marquise', c:['#c8f1d7','#19946c','#0b523c'],
+   tag:'みんなを巻き込む、場の舵取り',
+   desc:'みんなで何かを成し遂げる時、自然とまとめ役を担い、周りが力を出せるように気を配れる力です。',
+   work:'プロジェクトの進行や、チームの方向づけで力を発揮します。',
+   life:'趣味の集まりや家族の予定でも、あなたのひと声が場を動かします。',
+   care:'任せられることは任せて、自分だけで背負わないこと。',
+   q:['みんなで何かを成し遂げる時、自然とまとめ役になることが多い。',
+      'チームを引っ張る時、みんなが力を出せるように気を配る。']},
+
+  /* ── 節制 ── */
+  {id:'forgiveness', name:'寛容さ', v:'temperance', gem:'ブルートルマリン', cut:'oval', c:['#d6f4ff','#4aa7cf','#1a6488'],
+   tag:'手放して、また進める人',
+   desc:'誰かに嫌なことをされても根に持たず、自分自身の失敗も責め続けずに受け止められる力です。',
+   work:'チーム内のすれ違いを引きずらず、次へ進む力になります。',
+   life:'「まあいいか」と手放せたとき、心がふっと軽くなります。',
+   care:'許すことは我慢することではありません。まず自分の気持ちを認めてから。',
+   q:['誰かに嫌なことをされても、根に持たずに手放せるほうだ。',
+      '自分自身の失敗も、責め続けずに受け止めて立て直せる。']},
+  {id:'humility', name:'慎み深さ', v:'temperance', gem:'ムーンストーン', cut:'round', c:['#f0f7ff','#b9d7e8','#7c98b3'],
+   tag:'静かに、縁の下で光る人',
+   desc:'うまくいった時も周りのおかげを思い出し、自分を前に出しすぎない力です。縁の下の役回りも自然に引き受けられます。',
+   work:'チームの成果を分かち合う姿勢が、周りからの信頼を集めます。',
+   life:'自分の成果を控えめに語る分、内ではしっかり自分を認めてあげて。',
+   care:'慎み深さが「言わなすぎ」にならないよう、大事な場面ではきちんと発信を。',
+   q:['うまくいった時も、自分の力だけでなく周りのおかげを思い出す。',
+      '自分の方を前に出しすぎず、縁の下の役回りも自然に引き受けられる。']},
+  {id:'prudence', name:'思慮深さ', v:'temperance', gem:'アクアマリン', cut:'emerald', c:['#d4f6f9','#47b3c2','#156b79'],
+   tag:'先を読む、丁寧な判断',
+   desc:'勢いで決めず、結果をよく考えてから行動できる力です。短期的な誘惑より、長い目で見て正しい方を選ぼうとします。',
+   work:'リスクの多い作業や大事な手順で、あなたの慎重さが事故を防ぎます。',
+   life:'買い物や予定も、一晩置いてから決めると安心できます。',
+   care:'考えすぎて動けなくなる時は、「完璧でなくてもOK」と小さく試して。',
+   q:['勢いで決めず、まずどんな結果になるかをよく考える。',
+      '大事な場面では、目先の誘惑より長い目で正しい方を選ぼうとする。']},
+  {id:'selfreg', name:'自律心', v:'temperance', gem:'オブシディアン', cut:'cushion', c:['#bcc9d9','#3f4e61','#141b26'],
+   tag:'自分をうまく扱える人',
+   desc:'感情が高ぶっても落ち着いて対処し、やると決めたことを続けられる力です。自分の行動を自分でコントロールできます。',
+   work:'忙しい・つらい場面でも、落ち着いて目の前の作業に戻れます。',
+   life:'睡眠や食事、お香やストレッチなど、自分を整える習慣が力になります。',
+   care:'抑え込みすぎず、感情はちゃんと感じる時間もつくってあげて。',
+   q:['感情が高ぶっても、むき出しにせず落ち着いて対処できる。',
+      'やると決めたことを、たとえ気が乗らなくても続けられる。']},
+
+  /* ── 超越性 ── */
+  {id:'beauty', name:'審美眼', v:'transcendence', gem:'アメジスト', cut:'marquise', c:['#ecd9ff','#9c6fde','#542f96'],
+   tag:'美しいものに、心が震える人',
+   desc:'景色や音楽、人の見事な仕事ぶりなど、美しいものに深く心を動かされる力です。日常の中の小さな美しさにも気づけます。',
+   work:'見た目や伝え方、仕上がりの美しさを大切にする場面で、あなたの目が光ります。',
+   life:'「きれいだな」と思った瞬間を写真やメモに残すと、毎日が少し豊かになります。',
+   care:'理想が高いぶん、完璧でないものも味わえると、心が楽になります。',
+   q:['景色や音楽、人の見事な仕事ぶりに、はっと心を動かされることが多い。',
+      '日常の中の小さな美しさに、気づいて嬉しくなる。']},
+  {id:'gratitude', name:'感謝', v:'transcendence', gem:'アメトリン', cut:'pear', c:['#ffe8d8','#e0905e','#8f4a2a'],
+   tag:'「ありがとう」が見つかる人',
+   desc:'してもらった親切や、毎日の当たり前の中に、ありがたいと感じる力です。その気持ちを言葉や行動で表せます。',
+   work:'仲間への「助かりました」が、職場の関係をやわらかくします。',
+   life:'寝る前に今日の「ありがとう」を三つ思い出すと、心が静かに満たされます。',
+   care:'感謝を伝えすぎて疲れたら、まず自分自身にも「ありがとう」を。',
+   q:['してもらった親切や、毎日の当たり前に「ありがたい」と感じる。',
+      '感謝の気持ちを、言葉や行動にして伝えている。']},
+  {id:'hope', name:'希望', v:'transcendence', gem:'シトリン', cut:'trillion', c:['#fff5bd','#e3b235','#93650f'],
+   tag:'「明日はきっと大丈夫」と思える人',
+   desc:'うまくいかないことがあっても前を向き、これから起きるいいことを思い描ける力です。そのために準備もできます。',
+   work:'行き詰まった場面でも、「次はどうするか」を考える力になります。',
+   life:'楽しみな予定をひとつつくることが、あなたの活力になります。',
+   care:'期待が大きすぎて疲れたら、「今日の一歩」に目を向けて。',
+   q:['うまくいかないことがあっても、「きっと大丈夫」と前を向ける。',
+      'これから起きるいいことを思い描き、そのために準備をしている。']},
+  {id:'humor', name:'ユーモア', v:'transcendence', gem:'ファイアオパール', cut:'oval', c:['#ffe4b4','#e27f4e','#96391c'],
+   tag:'笑いで、場をほどく人',
+   desc:'ピンチやつらい場面でも、少しの冗談で笑いを見つけられる力です。人を楽しませる、気の利いたひとことを自然に思いつけます。',
+   work:'張りつめた場面でのひと笑いが、チームの空気をやわらげます。',
+   life:'写真で一言や大喜利も、あなたの遊び心が光る場所です。',
+   care:'笑える余裕は、心にゆとりがある証拠。疲れている時は無理に笑わなくて大丈夫。',
+   q:['ピンチやつらい場面でも、少し冗談を交えて笑いを探したくなる。',
+      '人を楽しませる、気の利いたひと言やおかしみを思いつくのが得意だ。']},
+  {id:'spirituality', name:'スピリチュアリティ', v:'transcendence', gem:'ラブラドライト', cut:'round', c:['#d2e8ff','#4f79b8','#22345e'],
+   tag:'見えない大きなものと、つながる人',
+   desc:'目に見えない大きなものや、人生を超えたつながりを感じ取れる力です。生きることそのものに、意味を感じています。',
+   work:'仕事に「なんのために」という軸を持てると、ぶれにくくなります。',
+   life:'神社仏閣や自然、お香の時間など、静けさの中でつながりを感じる時間を大切に。',
+   care:'答えのない問いは、ひとりで抱えず誰かに話すと軽くなります。',
+   q:['目に見えない大きなものや、人生を超えたつながりを感じることがある。',
+      '生きることそのものに、意味や導きがあると感じている。']}
+];
+
+var V_BY = {}; VIRTUES.forEach(function(v){V_BY[v.key]=v;});
+var S_BY = {}; STRENGTHS.forEach(function(s, i){s.ci=i; S_BY[s.id]=s;});
+
+var OPTIONS = [
+  {v:5, label:'とてもあてはまる'},
+  {v:4, label:'ややあてはまる'},
+  {v:3, label:'どちらともいえない'},
+  {v:2, label:'あまりあてはまらない'},
+  {v:1, label:'あてはまらない'}
+];
+var TOTAL = 48;
+
+/* ════════════ 宝石のかたち（SVG） ════════════ */
+function poly(pts){
+  return 'M' + pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' L') + ' Z';
+}
+function scalePts(pts, k){
+  return pts.map(function(p){return [50+(p[0]-50)*k, 50+(p[1]-50)*k];});
+}
+function lines(segs){
+  return segs.map(function(s){return 'M'+s[0][0].toFixed(1)+' '+s[0][1].toFixed(1)+' L'+s[1][0].toFixed(1)+' '+s[1][1].toFixed(1);}).join(' ');
+}
+function octPts(cx, cy, r, rotDeg){
+  var out=[], rot=rotDeg*Math.PI/180;
+  for(var i=0;i<8;i++){var a=i*Math.PI/4+rot; out.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]);}
+  return out;
+}
+function joinRings(rings){
+  var segs=[];
+  for(var r=0;r<rings.length-1;r++){
+    for(var i=0;i<rings[r].length;i++){
+      segs.push([rings[r][i], rings[r+1][i]]);
+    }
+  }
+  return lines(segs);
+}
+var CUTS = {
+  round: function(){
+    var o=octPts(50,50,44,22.5), t=octPts(50,50,23,22.5), segs=[];
+    for(var i=0;i<8;i++){
+      segs.push([o[i],t[i]]);
+      var m=[(o[i][0]+o[(i+1)%8][0])/2,(o[i][1]+o[(i+1)%8][1])/2];
+      segs.push([t[i],m]);
+    }
+    return {outer:poly(o), table:poly(t), lines:lines(segs)};
+  },
+  oval: function(){
+    var o=[], t=[], segs=[];
+    for(var i=0;i<8;i++){
+      var a=(i*Math.PI/4)+Math.PI/8;
+      o.push([50+30*Math.cos(a), 50+43*Math.sin(a)]);
+      t.push([50+15*Math.cos(a), 50+23*Math.sin(a)]);
+      segs.push([o[i],t[i]]);
+    }
+    return {outer:poly(o), table:poly(t), lines:lines(segs)};
+  },
+  emerald: function(){
+    var base=[[30,8],[70,8],[92,30],[92,70],[70,92],[30,92],[8,70],[8,30]];
+    var r=[base, scalePts(base,.78), scalePts(base,.57), scalePts(base,.40)];
+    var segs=[];
+    for(var k=1;k<r.length;k++){
+      for(var i=0;i<8;i++) segs.push([r[k-1][i], r[k][i]]);
+    }
+    return {outer:poly(r[0]), table:poly(r[3]), lines:joinRings(r)};
+  },
+  cushion: function(){
+    var base=[[34,8],[66,8],[92,34],[92,66],[66,92],[34,92],[8,66],[8,34]];
+    var r=[base, scalePts(base,.62), scalePts(base,.34)];
+    var segs=[];
+    for(var k=1;k<r.length;k++){
+      for(var i=0;i<8;i++) segs.push([r[k-1][i], r[k][i]]);
+    }
+    return {outer:poly(r[0]), table:poly(r[2]), lines:joinRings(r)};
+  },
+  marquise: function(){
+    return {
+      outer:'M50 4 Q92 50 50 96 Q8 50 50 4 Z',
+      table:'M50 26 Q68 50 50 74 Q32 50 50 26 Z',
+      lines:lines([[[50,4],[50,26]],[[50,96],[50,74]],[[71,50],[59,50]],[[29,50],[41,50]],
+                   [[65.7,27],[56.7,38]],[[34.3,27],[43.3,38]],[[65.7,73],[56.7,62]],[[34.3,73],[43.3,62]]])
+    };
+  },
+  pear: function(){
+    return {
+      outer:'M50 5 C62 24 86 52 75 79 C65 97 35 97 25 79 C14 52 38 24 50 5 Z',
+      table:'M50 30 C57 42 68 58 62 74 C57 86 43 86 38 74 C32 58 43 42 50 30 Z',
+      lines:lines([[[50,5],[50,30]],[[75,79],[62,74]],[[25,79],[38,74]],[[78,58],[66,62]],[[22,58],[34,62]]])
+    };
+  },
+  trillion: function(){
+    var o=[[58.8,23.8],[81.2,64.2],[72.4,80],[27.6,80],[18.8,64.2],[41.2,23.8]];
+    var t=scalePts(o,.52);
+    var segs=[]; for(var i=0;i<o.length;i++) segs.push([o[i],t[i]]);
+    return {outer:poly(o), table:poly(t), lines:lines(segs)};
+  }
+};
+var CUT_KEYS = ['round','oval','emerald','cushion','marquise','pear','trillion'];
+
+function buildDefs(){
+  var out = '<defs>';
+  STRENGTHS.forEach(function(s){
+    out += '<radialGradient id="g-'+s.id+'" cx="34%" cy="28%" r="82%">'
+         + '<stop offset="0" stop-color="'+s.c[0]+'"/>'
+         + '<stop offset=".52" stop-color="'+s.c[1]+'"/>'
+         + '<stop offset="1" stop-color="'+s.c[2]+'"/>'
+         + '</radialGradient>';
+  });
+  out += '</defs>';
+  document.getElementById('gdefs').innerHTML = out;
+}
+
+function gem(s, size){
+  var c = CUTS[s.cut]();
+  var w = (size>=40) ? 1.5 : 1.9;
+  return '<svg class="gem" viewBox="0 0 100 100" width="'+size+'" height="'+size+'" aria-hidden="true" focusable="false">'
+    + '<path d="'+c.outer+'" fill="url(#g-'+s.id+')" stroke="'+s.c[2]+'" stroke-width="'+w+'" stroke-linejoin="round" opacity=".95"/>'
+    + '<path d="'+c.lines+'" fill="none" stroke="rgba(30,12,50,.22)" stroke-width="'+(size>=40?1.5:2.2)+'" transform="translate(.9 .9)" stroke-linecap="round"/>'
+    + '<path d="'+c.lines+'" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="'+(size>=40?1.4:2)+'" stroke-linecap="round"/>'
+    + '<path d="'+c.table+'" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.78)" stroke-width="'+(size>=40?1.3:1.9)+'" stroke-linejoin="round"/>'
+    + '<ellipse cx="38" cy="33" rx="10" ry="4.2" fill="#fff" opacity=".4" transform="rotate(-32 38 33)"/>'
+    + '</svg>';
+}
+
+/* 出題順：美徳と強みが固まらないよう、美徳を巡回しながら2周する決定的な並び */
+var ORDER = (function(){
+  var byV = {};
+  VIRTUES.forEach(function(v){
+    byV[v.key] = STRENGTHS.filter(function(s){return s.v===v.key;}).map(function(s){return s.id;});
+  });
+  var out = [];
+  for(var pass=0; pass<2; pass++){
+    for(var r=0; r<5; r++){
+      var start = (r*3 + pass) % 6;
+      for(var k=0; k<6; k++){
+        var v = VIRTUES[(start+k)%6];
+        var list = byV[v.key];
+        if(r >= list.length) continue;
+        var sid = list[(r + pass*2) % list.length];
+        out.push({sid:sid, qi:pass});
+      }
+    }
+  }
+  return out;
+})();
+
+/* ════════════ 保存（localStorage） ════════════ */
+var mem = {};
+function lsGet(k){ try{ var v = localStorage.getItem(k); return v===null ? (mem[k]!==undefined?mem[k]:null) : v; }catch(e){ return mem[k]!==undefined?mem[k]:null; } }
+function lsSet(k, v){ mem[k]=v; try{ localStorage.setItem(k, v); }catch(e){} }
+function lsDel(k){ delete mem[k]; try{ localStorage.removeItem(k); }catch(e){} }
+
+function loadPerson(name){
+  var raw = lsGet('sc.person.'+name);
+  if(!raw) return null;
+  try{
+    var p = JSON.parse(raw);
+    if(!p || !Array.isArray(p.answers) || p.answers.length!==TOTAL) return null;
+    return p;
+  }catch(e){ return null; }
+}
+function savePerson(p){
+  p.updatedAt = new Date().toISOString();
+  lsSet('sc.person.'+p.name, JSON.stringify(p));
+  lsSet('sc.current', p.name);
+}
+function listPeople(){
+  var out = [];
+  var seen = {};
+  function addKey(k){
+    if(!k || k.indexOf('sc.person.')!==0 || seen[k]) return;
+    seen[k] = true;
+    var raw = lsGet(k);
+    if(!raw) return;
+    try{
+      var p = JSON.parse(raw);
+      if(p && p.name && Array.isArray(p.answers)) out.push(p);
+    }catch(e){}
+  }
+  try{
+    for(var i=0;i<localStorage.length;i++){ addKey(localStorage.key(i)); }
+  }catch(e){}
+  for(var mk in mem){
+    if(Object.prototype.hasOwnProperty.call(mem, mk)) addKey(mk);
+  }
+  out.sort(function(a,b){ return String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')); });
+  return out;
+}
+
+/* ════════════ 小物 ════════════ */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmtDate(iso){
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+/* ════════════ モーダル ════════════ */
+var modalCb = null;
+function modal(opt){
+  $('mTitle').textContent = opt.title;
+  $('mText').textContent = opt.text || '';
+  $('mOk').textContent = opt.ok || 'OK';
+  $('mCancel').textContent = opt.cancel || 'キャンセル';
+  modalCb = opt;
+  $('modal').hidden = false;
+  $('mOk').focus();
+}
+function closeModal(){ $('modal').hidden = true; modalCb = null; }
+$('mOk').addEventListener('click', function(){ var cb = modalCb; closeModal(); if(cb && cb.onOk) cb.onOk(); });
+$('mCancel').addEventListener('click', function(){ var cb = modalCb; closeModal(); if(cb && cb.onCancel) cb.onCancel(); });
+$('modal').addEventListener('click', function(e){ if(e.target === $('modal')) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !$('modal').hidden) closeModal(); });
+
+/* ════════════ 画面切替 ════════════ */
+function showScreen(id){
+  ['screen-home','screen-quiz','screen-result'].forEach(function(s){ $(s).hidden = (s !== id); });
+  window.scrollTo(0, 0);
+}
+
+/* ════════════ ホーム ════════════ */
+function buildHero(){
+  var html = '';
+  VIRTUES.forEach(function(v){
+    var gs = STRENGTHS.filter(function(s){return s.v===v.key;}).map(function(s){ return gem(s, 32); }).join('');
+    html += '<div class="trow v-'+v.key+'">'+gs+'</div>';
+  });
+  $('heroTray').innerHTML = html;
+}
+
+function renderHome(){
+  var cur = lsGet('sc.current');
+  var people = listPeople();
+  var input = $('nameInput');
+  input.value = '';
+  input.placeholder = '例：しょこ';
+
+  if(!people.length){
+    $('peopleSec').hidden = true;
+  }else{
+    $('peopleSec').hidden = false;
+    var html = '';
+    people.forEach(function(p){
+      var done = p.answers.filter(function(x){return x!==null;}).length;
+      var fin = (done===TOTAL && p.finishedAt);
+      var sub;
+      if(fin){
+        var r = null; try{ r = JSON.parse(lsGet('sc.result.'+p.name)||'null'); }catch(e){}
+        sub = '完了 ・ 1位 ' + (r && r.ranking && r.ranking[0] ? S_BY[r.ranking[0].id].name : '—');
+      }else{
+        sub = done===0 ? 'はじめから（0 / '+TOTAL+'）' : ('途中 ' + done + ' / ' + TOTAL);
+      }
+      html += '<li><button class="person'+(p.name===cur?' is-cur':'')+'" data-name="'+esc(p.name)+'" type="button">'
+            + '<span class="p-main"><span class="p-name">'+esc(p.name)+'</span><span class="p-stat">'+esc(sub)+(p.name===cur?' ・ いまの記録':'')+'</span></span>'
+            + '<span class="p-go">'+(fin?'結果を見る ›':'続きから ›')+'</span>'
+            + '</button></li>';
+    });
+    $('peopleList').innerHTML = html;
+  }
+}
+function goHome(){ renderHome(); showScreen('screen-home'); }
+
+$('startBtn').addEventListener('click', function(){
+  var name = $('nameInput').value.replace(/\s+/g,' ').trim().slice(0,16) || 'あなた';
+  var p = loadPerson(name);
+  var answered = p ? p.answers.filter(function(x){return x!==null;}).length : 0;
+  lsSet('sc.current', name);
+  if(p && p.finishedAt && answered===TOTAL && lsGet('sc.result.'+name)){
+    modal({
+      title:'「'+name+'」さんの記録があります',
+      text:'まえの結果を見るか、最初から受けなおすかを選んでください。',
+      ok:'結果を見る', cancel:'最初からやり直す',
+      onOk:function(){ showResult(name); },
+      onCancel:function(){ resetAndStart(name); }
+    });
+    return;
+  }
+  if(p && answered>0){
+    modal({
+      title:'「'+name+'」さんの途中の記録があります（'+answered+'/'+TOTAL+'）',
+      text:'続きから再開しますか？ それとも、最初からやり直しますか？',
+      ok:'続きから', cancel:'最初から',
+      onOk:function(){ resumeQuiz(name); },
+      onCancel:function(){ resetAndStart(name); }
+    });
+    return;
+  }
+  resetAndStart(name);
+});
+$('nameInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); $('startBtn').click(); } });
+
+$('peopleList').addEventListener('click', function(e){
+  var b = e.target.closest('.person'); if(!b) return;
+  var name = b.getAttribute('data-name');
+  lsSet('sc.current', name);
+  var p = loadPerson(name);
+  if(p && p.finishedAt && p.answers.filter(function(x){return x!==null;}).length===TOTAL && lsGet('sc.result.'+name)){
+    showResult(name);
+  }else if(p){
+    resumeQuiz(name);
+  }
+});
+
+/* ════════════ 設問 ════════════ */
+var quiz = { name:'', answers:[], idx:0, lock:false };
+var progEls = [];
+
+function buildProgress(){
+  var h = '';
+  for(var i=0;i<TOTAL;i++) h += '<i></i>';
+  $('trayProg').innerHTML = h;
+  progEls = Array.prototype.slice.call($('trayProg').children);
+}
+function updateProgress(){
+  for(var i=0;i<TOTAL;i++){
+    progEls[i].className = (quiz.answers[i]!==null ? 'on' : '') + (i===quiz.idx ? ' cur' : '');
+  }
+}
+
+function resetAndStart(name){
+  var p = { name:name, answers:new Array(TOTAL).fill(null), idx:0, finishedAt:null };
+  lsDel('sc.result.'+name);
+  try{ var lt = JSON.parse(lsGet('sc.latest')||'null'); if(lt && lt.name===name) lsDel('sc.latest'); }catch(e){}
+  savePerson(p);
+  resumeQuiz(name);
+}
+function resumeQuiz(name){
+  var p = loadPerson(name);
+  if(!p){ resetAndStart(name); return; }
+  quiz.name = name;
+  quiz.answers = p.answers.slice();
+  var first = quiz.answers.indexOf(null);
+  quiz.idx = (first===-1) ? TOTAL-1 : first;
+  if(typeof p.idx==='number' && p.idx>=0 && p.idx<TOTAL && quiz.answers[quiz.idx]===null && first!==-1 && p.idx<=first) quiz.idx = first;
+  quiz.lock = false;
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function persistQuiz(finished){
+  var p = loadPerson(quiz.name) || { name:quiz.name, answers:new Array(TOTAL).fill(null) };
+  p.answers = quiz.answers.slice();
+  p.idx = quiz.idx;
+  if(finished) p.finishedAt = finished;
+  savePerson(p);
+}
+
+function renderQuestion(){
+  var q = ORDER[quiz.idx];
+  var s = S_BY[q.sid];
+  $('qWho').textContent = quiz.name;
+  $('qNum').textContent = (quiz.idx+1) + ' / ' + TOTAL;
+  $('qNo').textContent = 'Q.' + (quiz.idx+1 < 10 ? '0' : '') + (quiz.idx+1);
+  $('qText').textContent = s.q[q.qi];
+
+  var sel = quiz.answers[quiz.idx];
+  var html = '';
+  OPTIONS.forEach(function(o){
+    var dots = '';
+    for(var i=0;i<5;i++) dots += '<span class="dot'+(i<o.v?' on':'')+'"></span>';
+    html += '<button class="opt'+(sel===o.v?' is-sel':'')+'" type="button" data-v="'+o.v+'" aria-pressed="'+(sel===o.v?'true':'false')+'">'
+          + '<span class="dots" aria-hidden="true">'+dots+'</span>'
+          + '<span class="opt-label">'+o.label+'</span>'
+          + '</button>';
+  });
+  $('opts').innerHTML = html;
+  var card = $('qCard');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+  updateProgress();
+}
+
+$('opts').addEventListener('click', function(e){
+  var b = e.target.closest('.opt'); if(!b || quiz.lock) return;
+  var v = parseInt(b.getAttribute('data-v'), 10);
+  quiz.answers[quiz.idx] = v;
+  var kids = $('opts').children;
+  for(var i=0;i<kids.length;i++){
+    var on = kids[i]===b;
+    kids[i].classList.toggle('is-sel', on);
+    kids[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  updateProgress();
+  quiz.lock = true;
+  persistQuiz(null);
+  setTimeout(function(){
+    quiz.lock = false;
+    if(quiz.idx < TOTAL-1){
+      quiz.idx++;
+      renderQuestion();
+      persistQuiz(null);
+    }else{
+      finishQuiz();
+    }
+  }, 230);
+});
+
+$('backBtn').addEventListener('click', function(){
+  if(quiz.lock) return;
+  if(quiz.idx>0){
+    quiz.idx--;
+    renderQuestion();
+    persistQuiz(null);
+  }else{
+    persistQuiz(null);
+    goHome();
+  }
+});
+
+/* ════════════ 集計 ════════════ */
+function computeResult(name, answers){
+  var idxOf = {};
+  ORDER.forEach(function(o, i){ (idxOf[o.sid] = idxOf[o.sid] || []).push(i); });
+
+  var raw = STRENGTHS.map(function(s){
+    var ii = idxOf[s.id] || [0,0];
+    var a = [answers[ii[0]]||0, answers[ii[1]]||0];
+    return { id:s.id, score:a[0]+a[1], fives:(a[0]===5?1:0)+(a[1]===5?1:0), hi:Math.max(a[0],a[1]), ci:s.ci };
+  });
+  raw.sort(function(x,y){
+    return (y.score-x.score) || (y.fives-x.fives) || (y.hi-x.hi) || (x.ci-y.ci);
+  });
+  var ranking = raw.map(function(r){ return {id:r.id, score:r.score}; });
+
+  var virtues = {};
+  VIRTUES.forEach(function(v){
+    var sum=0, n=0;
+    STRENGTHS.forEach(function(s){
+      if(s.v!==v.key) return;
+      (idxOf[s.id]||[]).forEach(function(i){ sum += (answers[i]||0); n++; });
+    });
+    virtues[v.key] = n ? Math.round(sum/(n*5)*100) : 0;
+  });
+
+  return { name:name, finishedAt:new Date().toISOString(), ranking:ranking, virtues:virtues };
+}
+
+function finishQuiz(){
+  var res = computeResult(quiz.name, quiz.answers);
+  persistQuiz(res.finishedAt);
+  lsSet('sc.result.'+quiz.name, JSON.stringify(res));
+  showResult(quiz.name, res);
+}
+
+function saveLatest(res){
+  lsSet('sc.latest', JSON.stringify({
+    name:res.name, finishedAt:res.finishedAt,
+    ranking:res.ranking.map(function(r){ return {id:r.id, name:S_BY[r.id].name, score:r.score}; }),
+    virtues:res.virtues
+  }));
+  lsSet('sc.current', res.name);
+}
+
+/* ════════════ 結果 ════════════ */
+function radarSVG(virtues){
+  var cx=160, cy=150, R=92;
+  var order = VIRTUES;
+  var ptsAll = function(k){
+    return order.map(function(v, i){
+      var a = (-90 + i*60) * Math.PI/180;
+      return [cx + R*k*Math.cos(a), cy + R*k*Math.sin(a)];
+    });
+  };
+  var out = '<svg viewBox="0 0 320 292" role="img" aria-label="6つの美徳バランスのレーダーチャート">';
+
+  // 枠（4段）
+  [0.25, 0.5, 0.75, 1].forEach(function(k){
+    out += '<polygon points="'+ptsAll(k).map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'" fill="none" stroke="var(--line)" stroke-width="'+(k===1?1.6:1)+'"/>';
+  });
+  // 軸
+  ptsAll(1).forEach(function(p){
+    out += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>';
+  });
+
+  // データ
+  var dp = order.map(function(v, i){
+    var a = (-90 + i*60) * Math.PI/180;
+    var val = Math.max(0, Math.min(100, virtues[v.key]||0));
+    var r = R * val/100;
+    return [cx + r*Math.cos(a), cy + r*Math.sin(a)];
+  });
+  out += '<polygon points="'+dp.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ')+'" fill="var(--gold-2)" fill-opacity=".28" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round"/>';
+  dp.forEach(function(p, i){
+    out += '<circle class="v-'+order[i].key+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5.5" fill="var(--v)" stroke="var(--card)" stroke-width="1.6"/>';
+  });
+  // ラベル
+  order.forEach(function(v, i){
+    var a = (-90 + i*60) * Math.PI/180;
+    var lx = cx + (R+20)*Math.cos(a), ly = cy + (R+20)*Math.sin(a);
+    var isTop = (i===0), isBot = (i===3);
+    var anchor = isTop || isBot ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
+    var ny, py;
+    if(isTop){ ny = ly - 14; py = ly + 2; }
+    else if(isBot){ ny = ly + 4; py = ly + 20; }
+    else { ny = ly - 1; py = ly + 15; }
+    out += '<text x="'+lx.toFixed(1)+'" y="'+ny.toFixed(1)+'" text-anchor="'+anchor+'" font-size="14" font-weight="700" fill="var(--ink)" style="font-family:var(--font-body)">'+esc(v.name)+'</text>';
+    out += '<text x="'+lx.toFixed(1)+'" y="'+py.toFixed(1)+'" text-anchor="'+anchor+'" font-size="13" font-weight="600" fill="var(--ink-2)" style="font-family:var(--font-num)">'+(virtues[v.key]||0)+'%</text>';
+  });
+  out += '</svg>';
+  return out;
+}
+
+var currentResult = null;
+
+function buildShareText(res){
+  var L = [];
+  var name = res.name;
+  L.push('💎 24の強み診断 結果（' + name + '）');
+  res.ranking.slice(0,5).forEach(function(r, i){
+    var s = S_BY[r.id];
+    L.push((i+1) + '位 ' + s.name + '（' + V_BY[s.v].name + '）');
+  });
+  L.push('');
+  L.push('【6つの美徳バランス】');
+  L.push(VIRTUES.map(function(v){ return v.name + ' ' + res.virtues[v.key] + '%'; }).join(' / '));
+  L.push('');
+  L.push('【全24の強み】');
+  res.ranking.forEach(function(r, i){
+    L.push((i+1) + '. ' + S_BY[r.id].name + ' ' + r.score + '/10');
+  });
+  return L.join('\n');
+}
+
+function showResult(name, resOpt){
+  var res = resOpt;
+  if(!res){
+    try{ res = JSON.parse(lsGet('sc.result.'+name)||'null'); }catch(e){ res = null; }
+  }
+  if(!res){ toast('結果が見つかりませんでした'); goHome(); return; }
+  currentResult = res;
+  saveLatest(res);
+
+  $('resWho').textContent = name + 'さん';
+  $('resDate').textContent = fmtDate(res.finishedAt);
+  $('resTop').innerHTML = '<div style="width:64px;height:64px;display:grid;place-items:center;filter:drop-shadow(0 5px 8px rgba(0,0,0,.2))">' + gem(S_BY[res.ranking[0].id], 64) + '</div>';
+
+  // TOP5
+  var h5 = '';
+  res.ranking.slice(0,5).forEach(function(r, i){
+    var s = S_BY[r.id];
+    var v = V_BY[s.v];
+    h5 += '<article class="topcard v-'+s.v+'">'
+      + '<div class="tc-head">'
+      +   '<div class="tc-gem">'+gem(s, 82)+'</div>'
+      +   '<div class="tc-info">'
+      +     '<div class="tc-rank"><span class="n">'+(i+1)+'</span><span class="l">位</span></div>'
+      +     '<h3 class="tc-name">'+esc(s.name)+'</h3>'
+      +     '<span class="vchip">'+esc(v.name)+' ・ '+esc(s.gem)+'</span>'
+      +   '</div>'
+      + '</div>'
+      + '<p class="tc-tag">'+esc(s.tag)+'</p>'
+      + '<p class="tc-desc">'+esc(s.desc)+'</p>'
+      + '<dl class="tips">'
+      +   '<div class="tip"><dt>仕事で活かすなら</dt><dd>'+esc(s.work)+'</dd></div>'
+      +   '<div class="tip"><dt>暮らしで活かすなら</dt><dd>'+esc(s.life)+'</dd></div>'
+      +   '<div class="tip care"><dt>ひとこと</dt><dd>'+esc(s.care)+'</dd></div>'
+      + '</dl>'
+      + '</article>';
+  });
+  $('top5').innerHTML = h5;
+
+  // レーダー＋美徳リスト
+  $('radar').innerHTML = radarSVG(res.virtues);
+  var vl = '';
+  VIRTUES.forEach(function(v){
+    var pct = res.virtues[v.key]||0;
+    vl += '<li class="v-'+v.key+'"><span class="vdot"></span><span class="vname">'+esc(v.name)+'</span>'
+        + '<span class="vbar"><span style="width:'+pct+'%"></span></span>'
+        + '<span class="vpct">'+pct+'%</span></li>';
+  });
+  $('vlist').innerHTML = vl;
+
+  // 全24ランキング
+  var rk = '';
+  res.ranking.forEach(function(r, i){
+    var s = S_BY[r.id];
+    var v = V_BY[s.v];
+    var pct = r.score*10;
+    rk += '<div class="ritem v-'+s.v+(i<5?' is-top':'')+'" data-id="'+s.id+'">'
+        + '<button class="rrow" type="button" aria-expanded="false" aria-controls="rd-'+s.id+'">'
+        +   '<span class="rnum">'+(i+1)+'</span>'
+        +   '<span class="rgem">'+gem(s, 28)+'</span>'
+        +   '<span class="rmain">'
+        +     '<span class="rname">'+esc(s.name)+'</span>'
+        +     '<span class="rsub"><span class="rvname">'+esc(v.name)+'</span><span class="rbar"><span style="width:'+pct+'%"></span></span></span>'
+        +   '</span>'
+        +   '<span class="rscore">'+r.score+'/10</span>'
+        +   '<span class="rchev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 L8 10 L12 6"/></svg></span>'
+        + '</button>'
+        + '<div class="rdetail" id="rd-'+s.id+'" hidden>'
+        +   '<p class="rd-tag">'+esc(s.tag)+'</p>'
+        +   '<p class="rd-desc">'+esc(s.desc)+'</p>'
+        +   '<p class="rd-tip"><b>仕事で：</b>'+esc(s.work)+'</p>'
+        +   '<p class="rd-tip"><b>暮らしで：</b>'+esc(s.life)+'</p>'
+        + '</div>'
+        + '</div>';
+  });
+  $('ranking').innerHTML = rk;
+
+  showScreen('screen-result');
+}
+
+$('ranking').addEventListener('click', function(e){
+  var row = e.target.closest('.rrow'); if(!row) return;
+  var item = row.closest('.ritem');
+  var det = item.querySelector('.rdetail');
+  var open = row.getAttribute('aria-expanded') === 'true';
+  row.setAttribute('aria-expanded', open ? 'false' : 'true');
+  det.hidden = open;
+});
+
+/* ════════════ LINE用テキスト（アプリ内では長押しでコピーできるよう、選択できるテキストとして見せる） ════════════ */
+function selectAllShare(){
+  var ta = $('shareTa');
+  try{ ta.focus({preventScroll:true}); ta.setSelectionRange(0, ta.value.length); }catch(e){ try{ ta.select(); }catch(e2){} }
+}
+function openCopySheet(){
+  if(!currentResult) return;
+  var ta = $('shareTa');
+  ta.value = buildShareText(currentResult);
+  var note = $('csNote');
+  note.classList.remove('ok');
+  note.textContent = '下のテキストを長押し（またはダブルタップ）して「すべて選択」→「コピー」。LINEを開いて貼り付ければ送れます。';
+  $('copySheet').hidden = false;
+  selectAllShare();
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  if(ok){
+    note.classList.add('ok');
+    note.textContent = '✓ コピーしました。LINEに貼り付けできます。（うまく貼れない時は、下のテキストを長押しでコピーしてね）';
+  }
+}
+$('copyBtn').addEventListener('click', openCopySheet);
+$('csSelect').addEventListener('click', function(){ selectAllShare(); toast('選びました。「コピー」を押してね'); });
+$('csClose').addEventListener('click', function(){ $('copySheet').hidden = true; });
+$('copySheet').addEventListener('click', function(e){ if(e.target === $('copySheet')) $('copySheet').hidden = true; });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !$('copySheet').hidden) $('copySheet').hidden = true; });
+
+/* ════════════ 結果画面のその他の操作 ════════════ */
+$('againBtn').addEventListener('click', function(){
+  if(!currentResult) return;
+  var name = currentResult.name;
+  modal({
+    title:'もう一度受け直します',
+    text:'「'+name+'」さんの今の結果は、新しい結果で上書きされます。',
+    ok:'受け直す', cancel:'やめる',
+    onOk:function(){ resetAndStart(name); }
+  });
+});
+$('homeBtn2').addEventListener('click', function(){ goHome(); });
+
+/* ════════════ 起動 ════════════ */
+buildDefs();
+buildHero();
+buildProgress();
+renderHome();
+})();
+</script>
+</body>
+</html>
