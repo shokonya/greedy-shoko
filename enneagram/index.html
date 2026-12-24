@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d4685">
+<meta name="format-detection" content="telephone=no">
+<title>エニアグラム診断（9タイプ・全45問）</title>
+<style>
+/*
+  ルックの検討 ── 「開くこと自体が体験」になる診断ページとして、エニアグラムの九角形を画面の主役に据える。
+  このページが持てる姿、三つの案（材質も色も別々に）：
+  1. 大聖堂のステンドグラス円窓（ローズウィンドウ）── コバルト硝子の地に金の鉛線、九つの宝石色の小窓が灯る。
+  2. 真鍮の航海羅針盤 ── 磨いた真鍮の縁、クリーム色の琺瑯文字盤、深緑の方位針。
+  3. 九つの星を結ぶ星図 ── 墨色の夜空に銀の星図線、淡金の星座。
+  → 採用：1。エニアグラムの図形そのものが円窓の鉛線になり、結果ではスコアが宝石色の小窓の光として浮かび上がる。
+     地の色＝「昼のコバルト硝子」：陽光の透ける深い青（#2a5da4 → #1f4a8a → #173a71）。
+     ダークモード＝「夜の硝子」：灯りを落としたミッドナイト藍（#12264e → #0c1836 → #070d1f）。
+     文字は硝子に灯る灯りの色（生成り #fbf3e2）、縁は金の鉛線 #e8c170。
+     すべての要素は、鉛線で区切られた硝子の小窓（.pane）と円窓の上に置く。白いカードにはしない。
+*/
+
+:root{
+  color-scheme: light;
+  --bg-top:#2a5da4; --bg-mid:#1f4a8a; --bg-bot:#173a71;
+  --ink:#fbf3e2;
+  --ink-soft:#dbe5f7;
+  --gold:#e8c170;
+  --gold-strong:#f6d998;
+  --glass:rgba(8,20,46,.36);
+  --glass-2:rgba(255,255,255,.06);
+  --glass-border:rgba(232,193,112,.40);
+  --glass-border-soft:rgba(232,193,112,.22);
+  --shadow:0 10px 26px rgba(3,9,24,.38);
+  --btn-ink:#241605;
+  --grow:#7bdba4;
+  --stressc:#ff8f8a;
+  --danger:#ffb4ad;
+  --font-display:"Hahmlet","Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg-top:#12264e; --bg-mid:#0c1836; --bg-bot:#070d1f;
+    --ink:#f5eddc;
+    --ink-soft:#bcc9e4;
+    --gold:#e6c377;
+    --gold-strong:#f2d695;
+    --glass:rgba(255,255,255,.05);
+    --glass-2:rgba(255,255,255,.055);
+    --glass-border:rgba(230,195,119,.32);
+    --glass-border-soft:rgba(230,195,119,.18);
+    --shadow:0 10px 26px rgba(0,0,0,.5);
+    --grow:#8be3b1;
+    --stressc:#ff9d98;
+  }
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;
+  min-height:100dvh;
+  font-family:var(--font-body);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.7;
+  overflow-x:hidden;
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(150,200,255,.30) 0%, rgba(150,200,255,0) 58%),
+    radial-gradient(90% 55% at 50% 112%, rgba(255,190,110,.14) 0%, rgba(255,190,110,0) 62%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+  background:linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+}
+@media (prefers-color-scheme: dark){
+  body{
+    background:
+      radial-gradient(110% 65% at 50% -10%, rgba(90,140,230,.22) 0%, rgba(90,140,230,0) 58%),
+      radial-gradient(90% 55% at 50% 112%, rgba(255,190,110,.07) 0%, rgba(255,190,110,0) 62%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+  }
+}
+button, input, textarea{font-family:inherit;}
+:focus-visible{outline:2px solid var(--gold-strong);outline-offset:3px;border-radius:8px;}
+
+.wrap{
+  max-width:660px;
+  margin:0 auto;
+  padding:0 16px calc(56px + env(safe-area-inset-bottom));
+}
+
+/* ---------- ヘッダー ---------- */
+.masthead{padding:30px 4px 14px;text-align:center;}
+.emblem{width:66px;height:66px;display:block;margin:0 auto 6px;color:var(--gold);}
+.em-ring{fill:none;stroke:var(--gold);stroke-opacity:.62;stroke-width:1.4;}
+.em-ring.faint{stroke-opacity:.26;stroke-width:.8;}
+.em-line{stroke:var(--gold);stroke-opacity:.55;stroke-width:1;}
+.em-dot{stroke:rgba(255,255,255,.55);stroke-width:.8;}
+.masthead h1{
+  font-family:var(--font-display);
+  font-size:clamp(27px,7.4vw,36px);
+  letter-spacing:.1em;
+  font-weight:700;
+  margin:2px 0 4px;
+  color:var(--gold-strong);
+  line-height:1.3;
+  text-shadow:0 2px 16px rgba(0,0,0,.35);
+}
+.masthead .sub{font-size:14.5px;color:var(--ink);margin:0;letter-spacing:.04em;}
+.masthead .meta{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0;letter-spacing:.03em;}
+body[data-view="quiz"] .masthead,
+body[data-view="result"] .masthead{display:none;}
+
+/* ---------- ガラス小窓（カード） ---------- */
+.pane{
+  position:relative;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), var(--shadow);
+  padding:18px 16px;
+  margin-top:14px;
+}
+.sec{margin-top:18px;}
+.sec-h{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:15px;font-weight:800;letter-spacing:.03em;
+  color:var(--gold-strong);
+  margin:0 0 10px;line-height:1.45;
+}
+.sec-h.big{font-size:16.5px;margin-top:24px;}
+.sec-h .sub{
+  font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--ink-soft);
+  flex-basis:100%;padding-left:26px;
+}
+.ic{width:1.12em;height:1.12em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
+.footnote{font-size:12px;color:var(--ink-soft);line-height:1.75;margin:16px 6px 0;}
+
+/* ---------- ホーム ---------- */
+.home-cols{display:grid;gap:0;min-width:0;}
+.col{display:flex;flex-direction:column;min-width:0;}
+.intro p{margin:0;font-size:14.5px;}
+.feature-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;}
+.feature-list li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink);}
+.feature-list .ic{color:var(--gold);margin-top:.22em;}
+.type-index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px;}
+.type-index li{display:flex;align-items:center;gap:9px;padding:5px 6px;border-radius:10px;background:rgba(255,255,255,.04);}
+.ti-num{
+  flex:0 0 auto;width:26px;height:26px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:13.5px;color:#1a1206;
+}
+.ti-name{font-size:13.5px;font-weight:600;line-height:1.4;}
+.ti-name small{font-size:11.5px;font-weight:500;color:var(--ink-soft);margin-left:5px;}
+
+.profilePane .field-label{display:block;font-size:12.5px;font-weight:700;color:var(--gold-strong);letter-spacing:.04em;margin:12px 0 6px 2px;}
+.people{display:flex;flex-wrap:wrap;gap:8px;}
+.people:empty{display:none;}
+.pchip{
+  appearance:none;-webkit-appearance:none;
+  display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  min-height:52px;padding:7px 14px;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1.5px solid var(--glass-border-soft);color:var(--ink);
+  font:inherit;cursor:pointer;text-align:left;
+  transition:background .15s, border-color .15s, transform .08s;
+}
+.pchip:active{transform:scale(.97);}
+.pchip.on{background:rgba(246,217,152,.16);border-color:var(--gold);}
+.pchip-name{font-size:14.5px;font-weight:700;line-height:1.35;}
+.pchip.on .pchip-name{color:var(--gold-strong);}
+.pchip-st{font-size:11px;color:var(--ink-soft);line-height:1.35;font-variant-numeric:tabular-nums;}
+.namerow{display:flex;gap:8px;align-items:stretch;}
+#nameInput{
+  flex:1 1 auto;min-width:0;min-height:50px;padding:0 14px;
+  font-size:16px;color:var(--ink);
+  background:rgba(5,14,34,.42);border:1.5px solid var(--glass-border-soft);border-radius:14px;
+  -webkit-appearance:none;appearance:none;
+}
+#nameInput::placeholder{color:rgba(219,229,247,.6);}
+#nameInput:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,217,152,.2);}
+.btn-add{flex:0 0 auto;width:auto;padding:0 18px;}
+.profile-status{font-size:12.5px;color:var(--ink-soft);margin:10px 2px 0;min-height:1.4em;}
+.home-sub{margin-top:8px;}
+.linkish{
+  appearance:none;-webkit-appearance:none;background:none;border:none;
+  min-height:44px;padding:0 6px;color:var(--ink-soft);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+.confirm{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin-top:10px;padding:10px 12px;border-radius:14px;
+  background:rgba(255,120,110,.12);border:1px solid rgba(255,150,140,.45);
+  font-size:13px;line-height:1.6;
+}
+.confirm span{flex-basis:100%;}
+.mini-btn{
+  appearance:none;-webkit-appearance:none;
+  min-height:44px;padding:0 14px;border-radius:12px;cursor:pointer;font-size:13.5px;font-weight:700;
+  background:rgba(255,255,255,.08);border:1px solid var(--glass-border);color:var(--ink);
+}
+.mini-btn.danger{background:rgba(255,120,110,.28);border-color:rgba(255,150,140,.6);color:#ffe3e0;}
+.mini-btn:active{transform:scale(.97);}
+
+/* ---------- ボタン ---------- */
+.btn{
+  appearance:none;-webkit-appearance:none;
+  width:100%;min-height:54px;padding:10px 18px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border-radius:16px;border:1px solid transparent;
+  font-size:16px;font-weight:800;letter-spacing:.02em;line-height:1.35;
+  cursor:pointer;text-decoration:none;
+  transition:transform .08s, filter .15s, opacity .15s;
+  touch-action:manipulation;
+}
+.btn:active{transform:scale(.98);}
+.btn .ic{font-size:1em;}
+.btn-gold{
+  color:var(--btn-ink);
+  background:linear-gradient(180deg,#f8de9f 0%,#e6b965 100%);
+  border-color:#fbe8ba;
+  box-shadow:0 6px 16px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn-gold:disabled{opacity:.45;filter:saturate(.55);box-shadow:none;cursor:default;}
+.btn-gold.ready{animation:glowpulse .9s ease 1;}
+@keyframes glowpulse{0%{box-shadow:0 0 0 0 rgba(246,217,152,.55), 0 6px 16px rgba(0,0,0,.32);}100%{box-shadow:0 0 0 12px rgba(246,217,152,0), 0 6px 16px rgba(0,0,0,.32);}}
+.btn-ghost{background:rgba(255,255,255,.07);border-color:var(--glass-border);color:var(--ink);}
+.btn-go{margin-top:14px;}
+.namerow .btn-add{width:auto;flex:0 0 auto;min-height:50px;padding:0 18px;font-size:15px;}
+
+/* ---------- クイズ ---------- */
+#screen-quiz{padding-bottom:calc(104px + env(safe-area-inset-bottom));}
+.stepbar{
+  position:sticky;top:0;z-index:30;
+  margin:0 -16px;padding:12px 16px 10px;
+  padding-top:calc(12px + env(safe-area-inset-top));
+  background:rgba(13,30,64,.86);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--glass-border-soft);
+}
+@media (prefers-color-scheme: dark){ .stepbar{background:rgba(7,14,32,.86);} }
+.stepbar-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px;}
+.step-count{font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--gold-strong);font-variant-numeric:tabular-nums;}
+.step-picked{font-size:12.5px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+.progress{height:10px;border-radius:999px;background:rgba(5,14,34,.5);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.35);}
+.progress span{
+  display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#8fb7ea 0%,#f2cf80 60%,#f6d998 100%);
+  transition:width .3s ease;
+}
+.step-head{margin:18px 4px 10px;}
+.step-head h2{font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:.04em;margin:0 0 4px;color:var(--gold-strong);}
+.step-head p{margin:0;font-size:12.5px;color:var(--ink-soft);}
+.scale-guide{
+  display:flex;flex-wrap:wrap;gap:3px 12px;
+  margin:0 0 12px;padding:8px 12px;border-radius:12px;
+  background:rgba(5,14,34,.28);border:1px solid var(--glass-border-soft);
+  font-size:11.5px;color:var(--ink-soft);line-height:1.6;
+}
+.scale-guide b{color:var(--gold-strong);font-family:var(--font-display);font-size:12.5px;margin-right:2px;}
+.qlist{display:flex;flex-direction:column;gap:12px;}
+.qcard{padding:14px 14px 12px;margin-top:0;}
+.qhead{display:flex;gap:8px;align-items:flex-start;}
+.qnum{
+  flex:0 0 auto;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.06em;
+  color:var(--gold);min-width:28px;padding-top:.28em;font-variant-numeric:tabular-nums;
+}
+.qtext{font-size:15.5px;font-weight:700;line-height:1.65;margin:0;flex:1 1 auto;min-width:0;letter-spacing:.01em;}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:11px;}
+.opt{
+  appearance:none;-webkit-appearance:none;position:relative;
+  min-height:48px;border-radius:13px;
+  border:1.5px solid var(--glass-border-soft);
+  background:rgba(255,255,255,.06);
+  color:var(--ink);font-family:var(--font-display);font-size:17px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;touch-action:manipulation;
+  transition:background .15s, border-color .15s, color .15s, transform .08s;
+}
+.opt:active{transform:scale(.93);}
+.opt.on{
+  background:linear-gradient(180deg,#f8de9f 0%,#e6b965 100%);
+  color:var(--btn-ink);border-color:#fbe8ba;
+  box-shadow:0 0 0 3px rgba(246,217,152,.22), 0 4px 12px rgba(0,0,0,.35);
+}
+.opt.stamp{animation:stamp .26s ease;}
+@keyframes stamp{0%{transform:scale(.86);}60%{transform:scale(1.08);}100%{transform:scale(1);}}
+
+.qnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(13,30,64,.9);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid var(--glass-border-soft);
+}
+@media (prefers-color-scheme: dark){ .qnav{background:rgba(7,14,32,.9);} }
+.qnav-in{max-width:660px;margin:0 auto;display:flex;gap:9px;}
+.btn-back{flex:0 0 34%;padding:10px 8px;font-size:14.5px;}
+.btn-next{flex:1 1 auto;}
+.btn-next:disabled{animation:none;}
+
+/* ---------- 結果 ---------- */
+.res-head{text-align:center;padding:26px 4px 6px;}
+.res-kicker{font-size:12px;letter-spacing:.2em;color:var(--gold);margin:0 0 4px;font-weight:700;}
+.res-name{font-family:var(--font-display);font-size:clamp(24px,6.6vw,32px);font-weight:700;letter-spacing:.05em;margin:0;color:var(--ink);line-height:1.35;}
+.res-name small{font-size:.55em;font-weight:600;color:var(--ink-soft);margin-left:4px;}
+.res-date{font-size:12px;color:var(--ink-soft);margin:4px 0 0;}
+.hero{text-align:center;padding:22px 16px 18px;overflow:hidden;background:linear-gradient(180deg, rgba(8,20,46,.30), rgba(8,20,46,.48));}
+.hero::before{
+  content:"";position:absolute;left:50%;top:-60px;width:320px;height:320px;transform:translateX(-50%);
+  background:radial-gradient(circle, var(--jewel,#f2cf80) 0%, transparent 62%);
+  opacity:.22;pointer-events:none;
+}
+.hero>*{position:relative;}
+.hero-tag{
+  display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.16em;
+  color:var(--gold-strong);border:1px solid var(--glass-border);border-radius:999px;padding:4px 14px;
+}
+.hero-type{
+  font-family:var(--font-display);
+  font-size:clamp(36px,10.6vw,48px);font-weight:700;letter-spacing:.04em;
+  color:var(--gold-strong);line-height:1.2;margin:10px 0 6px;
+  text-shadow:0 2px 18px rgba(0,0,0,.35);
+}
+.hero-type.tie{font-size:clamp(27px,7.6vw,36px);}
+.hero-names{display:flex;flex-direction:column;gap:2px;}
+.hero-name-line{font-size:17px;font-weight:800;line-height:1.5;}
+.hero-name-line b{font-family:var(--font-display);color:var(--gold-strong);margin-right:4px;}
+.hero-alias{font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+.hero-essence{font-size:14px;margin:10px 8px 0;color:var(--ink);line-height:1.75;}
+.hero-wing{font-size:13px;margin:10px 0 0;color:var(--gold-strong);font-weight:700;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}
+.chip{font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--glass-border-soft);color:var(--ink);}
+.tie-note{font-size:12.5px;color:var(--ink-soft);margin:12px 4px 0;line-height:1.7;text-align:left;background:rgba(5,14,34,.28);padding:8px 11px;border-radius:12px;}
+
+.chart-layout{display:grid;gap:14px;min-width:0;}
+.chartpane{padding:16px 12px 12px;}
+.chartpane .sec-h{padding:0 4px;}
+.chart-note{font-size:11.5px;color:var(--ink-soft);line-height:1.7;margin:8px 4px 0;text-align:left;}
+.ennea{width:100%;max-width:360px;height:auto;display:block;margin:2px auto 0;overflow:visible;}
+.fig-ring-faint{fill:none;stroke:var(--gold);stroke-opacity:.22;stroke-width:1;stroke-dasharray:1 6;}
+.fig-ring{fill:none;stroke:var(--gold);stroke-opacity:.58;stroke-width:1.6;}
+.fig-line{stroke:var(--gold);stroke-opacity:.7;stroke-width:1.4;}
+.wedge-ghost{fill:rgba(255,255,255,.045);stroke:rgba(255,255,255,.09);stroke-width:.8;}
+.wedge{stroke:rgba(255,255,255,.4);stroke-width:.8;fill-opacity:.4;}
+.wedge.is-wing{fill-opacity:.64;stroke-opacity:.8;}
+.wedge.is-main{fill-opacity:.97;stroke:#fff3d0;stroke-width:1.1;}
+.arrow-grow{fill:none;stroke:var(--grow);stroke-width:2.3;stroke-dasharray:5 4;stroke-linecap:round;}
+.arrow-stress{fill:none;stroke:var(--stressc);stroke-width:2.3;stroke-dasharray:2.5 3.5;stroke-linecap:round;}
+.pt circle{fill:rgba(7,17,40,.88);stroke:var(--gold);stroke-opacity:.55;stroke-width:1.2;}
+.pt text{fill:var(--ink);font-size:13px;font-weight:700;font-family:var(--font-display);}
+.pt.is-wing circle{stroke-width:2.6;stroke-opacity:1;}
+.pt.is-main circle{fill:#f4d38c;stroke:#fff2c9;stroke-opacity:1;stroke-width:2;}
+.pt.is-main text{fill:#241605;}
+.ctr-ring{fill:rgba(5,14,34,.55);stroke:var(--gold);stroke-opacity:.6;stroke-width:1.2;}
+.ctr-cap{fill:var(--gold);font-size:8.5px;letter-spacing:.22em;font-family:var(--font-display);}
+.ctr-main{fill:var(--gold-strong);font-family:var(--font-display);font-weight:700;font-size:23px;}
+.ctr-main.small{font-size:16px;}
+.legend{display:flex;flex-wrap:wrap;gap:5px 12px;justify-content:center;margin-top:8px;font-size:11.5px;color:var(--ink-soft);}
+.legend span{display:inline-flex;align-items:center;gap:5px;}
+.lg-dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(180deg,#f8de9f,#e6b965);display:inline-block;}
+.lg-ring{width:12px;height:12px;border-radius:50%;border:2.5px solid #f4cf5a;display:inline-block;}
+.lg-line{width:20px;height:0;border-top:2.5px dashed var(--grow);display:inline-block;}
+.lg-line.stress{border-top-color:var(--stressc);border-top-style:dotted;}
+
+.scorepane{padding:16px 14px 14px;}
+.scores{display:flex;flex-direction:column;gap:11px;}
+.srow{display:flex;flex-direction:column;gap:5px;}
+.srow-top{display:flex;align-items:center;gap:8px;min-width:0;}
+.snum{
+  flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:13px;color:#1a1206;
+}
+.sname{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stags{flex:0 0 auto;display:inline-flex;gap:4px;}
+.tag{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:6px;line-height:1.4;}
+.tag.main{background:#f4d38c;color:#241605;}
+.tag.wing{background:rgba(255,255,255,.10);color:var(--gold-strong);border:1px solid var(--glass-border);}
+.sval{flex:0 0 auto;font-family:var(--font-display);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;min-width:46px;text-align:right;}
+.sval small{font-size:10px;font-weight:500;color:var(--ink-soft);margin-left:1px;}
+.sbar{height:8px;border-radius:999px;background:rgba(5,14,34,.45);overflow:hidden;}
+.sbar i{display:block;height:100%;border-radius:999px;box-shadow:0 0 8px rgba(255,255,255,.18);}
+.srow.is-main .sname{color:var(--gold-strong);}
+.srow.is-wing .sname{color:var(--ink);}
+
+.wing-grid{display:grid;gap:10px;min-width:0;}
+.wing-wrap{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.wing-card{margin-top:0;padding:15px 15px 13px;border-left:4px solid var(--jewel,var(--gold));}
+.wing-code{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--gold-strong);margin:0;letter-spacing:.04em;}
+.wing-title{font-size:15px;font-weight:800;margin:2px 0 6px;}
+.wing-text{font-size:13.5px;margin:0;line-height:1.75;}
+.wing-score{font-size:11.5px;color:var(--ink-soft);margin:8px 0 0;}
+.wing-other{font-size:12px;color:var(--ink-soft);margin:0 4px;line-height:1.7;}
+
+.triPane{padding:16px 15px 14px;}
+.tri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.tri{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid var(--glass-border-soft);text-align:center;}
+.tri-l{font-size:10.5px;color:var(--ink-soft);line-height:1.4;}
+.tri-v{font-size:13.5px;font-weight:800;color:var(--gold-strong);line-height:1.4;}
+.tri-s{font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+.tri-note{font-size:12px;color:var(--ink-soft);margin:10px 2px 0;line-height:1.7;}
+.tri-note b{color:var(--ink);}
+
+.hintPane{padding:16px 15px 14px;}
+.hint-row{padding:10px 0 2px;border-top:1px solid var(--glass-border-soft);margin-top:8px;}
+.hint-row:first-of-type{border-top:none;margin-top:0;padding-top:0;}
+.hint-row .hr-top{font-size:12.5px;font-weight:700;color:var(--gold-strong);margin:0 0 3px;font-variant-numeric:tabular-nums;}
+.hint-row p{margin:0;font-size:13px;line-height:1.75;}
+.hint-row p.hint-text{margin-top:4px;}
+
+.typeblock{padding:18px 16px 16px;margin-top:14px;}
+.tb-kicker{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gold-strong);margin:0 0 8px;padding:3px 10px;border-radius:999px;border:1px solid var(--glass-border);}
+.tb-head{display:flex;gap:11px;align-items:flex-start;}
+.tb-num{
+  flex:0 0 auto;width:44px;height:44px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:21px;font-weight:700;color:#1a1206;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 3px 8px rgba(0,0,0,.3);
+}
+.tb-titles{flex:1 1 auto;min-width:0;}
+.tb-name{font-size:17px;font-weight:800;margin:0;line-height:1.45;}
+.tb-name small{display:inline-block;font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-left:6px;}
+.tb-center{font-size:11.5px;color:var(--ink-soft);margin:2px 0 0;}
+.tb-essence{font-size:13.5px;margin:11px 0 0;line-height:1.75;}
+.tb-core{
+  display:grid;grid-template-columns:1fr;gap:6px;margin:12px 0 0;padding:10px 12px;
+  border-radius:14px;background:rgba(5,14,34,.28);border:1px solid var(--glass-border-soft);
+}
+.tb-core div{display:flex;gap:8px;align-items:baseline;}
+.tb-core dt{flex:0 0 92px;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.03em;}
+.tb-core dd{margin:0;font-size:12.5px;line-height:1.65;flex:1 1 auto;min-width:0;}
+.detail-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+.dsec{min-width:0;}
+.dsec .sec-h{margin-bottom:6px;font-size:14px;}
+ul.clean{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+ul.clean li{position:relative;padding-left:19px;font-size:13.5px;line-height:1.72;}
+ul.clean li::before{
+  content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;
+  transform:rotate(45deg);border-radius:1px;background:var(--jewel,#e8c170);opacity:.95;
+}
+.arrows{display:grid;gap:8px;margin-top:16px;}
+.arrowrow{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--glass-border-soft);}
+.arrowrow .badge{
+  flex:0 0 auto;font-family:var(--font-display);font-size:13.5px;font-weight:700;
+  padding:4px 9px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.arrowrow.grow .badge{background:rgba(70,190,130,.2);color:#b7f4d1;border:1px solid rgba(123,219,164,.55);}
+.arrowrow.stress .badge{background:rgba(240,110,100,.2);color:#ffc0bc;border:1px solid rgba(255,143,138,.55);}
+.arrowbody{flex:1 1 auto;min-width:0;}
+.arrowbody b{display:block;font-size:12.5px;color:var(--gold-strong);margin-bottom:2px;}
+.arrowbody p{margin:0;font-size:12.5px;line-height:1.72;}
+.tb-tip{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;padding:10px 12px;border-radius:14px;background:rgba(246,217,152,.10);border:1px solid var(--glass-border);font-size:13px;line-height:1.7;}
+.tb-tip .ic{color:var(--gold);margin-top:.24em;}
+.tb-tip b{color:var(--gold-strong);}
+
+.actions{margin-top:18px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:10px;}
+.action-note{font-size:11.5px;color:var(--ink-soft);margin:0 2px;line-height:1.65;}
+.actions-sub{display:grid;grid-template-columns:1fr;gap:8px;margin-top:2px;}
+.actions-sub .btn{min-height:48px;font-size:14px;}
+.manual{margin-top:4px;}
+.manual p{font-size:12px;color:var(--ink-soft);margin:0 0 6px;}
+.copy-plain{
+  white-space:pre-wrap;word-break:break-word;
+  padding:12px 13px;border-radius:12px;
+  background:rgba(5,14,34,.5);color:var(--ink);border:1px solid var(--glass-border);
+  font-size:13px;line-height:1.7;
+  user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;
+}
+.actions .footnote{margin:8px 2px 0;}
+
+/* ---------- トースト ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));z-index:60;
+  transform:translate(-50%, 16px);opacity:0;pointer-events:none;
+  background:rgba(12,24,52,.96);color:var(--ink);border:1px solid var(--gold);
+  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:calc(100vw - 32px);text-align:center;
+  transition:opacity .2s ease, transform .2s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- 幅のある画面（タブレット・展開したスマホ・閲覧リンク） ---------- */
+@media (min-width:860px){
+  .wrap{max-width:960px;padding-left:24px;padding-right:24px;}
+  .home-cols{grid-template-columns:1.05fr .95fr;gap:16px;align-items:start;}
+  .home-cols .col:first-child .pane:first-child{margin-top:14px;}
+  .type-index{grid-template-columns:1fr;}
+  .qnav-in{max-width:960px;}
+  .stepbar{margin:0 -24px;padding-left:24px;padding-right:24px;}
+  .chart-layout{grid-template-columns:1.05fr .95fr;align-items:start;}
+  .wing-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .detail-grid{grid-template-columns:1fr 1fr;gap:16px 22px;}
+  .actions-sub{grid-template-columns:1fr 1fr;}
+  .tb-core{grid-template-columns:repeat(3,1fr);}
+  .tb-core div{flex-direction:column;gap:2px;}
+  .tb-core dt{flex:none;}
+}
+@media (max-width:360px){
+  .opt{min-height:46px;font-size:16px;}
+  .scale{gap:5px;}
+  .qtext{font-size:14.5px;}
+  .tri-grid{gap:5px;}
+  .tri-v{font-size:12.5px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+</head>
+<body data-view="home">
+<div class="wrap">
+
+  <header class="masthead" id="masthead">
+    <svg id="emblem" class="emblem" viewBox="0 0 120 120" aria-hidden="true"></svg>
+    <h1>エニアグラム診断</h1>
+    <p class="sub">9つのタイプで、心の核と動きを知る</p>
+    <p class="meta">全45問 ・ 5問×9ステップ ・ 約6分</p>
+  </header>
+
+  <!-- ================= ホーム ================= -->
+  <section id="screen-home" class="screen" aria-label="エニアグラム診断 ホーム">
+    <div class="home-cols">
+      <div class="col">
+        <div class="pane intro">
+          <p>エニアグラムは、行動の裏にある「動機」から性格を9つのタイプで見る地図です。45の質問に5段階で答えると、メインタイプ・ウイング（隣り合うタイプ）・成長とストレスの矢印まで読み解けます。</p>
+          <ul class="feature-list">
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>メインタイプ ── 9つの中の中心</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>ウイング ── 隣り合うタイプの混ざり方</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7.8 4.5"/></svg><span>3つのセンターとトリタイプ（参考）</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M19 5h-8M19 5v8"/></svg><span>成長の矢印・ストレス時の矢印</span></li>
+          </ul>
+        </div>
+        <div class="pane">
+          <h2 class="sec-h">9つのタイプ</h2>
+          <ol id="typeIndex" class="type-index"></ol>
+        </div>
+      </div>
+      <div class="col">
+        <div class="pane profilePane">
+          <h2 class="sec-h">だれが診断しますか？</h2>
+          <div id="peopleChips" class="people" role="group" aria-label="保存された人"></div>
+          <label class="field-label" id="nameLabel" for="nameInput">名前（ニックネームでOK）</label>
+          <div class="namerow">
+            <input id="nameInput" type="text" maxlength="16" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="例：しょこ">
+            <button type="button" class="btn btn-ghost btn-add" id="addBtn" data-act="add-person" hidden>追加</button>
+          </div>
+          <p class="profile-status" id="profileStatus"></p>
+          <button type="button" class="btn btn-gold btn-go" id="primaryBtn" data-act="primary">はじめる</button>
+          <div id="homeSub" class="home-sub"></div>
+        </div>
+        <p class="footnote">※ 一般的なエニアグラム理論（9タイプ・ウイング・統合/分裂の方向）をもとにした、自己理解のためのチェックです。診断や医学的評価ではありません。タイプに優劣はありません。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= クイズ ================= -->
+  <section id="screen-quiz" class="screen" hidden aria-label="質問">
+    <div class="stepbar" id="stepbar">
+      <div class="stepbar-top">
+        <span class="step-count" id="stepCount">ステップ 1 / 9</span>
+        <span class="step-picked" id="stepPicked">0 / 5 問</span>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0" aria-label="全体の進み具合"><span id="progressFill"></span></div>
+    </div>
+    <div class="step-head">
+      <h2>ふだんの自分に、どれくらい近い？</h2>
+      <p><span id="quizWho"></span> 直感で答えて大丈夫。むずかしく考えなくてOK。</p>
+    </div>
+    <div class="scale-guide" aria-hidden="true">
+      <span><b>1</b>まったくあてはまらない</span>
+      <span><b>2</b>あまりあてはまらない</span>
+      <span><b>3</b>どちらともいえない</span>
+      <span><b>4</b>ややあてはまる</span>
+      <span><b>5</b>とてもあてはまる</span>
+    </div>
+    <div id="qlist" class="qlist"></div>
+    <div class="qnav">
+      <div class="qnav-in">
+        <button type="button" class="btn btn-ghost btn-back" id="backBtn" data-act="back">ホームへ戻る</button>
+        <button type="button" class="btn btn-gold btn-next" id="nextBtn" data-act="next" disabled>あと5問</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 結果 ================= -->
+  <section id="screen-result" class="screen" hidden aria-live="polite" aria-label="診断結果">
+    <div id="resultBody"></div>
+    <div class="actions pane" id="resultActions">
+      <button type="button" class="btn btn-gold" data-act="copy" id="copyBtn">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <span>LINE用テキストをコピー</span>
+      </button>
+      <p class="action-note">結果はこの端末のブラウザに名前ごとに保存されます。上のボタンを押すと、LINEに貼れる文章が出ます（長押しでコピー）。</p>
+      <div class="actions-sub">
+        <button type="button" class="btn btn-ghost" data-act="home">別の人を診断する・切替</button>
+        <button type="button" class="btn btn-ghost" data-act="redo-ask">この人の診断をやり直す</button>
+      </div>
+      <div class="confirm" id="redoConfirm" hidden>
+        <span>この人の回答を消して、最初からやり直しますか？</span>
+        <button type="button" class="mini-btn danger" data-act="redo-yes">消してやり直す</button>
+        <button type="button" class="mini-btn" data-act="redo-no">やめる</button>
+      </div>
+      <div class="manual" id="manualWrap" hidden>
+        <p id="manualMsg">下の文章を長押しして「コピー」してください</p>
+        <div class="copy-plain" id="copyPlain" role="textbox" aria-readonly="true" tabindex="0"></div>
+      </div>
+      <p class="footnote">※ エニアグラムの標準的な9タイプ理論をもとにした自己理解のためのチェックです。診断・医学的評価ではありません。</p>
+    </div>
+  </section>
+
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   1. データ（9タイプ・45問・理論）
+   ========================================================= */
+
+/* タイプごとの宝石色（円窓の小窓の色） */
+var TC = {1:'#e7636f',2:'#ee8fa8',3:'#f0a94a',4:'#b388e0',5:'#4fb9c2',6:'#6fa8ea',7:'#f4cf5a',8:'#ef7a4e',9:'#6fc28c'};
+
+var CENTERS = {
+  gut:  {name:'腹部（本能）センター', short:'本能', types:[8,9,1], theme:'怒り・境界・主導権'},
+  heart:{name:'感情（心）センター',   short:'感情', types:[2,3,4], theme:'恥・イメージ・自分らしさ'},
+  head: {name:'思考（頭）センター',   short:'思考', types:[5,6,7], theme:'恐れ・不安・安心感'}
+};
+
+var TYPES = {
+  1:{
+    name:'完璧を求める人', alias:'改革する人', center:'gut',
+    essence:'正しいこと・より良いことを追い求める、誠実な理想主義者。',
+    fear:'間違いや欠陥があること、自分が「悪い」存在になること',
+    desire:'正しく、誠実でありたい。物事をより良く改善したい',
+    passion:'怒り（苛立ち）─ 「こうあるべき」とのズレへの憤り',
+    values:['誠実さ・公平さ・正しさ','秩序と決まりごと、約束を守ること','努力してより良く改善し続けること','責任を引き受けること'],
+    pattern:['「こうあるべき」という基準が高く、自分にも人にも厳しくなる','小さなミスや雑さが気になり、必要以上にこだわってしまう','怒りを表に出さずにため込み、あとから正論で人を責めがち','休んでも「怠けている」と罪悪感がわく'],
+    healthy:['高い倫理観と責任感で、周りから信頼される','物事を整え、質を高める力がある','感情に流されず、公平に判断できる','理想を現実にするためにコツコツ努力できる'],
+    stress:['批判的・潔癖になり、細かいミスが許せなくなる','頑固で融通がきかず、正しさを押しつけてしまう','肩の力が抜けず、燃え尽きや不眠、体の緊張が出やすい','急に自己批判的になり、落ち込んでしまう'],
+    growthTo:7, stressTo:4,
+    growthText:'統合すると、タイプ7の軽やかさが加わり、こだわりを手放して物事を楽しめるようになる。完璧でなくても大丈夫と思えると、肩の力が抜ける。',
+    stressText:'ストレスが強まると、タイプ4のように気分が沈み、「自分はダメだ」「誰も分かってくれない」という自己批判や孤独感が強まりやすい。',
+    tip:'「80点で十分」を合言葉に、今日はひとつだけ「まあいいか」を許してみる。',
+    wings:{
+      9:{title:'静かな理想家', text:'冷静で公平、感情を荒げずに信念を貫く。柔和な物腰のなかに、譲れない筋を持っている。'},
+      2:{title:'世話好きな改革者', text:'人のために正したいという熱が強く、面倒見がよい。頼られるほど張り切り、お節介になることも。'}
+    }
+  },
+  2:{
+    name:'人の助けになる人', alias:'助ける人', center:'heart',
+    essence:'愛とつながりのために、人の力になりたい温かな人。',
+    fear:'愛されないこと、必要とされないこと、拒まれること',
+    desire:'愛され、必要とされること。人の役に立ちたい',
+    passion:'誇り ─ 自分の善意を認めてほしい気持ち',
+    values:['人とのつながりと温かさ','誰かの役に立ち、支えること','優しさ、気配り、思いやり','大切な人との関係を保つこと'],
+    pattern:['相手の気持ちを先回りして助けるが、自分の本音や疲れは後回しになりやすい','「ここまでしてあげたのに」とお返しを期待し、相手の反応に一喜一憂する','断れずに引き受けすぎて、消耗してしまう','本音より、相手に好かれそうな優しい言葉を選びがち'],
+    healthy:['人の気持ちに寄り添い、あたたかく支える力がある','困ったときの相談相手として信頼される','場の空気を和ませ、人と人をつなぐ','相手の良さや可能性を引き出すのが上手'],
+    stress:['認めてもらいたくて、人の世話を必死にしすぎる','自分の世話は誰もしてくれないと傷つき、被害者のように感じる','限界を超えて頑張り、疲労や体調不良を起こしやすい','強く出て、相手を思いどおりに動かそうとすることがある'],
+    growthTo:4, stressTo:8,
+    growthText:'統合すると、タイプ4の素直な感情が加わり、人のためよりも「自分はどう感じ、何がしたいか」を大切にできるようになる。',
+    stressText:'ストレスが強まると、タイプ8のように強く出て、自分の犠牲を認めさせようと攻撃的になったり、相手を支配しようとしたりする。',
+    tip:'「いま私はどう感じていて、何がしたいか」を自分に聞く時間を、1日に1回つくる。',
+    wings:{
+      1:{title:'誠実な助け手', text:'責任感と正しさを大切に、人の役に立つことを信念として行う。自分に厳しく、疲れを隠しやすい。'},
+      3:{title:'社交的な助け手', text:'明るく行動的で、人の輪を広げながら頼られる存在。評価を気にしやすく、頑張りすぎることも。'}
+    }
+  },
+  3:{
+    name:'達成する人', alias:'達成者', center:'heart',
+    essence:'目標を掲げて結果で示す、有能なチャレンジャー。',
+    fear:'価値がないこと、失敗して無能だと思われること',
+    desire:'価値ある存在として認められ、成功すること',
+    passion:'虚飾 ─ 「できている自分」を見せたい気持ち',
+    values:['成果・成功・目標の達成','有能さ、効率、プロ意識','評価されること、認められること','成長と前進'],
+    pattern:['結果や評価が気になるあまり、自分の感情や疲れを後回しにする','忙しくしていないと価値がない気がして、休めない','弱みを見せるのが怖く、完璧な「できる自分」を演じてしまう','物事を勝ち負けや比較で見てしまう'],
+    healthy:['目標を立てて着実にやり遂げる実行力がある','周りを鼓舞し、チームの成果を引き上げる','状況を読み、効率よく形にする力がある','自信に満ちた姿が、周りに元気を与える'],
+    stress:['他人の評価ばかりが気になり、振り回される','競争的になったり、成果が出ないと急に無気力になったりする','心身の疲労を無視して働きすぎる','「自分には価値がない」と感じ、虚しさに襲われる'],
+    growthTo:6, stressTo:9,
+    growthText:'統合すると、タイプ6の誠実さと協調が加わり、人の支えを素直に求めたり、仲間と力を合わせたりできるようになる。',
+    stressText:'ストレスが強まると、タイプ9のように麻痺して、やる気を失い、ぼんやりと物事を先延ばしにしがちになる。',
+    tip:'今日は「できたこと」より「感じたこと」を、ひとつ書き出してみる。',
+    wings:{
+      2:{title:'人を引き寄せる達成者', text:'温かく親しみやすい人柄で、人を巻き込みながら成果を出す。人間関係を力に変える。'},
+      4:{title:'こだわりを持つ達成者', text:'落ち着いて本質を追求し、独自のやり方で質を高める。成果だけでなく「自分らしさ」も大事にする。'}
+    }
+  },
+  4:{
+    name:'個性的な人', alias:'芸術家', center:'heart',
+    essence:'自分らしさと深い意味を求める、感受性ゆたかな表現者。',
+    fear:'平凡でいること、自分に独自性やアイデンティティがないこと',
+    desire:'自分自身であり続けること、独自の意味を見出すこと',
+    passion:'羨望 ─ 人にはあって自分にないものへの憧れ',
+    values:['自分らしさ・独自性・本物らしさ','深い感情と美意識、芸術性','意味や本質を追究すること','ありのままの自分でいられること'],
+    pattern:['人と違う自分を求めつつ、自分には何かが足りないと感じやすい','感情の波にのみ込まれ、物事を悲観的に見てしまう','理想と現実の差に失望し、引け目や嫉妬を抱えやすい','分かってもらえないと感じると、殻に閉じこもる'],
+    healthy:['豊かな感受性で、人の痛みや美しさに敏感に気づける','独自の視点と創造性で、人とは違う価値を生み出せる','感情に正直で、深い関係を築ける','本物志向で、妥協しない誠実さがある'],
+    stress:['自己批判や自己憐憫が強まり、憂うつな気分に沈む','周りと比べて「自分だけ足りない」と嫉妬や劣等感に苦しむ','人を遠ざけたり、頑なに拒絶して孤立したりする','極端に依存的になり、人の気を引こうとする'],
+    growthTo:1, stressTo:2,
+    growthText:'統合すると、タイプ1の誠実さと実直さが加わり、感情に振り回されず、自分を律して現実的な形に作り上げられるようになる。',
+    stressText:'ストレスが強まると、タイプ2のように人の気を引こうと過剰に尽くしたり、愛されたくてすがりつくようになる。',
+    tip:'今日は「私は何が好きか」を、人と比べずに3つ書いてみる。',
+    wings:{
+      3:{title:'表現する個性派', text:'感情を形にして伝える力があり、華やかさと意欲を併せ持つ。注目されることで力を得る。'},
+      5:{title:'内省する個性派', text:'深く静かに自分と向き合い、独自の世界観を掘り下げる。ひとりの時間で創造性を育む。'}
+    }
+  },
+  5:{
+    name:'調べる人', alias:'観察者', center:'head',
+    essence:'世界を深く理解し、自分のペースを守る知の探究者。',
+    fear:'無能・役に立たないこと、疲弊してしまうこと',
+    desire:'有能であること、物事を理解し、自分の資源を守ること',
+    passion:'倹約 ─ 時間・エネルギー・知識を手放したくない気持ち',
+    values:['知識と理解、真実を突き止めること','自立と、自分の時間・エネルギーを守ること','冷静さ、客観性、プライバシー','少人数での深い関係と、質の高いやり取り'],
+    pattern:['分からないことがあると、情報を集めすぎて動けなくなる','人との関わりでエネルギーを使うのを恐れ、距離を置きがち','感情を頭で説明しようとし、気持ちから離れてしまう','時間もお金も手放すまいと、必要以上に節約してしまう'],
+    healthy:['物事の本質を見抜く観察力と分析力がある','冷静で客観的な意見を、落ち着いて伝えられる','知識を深め、専門分野で力を発揮する','少ない言葉で要点を突く、知的な鋭さがある'],
+    stress:['過度に閉鎖的になり、人との行き来を絶つ','考えすぎて、悪い想像ばかりが膨らむ','極端にケチになり、情報も時間も手放せなくなる','現実から切り離され、孤立感や虚無感が強まる'],
+    growthTo:8, stressTo:7,
+    growthText:'統合すると、タイプ8の決断力と行動力が加わり、頭の中だけで考えず、自分から動いて現実に踏み出せるようになる。',
+    stressText:'ストレスが強まると、タイプ7のように散漫になり、気をそらすために次々と刺激を求めて落ち着かなくなる。',
+    tip:'今日は、考えたことをひとつだけ「やってみる」に変えてみる。',
+    wings:{
+      4:{title:'独自の観察者', text:'豊かな感性と想像力を持ち、芸術的・哲学的な領域に踏み込む。人とは違う視点で物事を見つめる。'},
+      6:{title:'実務的な観察者', text:'慎重で分析好き、知識を確かなものにするために確かめを重ねる。仲間や組織との結びつきも大切にする。'}
+    }
+  },
+  6:{
+    name:'忠実な人', alias:'誠実な人', center:'head',
+    essence:'安心と信頼を大切に、仲間と支え合う誠実な人。',
+    fear:'支えを失うこと、危険に対処できないこと、不信',
+    desire:'安全・安心と、頼れる支えを得ること',
+    passion:'恐れ（不安）',
+    values:['信頼と忠誠、誠実さ','安全と安心、備え','仲間や家族との絆','責任を果たし、約束を守ること'],
+    pattern:['何かを決めるたび、最悪の事態を先回りして心配してしまう','信頼したい気持ちと疑う気持ちの間で揺れ、確認を繰り返す','不安になると、権威やルールにすがったり、逆に反発したりする','自分の判断に自信が持てず、人の意見を求めたくなる'],
+    healthy:['責任感が強く、信頼に応えようと誠実に行動する','リスクを先読みして備えるので、周りを安心させる','仲間を大切にし、チームの結束を強める','不安なことにも、勇気を持って一歩踏み出せる'],
+    stress:['不安や疑いが強まり、過度に警戒・猜疑的になる','優柔不断になり、決断できずに先延ばしにする','誰かを頼りすぎたり、逆に突っぱねたりと極端になる','パニックや緊張、体調不良に陥りやすい'],
+    growthTo:9, stressTo:3,
+    growthText:'統合すると、タイプ9の穏やかさと受容が加わり、不安に揺れにくくなり、自分のペースで落ち着いて物事を受け止められる。',
+    stressText:'ストレスが強まると、タイプ3のように気を張って結果を追いかけ、不安を隠すために必死に働きすぎる。',
+    tip:'不安になったら「その心配は、どれくらいの確率で起きる？」と紙に書き出してみる。',
+    wings:{
+      5:{title:'分析する忠実派', text:'冷静で理知的、問題の原因を突き止めようとする。準備と知識で不安に立ち向かう。'},
+      7:{title:'人懐っこい忠実派', text:'明るく親しみやすく、仲間と一緒に安心を作ろうとする。楽しい雰囲気で緊張をやわらげる。'}
+    }
+  },
+  7:{
+    name:'楽しさを求める人', alias:'熱中する人', center:'head',
+    essence:'好奇心と自由を追いかけ、人生を楽しむ熱中家。',
+    fear:'退屈・欠乏・苦痛に閉じ込められること',
+    desire:'満たされていること、自由で楽しくいられること',
+    passion:'過剰 ─ もっと欲しい、もっと楽しいことを求める気持ち',
+    values:['自由と、選択肢の広さ','楽しさ、好奇心、新しい体験','前向きさと明るさ、可能性','刺激と成長のチャンス'],
+    pattern:['つらいことや退屈なことから目をそらし、楽しいほうへ逃げる','あれもこれもと予定や興味を詰め込み、ひとつに集中できない','飽きると急に興味を失い、途中で投げ出しやすい','感情を明るく保とうとして、本当のつらさを認めにくい'],
+    healthy:['好奇心にあふれ、何事も前向きに楽しむエネルギーがある','アイデアマンで、人を楽しませるのが上手','視野が広く、状況に応じて柔軟に対応できる','ピンチでも明るさを失わず、希望を見つけ出す'],
+    stress:['落ち着きがなくなり、気をそらすものを次々と求めて衝動買いや散財をする','逃げられない現実に直面すると、急にパニックや落ち込みが出る','周りにイライラし、焦って暴走しそうになる','物事を先延ばしにして、問題を悪化させる'],
+    growthTo:5, stressTo:1,
+    growthText:'統合すると、タイプ5の深さと集中力が加わり、気をそらさずにひとつのことをじっくり味わい、満足感を深められる。',
+    stressText:'ストレスが強まると、タイプ1のように硬くなり、自分や他人への批判・不満が強まって、イライラしやすくなる。',
+    tip:'今日は「いまやっていること」に10分だけ集中して、じっくり味わってみる。',
+    wings:{
+      6:{title:'親しみやすい熱中家', text:'明るく社交的で、仲間と楽しさを分かち合う。慎重さもあり、人間関係を大切にする。'},
+      8:{title:'押しの強い熱中家', text:'エネルギッシュで大胆、やりたいことを現実にする行動力がある。自分のペースをしっかり保つ。'}
+    }
+  },
+  8:{
+    name:'挑戦する人', alias:'率直な人', center:'gut',
+    essence:'強さと正義を掲げ、自分の道を切り開く大胆なリーダー。',
+    fear:'弱さを見せること、コントロールを失うこと、支配されること',
+    desire:'自分の力で自分を守り、自分のことは自分で決めたい',
+    passion:'強さへの渇望 ─ 欲しいものをまっすぐ押し出す力',
+    values:['強さ、自立、自分で決めること','正義、不公平への怒り','率直さ、本音でぶつかること','仲間や弱い立場の人を守ること'],
+    pattern:['弱みを見せまいと、必要以上に強く振る舞ってしまう','相手をコントロールしようとしたり、威圧的になったりする','感情をまっすぐ出しすぎて、相手を傷つけることがある','休むことや頼ることを「負け」だと感じやすい'],
+    healthy:['決断力と行動力があり、困難な状況でも先陣を切れる','不公平を許さず、弱い立場の人を守る正義感がある','率直で分け隔てなく、信頼されるリーダーになれる','大胆さと包容力で、周りに力を与える'],
+    stress:['攻撃的・威圧的になり、人を押しのけてでも支配しようとする','裏切られたと感じると、激しく反発して縁を切る','無謀に突っ走り、体を壊すまで無理をする','隠していた弱さや不安が抑えきれず、激しく揺れる'],
+    growthTo:2, stressTo:5,
+    growthText:'統合すると、タイプ2の優しさと気配りが加わり、強さで守るだけでなく、人の心に寄り添い、素直に助けを求めることもできる。',
+    stressText:'ストレスが強まると、タイプ5のように引きこもり、人との関わりを断って一人で抱え込み、疑い深くなる。',
+    tip:'今日は、信頼できる人にひとつだけ「手伝って」と頼ってみる。',
+    wings:{
+      7:{title:'独立心旺盛な挑戦者', text:'勢いと行動力があり、大胆に新しい道を切り開く。自由を何より重んじる。'},
+      9:{title:'静かなる挑戦者', text:'物腰は落ち着いているが芯が強く、信念を静かに貫く。どっしりとした安定感がある。'}
+    }
+  },
+  9:{
+    name:'平和をもたらす人', alias:'平和主義者', center:'gut',
+    essence:'調和と安らぎを大切に、みんなを受け入れる穏やかな人。',
+    fear:'不和・断絶・つながりを失うこと',
+    desire:'内面の平和と、平和な関係を保つこと',
+    passion:'怠惰 ─ 大事なことから距離を置き、楽なほうへ流れる気持ち',
+    values:['平和と調和、安心感','人とのつながりと受容','穏やかで心地よい、日々のリズム','みんなが居心地よくいられること'],
+    pattern:['対立を避けて、自分の意見を後回しにしがち','本当は断りたいのに「まあいいか」と合わせてしまう','急かされたり指図されたりすると、かえって動けなくなる','楽なほうへ流れ、大事なことを先延ばしにする'],
+    healthy:['誰とでも和やかに付き合え、場を安心で包む','広い心で相手を受け入れ、対立をやわらげる力がある','人のペースに合わせつつ、ゆるやかに物事をまとめる','自分の意思を、落ち着いて伝えられる強さがある'],
+    stress:['心ここにあらずになり、現実からぼんやり離れてしまう','ため込んだ不満が、ある日突然爆発する','頑固に固執し、相手の話を聞かなくなる','無気力になり、物事を投げ出してしまう'],
+    growthTo:3, stressTo:6,
+    growthText:'統合すると、タイプ3の行動力と自信が加わり、自分の目標に向かって主体的に動き、存在感を発揮できるようになる。',
+    stressText:'ストレスが強まると、タイプ6のように不安や心配が強まり、警戒して落ち着きを失いやすくなる。',
+    tip:'今日は「自分はどうしたいか」を、小さいことからひとつ選んでみる。',
+    wings:{
+      8:{title:'行動する平和主義者', text:'普段は穏やかでも、大切なことのためにはしっかり主張する。地に足のついた強さがある。'},
+      1:{title:'理想を抱く平和主義者', text:'誠実で礼儀正しく、秩序と調和を重んじる。静かなこだわりを持っている。'}
+    }
+  }
+};
+
+/* 45問（各タイプ5問）── 標準的な9タイプ理論に沿ったオリジナル設問 */
+var QS_BY_TYPE = {
+  1:[
+    '物事は「正しいやり方」で進めるべきだという思いが強い。',
+    '小さなミスや雑さが気になって、放っておけない。',
+    '自分にも人にも、決まりごとをきちんと守ってほしいと思う。',
+    '怒りを感じても、表に出すより「ここはこうすべき」と改善を伝えるほうだ。',
+    '頭の中に「こうあるべき」という基準があり、いつもそれと比べてしまう。'
+  ],
+  2:[
+    '誰かの役に立っていると感じるとき、自分に価値があるように思える。',
+    '困っている人を見ると、放っておけずに手を差し出したくなる。',
+    '自分のことより、相手が何を必要としているかを先に考える。',
+    '助けたぶん、相手からも気にかけてもらいたい気持ちがある。',
+    '本音を言うより、相手に好かれそうな優しい言葉を選びがちだ。'
+  ],
+  3:[
+    '目標を立てて、それを次々に達成していくのが好きだ。',
+    '人から「できる人」と見られることに、大きな価値を感じる。',
+    '何も生み出せていない時間があると、焦りや罪悪感がわく。',
+    '気持ちより先に、「どうすれば成果が出るか」を考える。',
+    '弱みを見せるくらいなら、立て直してから見せようとする。'
+  ],
+  4:[
+    '人と同じではなく、自分らしい個性を持っていたい。',
+    '自分の中に、周りにはなかなか分かってもらえない特別なものがあると感じる。',
+    '物事や人との関わりに、深い意味や「本物らしさ」を求める。',
+    'ふとした瞬間に、自分には何かが足りないような寂しさを感じる。',
+    '感情の細かな揺れを大切にし、それを表現に活かしたくなる。'
+  ],
+  5:[
+    '分からないことは、納得いくまで徹底的に調べたくなる。',
+    '自分の時間やエネルギーを、できるだけ人に使われずに保ちたい。',
+    '大人数の場より、少人数や一人で深く考える時間のほうが心地よい。',
+    '感情に流されず、一歩引いて物事を観察するほうだ。',
+    '何かをする前に、必要な知識や情報を先に頭に入れておきたい。'
+  ],
+  6:[
+    '何かを決めるとき、起こりうる危険や失敗を先に考える。',
+    '信頼した人や約束には、誠実に応えたいほうだ。',
+    'いざというときに頼れる仲間や支えがあると、安心できる。',
+    '周りの人の表情や言葉の変化が気になり、不安になることがある。',
+    '決めたことでも、本当にこれで大丈夫かと何度も確認したくなる。'
+  ],
+  7:[
+    '新しいことや面白そうなことへの興味が尽きない。',
+    'つらいことや退屈なことからは、気をそらして明るいほうへ向かいたい。',
+    '予定がびっしり詰まっているほうが、わくわくして元気が出る。',
+    '目の前の楽しさを優先して、あとで慌てることがある。',
+    'ひとつに我慢して縛られるより、いろいろな選択肢を残しておきたい。'
+  ],
+  8:[
+    '誰かに決められるより、自分のことは自分で決めたい。',
+    '困っている人や不公平なことがあると、黙って見過ごせない。',
+    '正面からぶつかってでも、本音をはっきり伝えるほうだ。',
+    '弱いところを見せるくらいなら、強く振る舞ってしまう。',
+    '大きな挑戦や勝負事には、燃えるほうだ。'
+  ],
+  9:[
+    'その場の空気が穏やかであることが、何より大切だと感じる。',
+    '意見が対立しそうなときは、自分が折れて丸く収めようとする。',
+    '人に合わせることが自然で、自分の希望がすぐには出てこないことがある。',
+    '急かされたり、あれこれ指図されたりすると、かえって動きたくなくなる。',
+    '心地よくて安心できる、いつものリズムを乱されたくない。'
+  ]
+};
+
+/* 9タイプが均等に散らばるように並べた45問の順番（5問×9ステップで毎ステップ別タイプ） */
+var TYPE_SEQ = [7,2,9,4,1,6,3,8,5];
+var ORDER = [];
+for(var rr=0; rr<5; rr++){
+  for(var ti=0; ti<TYPE_SEQ.length; ti++){
+    ORDER.push({t:TYPE_SEQ[ti], text:QS_BY_TYPE[TYPE_SEQ[ti]][rr]});
+  }
+}
+
+var LIKERT = {1:'まったくあてはまらない', 2:'あまりあてはまらない', 3:'どちらともいえない', 4:'ややあてはまる', 5:'とてもあてはまる'};
+
+/* =========================================================
+   2. 保存（localStorage）── 1項目1キー
+   ========================================================= */
+var STORE = 'enn:v1:';
+var K_PEOPLE = STORE + 'people';
+var K_CURRENT = STORE + 'current';
+var K_LATEST = STORE + 'latestResult';
+var K_SUMMARY = STORE + 'latestSummary';
+function pk(id, field){ return STORE + 'p.' + id + '.' + field; }
+
+/* localStorage が使えない画面（プライベートブラウズ等）でも、
+   その場で最後まで受けられるよう、メモリにも控える */
+var memStore = {};
+function lsGet(k){
+  try{ var v = localStorage.getItem(k); if(v !== null) return v; }catch(e){}
+  return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+}
+function lsSet(k, v){
+  v = String(v);
+  try{ localStorage.setItem(k, v); return true; }catch(e){}
+  memStore[k] = v; return false;
+}
+function lsDel(k){
+  try{ localStorage.removeItem(k); }catch(e){}
+  delete memStore[k];
+}
+
+var people = [];
+var currentId = null;
+var answers = new Array(45).fill(0);
+var step = 0;
+var doneAt = '';
+var draftName = '';
+var confirmReset = false;
+var lastText = '';
+
+function loadPeople(){
+  try{
+    var p = JSON.parse(lsGet(K_PEOPLE) || '[]');
+    people = Array.isArray(p) ? p.filter(function(x){ return x && x.id && typeof x.name === 'string'; }) : [];
+  }catch(e){ people = []; }
+}
+function savePeople(){ lsSet(K_PEOPLE, JSON.stringify(people)); }
+
+function sanitizeAnswers(a){
+  var out = new Array(45).fill(0);
+  if(Array.isArray(a)){
+    for(var i=0;i<45;i++){ var v = Number(a[i]); out[i] = (v>=1 && v<=5) ? v : 0; }
+  }
+  return out;
+}
+
+function loadPersonData(){
+  answers = new Array(45).fill(0);
+  step = 0;
+  doneAt = '';
+  if(!currentId) return;
+  try{ answers = sanitizeAnswers(JSON.parse(lsGet(pk(currentId,'answers')) || 'null')); }catch(e){ answers = new Array(45).fill(0); }
+  var s = Number(lsGet(pk(currentId,'step')));
+  if(s>=0 && s<=8 && Math.floor(s)===s) step = s;
+  var d = lsGet(pk(currentId,'doneAt'));
+  if(d) doneAt = d;
+}
+function saveAnswers(){ if(currentId) lsSet(pk(currentId,'answers'), JSON.stringify(answers)); }
+function saveStep(){ if(currentId) lsSet(pk(currentId,'step'), String(step)); }
+
+function createPerson(name){
+  var id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  people.push({id:id, name:name});
+  savePeople();
+  currentId = id;
+  lsSet(K_CURRENT, id);
+  answers = new Array(45).fill(0);
+  step = 0;
+  doneAt = '';
+  return id;
+}
+function currentName(){
+  var p = people.filter(function(x){ return x.id === currentId; })[0];
+  return p ? p.name : '';
+}
+function currentPerson(){
+  return people.filter(function(x){ return x.id === currentId; })[0] || null;
+}
+function countAnswered(id){
+  if(id === currentId) return answers.filter(function(v){ return v>0; }).length;
+  try{
+    var a = JSON.parse(lsGet(pk(id,'answers')) || '[]');
+    if(!Array.isArray(a)) return 0;
+    return a.filter(function(v){ return Number(v)>=1; }).length;
+  }catch(e){ return 0; }
+}
+function personStatusText(id){
+  var c = countAnswered(id);
+  if(c>=45) return '診断済み・結果あり';
+  if(c>0) return c + ' / 45問（途中）';
+  return '未診断';
+}
+
+/* =========================================================
+   3. 計算
+   ========================================================= */
+function wingInfo(m, scores){
+  var lo = (m===1) ? 9 : m-1;
+  var hi = (m===9) ? 1 : m+1;
+  var sLo = scores[lo], sHi = scores[hi];
+  if(sLo === sHi) return {lo:lo, hi:hi, sLo:sLo, sHi:sHi, primary:[lo,hi], tie:true};
+  if(sLo > sHi)  return {lo:lo, hi:hi, sLo:sLo, sHi:sHi, primary:[lo],  tie:false};
+  return {lo:lo, hi:hi, sLo:sLo, sHi:sHi, primary:[hi], tie:false};
+}
+function topIn(list, scores){
+  var mx = Math.max.apply(null, list.map(function(n){ return scores[n]; }));
+  return list.filter(function(n){ return scores[n] === mx; });
+}
+function computeResult(ans){
+  var scores = [0,0,0,0,0,0,0,0,0,0];
+  for(var i=0;i<45;i++){
+    var v = ans[i];
+    if(v>=1 && v<=5) scores[ORDER[i].t] += v;
+  }
+  var max = 0;
+  for(var n=1;n<=9;n++){ if(scores[n] > max) max = scores[n]; }
+  var mainTypes = [];
+  for(var k=1;k<=9;k++){ if(scores[k] === max) mainTypes.push(k); }
+  var wingByMain = {};
+  mainTypes.forEach(function(m){ wingByMain[m] = wingInfo(m, scores); });
+  var m0 = mainTypes[0];
+  return {
+    scores: scores, max: max, mainTypes: mainTypes, wingByMain: wingByMain,
+    growthTo: TYPES[m0].growthTo, stressTo: TYPES[m0].stressTo,
+    tritype: { head: topIn([5,6,7], scores), heart: topIn([2,3,4], scores), gut: topIn([8,9,1], scores) }
+  };
+}
+
+/* =========================================================
+   4. 画面共通
+   ========================================================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function withSan(n){
+  n = String(n || '');
+  return /さん$/.test(n) ? n : n + 'さん';
+}
+function nameWithSuffix(n){
+  n = String(n || '');
+  return esc(n) + (/さん$/.test(n) ? '' : '<small>さん</small>');
+}
+function fmtDate(iso){
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) d = new Date();
+  return d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日';
+}
+var toastTimer = null;
+function showToast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+function showScreen(name){
+  ['home','quiz','result'].forEach(function(n){ $('screen-'+n).hidden = (n !== name); });
+  document.body.setAttribute('data-view', name);
+  window.scrollTo(0,0);
+}
+
+var ICON = {
+  values:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 9-7 9-7-9z"/></svg>',
+  pattern:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>',
+  healthy:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>',
+  stress:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a4 4 0 0 1-.6-7.9 5.6 5.6 0 0 1 10.8 1.3A3.5 3.5 0 0 1 17 16z"/><path d="M8 20l1-2M12 20l1-2M16 20l1-2"/></svg>',
+  wing:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+  chart:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7.8 4.5"/></svg>',
+  tip:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
+  user:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  target:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+  arrows:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M19 5h-8M19 5v8"/><path d="M5 5l6 6"/></svg>'
+};
+
+/* 幾何：n=9が上、時計回りに1,2,…8 */
+function typeAngle(n){ return -90 + ((n===9) ? 0 : n) * 40; }
+function polar(cx, cy, r, deg){
+  var a = deg * Math.PI / 180;
+  return [cx + r*Math.cos(a), cy + r*Math.sin(a)];
+}
+function fp(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+function wedgePath(cx, cy, a, ri, ro, half){
+  var a0 = a-half, a1 = a+half;
+  var p1 = polar(cx,cy,ro,a0), p2 = polar(cx,cy,ro,a1), p3 = polar(cx,cy,ri,a1), p4 = polar(cx,cy,ri,a0);
+  return 'M'+fp(p1)+' A'+ro+' '+ro+' 0 0 1 '+fp(p2)+' L'+fp(p3)+' A'+ri+' '+ri+' 0 0 0 '+fp(p4)+' Z';
+}
+function arrowCurve(from, to){
+  var a0 = typeAngle(from), a1 = typeAngle(to);
+  var P0 = polar(180,180,104,a0), P1 = polar(180,180,104,a1);
+  var d = a1 - a0;
+  while(d > 180) d -= 360;
+  while(d < -180) d += 360;
+  var mid = a0 + d/2;
+  var rMid = 110 * Math.cos(Math.abs(d)/2 * Math.PI/180);
+  var ctrlR = Math.min(112, rMid + 22);
+  var C = polar(180,180,ctrlR,mid);
+  return 'M'+fp(P0)+' Q'+fp(C)+' '+fp(P1);
+}
+
+/* 円窓チャート（結果画面の主役） */
+function chartSVG(r){
+  var C = 180, RFIG = 110, RL = 142, LAB = 12.5;
+  var m = r.mainTypes[0];
+  var w = r.wingByMain[m];
+  var mainSet = {};
+  r.mainTypes.forEach(function(n){ mainSet[n] = true; });
+  var wingSet = {};
+  w.primary.forEach(function(n){ wingSet[n] = true; });
+  var s = '';
+  s += '<defs>'
+    + '<radialGradient id="egGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe9b0" stop-opacity=".32"/><stop offset="100%" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>'
+    + '<filter id="egSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    + '<marker id="egArrG" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7bdba4"/></marker>'
+    + '<marker id="egArrS" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ff8f8a"/></marker>'
+    + '</defs>';
+  s += '<circle cx="'+C+'" cy="'+C+'" r="168" fill="url(#egGlow)"/>';
+  s += '<circle cx="'+C+'" cy="'+C+'" r="160" class="fig-ring-faint"/>';
+  /* スコアの小窓（ゴースト＋実スコア） */
+  for(var n=1; n<=9; n++){
+    var a = typeAngle(n);
+    s += '<path d="'+wedgePath(C,C,a,48,RFIG,13.5)+'" class="wedge-ghost"/>';
+    var ro = 48 + (RFIG-48) * Math.max(0, Math.min(1, (r.scores[n]-5)/20));
+    if(ro > 49){
+      var cls = 'wedge' + (mainSet[n] ? ' is-main' : (wingSet[n] ? ' is-wing' : ''));
+      s += '<path d="'+wedgePath(C,C,a,48,ro,12)+'" class="'+cls+'" style="fill:'+TC[n]+'"'+(mainSet[n] ? ' filter="url(#egSoft)"' : '')+'/>';
+    }
+  }
+  /* 九角形の図形線 */
+  s += '<circle cx="'+C+'" cy="'+C+'" r="'+RFIG+'" class="fig-ring"/>';
+  var lines = [[1,4],[4,2],[2,8],[8,5],[5,7],[7,1],[9,3],[3,6],[6,9]];
+  lines.forEach(function(pair){
+    var p1 = polar(C,C,RFIG,typeAngle(pair[0])), p2 = polar(C,C,RFIG,typeAngle(pair[1]));
+    s += '<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" class="fig-line"/>';
+  });
+  /* 矢印（メインタイプから成長・ストレスの方向へ） */
+  var T0 = TYPES[m];
+  s += '<path d="'+arrowCurve(m, T0.growthTo)+'" class="arrow-grow" marker-end="url(#egArrG)"/>';
+  s += '<path d="'+arrowCurve(m, T0.stressTo)+'" class="arrow-stress" marker-end="url(#egArrS)"/>';
+  /* 番号のしるし */
+  for(var k=1; k<=9; k++){
+    var pt = polar(C, C, RL, typeAngle(k));
+    var gcls = 'pt' + (mainSet[k] ? ' is-main' : (wingSet[k] ? ' is-wing' : ''));
+    var st = wingSet[k] && !mainSet[k] ? ' style="--jw:'+TC[k]+'"' : '';
+    s += '<g class="'+gcls+'"'+st+'><circle cx="'+pt[0].toFixed(1)+'" cy="'+pt[1].toFixed(1)+'" r="'+LAB+'"/><text x="'+pt[0].toFixed(1)+'" y="'+pt[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="central">'+k+'</text></g>';
+  }
+  /* 中心 */
+  var centerLabel = (r.mainTypes.length>1)
+    ? r.mainTypes.join('·')
+    : (w.tie ? (m+'w'+w.primary[0]+'·'+w.primary[1]) : (m+'w'+w.primary[0]));
+  s += '<circle cx="'+C+'" cy="'+C+'" r="44" class="ctr-ring"/>';
+  s += '<text x="'+C+'" y="'+(C-8)+'" text-anchor="middle" class="ctr-cap">TYPE</text>';
+  s += '<text x="'+C+'" y="'+(C+14)+'" text-anchor="middle" class="ctr-main'+(centerLabel.length>4 ? ' small' : '')+'">'+centerLabel+'</text>';
+  var aria = 'エニアグラム図。メインタイプはタイプ'+r.mainTypes.join('と')+'。'
+    + 'スコアは ' + [1,2,3,4,5,6,7,8,9].map(function(x){ return x+':'+r.scores[x]; }).join('、') + '（25点満点）。'
+    + '成長の矢印はタイプ'+T0.growthTo+'へ、ストレス時の矢印はタイプ'+T0.stressTo+'へ。';
+  return '<svg class="ennea" viewBox="0 0 360 360" role="img" aria-label="'+esc(aria)+'">'+s+'</svg>';
+}
+
+function buildEmblem(svg){
+  var C = 60, R = 44;
+  var s = '<circle cx="60" cy="60" r="56" class="em-ring"/><circle cx="60" cy="60" r="51" class="em-ring faint"/>';
+  [[1,4],[4,2],[2,8],[8,5],[5,7],[7,1],[9,3],[3,6],[6,9]].forEach(function(pair){
+    var p1 = polar(C,C,R,typeAngle(pair[0])), p2 = polar(C,C,R,typeAngle(pair[1]));
+    s += '<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" class="em-line"/>';
+  });
+  s += '<circle cx="60" cy="60" r="'+R+'" class="em-ring"/>';
+  for(var n=1; n<=9; n++){
+    var p = polar(C,C,R,typeAngle(n));
+    s += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(n===9?5:4.2)+'" fill="'+TC[n]+'" class="em-dot"/>';
+  }
+  svg.innerHTML = s;
+}
+
+/* =========================================================
+   5. ホーム
+   ========================================================= */
+function renderTypeIndex(){
+  var out = '';
+  for(var n=1; n<=9; n++){
+    out += '<li><span class="ti-num" style="background:'+TC[n]+'">'+n+'</span><span class="ti-name">'+TYPES[n].name+'<small>'+TYPES[n].alias+'</small></span></li>';
+  }
+  $('typeIndex').innerHTML = out;
+}
+
+function renderHome(){
+  var hasPeople = people.length > 0;
+  /* 保存された人チップ */
+  var chips = '';
+  people.forEach(function(p){
+    var sel = (p.id === currentId);
+    chips += '<button type="button" class="pchip'+(sel?' on':'')+'" data-act="pick-person" data-id="'+esc(p.id)+'" aria-pressed="'+sel+'">'
+      + '<span class="pchip-name">'+esc(p.name)+'</span>'
+      + '<span class="pchip-st">'+personStatusText(p.id)+'</span>'
+      + '</button>';
+  });
+  $('peopleChips').innerHTML = chips;
+
+  $('addBtn').hidden = !hasPeople;
+  $('nameLabel').textContent = hasPeople ? '別の人の名前を追加' : '名前（ニックネームでOK）';
+  var inp = $('nameInput');
+  inp.placeholder = hasPeople ? '例：たろう' : '例：しょこ';
+  if(inp.value !== draftName) inp.value = draftName;
+
+  var btn = $('primaryBtn');
+  var st = $('profileStatus');
+  var sub = $('homeSub');
+  confirmReset = confirmReset && hasPeople && currentId;
+
+  if(hasPeople && currentId){
+    var p = currentPerson();
+    var nm = p ? p.name : '';
+    var c = countAnswered(currentId);
+    if(c >= 45){
+      btn.textContent = withSan(nm) + 'の結果を見る';
+      st.textContent = withSan(nm) + '：45問 完了';
+    }else if(c > 0){
+      btn.textContent = withSan(nm) + 'で つづきから（' + c + '/45問）';
+      st.textContent = withSan(nm) + '：' + c + ' / 45問 まで回答済み';
+    }else{
+      btn.textContent = withSan(nm) + 'で はじめる';
+      st.textContent = withSan(nm) + '：まだ回答していません';
+    }
+    if(c > 0 && confirmReset){
+      sub.innerHTML = '<div class="confirm"><span>'+esc(withSan(nm))+'の回答を消して、最初からやり直しますか？</span>'
+        + '<button type="button" class="mini-btn danger" data-act="reset-yes">消して最初から</button>'
+        + '<button type="button" class="mini-btn" data-act="reset-no">やめる</button></div>';
+    }else if(c > 0){
+      sub.innerHTML = '<button type="button" class="linkish" data-act="reset-ask">最初からやり直す</button>';
+    }else{
+      sub.innerHTML = '';
+    }
+  }else{
+    btn.textContent = 'はじめる';
+    st.textContent = '';
+    sub.innerHTML = '';
+  }
+}
+
+function pickPerson(id){
+  if(!people.some(function(p){ return p.id === id; })) return;
+  currentId = id;
+  lsSet(K_CURRENT, id);
+  loadPersonData();
+  confirmReset = false;
+  renderHome();
+}
+function addPerson(){
+  var inp = $('nameInput');
+  var nm = String(inp.value || '').trim().slice(0,16);
+  if(!nm){ showToast('名前を入れてください'); inp.focus(); return; }
+  var dup = people.filter(function(p){ return p.name === nm; })[0];
+  if(dup){
+    currentId = dup.id; lsSet(K_CURRENT, currentId); loadPersonData();
+    draftName = ''; confirmReset = false; renderHome();
+    showToast('「' + nm + '」を選びました');
+    return;
+  }
+  createPerson(nm);
+  draftName = ''; confirmReset = false;
+  renderHome();
+  showToast('「' + nm + '」を追加しました');
+}
+function homePrimary(){
+  var hasPeople = people.length > 0;
+  if(!hasPeople || !currentId){
+    var inp = $('nameInput');
+    var nm = String(inp.value || '').trim().slice(0,16);
+    if(!nm){ showToast('名前を入れてください'); inp.focus(); return; }
+    createPerson(nm);
+    draftName = '';
+  }
+  var c = countAnswered(currentId);
+  if(c >= 45){
+    showResult();
+  }else{
+    showScreen('quiz');
+    renderQuiz();
+  }
+}
+
+/* =========================================================
+   6. クイズ
+   ========================================================= */
+function renderQuiz(){
+  var name = currentName();
+  $('quizWho').textContent = name ? withSan(name) + '、' : '';
+  var start = step * 5;
+  var h = '';
+  for(var k=0; k<5; k++){
+    var idx = start + k;
+    var q = ORDER[idx];
+    var cur = answers[idx];
+    var opts = '';
+    for(var v=1; v<=5; v++){
+      var on = cur === v;
+      opts += '<button type="button" class="opt'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" aria-label="'+v+'：'+LIKERT[v]+'" data-act="opt" data-i="'+idx+'" data-v="'+v+'">'+v+'</button>';
+    }
+    h += '<article class="qcard pane" data-q="'+idx+'">'
+       +   '<div class="qhead"><span class="qnum">Q'+(idx+1 < 10 ? '0' : '')+(idx+1)+'</span><h2 class="qtext">'+esc(q.text)+'</h2></div>'
+       +   '<div class="scale" role="radiogroup" aria-label="Q'+(idx+1)+' の回答">'+opts+'</div>'
+       + '</article>';
+  }
+  $('qlist').innerHTML = h;
+  updateQuizNav();
+  window.scrollTo(0,0);
+}
+
+function updateQuizNav(){
+  var start = step * 5;
+  var inStep = answers.slice(start, start+5).filter(function(v){ return v>0; }).length;
+  var total = answers.filter(function(v){ return v>0; }).length;
+  $('stepCount').textContent = 'ステップ ' + (step+1) + ' / 9';
+  $('stepPicked').textContent = inStep + ' / 5 問';
+  $('progressFill').style.width = (total / 45 * 100).toFixed(1) + '%';
+  $('progress').setAttribute('aria-valuenow', String(total));
+  var next = $('nextBtn');
+  var ready = (inStep === 5);
+  var wasReady = next.classList.contains('ready');
+  next.disabled = !ready;
+  if(ready){
+    next.textContent = (step === 8) ? '結果を見る' : 'つぎへ →';
+    if(!wasReady){ next.classList.add('ready'); }
+  }else{
+    next.textContent = 'あと' + (5 - inStep) + '問';
+    next.classList.remove('ready');
+  }
+  $('backBtn').textContent = (step === 0) ? 'ホームへ戻る' : 'もどる';
+}
+
+function onOpt(btn){
+  var i = Number(btn.getAttribute('data-i'));
+  var v = Number(btn.getAttribute('data-v'));
+  if(!(i>=0 && i<45 && v>=1 && v<=5)) return;
+  answers[i] = v;
+  saveAnswers();
+  saveStep();
+  var card = btn.closest('.qcard');
+  if(card){
+    var all = card.querySelectorAll('.opt');
+    for(var j=0; j<all.length; j++){
+      var on = (all[j] === btn);
+      all[j].classList.toggle('on', on);
+      all[j].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+  }
+  btn.classList.remove('stamp');
+  void btn.offsetWidth;
+  btn.classList.add('stamp');
+  updateQuizNav();
+}
+
+function quizBack(){
+  if(step > 0){
+    step--;
+    saveStep();
+    renderQuiz();
+  }else{
+    showScreen('home');
+    renderHome();
+  }
+}
+function quizNext(){
+  var start = step * 5;
+  var inStep = answers.slice(start, start+5).filter(function(v){ return v>0; }).length;
+  if(inStep < 5) return;
+  if(step < 8){
+    step++;
+    saveStep();
+    renderQuiz();
+  }else{
+    finishQuiz();
+  }
+}
+function finishQuiz(){
+  if(countAnswered(currentId) < 45){ showToast('未回答の質問があります'); return; }
+  var now = new Date().toISOString();
+  doneAt = now;
+  lsSet(pk(currentId,'doneAt'), now);
+  saveAnswers();
+  saveStep();
+  showResult();
+}
+
+/* =========================================================
+   7. 結果
+   ========================================================= */
+function wingSentence(m, w){
+  var ps = w.primary.map(function(n){ return 'タイプ'+n+'（'+TYPES[n].name+'）'; }).join('と');
+  return w.tie ? ('ウイング：' + ps + ' が同点') : ('ウイング：' + ps);
+}
+
+function scoreRows(r){
+  var out = '';
+  for(var n=1; n<=9; n++){
+    var isMain = r.mainTypes.indexOf(n) !== -1;
+    var isWing = !isMain && r.mainTypes.some(function(m){ return r.wingByMain[m].primary.indexOf(n) !== -1; });
+    var pct = Math.max(0, Math.min(100, (r.scores[n]-5)/20*100));
+    out += '<div class="srow'+(isMain?' is-main':'')+(isWing?' is-wing':'')+'">'
+      + '<div class="srow-top">'
+      +   '<span class="snum" style="background:'+TC[n]+'">'+n+'</span>'
+      +   '<span class="sname">'+TYPES[n].name+'</span>'
+      +   '<span class="stags">'+(isMain?'<em class="tag main">メイン</em>':'')+(isWing?'<em class="tag wing">ウイング</em>':'')+'</span>'
+      +   '<span class="sval">'+r.scores[n]+'<small>/25</small></span>'
+      + '</div>'
+      + '<div class="sbar"><i style="width:'+pct.toFixed(1)+'%;background:'+TC[n]+'"></i></div>'
+      + '</div>';
+  }
+  return out;
+}
+
+function wingCard(m, w, r){
+  var blocks = '';
+  var ws = w.primary;
+  ws.forEach(function(wn){
+    var W = TYPES[m].wings[wn];
+    if(!W) return;
+    blocks += '<div class="wing-card pane" style="--jewel:'+TC[wn]+'">'
+      + '<p class="wing-code">タイプ'+m+'w'+wn+'</p>'
+      + '<p class="wing-title">「'+W.title+'」</p>'
+      + '<p class="wing-text">'+W.text+'</p>'
+      + '<p class="wing-score">ウイング・タイプ'+wn+'（'+TYPES[wn].name+'）のスコア：'+r.scores[wn]+' / 25'+(w.tie?'（同点）':'')+'</p>'
+      + '</div>';
+  });
+  var otherTxt;
+  if(w.tie){
+    otherTxt = 'タイプ'+m+'のウイングは、タイプ'+w.lo+'とタイプ'+w.hi+'が同点。両方の要素が混ざっていると考えられます。';
+  }else{
+    var other = (w.lo === w.primary[0]) ? w.hi : w.lo;
+    otherTxt = 'もう片方のウイング：タイプ'+other+'（'+TYPES[other].name+'）／ スコア '+r.scores[other]+' / 25。こちらはやや控えめです。';
+  }
+  return '<div class="wing-wrap">'+blocks+'<p class="wing-other">'+otherTxt+'</p></div>';
+}
+
+function typeBlock(m, r, label){
+  var T = TYPES[m];
+  function li(arr){ return arr.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join(''); }
+  return '<section class="typeblock pane" style="--jewel:'+TC[m]+'">'
+    + '<p class="tb-kicker">'+label+'</p>'
+    + '<div class="tb-head">'
+    +   '<span class="tb-num" style="background:'+TC[m]+'">'+m+'</span>'
+    +   '<div class="tb-titles">'
+    +     '<h3 class="tb-name">タイプ'+m+'：'+T.name+'<small>'+T.alias+'</small></h3>'
+    +     '<p class="tb-center">'+CENTERS[T.center].name+' ／ '+CENTERS[T.center].theme+'</p>'
+    +   '</div>'
+    + '</div>'
+    + '<p class="tb-essence">'+T.essence+'</p>'
+    + '<dl class="tb-core">'
+    +   '<div><dt>核にある恐れ</dt><dd>'+T.fear+'</dd></div>'
+    +   '<div><dt>本当の願い</dt><dd>'+T.desire+'</dd></div>'
+    +   '<div><dt>囚われ（情熱）</dt><dd>'+T.passion+'</dd></div>'
+    + '</dl>'
+    + '<div class="detail-grid">'
+    +   '<div class="dsec"><h4 class="sec-h">'+ICON.values+'大切にしている核の価値観</h4><ul class="clean">'+li(T.values)+'</ul></div>'
+    +   '<div class="dsec"><h4 class="sec-h">'+ICON.pattern+'陥りやすいパターン</h4><ul class="clean">'+li(T.pattern)+'</ul></div>'
+    +   '<div class="dsec"><h4 class="sec-h">'+ICON.healthy+'元気なときの強み<span class="sub">健全なときの姿</span></h4><ul class="clean">'+li(T.healthy)+'</ul></div>'
+    +   '<div class="dsec"><h4 class="sec-h">'+ICON.stress+'ストレス時のサイン<span class="sub">不健全なときの姿</span></h4><ul class="clean">'+li(T.stress)+'</ul></div>'
+    + '</div>'
+    + '<div class="arrows">'
+    +   '<div class="arrowrow grow"><span class="badge">'+m+' → '+T.growthTo+'</span><div class="arrowbody"><b>成長の矢印（統合）</b><p>'+T.growthText+'</p></div></div>'
+    +   '<div class="arrowrow stress"><span class="badge">'+m+' → '+T.stressTo+'</span><div class="arrowbody"><b>ストレス時の矢印（分裂）</b><p>'+T.stressText+'</p></div></div>'
+    + '</div>'
+    + '<p class="tb-tip">'+ICON.tip+'<span><b>ひとことヒント</b>　'+T.tip+'</span></p>'
+    + '</section>';
+}
+
+function buildResultHTML(name, r){
+  var m0 = r.mainTypes[0];
+  var w0 = r.wingByMain[m0];
+  var T0 = TYPES[m0];
+  var isMainTie = r.mainTypes.length > 1;
+  var typeLabel = isMainTie ? ('タイプ' + r.mainTypes.join('・')) : ('タイプ' + m0 + 'w' + w0.primary[0]);
+  var dateStr = fmtDate(doneAt || new Date().toISOString());
+  var h = '';
+
+  var heroNames = r.mainTypes.map(function(x){
+    return '<span class="hero-name-line"><b>タイプ'+x+'</b>'+TYPES[x].name+'<span class="hero-alias">（'+TYPES[x].alias+'）</span></span>';
+  }).join('');
+  var heroWing = r.mainTypes.map(function(x){ return wingSentence(x, r.wingByMain[x]); }).join('<br>');
+  var tieNote = '';
+  if(isMainTie){
+    tieNote += '<p class="tie-note">タイプ'+r.mainTypes.join('とタイプ')+'が同点でした。両方のタイプの特徴をあわせ持つと考えられます。下に両方の解説を載せています。</p>';
+  }
+  r.mainTypes.forEach(function(x){
+    if(r.wingByMain[x].tie){
+      tieNote += '<p class="tie-note">タイプ'+x+'のウイングは、タイプ'+r.wingByMain[x].lo+'とタイプ'+r.wingByMain[x].hi+'が同点です。</p>';
+    }
+  });
+
+  h += '<div class="res-head">'
+    + '<p class="res-kicker">エニアグラム診断 結果</p>'
+    + '<h1 class="res-name">'+nameWithSuffix(name)+'</h1>'
+    + '<p class="res-date">'+dateStr+' 診断</p>'
+    + '</div>';
+
+  h += '<section class="hero pane" style="--jewel:'+TC[m0]+'">'
+    + '<span class="hero-tag">メインタイプ</span>'
+    + '<p class="hero-type'+(typeLabel.length>7?' tie':'')+'">'+typeLabel+'</p>'
+    + '<div class="hero-names">'+heroNames+'</div>'
+    + '<p class="hero-essence">'+T0.essence+'</p>'
+    + '<p class="hero-wing">'+heroWing+'</p>'
+    + '<div class="hero-chips">'
+    +   r.mainTypes.map(function(x){ return '<span class="chip">'+CENTERS[TYPES[x].center].name+'</span>'; }).join('')
+    +   '<span class="chip">スコア '+r.scores[m0]+' / 25</span>'
+    + '</div>'
+    + tieNote
+    + '</section>';
+
+  h += '<div class="chart-layout">'
+    + '<div class="pane chartpane">'
+    +   '<h2 class="sec-h">'+ICON.chart+'エニアグラム図</h2>'
+    +   chartSVG(r)
+    +   '<div class="legend">'
+    +     '<span><i class="lg-dot"></i>メイン（タイプ'+r.mainTypes.join('・')+'）</span>'
+    +     '<span><i class="lg-ring" style="border-color:'+TC[w0.primary[0]]+'"></i>ウイング（タイプ'+w0.primary.join('・')+'）</span>'
+    +     '<span><i class="lg-line"></i>成長の矢印 → タイプ'+T0.growthTo+'</span>'
+    +     '<span><i class="lg-line stress"></i>ストレス時の矢印 → タイプ'+T0.stressTo+'</span>'
+    +   '</div>'
+    +   '<p class="chart-note">宝石色の小窓の長さがタイプごとのスコア（5〜25点）。金色がメインタイプ、枠の付いた番号がウイングです。'+(isMainTie?'矢印はタイプ'+m0+'を中心に描いています。':'')+'</p>'
+    + '</div>'
+    + '<div class="pane scorepane">'
+    +   '<h2 class="sec-h">'+ICON.target+'9タイプのスコア<span class="sub">5〜25点</span></h2>'
+    +   '<div class="scores">'+scoreRows(r)+'</div>'
+    + '</div>'
+    + '</div>';
+
+  h += '<section class="sec">'
+    + '<h2 class="sec-h big">'+ICON.wing+'ウイング<span class="sub">メインタイプの両隣にあるタイプ。その要素が混ざることで、個性に幅が出ます。</span></h2>'
+    + '<div class="wing-grid">'+r.mainTypes.map(function(m){ return wingCard(m, r.wingByMain[m], r); }).join('')+'</div>'
+    + '</section>';
+
+  var tri = r.tritype;
+  var triLabel = [tri.head.join('/'), tri.heart.join('/'), tri.gut.join('/')].join('-');
+  h += '<section class="pane triPane">'
+    + '<h2 class="sec-h">'+ICON.chart+'3つのセンターとトリタイプ<span class="sub">参考</span></h2>'
+    + '<div class="tri-grid">'
+    +   '<div class="tri"><span class="tri-l">思考（頭）</span><span class="tri-v">タイプ'+tri.head.join('・')+'</span><span class="tri-s">'+tri.head.map(function(n){ return r.scores[n]; }).join('・')+'点</span></div>'
+    +   '<div class="tri"><span class="tri-l">感情（心）</span><span class="tri-v">タイプ'+tri.heart.join('・')+'</span><span class="tri-s">'+tri.heart.map(function(n){ return r.scores[n]; }).join('・')+'点</span></div>'
+    +   '<div class="tri"><span class="tri-l">腹部（本能）</span><span class="tri-v">タイプ'+tri.gut.join('・')+'</span><span class="tri-s">'+tri.gut.map(function(n){ return r.scores[n]; }).join('・')+'点</span></div>'
+    + '</div>'
+    + '<p class="tri-note">思考・感情・本能の各センターで、いちばん高かったタイプを並べた組み合わせ：<b>'+triLabel+'</b>（トリタイプ）。3つの動機が混ざり合う自分の全体像を見る手がかりです。</p>'
+    + '</section>';
+
+  h += '<section class="pane hintPane">'
+    + '<h2 class="sec-h">'+ICON.arrows+'矢印から見る、いまのヒント<span class="sub">参考：スコアの比較から見た目安です</span></h2>';
+  r.mainTypes.forEach(function(m){
+    var T = TYPES[m];
+    var g = r.scores[T.growthTo], st = r.scores[T.stressTo];
+    var txt;
+    if(g - st >= 3){
+      txt = '成長の矢印（タイプ'+T.growthTo+'）の要素が、ストレス方向（タイプ'+T.stressTo+'）より高めに出ています。いまは統合の方向へ、自然に力が伸びやすい時期かもしれません。';
+    }else if(st - g >= 3){
+      txt = 'ストレス方向（タイプ'+T.stressTo+'）の要素が、成長方向（タイプ'+T.growthTo+'）より高めに出ています。疲れやプレッシャーがたまっているサインかもしれません。休息を優先してあげてください。';
+    }else{
+      txt = '成長方向（タイプ'+T.growthTo+'）とストレス方向（タイプ'+T.stressTo+'）の要素は、ほぼ同じくらい。バランスの取れた状態です。';
+    }
+    h += '<div class="hint-row">'
+      + '<p class="hr-top">タイプ'+m+'：成長先タイプ'+T.growthTo+' '+g+'点 ／ ストレス先タイプ'+T.stressTo+' '+st+'点</p>'
+      + '<p class="hint-text">'+txt+'</p>'
+      + '</div>';
+  });
+  h += '</section>';
+
+  h += '<section class="sec">'
+    + '<h2 class="sec-h big">'+ICON.user+'タイプの詳しい解説</h2>'
+    + r.mainTypes.map(function(m, i){
+        return typeBlock(m, r, i === 0 ? 'メインタイプの解説' : '同点のタイプの解説');
+      }).join('')
+    + '</section>';
+
+  return h;
+}
+
+function buildText(name, r){
+  var lines = [];
+  lines.push('【エニアグラム診断 結果】');
+  lines.push(withSan(name));
+  lines.push('');
+  if(r.mainTypes.length > 1){
+    lines.push('メインタイプ：' + r.mainTypes.map(function(x){ return 'タイプ'+x; }).join('・') + '（同点）');
+  }else{
+    var w0 = r.wingByMain[r.mainTypes[0]];
+    lines.push('メインタイプ：タイプ' + r.mainTypes[0] + 'w' + w0.primary[0] + (w0.tie ? '（ウイングは' + w0.primary.join('と') + 'が同点）' : ''));
+  }
+  r.mainTypes.forEach(function(m){
+    var T = TYPES[m];
+    var w = r.wingByMain[m];
+    lines.push('');
+    lines.push('■ タイプ' + m + '：' + T.name + '（' + T.alias + '）');
+    lines.push('ひとことで：' + T.essence);
+    lines.push('ウイング：' + w.primary.map(function(n){ return 'タイプ'+n+'（'+TYPES[n].name+'）'; }).join('と') + (w.tie ? ' が同点' : ''));
+    lines.push('センター：' + CENTERS[T.center].name);
+    lines.push('成長の矢印（統合）：タイプ' + T.growthTo + 'へ');
+    lines.push('ストレス時の矢印（分裂）：タイプ' + T.stressTo + 'へ');
+    lines.push('大切にしている核の価値観：' + T.values.join(' ／ '));
+    lines.push('元気なときの強み：' + T.healthy.join(' ／ '));
+    lines.push('ストレス時のサイン：' + T.stress.join(' ／ '));
+  });
+  lines.push('');
+  lines.push('■ 9タイプのスコア（/25）');
+  for(var n=1; n<=9; n++){
+    lines.push(n + ' ' + TYPES[n].name + '：' + r.scores[n]);
+  }
+  lines.push('');
+  lines.push('※ エニアグラム診断（9タイプ・全45問）の結果です');
+  return lines.join('\n');
+}
+
+function showResult(){
+  if(countAnswered(currentId) < 45){
+    showScreen('home'); renderHome(); return;
+  }
+  if(!doneAt){
+    doneAt = new Date().toISOString();
+    lsSet(pk(currentId,'doneAt'), doneAt);
+  }
+  var r = computeResult(answers);
+  var name = currentName();
+  var text = buildText(name, r);
+  lastText = text;
+  lsSet(K_LATEST, text);
+  var m0 = r.mainTypes[0], w0 = r.wingByMain[m0];
+  lsSet(K_SUMMARY, JSON.stringify({
+    name: name,
+    mainTypes: r.mainTypes,
+    typeLabel: r.mainTypes.length > 1 ? ('タイプ' + r.mainTypes.join('・')) : ('タイプ' + m0 + 'w' + w0.primary[0]),
+    wing: w0.primary,
+    wingTie: w0.tie,
+    scores: r.scores.slice(1),
+    growthTo: r.growthTo,
+    stressTo: r.stressTo,
+    tritype: [r.tritype.head.join('/'), r.tritype.heart.join('/'), r.tritype.gut.join('/')].join('-'),
+    completedAt: doneAt
+  }));
+  $('resultBody').innerHTML = buildResultHTML(name, r);
+  $('redoConfirm').hidden = true;
+  $('manualWrap').hidden = true;
+  showScreen('result');
+  document.title = 'エニアグラム診断 結果｜' + withSan(name);
+}
+
+function copyResult(){
+  var text = lastText;
+  if(!text){ showToast('結果をもう一度開いてください'); return; }
+  var wrap = $('manualWrap');
+  var plain = $('copyPlain');
+  var msg = $('manualMsg');
+  /* この画面ではクリップボードへの直接書き込みが使えないことがあるため、
+     LINEに貼れる文章をプレーンなテキストとして出し、長押しでコピーしてもらう */
+  plain.textContent = text;
+  wrap.hidden = false;
+  msg.textContent = '下の文章を長押しして「コピー」してください';
+  selectPlainText(plain);
+  showToast('下の文章を長押しして「コピー」してください');
+  setTimeout(function(){ try{ wrap.scrollIntoView({block:'nearest'}); }catch(e){} }, 60);
+}
+function selectPlainText(el){
+  try{
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }catch(e){}
+}
+
+/* =========================================================
+   8. イベント
+   ========================================================= */
+function resetCurrentProgress(){
+  answers = new Array(45).fill(0);
+  step = 0;
+  doneAt = '';
+  if(currentId){
+    lsDel(pk(currentId,'answers'));
+    lsDel(pk(currentId,'step'));
+    lsDel(pk(currentId,'doneAt'));
+  }
+  confirmReset = false;
+}
+
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+  if(!el) return;
+  var act = el.getAttribute('data-act');
+  if(act === 'pick-person'){ pickPerson(el.getAttribute('data-id')); }
+  else if(act === 'add-person'){ addPerson(); }
+  else if(act === 'primary'){ homePrimary(); }
+  else if(act === 'reset-ask'){ confirmReset = true; renderHome(); }
+  else if(act === 'reset-no'){ confirmReset = false; renderHome(); }
+  else if(act === 'reset-yes'){ resetCurrentProgress(); renderHome(); showToast('回答を消して、最初からにしました'); }
+  else if(act === 'opt'){ onOpt(el); }
+  else if(act === 'back'){ quizBack(); }
+  else if(act === 'next'){ quizNext(); }
+  else if(act === 'copy'){ copyResult(); }
+  else if(act === 'home'){ showScreen('home'); renderHome(); }
+  else if(act === 'redo-ask'){ $('redoConfirm').hidden = false; }
+  else if(act === 'redo-no'){ $('redoConfirm').hidden = true; }
+  else if(act === 'redo-yes'){
+    $('redoConfirm').hidden = true;
+    resetCurrentProgress();
+    showScreen('quiz');
+    renderQuiz();
+    showToast('最初からやり直します');
+  }
+});
+
+function init(){
+  loadPeople();
+  currentId = lsGet(K_CURRENT);
+  if(!people.some(function(p){ return p.id === currentId; })){
+    currentId = people.length ? people[0].id : null;
+  }
+  if(currentId) lsSet(K_CURRENT, currentId);
+  loadPersonData();
+  draftName = '';
+  confirmReset = false;
+
+  buildEmblem($('emblem'));
+  renderTypeIndex();
+  renderHome();
+  showScreen('home');
+
+  var inp = $('nameInput');
+  inp.value = draftName;
+  inp.addEventListener('input', function(){ draftName = inp.value; });
+  inp.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      if(people.length){ addPerson(); } else { homePrimary(); }
+    }
+  });
+}
+init();
+
+})();
+</script>
+</body>
+</html>
