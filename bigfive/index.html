@@ -1709,15 +1709,9 @@
   }
 
   function setStartInputDefault(){
-    var people = listPeople();
     var input = $("nameInput");
-    if(!people.length){
-      input.value = "しょこさん";
-      input.placeholder = "例：しょこさん";
-    }else{
-      input.value = "";
-      input.placeholder = "例：あゆちゃん";
-    }
+    input.value = "";
+    input.placeholder = "例：あゆちゃん";
   }
 
   function hideSamePanel(){
