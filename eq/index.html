@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fdf6ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#231a27" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<title>💗 EQ（感情知能）診断</title>
+<style>
+/* =====================================================================
+   EQ（感情知能）診断 — 「こころの四つ葉 手帖」
+   ---------------------------------------------------------------------
+   MOTIF: 温かなパステルの画用紙に、テープで留めた手描きのカード。
+     ・4つの力＝4色のパステル（コーラル・はちみつ・すみれ・わかくさ）。
+       カードの色・レーダーの頂点・バーの色・カードの縁に一貫して使う。
+        自己認識       — コーラル（やさしい赤）
+        自己調整       — はちみつ（あんず）
+        共感・他者理解 — すみれ（らべんだー）
+        関係づくり     — わかくさ（みんと）
+     ・手描き感：テープで留めた画用紙のカード、少しゆがんだ角丸、
+       破線の仕切り、うっすらドットの罫線、丸ゴシックの見出し。
+     ・主役の図：4つの頂点（自己認識・自己調整・共感・関係づくり）を結ぶ
+       四角形のレーダーに、あなたのバランスを重ねる。
+       ドーナツは総合バランス、4本のバーはそれぞれの力の強さ。
+     ・ライト：生成りの画用紙にパステル。ダーク：夜の画用紙に同じ色を灯す。
+   ===================================================================== */
+:root{
+  color-scheme: light;
+
+  --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-display: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Yu Gothic", "YuGothic", "Hiragino Sans", -apple-system, sans-serif;
+
+  --bg: #fdf6ec;
+  --bg-2: #f8e9d8;
+  --card: #fffdf8;
+  --card-soft: #fcf4e6;
+  --ink: #3b3036;
+  --ink-soft: #65535a;
+  --ink-faint: #857078;
+  --accent: #96583a;
+  --accent-line: #e2b48f;
+  --line: rgba(142,106,84,.32);
+  --line-soft: rgba(142,106,84,.15);
+  --line-strong: rgba(142,106,84,.56);
+  --shadow: 4px 5px 0 rgba(142,106,84,.10), 0 12px 24px rgba(142,106,84,.10);
+  --bar-bg: rgba(253,246,236,.92);
+  --dot: rgba(170,130,100,.16);
+  --tape: rgba(255,210,140,.80);
+  --tape-2: rgba(166,214,196,.70);
+
+  --btn-bg1: #96583a;
+  --btn-bg2: #b4714c;
+  --btn-ink: #fff9ef;
+  --sel-bg: #59413f;
+  --sel-ink: #fff8ee;
+  --toast-bg: #3b3036;
+  --toast-ink: #fff8ee;
+
+  /* 4つの力のパステル4色 */
+  --c-s: #a63d5a;     --c-s-line: #f0a3b5;     --c-s-soft: #fbe3ea;
+  --c-m: #96550a;     --c-m-line: #f0b45c;     --c-m-soft: #fdeccf;
+  --c-e: #54429c;     --c-e-line: #b3a0e8;     --c-e-soft: #ebe6fa;
+  --c-r: #1c6c54;     --c-r-line: #74c9ae;     --c-r-soft: #d9f0e6;
+
+  /* 読み解きチップの色 */
+  --lrn-ink: #205c78; --lrn-bg: #dceef6;
+  --rlx-ink: #963c5b; --rlx-bg: #fbe2ea;
+  --cmn-ink: #3c692c; --cmn-bg: #e4f1da;
+  --tip-ink: #2f5a94; --tip-bg: #e0eaf8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg: #231a27;
+    --bg-2: #170f1b;
+    --card: #31253a;
+    --card-soft: #3b2e44;
+    --ink: #fbf1e6;
+    --ink-soft: #d7c4cf;
+    --ink-faint: #b5a1ae;
+    --accent: #f2c28d;
+    --accent-line: #b98a58;
+    --line: rgba(245,215,185,.26);
+    --line-soft: rgba(245,215,185,.13);
+    --line-strong: rgba(245,215,185,.52);
+    --shadow: 0 12px 28px rgba(0,0,0,.42);
+    --bar-bg: rgba(35,26,39,.88);
+    --dot: rgba(255,225,180,.08);
+    --tape: rgba(255,207,122,.30);
+    --tape-2: rgba(168,214,196,.26);
+
+    --btn-bg1: #f0c68a;
+    --btn-bg2: #e2ab63;
+    --btn-ink: #2c1e26;
+    --sel-bg: #f0c68a;
+    --sel-ink: #2c1e26;
+    --toast-bg: #fbf1e6;
+    --toast-ink: #2c1e26;
+
+    --c-s: #ffb3c4;     --c-s-line: #e28ca0;     --c-s-soft: #4a2735;
+    --c-m: #ffc66e;     --c-m-line: #e3a44a;     --c-m-soft: #46341f;
+    --c-e: #c1aefc;     --c-e-line: #9d8be0;     --c-e-soft: #33285a;
+    --c-r: #7fdec1;     --c-r-line: #5cbfa2;     --c-r-soft: #1d3a32;
+
+    --lrn-ink: #9fd8f0; --lrn-bg: #1c3542;
+    --rlx-ink: #ffb1c8; --rlx-bg: #472330;
+    --cmn-ink: #b4e39a; --cmn-bg: #22381c;
+    --tip-ink: #a8c9f5; --tip-bg: #20304a;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.7;
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 8% 2%, rgba(255,198,140,.26), transparent 44%),
+    radial-gradient(circle at 94% 6%, rgba(176,222,204,.24), transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(200,186,246,.18), transparent 52%),
+    radial-gradient(var(--dot) 1.2px, transparent 1.3px),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background-size:auto, auto, auto, 22px 22px, auto;
+  background-attachment:fixed;
+  padding-bottom:calc(44px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button,input,textarea{font:inherit;color:inherit;}
+button{cursor:pointer;}
+small{font-size:.72em;}
+.wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:0 14px;}
+.screen[hidden]{display:none !important;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+/* ================= ホーム ================= */
+.hero{text-align:center;padding:calc(10px + env(safe-area-inset-top)) 6px 4px;}
+.hero-art{display:block;width:min(276px,76vw);height:auto;margin:0 auto 2px;}
+.hero h1{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(25px,7vw,34px);line-height:1.32;letter-spacing:.05em;
+  margin:2px 0 4px;
+}
+.hero-sub{font-size:14px;color:var(--ink-soft);letter-spacing:.03em;margin:0 0 10px;line-height:1.7;text-wrap:balance;}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--accent);
+  border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;
+  background:var(--card-soft);line-height:1.5;
+}
+
+.panel{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:26px 22px 28px 20px / 22px 28px 20px 26px;
+  padding:18px 16px 16px;
+  box-shadow:var(--shadow);
+  margin-top:14px;
+}
+.panel-title{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:.04em;line-height:1.45;margin:0 0 2px;}
+.panel-sub{font-size:13px;color:var(--ink-soft);margin:0 0 12px;line-height:1.65;}
+
+.people-list{display:flex;flex-direction:column;gap:10px;}
+.person-card{
+  appearance:none;-webkit-appearance:none;
+  width:100%;min-height:68px;
+  display:flex;align-items:center;gap:12px;text-align:left;
+  background:var(--card-soft);
+  border:1.5px solid var(--line);
+  border-radius:18px 16px 20px 16px / 16px 20px 16px 18px;
+  padding:9px 12px;color:var(--ink);
+  transition:transform .08s, border-color .2s;touch-action:manipulation;
+}
+.person-card:active{transform:scale(.985);}
+.person-mini{
+  flex:0 0 auto;width:54px;height:52px;border-radius:14px;
+  background:var(--card);border:1.5px solid var(--line-soft);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.person-mini svg{width:50px;height:44px;display:block;}
+.person-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.person-name{
+  font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:.03em;line-height:1.4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.person-meta{
+  font-size:12.5px;color:var(--ink-soft);line-height:1.5;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.person-arrow{flex:0 0 auto;font-family:var(--font-display);font-size:24px;line-height:1;color:var(--accent);opacity:.85;}
+
+.field-label{display:block;font-size:13.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;}
+.name-input{
+  display:block;width:100%;min-height:52px;padding:12px 14px;font-size:17px;color:var(--ink);
+  background:var(--card-soft);border:1.5px solid var(--line);border-radius:14px;
+  appearance:none;-webkit-appearance:none;
+}
+.name-input::placeholder{color:var(--ink-faint);opacity:1;}
+.name-input:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+.field-hint{font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin:8px 0 14px;}
+
+.btn-primary{
+  appearance:none;-webkit-appearance:none;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;min-height:54px;padding:13px 16px;border:none;border-radius:16px;
+  font-size:16.5px;font-weight:800;letter-spacing:.04em;line-height:1.4;
+  color:var(--btn-ink);background:linear-gradient(135deg, var(--btn-bg1) 0%, var(--btn-bg2) 100%);
+  box-shadow:0 6px 16px rgba(0,0,0,.16);transition:transform .08s;touch-action:manipulation;
+}
+.btn-primary:active{transform:scale(.985);}
+.btn-secondary{
+  appearance:none;-webkit-appearance:none;
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:50px;padding:12px 14px;
+  border:1.5px solid var(--line);border-radius:16px;
+  background:var(--card-soft);color:var(--ink);
+  font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.4;
+  transition:transform .08s;touch-action:manipulation;
+}
+.btn-secondary:active{transform:scale(.985);}
+.start-meta{text-align:center;font-size:12px;color:var(--ink-soft);margin:12px 0 0;letter-spacing:.02em;}
+
+.same-panel{border-color:var(--accent);background:var(--card-soft);}
+.same-msg{font-size:14.5px;font-weight:700;line-height:1.7;margin:0 0 12px;}
+.same-actions{display:flex;flex-direction:column;gap:9px;}
+
+.about-panel{background:var(--card-soft);}
+.about-panel summary{
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:44px;padding:2px;cursor:pointer;
+  font-family:var(--font-display);font-size:16px;font-weight:800;letter-spacing:.03em;line-height:1.5;
+}
+.about-panel summary::-webkit-details-marker{display:none;}
+.about-panel summary::after{content:"＋";flex:0 0 auto;font-family:var(--font-body);color:var(--accent);font-size:18px;line-height:1;}
+.about-panel[open] summary::after{content:"−";}
+.about-body p{font-size:13.5px;color:var(--ink-soft);line-height:1.85;margin:10px 0;}
+.about-body p strong{color:var(--ink);}
+.about-scales{list-style:none;margin:10px 0 4px;padding:0;}
+.about-scales li{
+  display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:1.6;
+  margin-top:6px;padding:6px 10px;
+  border:1px solid var(--line-soft);border-radius:12px;background:var(--card);
+}
+.about-scales li b{flex:0 0 auto;font-family:var(--font-display);letter-spacing:.03em;color:var(--fc);}
+.footer-note{text-align:center;font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft);margin:18px 0 6px;}
+
+/* ================= 質問 ================= */
+.quiz-narrow{max-width:620px;margin:0 auto;}
+.qbar{
+  position:sticky;top:0;z-index:20;
+  margin:0 -14px;padding:10px 16px 9px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  background:var(--bar-bg);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1.5px solid var(--line-soft);
+}
+.qbar-row{display:flex;align-items:center;gap:8px;}
+.ghost-btn{
+  appearance:none;-webkit-appearance:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  flex:0 0 auto;min-height:44px;padding:8px 12px;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--card-soft);color:var(--ink-soft);
+  font-size:13.5px;font-weight:700;letter-spacing:.02em;line-height:1.3;white-space:nowrap;
+  transition:transform .08s;touch-action:manipulation;
+}
+.ghost-btn:active{transform:scale(.97);}
+.ghost-btn:disabled{opacity:.38;cursor:default;}
+.q-person{
+  flex:1 1 auto;min-width:0;text-align:center;
+  font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.q-count{
+  flex:0 0 auto;min-width:58px;text-align:right;
+  font-size:14px;font-weight:800;color:var(--accent);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;
+}
+.qprog{height:9px;margin-top:8px;border-radius:999px;background:var(--line-soft);overflow:hidden;display:flex;}
+.qprog span{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg, var(--c-s-line) 0%, var(--c-m-line) 34%, var(--c-e-line) 67%, var(--c-r-line) 100%);
+  transition:width .3s ease;}
+.quiz-note{font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:14px 4px 0;}
+.qcard{
+  margin-top:10px;background:var(--card);
+  border:2px solid var(--line);
+  border-radius:24px 20px 26px 22px / 20px 26px 22px 24px;
+  box-shadow:var(--shadow);
+  padding:20px 16px 14px;
+}
+.qnum{font-family:var(--font-display);font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--accent);margin:0 0 6px;font-variant-numeric:tabular-nums;}
+.qtext{
+  font-family:var(--font-display);
+  font-size:clamp(18px,5vw,22px);font-weight:800;line-height:1.62;letter-spacing:.02em;
+  margin:0 0 18px;min-height:3.2em;overflow-wrap:anywhere;
+}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{
+  appearance:none;-webkit-appearance:none;
+  width:100%;min-height:54px;display:flex;align-items:center;gap:12px;text-align:left;
+  padding:9px 13px;border-radius:16px;border:1.5px solid var(--line);background:var(--card-soft);color:var(--ink);
+  font-size:15.5px;font-weight:700;letter-spacing:.02em;line-height:1.45;
+  transition:transform .08s, background .18s, border-color .18s, color .18s;touch-action:manipulation;
+}
+.opt:active{transform:scale(.985);}
+.opt-num{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1;
+  border:1.5px solid var(--line);color:var(--accent);background:var(--card);
+  font-variant-numeric:tabular-nums;
+  transition:background .18s, color .18s, border-color .18s;
+}
+.opt-label{flex:1 1 auto;min-width:0;}
+.opt-marks{flex:0 0 auto;display:flex;gap:3px;}
+.opt-marks .pip{
+  display:block;width:5px;height:5px;border-radius:50%;
+  background:var(--line);transition:background .18s;
+}
+.opt[data-v="1"] .pip:nth-child(-n+1),
+.opt[data-v="2"] .pip:nth-child(-n+2),
+.opt[data-v="3"] .pip:nth-child(-n+3),
+.opt[data-v="4"] .pip:nth-child(-n+4),
+.opt[data-v="5"] .pip:nth-child(-n+5){background:var(--accent);}
+.opt.selected{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-ink);box-shadow:0 6px 16px rgba(0,0,0,.18);}
+.opt.selected .opt-num{background:var(--sel-ink);color:var(--sel-bg);border-color:var(--sel-ink);}
+.opt.selected .pip{background:var(--sel-ink);}
+.qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;min-height:44px;}
+.linkish{
+  appearance:none;-webkit-appearance:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:8px 12px;border:none;border-radius:12px;background:none;
+  font-size:13.5px;font-weight:700;color:var(--ink-soft);
+  text-decoration:underline;text-underline-offset:3px;line-height:1.4;touch-action:manipulation;
+}
+
+/* ================= 結果 ================= */
+.res-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:2px;}
+.res-top-name{
+  min-width:0;font-family:var(--font-display);font-size:14px;font-weight:800;
+  letter-spacing:.03em;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.result-card{
+  margin-top:8px;background:var(--card);
+  border:2px solid var(--line);
+  border-radius:28px 24px 30px 24px / 24px 30px 24px 28px;
+  box-shadow:var(--shadow);
+  padding:22px 16px 20px;
+}
+.res-name{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(23px,6.4vw,31px);line-height:1.35;letter-spacing:.04em;
+  text-align:center;margin:2px 0 4px;overflow-wrap:anywhere;
+}
+.res-sub{text-align:center;font-size:13px;color:var(--ink-soft);letter-spacing:.03em;margin:0 0 16px;line-height:1.6;}
+
+/* トップの力のヒーローカード（テープで留めた画用紙） */
+.hero-res{
+  position:relative;margin:2px 0 16px;padding:22px 14px 15px;
+  border:2px solid var(--fc);
+  border-radius:26px 22px 26px 22px / 22px 26px 22px 26px;
+  background:var(--card-soft);text-align:center;
+}
+.tape{
+  position:absolute;width:62px;height:18px;top:-10px;border-radius:2px;
+  box-shadow:0 1px 2px rgba(0,0,0,.06);z-index:0;
+}
+.tape-l{left:16px;background:var(--tape);transform:rotate(-6deg);}
+.tape-r{right:16px;background:var(--tape-2);transform:rotate(5deg);}
+.hr-kicker{position:relative;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--ink-soft);margin:0 0 2px;}
+.hr-main{
+  position:relative;display:inline-block;
+  font-family:var(--font-display);
+  font-size:clamp(29px,8.6vw,42px);font-weight:800;letter-spacing:.06em;line-height:1.3;
+  margin:0;padding:0 6px;color:var(--fc);
+  text-decoration:underline;text-decoration-style:wavy;
+  text-decoration-color:var(--fc);text-decoration-thickness:2px;text-underline-offset:9px;
+}
+.hr-en{font-size:13.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;margin:10px 0 0;line-height:1.6;}
+.hr-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;}
+.hr-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  border:1.6px solid var(--fc);background:var(--card);
+  font-size:13px;font-weight:800;line-height:1.5;white-space:nowrap;
+}
+.hr-badge i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--fc);}
+.hr-badge b{color:var(--fc);font-weight:800;font-variant-numeric:tabular-nums;}
+.hr-pair{margin:12px 0 0;font-size:14.5px;line-height:1.88;text-align:left;color:var(--ink);}
+
+.res-grid{display:flex;flex-direction:column;gap:14px;}
+.graph-col{min-width:0;}
+.graph-wrap{
+  background:var(--card-soft);
+  border:1.6px solid var(--line);
+  border-radius:22px 18px 24px 18px / 18px 24px 18px 22px;
+  padding:2px 2px 0;display:flex;justify-content:center;overflow:hidden;
+}
+#radarGraph{display:block;width:100%;max-width:420px;height:auto;}
+.rd-grid{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:2 6;opacity:.85;}
+.rd-out{fill:var(--card);stroke:var(--line-strong);stroke-width:2;}
+.rd-spoke{stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:3 5;opacity:.55;}
+.rd-area{fill-opacity:.18;stroke-width:2.4;stroke-linejoin:round;stroke-opacity:.9;}
+.rd-dot{stroke:var(--card);stroke-width:2.6;}
+.rd-lname{font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:.02em;}
+.rd-lpct{font-family:var(--font-display);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;}
+.rd-area,.rd-dot{transform-box:fill-box;transform-origin:center;animation:dotPop .5s cubic-bezier(.2,.9,.3,1.25) both;}
+@keyframes dotPop{from{transform:scale(.2);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+.balance-wrap{
+  display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 10px 8px;
+  background:var(--card-soft);
+  border:1.6px solid var(--line);
+  border-radius:22px 18px 24px 18px / 18px 24px 18px 22px;
+}
+.donut-wrap{flex:0 0 98px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;}
+#donutGraph{display:block;width:94px;height:94px;}
+.dn-track{fill:none;stroke:var(--line-soft);stroke-width:17;}
+.dn-seg{fill:none;stroke-width:17;}
+.dn-main{font-family:var(--font-display);font-weight:800;font-size:17px;}
+.dn-lab{font-family:var(--font-body);font-weight:700;font-size:9.5px;fill:var(--ink-soft);}
+.donut-legend{list-style:none;margin:0;padding:0;width:100%;}
+.donut-legend li{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:700;line-height:1.55;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.donut-legend .lg-dot{width:7px;height:7px;border-radius:50%;background:var(--fc);flex:0 0 auto;}
+.donut-legend b{color:var(--ink);}
+
+.bal-list{flex:1 1 auto;min-width:0;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+.bal-row{min-width:0;}
+.bal-head{display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+.bal-dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--fc);}
+.bal-name{
+  font-family:var(--font-display);font-size:13.5px;font-weight:800;letter-spacing:.02em;line-height:1.4;
+  color:var(--ink);white-space:nowrap;
+}
+.bal-pct{margin-left:auto;font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--fc);font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap;}
+.bal-pct small{font-size:10px;}
+.bal-bar{height:11px;border-radius:999px;background:var(--line-soft);overflow:hidden;}
+.bal-bar span{display:block;height:100%;border-radius:999px;background:var(--fcl);transform-origin:left center;animation:barGrow .55s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes barGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+.graph-note{font-size:11.5px;color:var(--ink-soft);line-height:1.75;margin:8px 4px 0;}
+.graph-note .gn-lead{color:var(--ink);font-weight:800;}
+
+.sec-title{font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:.04em;line-height:1.5;margin:16px 2px 8px;}
+.detail-col .sec-title{margin-top:2px;}
+
+/* メインの力・総合バランスのカード */
+.ms-card{
+  margin-top:16px;padding:16px 14px 15px;
+  border:2px solid var(--fc);
+  border-radius:24px 20px 26px 22px / 22px 24px 20px 26px;
+  background:var(--card-soft);
+}
+.detail-col .ms-card{margin-top:0;}
+.ms-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;}
+.ms-role{
+  flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.08em;
+  color:var(--card);background:var(--fc);padding:2px 10px;border-radius:999px;line-height:1.6;
+}
+.ms-band{
+  flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--fc);
+  border:1.4px solid var(--fc);border-radius:999px;padding:0 9px;line-height:1.75;white-space:nowrap;
+}
+.ms-pct{margin-left:auto;font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--fc);font-variant-numeric:tabular-nums;line-height:1.2;}
+.ms-name{flex:1 1 100%;font-family:var(--font-display);font-size:23px;font-weight:800;letter-spacing:.04em;margin:0;line-height:1.35;overflow-wrap:anywhere;}
+.ms-en{font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;margin-left:6px;font-family:var(--font-body);}
+.ms-tag{font-size:14px;font-weight:800;color:var(--fc);margin:5px 0 8px;line-height:1.6;}
+.ms-desc{font-size:14.5px;line-height:1.88;margin:0 0 11px;color:var(--ink);}
+.mst{display:flex;flex-direction:column;gap:9px;}
+.mst-block{border:1.5px dashed var(--line);border-radius:16px;padding:10px 12px 10px;background:var(--card);}
+.mst-block h4{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--font-body);font-size:12px;font-weight:800;letter-spacing:.04em;
+  line-height:1.7;padding:1px 9px;border-radius:999px;margin:0 0 5px;
+}
+.mk-l{color:var(--lrn-ink);background:var(--lrn-bg);}
+.mk-r{color:var(--rlx-ink);background:var(--rlx-bg);}
+.mk-c{color:var(--cmn-ink);background:var(--cmn-bg);}
+.mk-t{color:var(--tip-ink);background:var(--tip-bg);}
+.mst-block ul{margin:0;padding:0 0 0 1.15em;font-size:14.5px;line-height:1.8;}
+.mst-block li{margin:3px 0;}
+.ms-care{font-size:13px;line-height:1.85;color:var(--ink-soft);margin:11px 0 0;padding:9px 12px;border-radius:14px;background:var(--card);border:1.5px solid var(--line-soft);}
+.ms-care b{color:var(--ink);}
+
+/* 4つの力それぞれの読み解き */
+.type-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+.sd-card{
+  border:1.6px solid var(--line);
+  border-radius:20px 18px 22px 18px / 18px 22px 18px 20px;
+  padding:14px 14px 12px;background:var(--card-soft);
+}
+.sd-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-bottom:6px;}
+.sd-dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--fc);}
+.sd-name{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:.04em;line-height:1.4;margin:0;}
+.sd-en{font-size:11.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;margin-left:5px;font-family:var(--font-body);}
+.sd-score{margin-left:auto;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--fc);white-space:nowrap;line-height:1.5;font-variant-numeric:tabular-nums;}
+.sd-catch{font-size:13.5px;font-weight:800;color:var(--fc);margin:0 0 5px;line-height:1.55;}
+.sd-about{font-size:12.5px;color:var(--ink-soft);line-height:1.75;margin:0 0 7px;}
+.sd-text{font-size:14.5px;line-height:1.88;margin:0;color:var(--ink);}
+.sd-line{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.8;margin:8px 0 0;}
+.sd-line .mk{flex:0 0 auto;margin-top:2px;white-space:nowrap;}
+.sd-line span.sd-lt{flex:1 1 auto;min-width:0;}
+.sd-raw{font-size:11.5px;color:var(--ink-soft);margin:9px 0 0;letter-spacing:.02em;}
+
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+.btn-copy{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:54px;padding:12px 14px;border-radius:16px;
+  font-size:15.5px;font-weight:800;letter-spacing:.03em;line-height:1.45;
+  text-align:center;text-decoration:none;transition:transform .08s;touch-action:manipulation;
+}
+.btn-copy{appearance:none;-webkit-appearance:none;border:none;background:var(--sel-bg);color:var(--sel-ink);box-shadow:0 6px 16px rgba(0,0,0,.18);}
+.btn-copy:active{transform:scale(.985);}
+.web-hint{
+  width:100%;
+  font-size:12.5px;line-height:1.75;color:var(--ink-soft);
+  margin:2px 0 0;text-align:center;
+}
+.btn-ic{flex:0 0 auto;width:18px;height:18px;}
+.manual-copy{width:100%;}
+.manual-copy p{font-size:12.5px;color:var(--ink-soft);margin:2px 0 6px;text-align:center;}
+.manual-copy textarea{
+  display:block;width:100%;min-height:220px;padding:10px 12px;
+  font-size:16px;line-height:1.7;color:var(--ink);
+  background:var(--card-soft);border:1.5px solid var(--line);border-radius:12px;resize:vertical;
+}
+.result-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 10px;margin-top:10px;}
+.disclaimer{font-size:11.5px;line-height:1.8;color:var(--ink-soft);margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line-soft);}
+
+.toast{
+  position:fixed;left:0;right:0;margin:0 auto;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translateY(8px);z-index:50;
+  width:fit-content;max-width:calc(100vw - 40px);
+  padding:10px 18px;border-radius:999px;
+  background:var(--toast-bg);color:var(--toast-ink);
+  font-size:13.5px;font-weight:700;letter-spacing:.02em;line-height:1.5;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+  box-shadow:0 8px 22px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translateY(0);}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .rd-area,.rd-dot,.bal-bar span{animation:none;}
+  .qprog span,.toast{transition:none;}
+}
+
+/* ================= 広い画面（タブレット・PC） ================= */
+@media (min-width: 900px){
+  .wrap{max-width:980px;padding:0 28px;}
+  .home-narrow{max-width:720px;margin:0 auto;}
+  .hero-art{width:300px;}
+  .result-card{padding:26px 26px 22px;}
+  .res-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:22px;align-items:start;}
+  .graph-col{position:sticky;top:18px;}
+  .type-grid{grid-template-columns:1fr 1fr;gap:14px;}
+  .actions{flex-direction:row;}
+  .actions .btn-copy{flex:1 1 0;}
+  .actions .web-hint{flex:1 1 100%;}
+  .actions .manual-copy{flex:1 1 100%;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============================== ホーム ============================== -->
+  <section id="screen-home" class="screen" aria-label="ホーム">
+    <div class="home-narrow">
+      <header class="hero">
+        <svg class="hero-art" viewBox="0 0 300 164" aria-hidden="true" focusable="false">
+          <!-- 自己認識：コーラルのカード（こころ） -->
+          <g transform="rotate(-11 58 82)">
+            <rect x="21" y="34" width="74" height="96" rx="14" style="fill:var(--c-s-soft);stroke:var(--c-s-line);stroke-width:2.2"/>
+            <path d="M58 92 C48 82 44 76 50 70 C54 66 58 69 58 73 C58 69 62 66 66 70 C72 76 68 82 58 92 Z" style="fill:none;stroke:var(--c-s-line);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round"/>
+            <line x1="36" y1="106" x2="80" y2="106" style="stroke:var(--c-s-line);stroke-width:4;stroke-linecap:round;opacity:.7"/>
+            <line x1="36" y1="116" x2="64" y2="116" style="stroke:var(--c-s-line);stroke-width:3;stroke-linecap:round;opacity:.5"/>
+            <rect x="41" y="27" width="34" height="12" rx="3" style="fill:var(--tape)"/>
+          </g>
+          <!-- 自己調整：はちみつのカード（ひと息の湯気） -->
+          <g transform="rotate(-3.5 122 82)">
+            <rect x="85" y="34" width="74" height="96" rx="14" style="fill:var(--c-m-soft);stroke:var(--c-m-line);stroke-width:2.2"/>
+            <path d="M106 82 h30 v13 a12 12 0 0 1 -12 12 h-6 a12 12 0 0 1 -12 -12 Z" style="fill:var(--card);stroke:var(--c-m-line);stroke-width:2.6;stroke-linejoin:round"/>
+            <path d="M136 87 h4 a6 6 0 0 1 0 12 h-4" style="fill:none;stroke:var(--c-m-line);stroke-width:2.6;stroke-linecap:round"/>
+            <path d="M113 73 q4 -5 0 -10" style="fill:none;stroke:var(--c-m-line);stroke-width:2.6;stroke-linecap:round"/>
+            <path d="M122 73 q4 -5 0 -10" style="fill:none;stroke:var(--c-m-line);stroke-width:2.6;stroke-linecap:round"/>
+            <path d="M131 73 q4 -5 0 -10" style="fill:none;stroke:var(--c-m-line);stroke-width:2.6;stroke-linecap:round"/>
+            <line x1="100" y1="116" x2="132" y2="116" style="stroke:var(--c-m-line);stroke-width:3.4;stroke-linecap:round;opacity:.55"/>
+          </g>
+          <!-- 共感・他者理解：すみれのカード（ふたつの輪） -->
+          <g transform="rotate(3.5 186 82)">
+            <rect x="149" y="34" width="74" height="96" rx="14" style="fill:var(--c-e-soft);stroke:var(--c-e-line);stroke-width:2.2"/>
+            <circle cx="179" cy="86" r="12" style="fill:none;stroke:var(--c-e-line);stroke-width:2.8"/>
+            <circle cx="193" cy="86" r="12" style="fill:var(--c-e-line);fill-opacity:.18;stroke:var(--c-e-line);stroke-width:2.8"/>
+            <line x1="164" y1="112" x2="208" y2="112" style="stroke:var(--c-e-line);stroke-width:4;stroke-linecap:round;opacity:.7"/>
+            <line x1="164" y1="121" x2="192" y2="121" style="stroke:var(--c-e-line);stroke-width:3;stroke-linecap:round;opacity:.5"/>
+            <rect x="169" y="27" width="34" height="12" rx="3" style="fill:var(--tape-2)"/>
+          </g>
+          <!-- 関係づくり：わかくさのカード（むすばれる輪） -->
+          <g transform="rotate(11 250 82)">
+            <rect x="213" y="34" width="74" height="96" rx="14" style="fill:var(--c-r-soft);stroke:var(--c-r-line);stroke-width:2.2"/>
+            <circle cx="241" cy="86" r="11" style="fill:none;stroke:var(--c-r-line);stroke-width:2.8"/>
+            <circle cx="257" cy="86" r="11" style="fill:none;stroke:var(--c-r-line);stroke-width:2.8"/>
+            <line x1="228" y1="112" x2="272" y2="112" style="stroke:var(--c-r-line);stroke-width:4;stroke-linecap:round;opacity:.7"/>
+            <line x1="228" y1="121" x2="256" y2="121" style="stroke:var(--c-r-line);stroke-width:3;stroke-linecap:round;opacity:.5"/>
+          </g>
+        </svg>
+        <h1>EQバランス診断</h1>
+        <p class="hero-sub">4つの力で知る、わたしの感情との付き合い方</p>
+        <span class="hero-pill">感情知能（EQ）の4つの力 ・ 全24問 ・ 5段階</span>
+      </header>
+
+      <section id="peopleSection" class="panel" hidden aria-labelledby="peopleTitle">
+        <h2 class="panel-title" id="peopleTitle">これまでのEQバランス</h2>
+        <p class="panel-sub">タップすると結果を開きます。途中のものは続きから答えられます。</p>
+        <div id="peopleList" class="people-list"></div>
+      </section>
+
+      <form id="startForm" class="panel start-panel" autocomplete="off" novalidate>
+        <h2 class="panel-title">だれのEQバランスを調べる？</h2>
+        <label class="field-label" for="nameInput">名前（ニックネームでOK）</label>
+        <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="例：あゆちゃん" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="field-hint">家族や友だちの名前も入れれば、結果を分けて保存できます。</p>
+        <button type="submit" class="btn-primary" id="startBtn">この名前で診断をはじめる</button>
+        <p class="start-meta">全24問 ・ 約3〜4分 ・ 1問ごとに自動保存</p>
+      </form>
+
+      <div id="samePanel" class="panel same-panel" hidden>
+        <p class="same-msg" id="sameMsg"></p>
+        <div class="same-actions">
+          <button type="button" class="btn-primary" id="samePrimary">結果を見る</button>
+          <button type="button" class="btn-secondary" id="sameRestart">もう一度はじめる（回答をクリア）</button>
+        </div>
+        <div style="text-align:center;margin-top:6px;">
+          <button type="button" class="linkish" id="sameCancel">キャンセル</button>
+        </div>
+      </div>
+
+      <details class="panel about-panel">
+        <summary>EQって？ 4つの力と診断の中身</summary>
+        <div class="about-body">
+          <p><strong>EQ（イーキュー）</strong>は「感情知能（Emotional Intelligence）」の略。心理学者ダニエル・ゴールマンが1995年の著書で広め、日本でも「感情をうまく扱う力」として親しまれてきました。この診断は、ゴールマンがまとめた<strong>4つの領域</strong>を、暮らしの言葉に置き換えて眺めるものです。</p>
+          <ul class="about-scales">
+            <li style="--fc:var(--c-s)"><b>自己認識</b><span>自分の感情・クセに気づく力</span></li>
+            <li style="--fc:var(--c-m)"><b>自己調整</b><span>気持ちを落ち着けて整える力</span></li>
+            <li style="--fc:var(--c-e)"><b>共感・他者理解</b><span>相手の感情・場の空気を感じ取る力</span></li>
+            <li style="--fc:var(--c-r)"><b>関係づくり</b><span>伝えて頼り、良い関係を育てる力</span></li>
+          </ul>
+          <p>4つの力それぞれ6問・全24問の<strong>オリジナルの質問</strong>です。1問ごとに「1（まったく当てはまらない）〜5（とても当てはまる）」の5段階で答えると、力ごとに6〜30点になり、0〜100%に換算します。0〜33%を「これから」、34〜66%を「いい感じ」、67%以上を「お手のもの」として読み解きます。いちばん高い力が<strong>いちばん輝くEQの力</strong>、4つの平均が<strong>総合バランス</strong>です。</p>
+          <p><strong>正直な注記：</strong>EQは「高い・低い」で人を値踏みするためのものではありません。学術的には感情知能（EI）と呼ばれ、研究者によって定義も測り方もいろいろで、標準化された検査（MSCEIT、EQ-i 2.0 など）は別にあります。この診断は<strong>暮らしの中で自分の感情との付き合い方を見つめるヒント</strong>として楽しんでください。EQは生まれつきの才能ではなく、あとから育てられる力だと言われています。</p>
+          <p>※ 医学的な診断や、適性・能力の判定には使えません。結果は「いまの自分」を見るための鏡のようなものです。</p>
+        </div>
+      </details>
+
+      <p class="footer-note">EQ（感情知能）診断（全24問） ／ GREEDY SHOKO</p>
+    </div>
+  </section>
+
+  <!-- ============================== 質問 ============================== -->
+  <section id="screen-quiz" class="screen" aria-label="質問" hidden>
+    <div class="quiz-narrow">
+      <div class="qbar">
+        <div class="qbar-row">
+          <button type="button" class="ghost-btn" id="quizHome">← ホーム</button>
+          <span class="q-person" id="qPerson"></span>
+          <span class="q-count" id="qCount" aria-live="polite">1 / 24</span>
+        </div>
+        <div class="qprog" aria-hidden="true"><span id="qprogFill"></span></div>
+      </div>
+      <p class="quiz-note">ふだんの自分にどれくらい当てはまるかで答えてください。いい・悪いではなく「ふだんはどう？」で考えると答えやすいです。タップすると次の質問へ進みます。</p>
+      <div class="qcard">
+        <p class="qnum" id="qNum">Q.1</p>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+        <div class="qfoot">
+          <button type="button" class="ghost-btn" id="prevBtn">← ひとつ前へ</button>
+          <button type="button" class="linkish" id="toResultBtn" hidden>結果へ戻る</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 結果 ============================== -->
+  <section id="screen-result" class="screen" aria-label="結果" hidden>
+    <div class="res-topbar">
+      <button type="button" class="ghost-btn" id="resHome">← ホーム</button>
+      <span class="res-top-name" id="resTopName"></span>
+    </div>
+    <article class="result-card" id="resultCard">
+      <h2 class="res-name" id="resName"></h2>
+      <p class="res-sub" id="resSub"></p>
+
+      <section class="hero-res" id="heroRes" aria-label="いちばん輝くEQの力">
+        <div class="tape tape-l" aria-hidden="true"></div>
+        <div class="tape tape-r" aria-hidden="true"></div>
+        <p class="hr-kicker">いちばん輝くEQの力</p>
+        <p class="hr-main" id="hrMain"></p>
+        <p class="hr-en" id="hrEn"></p>
+        <div class="hr-badges" id="hrBadges"></div>
+        <p class="hr-pair" id="hrPair"></p>
+      </section>
+
+      <div class="res-grid">
+        <div class="graph-col">
+          <div class="graph-wrap">
+            <svg id="radarGraph" viewBox="0 0 360 324" role="img" aria-labelledby="rdTitle rdDesc"></svg>
+          </div>
+          <div class="balance-wrap">
+            <div class="donut-wrap">
+              <svg id="donutGraph" viewBox="0 0 116 116" role="img" aria-labelledby="donutTitle donutDesc"></svg>
+              <ul class="donut-legend" id="donutLegend"></ul>
+            </div>
+            <ul class="bal-list" id="balList"></ul>
+          </div>
+          <p class="graph-note" id="graphNote"></p>
+        </div>
+        <div class="detail-col">
+          <div id="mainCard"></div>
+        </div>
+      </div>
+
+      <div id="balanceCard"></div>
+
+      <section class="r-sec" aria-labelledby="typeTitle">
+        <h3 class="sec-title" id="typeTitle">4つの力それぞれの読み解き</h3>
+        <div class="type-grid" id="typeList"></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn-copy" id="copyBtn">
+          <svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="11" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9"/></svg>
+          結果をコピーしてLINEなどで送る
+        </button>
+        <p class="web-hint">結果はこの端末のブラウザに名前ごとに保存されます。<br>送るには、ボタンを押して出てくる文章をコピーしてね。</p>
+        <div class="manual-copy" id="manualCopy" hidden>
+          <p>下の文章を長押しして「コピー」してください</p>
+          <textarea id="manualText" readonly aria-label="コピー用の結果テキスト"></textarea>
+        </div>
+      </div>
+
+      <div class="result-foot">
+        <button type="button" class="linkish" id="editLink">回答を見直す</button>
+        <button type="button" class="linkish" id="homeLink2">別の人・ホームへ</button>
+      </div>
+
+      <p class="disclaimer">※ この診断は、感情知能（EQ）の4領域（自己認識・自己調整・共感・関係づくり）をもとにした全24問のオリジナル自己チェックです。EQの学術的な呼び名は「感情知能（EI）」で、研究者によって定義や測り方はさまざま。標準化された心理検査（MSCEIT、EQ-i など）や医学的診断ではありません。各軸6問・6〜30点を0〜100%に換算し、総合バランスは4つの平均です。結果は「いまの自分」を見るための鏡として、やさしく受け取ってください。</p>
+    </article>
+    <p class="footer-note">EQ（感情知能）診断（全24問） ／ GREEDY SHOKO</p>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     EQ（感情知能）診断 — 全24問（各軸6問）
+     各項目: [文, 軸]   軸は "S"（自己認識）/ "M"（自己調整）/ "E"（共感・他者理解）/ "R"（関係づくり）
+     回答は 1〜5（まったく当てはまらない〜とても当てはまる）。
+     逆転項目はなく、当てはまるほどその力の「ふだんの強さ」が上がる。
+     ============================================================ */
+  var ITEMS = [
+    ["今、自分がどんな気持ちか、言葉で言える", "S"],
+    ["相手の表情や声のトーンから、気持ちの変化に気づく", "E"],
+    ["強い気持ちがわいても、ひと呼吸おいてから動ける", "M"],
+    ["うれしかったことや「ありがとう」を、言葉にして伝えられる", "R"],
+    ["気持ちがざわついたとき、何に反応しているかに気づける", "S"],
+    ["気持ちを切り替えるために、自分に合った整え方を持っている", "M"],
+    ["頼みごとや「助けて」を、相手に伝えられる", "R"],
+    ["話している人の、言葉の奥にある気持ちをくみ取ろうとする", "E"],
+    ["苦手なことがあっても、引きずりすぎずに日常に戻れる", "M"],
+    ["うれしい・悔しい・さみしい…と、自分の感情に名前をつけられる", "S"],
+    ["その場の空気や、みんながどう感じているかを感じ取れる", "E"],
+    ["意見が食い違ったとき、責めずに自分の気持ちを伝えられる", "R"],
+    ["自分の得意なパターンと、苦手なクセに気づいている", "S"],
+    ["イライラしたとき、人や物に当たらずにいられる", "M"],
+    ["気が合わない相手とも、穏やかに付き合う工夫ができる", "R"],
+    ["相手の立場に立って、その人にどう見えているかを想像できる", "E"],
+    ["やる気が出ないときも、小さく始める工夫ができる", "M"],
+    ["気持ちが動いたあと、立ち止まって「なんでだろう」と考えられる", "S"],
+    ["困っていそうな人や、ちょっと浮いている人に気づける", "E"],
+    ["人が話しやすいように、あいづちや質問を返せる", "R"],
+    ["肩がこる・お腹が重いなど、体に出るサインで自分の状態に気づく", "S"],
+    ["疲れているときは、無理せず休む・ペースを落とせる", "M"],
+    ["仲直りのきっかけを、自分から作ることができる", "R"],
+    ["自分と違う考えの人にも、その人なりの理由があると受け止められる", "E"]
+  ];
+
+  var ORDER = ["S", "M", "E", "R"];
+  var BAND_LABELS = ["これから", "いい感じ", "お手のもの"];
+  var OVERALL_BANDS = ["これからぐんぐん", "いいバランス", "しっかり育ってる"];
+
+  var OPTIONS = [
+    { v: 1, label: "まったく当てはまらない" },
+    { v: 2, label: "あまり当てはまらない" },
+    { v: 3, label: "どちらともいえない" },
+    { v: 4, label: "やや当てはまる" },
+    { v: 5, label: "とても当てはまる" }
+  ];
+
+  /* ============================================================
+     4つの力の読み解き
+     bands[0]=これから（0〜33%） / bands[1]=いい感じ（34〜66%） / bands[2]=お手のもの（67〜100%）
+     ============================================================ */
+  var TYPES = {
+    S: {
+      jp: "自己認識", short: "自己認識", en: "Self-Awareness",
+      cvar: "c-s", cline: "c-s-line",
+      catch: "こころの天気に、気づける",
+      about: "自分の気持ちや体のサイン、考え方のクセに「いま、そうなってるな」と気づく力です。気づけると振り回されにくくなり、自分の扱い方が上手になります。",
+      bands: [
+        "気持ちに気づくまで、少し時間がかかるほうかもしれません。忙しいときほど後回しになりやすいので、1日1回「いま、どんな感じ？」と自分に聞いてあげるところから始めてみて。",
+        "自分の気持ちやクセに、ほどよく気づけているタイプです。なんとなくの違和感を「そういえば…」と拾えるのが強み。メモや日記にひとこと書くと、気づきがもっとはっきりします。",
+        "自分の内側で起きていることに、細やかに気づけるタイプです。気持ち・体のサイン・考えのクセをよく観察していて、自分を扱うのが上手。気づきすぎて疲れるときは「いまはこれでOK」と切り上げるのも大切です。"
+      ],
+      strengths: [
+        "自分の状態を言葉にできるので、人に相談しやすい",
+        "違和感や疲れのサインに、早く気づける",
+        "うまくいったこと・いかなかったことから、自分の傾向を学びにできる"
+      ],
+      quirks: [
+        "気づきすぎて、考えすぎ・自己分析すぎになることがある",
+        "自分のつらさより、人の顔色を先に読んでしまう"
+      ],
+      tips: [
+        "1日の終わりに、いまの気分をひとこと書き残す",
+        "「いま、どんな感じ？」と自分に聞く、ひと息の時間を1日1回",
+        "カレンダーや手帳に「気分のひとこと」を添えて、あとで見返す"
+      ],
+      care: "気づく力が強いぶん、自分の中の声がにぎやかになりがち。ひとりで全部を片づけようとせず、書き出して「見える化」すると楽になります。",
+      step: "今日の終わりに、いまの気分をひとこと（例：「ちょっとお疲れ、でもほっとした」）メモに書いてみる"
+    },
+    M: {
+      jp: "自己調整", short: "自己調整", en: "Self-Management",
+      cvar: "c-m", cline: "c-m-line",
+      catch: "気持ちの波を、ゆるやかに整える",
+      about: "わいた気持ちを落ち着けたり、切り替えたり、ペースを整えたりする力です。感情を押し殺すことではなく、「どう動くか」を自分で選べることがこの力です。",
+      bands: [
+        "感情が大きく動くと、切り替えるまで時間がかかりやすいかもしれません。自分に合う整え方（散歩・お風呂・音楽・お香など）をひとつ見つけておくと、安心の味方になります。",
+        "気持ちの波とうまく付き合えるタイプです。落ち込んでも、自分なりのやり方で立て直せる力があります。疲れる前に休む「早めの合図」を決めておくと、さらに安定します。",
+        "気持ちを落ち着けて整えるのがお手のもの。強い感情がわいても、ひと呼吸おいてから選ぶことができます。ただ、内側ではちゃんと感じているので、夜は静かにゆるめてあげてください。"
+      ],
+      strengths: [
+        "感情に流されて、衝動的に動くことが少ない",
+        "落ち込んでも、立ち直り方を知っている",
+        "疲れや限界に合わせて、ペースを調整できる"
+      ],
+      quirks: [
+        "落ち着いて見えるぶん、我慢をため込みやすい",
+        "「整えること」を優先して、本音の気持ちを後回しにしがち"
+      ],
+      tips: [
+        "「ほっとするものリスト」（飲み物・香り・音楽・場所）を3つ書いておく",
+        "イライラしたら「いま、せっかちになってるな」と心の中で名前をつける",
+        "休むことは後回しにせず、予定に先に入れる"
+      ],
+      care: "気持ちを鎮めるのと、気持ちにフタをするのは別もの。「感じたあとで整える」の順番を思い出して。",
+      step: "気持ちがざわついたら、6秒だけ、息を細く長く吐いてみる"
+    },
+    E: {
+      jp: "共感・他者理解", short: "共感", en: "Social Awareness",
+      cvar: "c-e", cline: "c-e-line",
+      catch: "相手のこころと、場の空気を感じ取る",
+      about: "相手の表情や言葉の奥、その場の空気を感じ取る力です。人の立場に立って想像するやさしさと、場の小さな変化に気づくセンサーともいえます。",
+      bands: [
+        "相手の気持ちを推し量るより、言葉どおりに受け取るほうが自然なタイプ。悪気はなくても、ちょっとしたずれが生まれることがあるので、「どう感じた？」とひとことたずねるのがいちばんの近道です。",
+        "相手の気持ちや場の空気を、ほどよく感じ取れるタイプです。気になることがあれば「こう見えたけど、どう？」と確かめながら付き合うと、ぐっと楽になります。",
+        "相手の気持ちや場の空気を、細やかに感じ取れるタイプです。言葉になっていない気配まで届くので、人が安心しやすい存在。読みすぎて疲れるときは「これは自分の想像かも」と一歩引いてみて。"
+      ],
+      strengths: [
+        "言葉になっていない気持ちや違和感に気づける",
+        "困っている人や、場の変化に早く気づける",
+        "人の立場に立って考える想像力がある"
+      ],
+      quirks: [
+        "相手の気分を背負いすぎて、疲れてしまうことがある",
+        "「こう思われてるかも」と想像が広がりすぎる",
+        "自分の気持ちより、人の気持ちを優先しがち"
+      ],
+      tips: [
+        "「これは私の想像？ それとも事実？」と一度たしかめる",
+        "人の話を聞いたあと、深く息を吐いて自分に戻る",
+        "共感はしても、相手の感情まで背負わなくて大丈夫"
+      ],
+      care: "共感はお守りにもなりますが、敏感なぶん人の感情が流れ込んできます。帰宅後のひとり時間で、感覚をリセットしてあげて。",
+      step: "人の話を聞いたあと、「私は今、どう感じた？」と一度、自分のところに意識を戻してみる"
+    },
+    R: {
+      jp: "関係づくり", short: "関係づくり", en: "Relationship Management",
+      cvar: "c-r", cline: "c-r-line",
+      catch: "伝えて、頼って、関係を育てる",
+      about: "自分の気持ちやお願いを伝え、相手の話も聞き、頼ったり協力したりして関係を育てていく力です。うまく立ち回る力ではなく、本音でつながるための実践力です。",
+      bands: [
+        "気持ちを伝えるより、場に合わせることが多いタイプかもしれません。小さな「ありがとう」や「ちょっとお願い」から始めると、伝えることへの壁がぐっと低くなります。",
+        "伝えること・頼ることを、ほどよくできているタイプです。大事な場面で「ひとこと伝える」を重ねると、安心できる関係がもっと育ちます。",
+        "伝えて頼って、関係を育てるのがお手のもの。本音とやさしさを、両方届けられるタイプです。ただ、自分からばかり動いているときは、相手にも頼る余白を残してみてください。"
+      ],
+      strengths: [
+        "感謝やうれしい気持ちを、言葉で伝えられる",
+        "困ったときに「助けて」と言える",
+        "食い違ったときも、相手を責めずに対話しようとできる"
+      ],
+      quirks: [
+        "遠慮から、本当は言いたいことを飲み込みがち",
+        "自分から合わせすぎて、あとで疲れが出る",
+        "「もっとこうしてほしい」を伝えるのが苦手"
+      ],
+      tips: [
+        "感謝や「助かる」を、ひとこと多めに口に出す",
+        "お願いごとは、相手の負担が軽い小さなお願いから",
+        "「私はこう思う」を「あなたは悪くないよ」とセットで伝える"
+      ],
+      care: "関係づくりは、自分を我慢して合わせることではありません。伝えたうえで、相手の返事を待つ余白も大切に。",
+      step: "今日、誰かに「ありがとう」か「それ助かる」を1回、言葉にしてみる"
+    }
+  };
+
+  /* ============================================================
+     総合バランスの型（4通り）
+     ============================================================ */
+  var BAL = {
+    balanced: {
+      name: "しなやか四つ葉バランス型",
+      catch: "4つの力が、なだらかにそろっています",
+      text: "場面に合わせて、自分の心にも人の心にも自然にスイッチを切り替えられるタイプです。ひとつの力を伸ばすより、日々の暮らしの中で4つの力をまんべんなく使っていくのが、あなたらしく輝く道。気になる場面で、ひとつずつ丁寧に使ってみてください。"
+    },
+    inward: {
+      name: "じぶんを整える達人型",
+      catch: "まず自分の心を、落ち着かせられる人",
+      text: "自分自身の心に気づき、整える力（自己認識・自己調整）が強め。まず自分を落ち着かせてから人と向き合えるので、周りからの信頼も集まりやすいタイプです。外へ向かう力は、小さな「ありがとう」や「どう感じた？」から育てていきましょう。"
+    },
+    outward: {
+      name: "つながりを育てる人型",
+      catch: "人の気持ちに寄り添い、関係を育てる人",
+      text: "人の気持ちを感じ取り、関係を育てる力（共感・他者理解・関係づくり）が強め。人と人をつなぐのが自然にできるタイプです。自分自身の気持ちに気づいて休ませる時間もセットで大切にすると、もっと長く輝けます。"
+    },
+    star: {
+      name: "",
+      catch: "ひとつの力が、ぐっと光っています",
+      text: "がぐっと伸びていて、あなたの個性として光っています。ほかの力はこれから伸びしろ。得意な力を活かしながら、小さな一歩でほかの力も育てていけます。"
+    }
+  };
+
+  /* ============================================================
+     保存キー（1人・1問ごとに別キー）
+       eq_v1_person_<pid>   受検者の名前 {id,name,created,createdStr}
+       eq_v1_ans_<pid>_<n>  各回答 "1".."5"（n = 1..24）
+       eq_v1_step_<pid>     次に答える設問の位置（0..24）
+       eq_v1_result_<pid>   結果のキャッシュ {name,date,savedAt,scores}
+       eq_v1_current        いま開いている受検者の pid
+       eq_v1_latest         最後に開いた結果の読み解き用サマリー
+     ============================================================ */
+  var PREFIX = "eq_v1_";
+  var K_PERSON = PREFIX + "person_";
+  var K_ANS = PREFIX + "ans_";
+  var K_STEP = PREFIX + "step_";
+  var K_RESULT = PREFIX + "result_";
+  var K_CURRENT = PREFIX + "current";
+  var K_LATEST = PREFIX + "latest";
+
+  function ansKey(pid, idx0){ return K_ANS + pid + "_" + (idx0 + 1); }
+  function stepKey(pid){ return K_STEP + pid; }
+  function resultKey(pid){ return K_RESULT + pid; }
+  function personKey(pid){ return K_PERSON + pid; }
+
+  /* localStorage が使えない画面（プライベートブラウズ等）でも、
+     その場で最後まで受けられるよう、メモリにも控える */
+  var memStore = {};
+  function safeGet(key){
+    try{ var v = localStorage.getItem(key); if(v !== null){ return v; } }catch(e){}
+    return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+  }
+  function safeSet(key, val){
+    val = String(val);
+    try{ localStorage.setItem(key, val); return; }catch(e){}
+    memStore[key] = val;
+  }
+  function safeRemove(key){
+    try{ localStorage.removeItem(key); }catch(e){}
+    delete memStore[key];
+  }
+  function parseJSON(s){
+    if(!s) return null;
+    try{ return JSON.parse(s); }catch(e){ return null; }
+  }
+
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function slashDate(iso){ return iso ? String(iso).replace(/-/g, "/") : ""; }
+  function jpDate(iso){
+    var p = String(iso || "").split("-");
+    if(p.length === 3){ return (+p[0]) + "年" + (+p[1]) + "月" + (+p[2]) + "日"; }
+    return iso || "";
+  }
+
+  function newPid(){
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* ============ 受検者 ============ */
+  function getPerson(pid){
+    var p = parseJSON(safeGet(personKey(pid)));
+    if(p && p.id && p.name){ return p; }
+    return null;
+  }
+  function listPeople(){
+    var out = [], seen = {};
+    function addKey(k){
+      if(!k || k.indexOf(K_PERSON) !== 0){ return; }
+      var p = parseJSON(safeGet(k));
+      if(p && p.id && p.name && !seen[p.id]){ seen[p.id] = true; out.push(p); }
+    }
+    try{
+      for(var i = 0; i < localStorage.length; i++){ addKey(localStorage.key(i)); }
+    }catch(e){}
+    for(var mk in memStore){
+      if(Object.prototype.hasOwnProperty.call(memStore, mk)){ addKey(mk); }
+    }
+    out.sort(function(a, b){ return (b.created || 0) - (a.created || 0); });
+    return out;
+  }
+  function findPersonByName(name){
+    var people = listPeople();
+    for(var i = 0; i < people.length; i++){
+      if(people[i].name === name){ return people[i]; }
+    }
+    return null;
+  }
+
+  /* ============ 回答 ============ */
+  function getAnswers(pid){
+    var arr = [];
+    for(var i = 0; i < ITEMS.length; i++){ arr.push(safeGet(ansKey(pid, i))); }
+    return arr;
+  }
+  function isAnswered(pid, idx){ return safeGet(ansKey(pid, idx)) !== null; }
+  function answeredCount(pid){
+    var c = 0;
+    for(var i = 0; i < ITEMS.length; i++){ if(isAnswered(pid, i)){ c++; } }
+    return c;
+  }
+  function allAnswered(pid){ return answeredCount(pid) === ITEMS.length; }
+  function firstUnanswered(pid){
+    for(var i = 0; i < ITEMS.length; i++){ if(!isAnswered(pid, i)){ return i; } }
+    return -1;
+  }
+  function parseResult(pid){
+    var r = parseJSON(safeGet(resultKey(pid)));
+    if(r && r.scores && typeof r.scores === "object"){ return r; }
+    return null;
+  }
+
+  /* ============ 採点（各軸6問 / 6〜30点 / 0〜100%換算） ============ */
+  function computeScores(ans){
+    var raw = { S: 0, M: 0, E: 0, R: 0 };
+    for(var i = 0; i < ITEMS.length; i++){
+      var v = parseInt(ans[i], 10);
+      if(isNaN(v) || v < 1 || v > 5){ v = 3; }
+      raw[ITEMS[i][1]] += v;
+    }
+    var out = {};
+    for(var j = 0; j < ORDER.length; j++){
+      var k = ORDER[j];
+      var r = raw[k];
+      var pct = Math.round((r - 6) / 24 * 100);
+      var band = pct < 34 ? 0 : pct < 67 ? 1 : 2;
+      out[k] = { raw: r, pct: pct, band: band };
+    }
+    return out;
+  }
+  function rankAxes(scores){
+    return ORDER.slice().sort(function(a, b){
+      var d = scores[b].pct - scores[a].pct;
+      if(d) return d;
+      return ORDER.indexOf(a) - ORDER.indexOf(b);
+    });
+  }
+  function topAxis(scores){ return rankAxes(scores)[0]; }
+  function secondAxis(scores){ return rankAxes(scores)[1]; }
+  function lowAxis(scores){ return rankAxes(scores)[3]; }
+
+  /* 総合バランス（4つの平均、24問の合計24〜120点を0〜100%に換算） */
+  function overallOf(s){
+    var tot = 0;
+    for(var i = 0; i < ORDER.length; i++){ tot += s[ORDER[i]].raw; }
+    var pct = Math.round((tot - 24) / 96 * 100);
+    var band = pct < 34 ? 0 : pct < 67 ? 1 : 2;
+    return { raw: tot, pct: pct, band: band };
+  }
+
+  /* 総合バランスの型 */
+  function balanceTypeOf(s){
+    var mx = 0, mn = 100;
+    for(var i = 0; i < ORDER.length; i++){
+      mx = Math.max(mx, s[ORDER[i]].pct);
+      mn = Math.min(mn, s[ORDER[i]].pct);
+    }
+    var inward = (s.S.pct + s.M.pct) / 2;
+    var outward = (s.E.pct + s.R.pct) / 2;
+    if(mx - mn <= 12){
+      return { key: "balanced", name: BAL.balanced.name, catch: BAL.balanced.catch, text: BAL.balanced.text };
+    }
+    if(inward - outward >= 10){
+      return { key: "inward", name: BAL.inward.name, catch: BAL.inward.catch, text: BAL.inward.text };
+    }
+    if(outward - inward >= 10){
+      return { key: "outward", name: BAL.outward.name, catch: BAL.outward.catch, text: BAL.outward.text };
+    }
+    var top = topAxis(s);
+    return {
+      key: "star",
+      name: TYPES[top].short + "が主役の型",
+      catch: BAL.star.catch,
+      text: "「" + TYPES[top].jp + "」" + BAL.star.text
+    };
+  }
+
+  /* ============ 画面状態 ============ */
+  var state = {
+    pid: null,
+    qIndex: 0,
+    result: null,
+    samePid: null,
+    advancing: false
+  };
+  var advTimer = null;
+  var toastTimer = null;
+
+  function $(id){ return document.getElementById(id); }
+
+  function showScreen(name){
+    $("screen-home").hidden = (name !== "home");
+    $("screen-quiz").hidden = (name !== "quiz");
+    $("screen-result").hidden = (name !== "result");
+  }
+
+  function showToast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+  }
+
+  function round1(n){ return Math.round(n * 10) / 10; }
+  function f1(n){ return String(round1(n)); }
+
+  /* ============ 4軸レーダー（SVG） ============ */
+  function radarSvgInner(s, top){
+    var cx = 180, cy = 160, rx = 92, ry = 100;
+    var VX = { S: [cx, cy - ry], M: [cx + rx, cy], E: [cx, cy + ry], R: [cx - rx, cy] };
+    function at(k, f){
+      return [round1(cx + (VX[k][0] - cx) * f), round1(cy + (VX[k][1] - cy) * f)];
+    }
+    function poly(f){
+      return ORDER.map(function(k){ return at(k, f).join(","); }).join(" ");
+    }
+    var out = '<title id="rdTitle">EQバランスの4つの力（レーダー）</title>';
+    out += '<desc id="rdDesc">';
+    out += ORDER.map(function(k){ return TYPES[k].jp + " " + s[k].pct + "%"; }).join("、") + '</desc>';
+
+    /* 目盛り（25 / 50 / 75% 、うすい破線） */
+    var fs = [0.25, 0.5, 0.75];
+    for(var i = 0; i < fs.length; i++){
+      out += '<polygon class="rd-grid" points="' + poly(fs[i]) + '"/>';
+    }
+    /* 中心から4つの頂点への線 */
+    for(var j = 0; j < ORDER.length; j++){
+      var kk = ORDER[j];
+      out += '<line class="rd-spoke" x1="' + cx + '" y1="' + cy + '" x2="' + VX[kk][0] + '" y2="' + VX[kk][1] + '"/>';
+    }
+    /* 外側の四角形 */
+    out += '<polygon class="rd-out" points="' + poly(1) + '"/>';
+
+    /* あなたのバランス（各力を0〜100%の位置に） */
+    var pts = ORDER.map(function(k){
+      var f = Math.max(0, Math.min(100, s[k].pct)) / 100;
+      return at(k, f);
+    });
+    var tvar = TYPES[top].cvar;
+    out += '<polygon class="rd-area" points="' + pts.map(function(p){ return p.join(","); }).join(" ")
+      + '" style="fill:var(--' + tvar + ');stroke:var(--' + tvar + ')"/>';
+    for(var m = 0; m < ORDER.length; m++){
+      var k2 = ORDER[m], p = pts[m];
+      out += '<circle class="rd-dot" cx="' + p[0] + '" cy="' + p[1] + '" r="5.4" style="fill:var(--' + TYPES[k2].cvar + ')"/>';
+    }
+
+    /* 頂点のラベル */
+    function col(k){ return "var(--" + TYPES[k].cvar + ")"; }
+    out += '<text class="rd-lname" x="' + cx + '" y="24" text-anchor="middle" style="fill:' + col("S") + '">' + TYPES.S.jp + '</text>';
+    out += '<text class="rd-lpct" x="' + cx + '" y="44" text-anchor="middle" style="fill:' + col("S") + '">' + s.S.pct + '%</text>';
+    out += '<text class="rd-lname" x="' + cx + '" y="288" text-anchor="middle" style="fill:' + col("E") + '">' + TYPES.E.jp + '</text>';
+    out += '<text class="rd-lpct" x="' + cx + '" y="308" text-anchor="middle" style="fill:' + col("E") + '">' + s.E.pct + '%</text>';
+    out += '<text class="rd-lname" x="282" y="156" text-anchor="start" style="fill:' + col("M") + '">' + TYPES.M.jp + '</text>';
+    out += '<text class="rd-lpct" x="282" y="176" text-anchor="start" style="fill:' + col("M") + '">' + s.M.pct + '%</text>';
+    out += '<text class="rd-lname" x="78" y="156" text-anchor="end" style="fill:' + col("R") + '">' + TYPES.R.jp + '</text>';
+    out += '<text class="rd-lpct" x="78" y="176" text-anchor="end" style="fill:' + col("R") + '">' + s.R.pct + '%</text>';
+    return out;
+  }
+
+  /* ============ 総合バランスのドーナツ ============ */
+  function donutSvgInner(ov, top){
+    var R = 38, C = 2 * Math.PI * R;
+    var out = '<title id="donutTitle">総合EQバランス</title>';
+    out += '<desc id="donutDesc">総合 ' + ov.pct + '%、4つの力の平均です</desc>';
+    out += '<circle class="dn-track" cx="58" cy="58" r="' + R + '"/>';
+    var len = C * Math.max(0, Math.min(100, ov.pct)) / 100;
+    if(len > 0){
+      out += '<circle class="dn-seg" cx="58" cy="58" r="' + R + '" transform="rotate(-90 58 58)" style="stroke:var(--'
+        + TYPES[top].cline + ');stroke-dasharray:' + f1(len) + ' ' + f1(C - len) + ';stroke-linecap:round"/>';
+    }
+    out += '<text class="dn-main" x="58" y="65" text-anchor="middle" style="fill:var(--' + TYPES[top].cvar + ')">' + ov.pct + '%</text>';
+    return out;
+  }
+
+  function donutLegendHtml(ov, top){
+    return '<li style="--fc:var(--' + TYPES[top].cvar + ')"><span class="lg-dot" aria-hidden="true"></span><b>' + ov.raw + '</b>/120点</li>';
+  }
+
+  function balListHtml(s){
+    var html = '';
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      var t = TYPES[k];
+      html += '<li class="bal-row" style="--fc:var(--' + t.cvar + ');--fcl:var(--' + t.cline + ')">'
+        + '<div class="bal-head">'
+        + '<span class="bal-dot" aria-hidden="true"></span>'
+        + '<span class="bal-name">' + t.jp + '</span>'
+        + '<span class="bal-pct">' + s[k].pct + '<small>%</small></span>'
+        + '</div>'
+        + '<div class="bal-bar" aria-hidden="true"><span style="width:' + s[k].pct + '%"></span></div>'
+        + '</li>';
+    }
+    return html;
+  }
+
+  function graphNoteText(s){
+    var r = rankAxes(s);
+    var a = r[0], b = r[1];
+    var span = s[a].pct - s[r[3]].pct;
+    var head;
+    if(span <= 10){
+      head = "4つの力が、ゆるやかにそろっています。場面に合わせて自然に使い分けられるバランスです。";
+    }else if(s[a].pct === s[b].pct){
+      head = "いちばん高い力が2つ、同点です。どちらもあなたの「輝く力」といえます。";
+    }else{
+      head = "いちばん輝く力は" + TYPES[a].jp + "、2番手は" + TYPES[b].jp + "。";
+    }
+    return '<span class="gn-lead">' + head + '</span><br>四角形があなたのEQバランス（頂点に近いほど、その力が強め）。バーは各力を0〜100%で表しています（各6問・6〜30点を換算）。丸いグラフは総合バランス（4つの平均）。';
+  }
+
+  /* ============ カード ============ */
+  function mstBlockHtml(cls, label, arr){
+    return '<div class="mst-block"><h4 class="' + cls + '">' + label + '</h4><ul><li>'
+      + arr.join('</li><li>') + '</li></ul></div>';
+  }
+
+  function mainCardHtml(s){
+    var top = topAxis(s);
+    var t = TYPES[top];
+    var sc = s[top];
+    return '<article class="ms-card ms-main" style="--fc:var(--' + t.cvar + ')">'
+      + '<div class="ms-head">'
+      + '<span class="ms-role">いちばん輝く力</span>'
+      + '<span class="ms-band">' + BAND_LABELS[sc.band] + '</span>'
+      + '<span class="ms-pct">' + sc.pct + '<small>%</small></span>'
+      + '<h3 class="ms-name">' + t.jp + '<span class="ms-en">' + t.en + '</span></h3>'
+      + '</div>'
+      + '<p class="ms-tag">' + t.catch + '</p>'
+      + '<p class="ms-desc">' + t.about + '</p>'
+      + '<div class="mst">'
+      + mstBlockHtml('mk-l', '強み', t.strengths)
+      + mstBlockHtml('mk-r', '気をつけたいクセ', t.quirks)
+      + mstBlockHtml('mk-t', '磨き方ヒント', t.tips)
+      + '</div>'
+      + '<p class="ms-care"><b>ひと息メモ：</b>' + t.care + '</p>'
+      + '</article>';
+  }
+
+  function balanceCardHtml(s){
+    var ov = overallOf(s);
+    var bt = balanceTypeOf(s);
+    var low = lowAxis(s);
+    var lt = TYPES[low];
+    return '<article class="ms-card ms-bal" style="--fc:var(--accent)">'
+      + '<div class="ms-head">'
+      + '<span class="ms-role">総合バランス</span>'
+      + '<span class="ms-band">' + OVERALL_BANDS[ov.band] + '</span>'
+      + '<span class="ms-pct">' + ov.pct + '<small>%</small></span>'
+      + '<h3 class="ms-name">' + bt.name + '</h3>'
+      + '</div>'
+      + '<p class="ms-tag">' + bt.catch + '</p>'
+      + '<p class="ms-desc">' + bt.text + '</p>'
+      + '<div class="mst">'
+      + '<div class="mst-block"><h4 class="mk-c">のびしろの力</h4><ul>'
+      + '<li>「' + lt.jp + '」 ' + s[low].pct + '%（' + BAND_LABELS[s[low].band] + '）</li>'
+      + '<li><b>小さな一歩：</b>' + lt.step + '</li>'
+      + '</ul></div>'
+      + '</div>'
+      + '</article>';
+  }
+
+  function axisCardHtml(s, k){
+    var t = TYPES[k];
+    var sc = s[k];
+    return '<article class="sd-card" style="--fc:var(--' + t.cvar + ')">'
+      + '<div class="sd-head">'
+      + '<span class="sd-dot" aria-hidden="true"></span>'
+      + '<h4 class="sd-name">' + t.jp + '<span class="sd-en">' + t.en + '</span></h4>'
+      + '<span class="sd-score">' + sc.pct + '% ・ ' + BAND_LABELS[sc.band] + '</span>'
+      + '</div>'
+      + '<p class="sd-catch">' + t.catch + '</p>'
+      + '<p class="sd-about">' + t.about + '</p>'
+      + '<p class="sd-text">' + t.bands[sc.band] + '</p>'
+      + '<p class="sd-line"><span class="mk mk-l">強み</span><span class="sd-lt">' + t.strengths.join(' ／ ') + '</span></p>'
+      + '<p class="sd-line"><span class="mk mk-r">クセ</span><span class="sd-lt">' + t.quirks.join(' ／ ') + '</span></p>'
+      + '<p class="sd-line"><span class="mk mk-t">ヒント</span><span class="sd-lt">' + t.tips.join(' ／ ') + '</span></p>'
+      + '<p class="sd-raw">' + sc.raw + ' / 30点（6〜30点）</p>'
+      + '</article>';
+  }
+
+  /* ============ ホームの小さなレーダー ============ */
+  function miniRadarSvg(scores){
+    var cx = 22, cy = 22, rx = 15, ry = 16;
+    var VX = { S: [cx, cy - ry], M: [cx + rx, cy], E: [cx, cy + ry], R: [cx - rx, cy] };
+    function at(k, f){
+      return [round1(cx + (VX[k][0] - cx) * f), round1(cy + (VX[k][1] - cy) * f)];
+    }
+    var pts = ORDER.map(function(k){
+      return at(k, Math.max(0, Math.min(100, scores[k].pct)) / 100).join(",");
+    }).join(" ");
+    var top = topAxis(scores);
+    var col = "var(--" + TYPES[top].cvar + ")";
+    return '<svg viewBox="0 0 44 44" aria-hidden="true">'
+      + '<polygon points="' + ORDER.map(function(k){ return at(k, 1).join(","); }).join(" ")
+      + '" style="fill:none;stroke:var(--line);stroke-width:1.1;stroke-dasharray:2 2"/>'
+      + '<polygon points="' + pts + '" style="fill:' + col + ';fill-opacity:.22;stroke:' + col + ';stroke-width:1.6;stroke-linejoin:round"/>'
+      + '</svg>';
+  }
+
+  /* ============ ホーム描画 ============ */
+  function renderPeople(){
+    var people = listPeople();
+    var sec = $("peopleSection");
+    var list = $("peopleList");
+    list.innerHTML = "";
+    if(!people.length){
+      sec.hidden = true;
+      return;
+    }
+    sec.hidden = false;
+    for(var i = 0; i < people.length; i++){
+      (function(p){
+        var count = answeredCount(p.id);
+        var complete = (count === ITEMS.length);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "person-card";
+
+        var mini = document.createElement("span");
+        mini.className = "person-mini";
+
+        var info = document.createElement("span");
+        info.className = "person-info";
+        var nm = document.createElement("span");
+        nm.className = "person-name";
+        nm.textContent = p.name;
+        var meta = document.createElement("span");
+        meta.className = "person-meta";
+
+        if(complete){
+          var res = parseResult(p.id);
+          var scores = (res && res.scores) ? res.scores : computeScores(getAnswers(p.id));
+          mini.innerHTML = miniRadarSvg(scores);
+          var d = res && res.date ? res.date : (p.createdStr || "");
+          var mt = TYPES[topAxis(scores)];
+          meta.textContent = "受検日 " + slashDate(d) + " ・ " + mt.jp;
+          btn.setAttribute("aria-label", p.name + " の結果を開く（" + mt.jp + "）");
+        }else{
+          mini.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><polygon points="22,6 37,22 22,38 7,22" style="fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:2 3"/><circle cx="22" cy="22" r="2.2" style="fill:var(--accent)"/></svg>';
+          var cd = p.createdStr ? slashDate(p.createdStr) + " 開始 ・ " : "";
+          meta.textContent = cd + count + " / 24問";
+          btn.setAttribute("aria-label", p.name + " の続きから答える");
+        }
+        info.appendChild(nm);
+        info.appendChild(meta);
+        var arrow = document.createElement("span");
+        arrow.className = "person-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+        btn.appendChild(mini);
+        btn.appendChild(info);
+        btn.appendChild(arrow);
+        btn.addEventListener("click", function(){ openPerson(p.id); });
+        list.appendChild(btn);
+      })(people[i]);
+    }
+  }
+
+  function setStartInputDefault(){
+    var input = $("nameInput");
+    input.value = "";
+    input.placeholder = "例：あゆちゃん";
+  }
+
+  function hideSamePanel(){
+    $("samePanel").hidden = true;
+    state.samePid = null;
+  }
+
+  function showSamePanel(person){
+    state.samePid = person.id;
+    var count = answeredCount(person.id);
+    var complete = (count === ITEMS.length);
+    var msg = $("sameMsg");
+    var primary = $("samePrimary");
+    var restart = $("sameRestart");
+    if(complete){
+      var res = parseResult(person.id);
+      var d = res && res.date ? slashDate(res.date) : "";
+      msg.textContent = "「" + person.name + "」の結果はすでにあります" + (d ? "（" + d + " 受検）" : "") + "。";
+      primary.textContent = "結果を見る";
+      primary.setAttribute("data-act", "view");
+      restart.textContent = "もう一度はじめる（回答をクリア）";
+    }else{
+      msg.textContent = "「" + person.name + "」の回答が途中（" + count + " / 24問）あります。";
+      primary.textContent = "続きから（" + (Math.min(count + 1, 24)) + "問目）";
+      primary.setAttribute("data-act", "resume");
+      restart.textContent = "最初からはじめる（回答をクリア）";
+    }
+    $("samePanel").hidden = false;
+    try{ $("samePanel").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+  }
+
+  function startFlow(rawName){
+    var name = String(rawName || "").replace(/^\s+|\s+$/g, "");
+    if(!name){
+      showToast("名前を入れてください");
+      $("nameInput").focus();
+      return;
+    }
+    var existing = findPersonByName(name);
+    if(existing){
+      showSamePanel(existing);
+      return;
+    }
+    var pid = newPid();
+    var person = { id: pid, name: name, created: Date.now(), createdStr: todayStr() };
+    safeSet(personKey(pid), JSON.stringify(person));
+    safeSet(K_CURRENT, pid);
+    safeSet(stepKey(pid), "0");
+    hideSamePanel();
+    renderPeople();
+    state.pid = pid;
+    state.qIndex = 0;
+    state.result = null;
+    $("nameInput").value = "";
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  function clearAnswers(pid){
+    for(var i = 0; i < ITEMS.length; i++){ safeRemove(ansKey(pid, i)); }
+    safeRemove(stepKey(pid));
+    safeRemove(resultKey(pid));
+    var p = getPerson(pid);
+    var latest = safeGet(K_LATEST) || "";
+    if(p && latest.indexOf("名前: " + p.name + "\n") >= 0){ safeRemove(K_LATEST); }
+  }
+
+  function openPerson(pid){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    if(allAnswered(pid)){
+      showResult(pid, false);
+    }else{
+      resumeQuiz(pid);
+    }
+  }
+
+  function resumeQuiz(pid){
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    var saved = parseInt(safeGet(stepKey(pid)), 10);
+    var un = firstUnanswered(pid);
+    var idx = 0;
+    if(!isNaN(saved) && saved >= 0 && saved <= 23){
+      idx = saved;
+    }else if(un >= 0){
+      idx = un;
+    }
+    if(un >= 0 && isAnswered(pid, idx)){
+      idx = un;
+    }
+    state.qIndex = idx;
+    state.result = null;
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ 質問画面 ============ */
+  function renderQuestion(){
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    var person = getPerson(pid);
+    $("qPerson").textContent = person ? person.name : "";
+    $("qCount").textContent = (idx + 1) + " / 24";
+    $("qprogFill").style.width = Math.round(((idx + 1) / ITEMS.length) * 100) + "%";
+    $("qNum").textContent = "Q." + (idx + 1);
+    $("qText").textContent = ITEMS[idx][0];
+
+    var cur = safeGet(ansKey(pid, idx));
+    var opts = $("opts");
+    opts.innerHTML = "";
+    for(var i = 0; i < OPTIONS.length; i++){
+      (function(o){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.setAttribute("data-v", String(o.v));
+        b.setAttribute("role", "radio");
+        var sel = (cur === String(o.v));
+        b.setAttribute("aria-checked", sel ? "true" : "false");
+        if(sel){ b.classList.add("selected"); }
+
+        var num = document.createElement("span");
+        num.className = "opt-num";
+        num.textContent = String(o.v);
+        var lab = document.createElement("span");
+        lab.className = "opt-label";
+        lab.textContent = o.label;
+        var marks = document.createElement("span");
+        marks.className = "opt-marks";
+        marks.setAttribute("aria-hidden", "true");
+        for(var j = 0; j < 5; j++){
+          var pip = document.createElement("i");
+          pip.className = "pip";
+          marks.appendChild(pip);
+        }
+        b.appendChild(num);
+        b.appendChild(lab);
+        b.appendChild(marks);
+        b.addEventListener("click", function(){ selectOption(o.v); });
+        opts.appendChild(b);
+      })(OPTIONS[i]);
+    }
+    $("prevBtn").disabled = (idx === 0);
+    var canBack = allAnswered(pid) && !!parseResult(pid);
+    $("toResultBtn").hidden = !canBack;
+  }
+
+  function markSelected(v){
+    var btns = $("opts").querySelectorAll(".opt");
+    for(var i = 0; i < btns.length; i++){
+      var on = (btns[i].getAttribute("data-v") === String(v));
+      btns[i].classList.toggle("selected", on);
+      btns[i].setAttribute("aria-checked", on ? "true" : "false");
+    }
+  }
+
+  function selectOption(v){
+    if(state.advancing){ return; }
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    safeSet(ansKey(pid, idx), String(v));
+    markSelected(v);
+    state.advancing = true;
+    clearTimeout(advTimer);
+    advTimer = setTimeout(function(){
+      state.advancing = false;
+      if(idx < ITEMS.length - 1){
+        var next = idx + 1;
+        state.qIndex = next;
+        safeSet(stepKey(pid), String(next));
+        renderQuestion();
+        window.scrollTo(0, 0);
+      }else{
+        safeSet(stepKey(pid), "24");
+        if(allAnswered(pid)){
+          finishQuiz();
+        }else{
+          var un = firstUnanswered(pid);
+          state.qIndex = (un >= 0 ? un : idx);
+          renderQuestion();
+          window.scrollTo(0, 0);
+        }
+      }
+    }, 230);
+  }
+
+  function prevQuestion(){
+    if(state.advancing){ return; }
+    if(state.qIndex <= 0){ return; }
+    state.qIndex = state.qIndex - 1;
+    safeSet(stepKey(state.pid), String(state.qIndex));
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function editAnswers(){
+    if(!state.pid){ return; }
+    state.qIndex = 0;
+    safeSet(stepKey(state.pid), "0");
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  function finishQuiz(){
+    showResult(state.pid, true);
+    showToast("24問、おつかれさま！EQバランスが出ました");
+  }
+
+  /* ============ 結果画面 ============ */
+  function showResult(pid, isNew){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    var ans = getAnswers(pid);
+    var scores = computeScores(ans);
+    var prev = parseResult(pid);
+    var today = todayStr();
+    var date = (prev && prev.date) ? prev.date : today;
+    if(isNew || !prev){ date = today; }
+    var res = {
+      name: person.name,
+      date: date,
+      savedAt: Date.now(),
+      scores: scores
+    };
+    safeSet(resultKey(pid), JSON.stringify(res));
+    safeSet(K_CURRENT, pid);
+    var latest = buildLatestText(res);
+    if(safeGet(K_LATEST) !== latest){ safeSet(K_LATEST, latest); }
+    state.pid = pid;
+    state.result = res;
+    renderResult(res);
+    showScreen("result");
+    window.scrollTo(0, 0);
+  }
+
+  function renderResult(res){
+    var s = res.scores;
+    var top = topAxis(s), sec = secondAxis(s);
+    var tt = TYPES[top], st = TYPES[sec];
+    var ov = overallOf(s);
+    var bt = balanceTypeOf(s);
+
+    $("resName").textContent = res.name + "のEQバランス";
+    $("resSub").textContent = "EQ（感情知能）診断 ・ " + jpDate(res.date);
+    $("resTopName").textContent = res.name;
+
+    var hero = $("heroRes");
+    hero.style.setProperty("--fc", "var(--" + tt.cvar + ")");
+    $("hrMain").textContent = tt.jp;
+    $("hrEn").textContent = tt.en + " ・ " + tt.catch;
+    $("hrBadges").innerHTML =
+        '<span class="hr-badge"><i>いちばん輝く</i><span>' + tt.jp + '</span><b>' + s[top].pct + '%</b></span>'
+      + '<span class="hr-badge" style="--fc:var(--accent)"><i>総合</i><span>' + OVERALL_BANDS[ov.band] + '</span><b>' + ov.pct + '%</b></span>'
+      + '<span class="hr-badge" style="--fc:var(--' + st.cvar + ')"><i>2番手</i><span>' + st.jp + '</span><b>' + s[sec].pct + '%</b></span>';
+    $("hrPair").textContent = "EQバランス型は「" + bt.name + "」。" + bt.catch + "。";
+
+    $("radarGraph").innerHTML = radarSvgInner(s, top);
+    $("donutGraph").innerHTML = donutSvgInner(ov, top);
+    $("donutLegend").innerHTML = donutLegendHtml(ov, top);
+    $("balList").innerHTML = balListHtml(s);
+    $("graphNote").innerHTML = graphNoteText(s);
+    $("mainCard").innerHTML = mainCardHtml(s);
+    $("balanceCard").innerHTML = balanceCardHtml(s);
+    $("typeList").innerHTML = ORDER.map(function(k){ return axisCardHtml(s, k); }).join("");
+
+    $("manualCopy").hidden = true;
+    $("manualText").value = "";
+  }
+
+  /* ============ コピー用テキスト ============ */
+  function buildLineText(res){
+    var s = res.scores;
+    var top = topAxis(s), sec = secondAxis(s);
+    var tt = TYPES[top], st = TYPES[sec];
+    var ov = overallOf(s);
+    var bt = balanceTypeOf(s);
+    var low = lowAxis(s);
+    var lt = TYPES[low];
+    var lines = [
+      "💗 EQ（感情知能）診断（全24問）",
+      res.name + "のEQバランス ／ " + slashDate(res.date),
+      "",
+      "いちばん輝く力： " + tt.jp + " " + s[top].pct + "%（" + BAND_LABELS[s[top].band] + "）「" + tt.catch + "」",
+      "2番手　　　　： " + st.jp + " " + s[sec].pct + "%（" + BAND_LABELS[s[sec].band] + "）",
+      "総合バランス： " + ov.pct + "%（" + OVERALL_BANDS[ov.band] + "）／ " + bt.name,
+      ""
+    ];
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      lines.push("・" + TYPES[k].jp + "　" + s[k].pct + "%（" + s[k].raw + "/30点・" + BAND_LABELS[s[k].band] + "）");
+    }
+    lines.push("");
+    lines.push("強み： " + tt.strengths.join(" ／ "));
+    lines.push("気をつけたいクセ： " + tt.quirks.join(" ／ "));
+    lines.push("磨き方ヒント： " + tt.tips.join(" ／ "));
+    lines.push("のびしろの力： " + lt.jp + "（" + s[low].pct + "%）→ " + lt.step);
+    lines.push("※ 医学的な診断や公式のEQ検査ではなく、暮らしの中で自分の感情との付き合い方を見つめるための自己チェックです。");
+    return lines.join("\n");
+  }
+
+  function buildLatestText(res){
+    var s = res.scores;
+    var top = topAxis(s), sec = secondAxis(s);
+    var tt = TYPES[top], st = TYPES[sec];
+    var ov = overallOf(s);
+    var bt = balanceTypeOf(s);
+    var low = lowAxis(s);
+    var lt = TYPES[low];
+    var lines = [
+      "【EQ（感情知能）診断（全24問） 最新結果】",
+      "名前: " + res.name,
+      "受検日: " + res.date,
+      "いちばん輝く力: " + tt.jp + " " + s[top].pct + "%（" + BAND_LABELS[s[top].band] + "） ／ キャッチ: " + tt.catch,
+      "2番手: " + st.jp + " " + s[sec].pct + "%（" + BAND_LABELS[s[sec].band] + "）",
+      "総合バランス: " + ov.pct + "%（" + OVERALL_BANDS[ov.band] + "・合計 " + ov.raw + "/120点）",
+      "バランス型: " + bt.name + " — " + bt.catch
+    ];
+    lines.push("バランス型の説明: " + bt.text);
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      lines.push(TYPES[k].jp + ": " + s[k].raw + "/30点（" + s[k].pct + "%・" + BAND_LABELS[s[k].band] + "）");
+    }
+    lines.push("強み（いちばん輝く力）: " + tt.strengths.join(" ／ "));
+    lines.push("気をつけたいクセ: " + tt.quirks.join(" ／ "));
+    lines.push("磨き方ヒント: " + tt.tips.join(" ／ "));
+    lines.push("ひと息メモ: " + tt.care);
+    lines.push("のびしろの力: " + lt.jp + " " + s[low].pct + "%・小さな一歩: " + lt.step);
+    lines.push("※ 各軸6問・6〜30点を0〜100%に換算（(点数−6)÷24×100）したオリジナル自己チェック。ゴールマンのEQ 4領域をもとにした質問で、標準化された検査（MSCEIT等）や医学的診断ではない。");
+    return lines.join("\n");
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+    }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyResult(){
+    if(!state.result){ return; }
+    var text = buildLineText(state.result);
+    /* ミニアプリの画面（iPhone等）ではブラウザのクリップボード書き込みが使えないため、
+       コピー用の文章を選択できるテキスト欄に必ず表示し、
+       旧式のコピーが使える環境ではあわせてクリップボードへも入れる */
+    var ok = false;
+    try{ ok = legacyCopy(text); }catch(e){ ok = false; }
+    $("manualText").value = text;
+    $("manualCopy").hidden = false;
+    try{ $("manualCopy").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+    if(ok){ showToast("コピーしました！LINEに貼ってね"); }
+    else{ showToast("下の文章を長押しして「コピー」してね"); }
+  }
+
+  /* ============ ナビゲーション ============ */
+  function goHome(){
+    hideSamePanel();
+    renderPeople();
+    setStartInputDefault();
+    state.result = null;
+    showScreen("home");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ イベント ============ */
+  $("startForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    startFlow($("nameInput").value);
+  });
+  $("nameInput").addEventListener("input", function(){
+    if(!$("samePanel").hidden){ hideSamePanel(); }
+  });
+  $("samePrimary").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    var act = this.getAttribute("data-act");
+    hideSamePanel();
+    if(act === "view"){ openPerson(pid); }
+    else{ resumeQuiz(pid); }
+  });
+  $("sameRestart").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    clearAnswers(pid);
+    hideSamePanel();
+    resumeQuiz(pid);
+    showToast("最初からはじめます");
+  });
+  $("sameCancel").addEventListener("click", hideSamePanel);
+
+  $("quizHome").addEventListener("click", goHome);
+  $("prevBtn").addEventListener("click", prevQuestion);
+  $("toResultBtn").addEventListener("click", function(){
+    if(state.pid && allAnswered(state.pid)){ showResult(state.pid, false); }
+  });
+
+  $("resHome").addEventListener("click", goHome);
+  $("homeLink2").addEventListener("click", goHome);
+  $("editLink").addEventListener("click", editAnswers);
+  $("copyBtn").addEventListener("click", copyResult);
+
+  window.addEventListener("keydown", function(e){
+    if($("screen-quiz").hidden){ return; }
+    if(e.metaKey || e.ctrlKey || e.altKey){ return; }
+    var t = e.target;
+    if(t && t.tagName && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")){ return; }
+    var k = e.key;
+    if(k >= "1" && k <= "5"){
+      e.preventDefault();
+      selectOption(parseInt(k, 10));
+    }else if(k === "ArrowLeft"){
+      e.preventDefault();
+      prevQuestion();
+    }
+  });
+
+  /* ============ 初期化（読み込み時は保存データを書き換えない） ============ */
+  renderPeople();
+  setStartInputDefault();
+  showScreen("home");
+
+})();
+</script>
+</body>
+</html>
