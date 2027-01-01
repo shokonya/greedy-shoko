@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fdf3e2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211a29" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<title>🤝 対立スタイル(TKI)診断</title>
+<style>
+/* =====================================================================
+   対立スタイル(TKI)診断 — 「もめごと絵地図」
+   ---------------------------------------------------------------------
+   MOTIF: 温かなパステルの画用紙に、クレヨンで描いた2軸の地図と5つの色玉。
+     ・たて軸＝主張性、よこ軸＝協調性。5つのスタイルは地図の5つの場所
+       （左上=競争、右上=協調、中央=妥協、左下=回避、右下=順応）。
+     ・あなたのスコアは「5つの色玉の大きさ」と「その重心★」で地図に表れる。
+     ・手描き感：少しゆがんだ角丸のカード、テープ、破線の仕切り、
+       丸ゴシックの見出し、パステルの5色（さんご・みんと・はちみつ・
+       そらいろ・ももいろ）。
+     ・ライト：生成り紙にパステル。ダーク：夜の画用紙に同じパステルを灯す。
+   ===================================================================== */
+  :root{
+    color-scheme: light dark;
+
+    --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    --font-display: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Hiragino Sans", "Yu Gothic", sans-serif;
+
+    --bg:#fdf3e2;
+    --bg-2:#f7e3cc;
+    --card:#fffaf0;
+    --card-soft:#fcf2e0;
+    --ink:#3b2a26;
+    --ink-soft:#6b5249;
+    --ink-faint:#7f665b;
+    --accent:#a9502f;
+    --accent-bright:#c0673f;
+    --line:rgba(122,84,58,.32);
+    --line-soft:rgba(122,84,58,.15);
+    --line-strong:rgba(122,84,58,.55);
+    --shadow:4px 5px 0 rgba(122,84,58,.12), 0 12px 24px rgba(122,84,58,.08);
+    --bar-bg:rgba(253,243,226,.92);
+    --tape:rgba(246,203,124,.74);
+    --tape-2:rgba(168,214,196,.64);
+    --speck:rgba(150,105,70,.20);
+    --map-bg:#fbf0dd;
+
+    --btn-bg1:#96422a;
+    --btn-bg2:#ad5535;
+    --btn-ink:#fff8ea;
+    --sel-bg:#5b3a39;
+    --sel-ink:#fff8ea;
+    --toast-bg:#3b2a26;
+    --toast-ink:#fff8ea;
+
+    /* 5スタイルの色（パステル） */
+    --c-competing:#b23a30;      /* 競争 — さんご */
+    --c-collaborating:#1d7a5a;  /* 協調 — みんと */
+    --c-compromising:#8a5e0a;   /* 妥協 — はちみつ */
+    --c-avoiding:#36619c;       /* 回避 — そらいろ */
+    --c-accommodating:#9c3f6e;  /* 順応 — ももいろ */
+
+    /* 強み・消耗・コツの見出し色 */
+    --good-ink:#1d6a4f; --good-bg:#e0f0e5;
+    --warn-ink:#a13a2c; --warn-bg:#fbe3d8;
+    --tip-ink:#2f5a94;  --tip-bg:#e0eaf8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#211a29;
+      --bg-2:#17121e;
+      --card:#2c2435;
+      --card-soft:#251f2e;
+      --ink:#f7ece0;
+      --ink-soft:#ccb8ab;
+      --ink-faint:#b09c90;
+      --accent:#f1b48c;
+      --accent-bright:#f7c8a4;
+      --line:rgba(250,220,190,.30);
+      --line-soft:rgba(250,220,190,.13);
+      --line-strong:rgba(250,220,190,.55);
+      --shadow:4px 5px 0 rgba(0,0,0,.22), 0 12px 26px rgba(0,0,0,.30);
+      --bar-bg:rgba(33,26,41,.92);
+      --tape:rgba(246,203,124,.26);
+      --tape-2:rgba(168,214,196,.22);
+      --speck:rgba(255,225,200,.10);
+      --map-bg:#251f2e;
+
+      --btn-bg1:#f0b08a;
+      --btn-bg2:#e39a71;
+      --btn-ink:#2a1c1b;
+      --sel-bg:#f3d9c2;
+      --sel-ink:#2a1c1b;
+      --toast-bg:#f7ece0;
+      --toast-ink:#2a1c1b;
+
+      --c-competing:#ff9d8f;
+      --c-collaborating:#7cdcb1;
+      --c-compromising:#f2cf7a;
+      --c-avoiding:#9dc2ff;
+      --c-accommodating:#f6a8d2;
+
+      --good-ink:#8fe0bb; --good-bg:#1f3a30;
+      --warn-ink:#ffb0a2; --warn-bg:#3d2823;
+      --tip-ink:#a8c8ff;  --tip-bg:#232f44;
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink);
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 10% 4%, rgba(246,170,140,.34), transparent 42%),
+      radial-gradient(circle at 92% 10%, rgba(150,214,188,.30), transparent 40%),
+      radial-gradient(circle at 88% 86%, rgba(190,170,240,.24), transparent 42%),
+      radial-gradient(circle at 6% 82%, rgba(252,208,130,.26), transparent 40%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding-bottom:calc(44px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color:transparent;
+  }
+  @media (prefers-color-scheme: dark){
+    body{
+      background-image:
+        radial-gradient(circle at 10% 4%, rgba(190,110,110,.20), transparent 44%),
+        radial-gradient(circle at 92% 10%, rgba(80,150,130,.18), transparent 42%),
+        radial-gradient(circle at 88% 86%, rgba(130,110,200,.18), transparent 44%),
+        radial-gradient(circle at 6% 82%, rgba(200,150,80,.14), transparent 42%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    }
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle at 20% 24%, var(--speck) 0 1.1px, transparent 1.8px),
+      radial-gradient(circle at 74% 52%, var(--speck) 0 1px, transparent 1.7px),
+      radial-gradient(circle at 42% 82%, var(--speck) 0 1px, transparent 1.6px);
+    background-size:190px 190px;
+    opacity:.5;
+  }
+  [hidden]{display:none !important;}
+  button,input,textarea{font:inherit;color:inherit;}
+  button{cursor:pointer;}
+  small{font-size:.72em;}
+  .wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:0 14px;}
+
+  /* ================= ホーム ================= */
+  .hero{
+    text-align:center;
+    padding:calc(12px + env(safe-area-inset-top)) 6px 4px;
+  }
+  .hero-art{
+    display:block;
+    width:min(286px,76vw);
+    height:auto;
+    margin:0 auto 2px;
+  }
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(26px,7.2vw,35px);
+    line-height:1.32;
+    letter-spacing:.07em;
+    margin:2px 0 4px;
+  }
+  .hero-sub{
+    font-size:14px;
+    font-weight:700;
+    color:var(--ink-soft);
+    letter-spacing:.04em;
+    margin:0 0 10px;
+    line-height:1.6;
+  }
+  .hero-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:.05em;
+    color:var(--accent);
+    border:1.6px dashed var(--line-strong);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--card-soft);
+    line-height:1.5;
+  }
+
+  .panel{
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:26px 22px 24px 20px / 22px 26px 20px 24px;
+    padding:18px 16px 16px;
+    box-shadow:var(--shadow);
+    margin-top:14px;
+  }
+  .panel-title{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:.05em;
+    line-height:1.45;
+    margin:0 0 2px;
+  }
+  .panel-sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0 0 12px;
+    line-height:1.65;
+  }
+
+  .people-list{display:flex;flex-direction:column;gap:10px;}
+  .person-card{
+    appearance:none;-webkit-appearance:none;
+    width:100%;
+    min-height:68px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    background:var(--card-soft);
+    border:1.6px solid var(--line);
+    border-radius:18px 16px 20px 16px / 16px 20px 16px 18px;
+    padding:9px 12px;
+    color:var(--ink);
+    transition:transform .08s, border-color .2s;
+    touch-action:manipulation;
+  }
+  .person-card:active{transform:scale(.985);}
+  .person-card:focus-visible{outline:3px solid var(--accent-bright);outline-offset:2px;}
+  .person-mini{
+    flex:0 0 auto;
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:var(--card);
+    border:1.4px solid var(--line-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .person-mini svg{width:44px;height:46px;display:block;}
+  .person-info{
+    flex:1 1 auto;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+  }
+  .person-name{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:17.5px;
+    letter-spacing:.03em;
+    line-height:1.4;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .person-meta{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .person-arrow{
+    flex:0 0 auto;
+    font-family:var(--font-display);
+    font-size:24px;
+    line-height:1;
+    color:var(--accent);
+    opacity:.85;
+  }
+
+  .field-label{
+    display:block;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .name-input{
+    display:block;
+    width:100%;
+    min-height:52px;
+    padding:12px 14px;
+    font-size:17px;
+    color:var(--ink);
+    background:var(--card-soft);
+    border:1.6px solid var(--line);
+    border-radius:14px;
+    appearance:none;-webkit-appearance:none;
+  }
+  .name-input::placeholder{color:var(--ink-faint);opacity:1;}
+  .name-input:focus{outline:3px solid var(--accent-bright);outline-offset:1px;border-color:var(--accent);}
+  .field-hint{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.65;
+    margin:8px 0 14px;
+  }
+
+  .btn-primary{
+    appearance:none;-webkit-appearance:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    min-height:54px;
+    padding:13px 16px;
+    border:2px solid var(--btn-bg1);
+    border-radius:18px 16px 18px 16px / 16px 18px 16px 18px;
+    font-size:16.5px;
+    font-weight:800;
+    letter-spacing:.04em;
+    line-height:1.4;
+    color:var(--btn-ink);
+    background:linear-gradient(135deg, var(--btn-bg1) 0%, var(--btn-bg2) 100%);
+    box-shadow:3px 4px 0 rgba(90,50,30,.22);
+    transition:transform .08s, box-shadow .08s;
+    touch-action:manipulation;
+  }
+  .btn-primary:active{transform:translateY(2px);box-shadow:1px 2px 0 rgba(90,50,30,.22);}
+  .btn-primary:focus-visible{outline:3px solid var(--accent-bright);outline-offset:2px;}
+  .btn-secondary{
+    appearance:none;-webkit-appearance:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:50px;
+    padding:12px 14px;
+    border:1.6px solid var(--line);
+    border-radius:16px;
+    background:var(--card-soft);
+    color:var(--ink);
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.4;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .btn-secondary:active{transform:scale(.985);}
+  .btn-secondary:focus-visible{outline:3px solid var(--accent-bright);outline-offset:2px;}
+  .start-meta{
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:12px 0 0;
+    letter-spacing:.02em;
+  }
+
+  .same-panel{border-color:var(--accent);background:var(--card-soft);}
+  .same-msg{
+    font-size:14.5px;
+    font-weight:700;
+    line-height:1.7;
+    margin:0 0 12px;
+  }
+  .same-actions{display:flex;flex-direction:column;gap:9px;}
+  .same-center{text-align:center;margin-top:6px;}
+
+  .about-panel{background:var(--card-soft);}
+  .about-panel summary{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-height:44px;
+    padding:2px 2px;
+    cursor:pointer;
+    font-family:var(--font-display);
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:.03em;
+    line-height:1.5;
+  }
+  .about-panel summary::-webkit-details-marker{display:none;}
+  .about-panel summary::after{
+    content:"＋";
+    flex:0 0 auto;
+    font-family:var(--font-body);
+    color:var(--accent);
+    font-size:18px;
+    line-height:1;
+  }
+  .about-panel[open] summary::after{content:"−";}
+  .about-body p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.85;
+    margin:10px 0;
+  }
+  .about-body p strong{color:var(--ink);}
+
+  .footer-note{
+    text-align:center;
+    font-size:11.5px;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+    margin:18px 0 6px;
+  }
+
+  /* ================= 質問 ================= */
+  .quiz-narrow{max-width:620px;margin:0 auto;}
+  .qbar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    margin:0 -14px;
+    padding:10px 16px 9px;
+    padding-top:calc(10px + env(safe-area-inset-top));
+    background:var(--bar-bg);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border-bottom:1.5px dashed var(--line);
+  }
+  .qbar-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .ghost-btn{
+    appearance:none;-webkit-appearance:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    flex:0 0 auto;
+    min-height:44px;
+    padding:8px 12px;
+    border-radius:12px;
+    border:1.4px solid var(--line);
+    background:var(--card-soft);
+    color:var(--ink-soft);
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.3;
+    white-space:nowrap;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .ghost-btn:active{transform:scale(.97);}
+  .ghost-btn:disabled{opacity:.38;cursor:default;}
+  .ghost-btn:focus-visible{outline:3px solid var(--accent-bright);outline-offset:2px;}
+  .q-person{
+    flex:1 1 auto;
+    min-width:0;
+    text-align:center;
+    font-family:var(--font-display);
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:.03em;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .q-count{
+    flex:0 0 auto;
+    min-width:62px;
+    text-align:right;
+    font-size:14px;
+    font-weight:800;
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.02em;
+  }
+  .qprog{
+    height:8px;
+    margin-top:8px;
+    border-radius:999px;
+    background:var(--line-soft);
+    overflow:hidden;
+  }
+  .qprog span{
+    display:block;
+    height:100%;
+    width:0;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 60%, var(--accent) 100%);
+    transition:width .3s ease;
+  }
+  .quiz-note{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    margin:14px 4px 0;
+  }
+  .qcard{
+    margin-top:10px;
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:26px 22px 26px 22px / 22px 26px 22px 26px;
+    box-shadow:var(--shadow);
+    padding:20px 16px 14px;
+  }
+  .qnum{
+    font-family:var(--font-display);
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.16em;
+    color:var(--accent);
+    margin:0 0 6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .qtext{
+    font-family:var(--font-display);
+    font-size:clamp(19px,5.4vw,23px);
+    font-weight:800;
+    line-height:1.6;
+    letter-spacing:.03em;
+    margin:0 0 18px;
+    min-height:3.2em;
+    overflow-wrap:anywhere;
+  }
+  .opts{display:flex;flex-direction:column;gap:9px;}
+  .opt{
+    appearance:none;-webkit-appearance:none;
+    width:100%;
+    min-height:56px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    padding:9px 13px;
+    border-radius:16px;
+    border:1.6px solid var(--line);
+    background:var(--card-soft);
+    color:var(--ink);
+    font-size:15.5px;
+    font-weight:600;
+    letter-spacing:.02em;
+    line-height:1.45;
+    transition:transform .08s, background .18s, border-color .18s, color .18s;
+    touch-action:manipulation;
+  }
+  .opt:active{transform:scale(.985);}
+  .opt:focus-visible{outline:3px solid var(--accent-bright);outline-offset:2px;}
+  .opt-num{
+    flex:0 0 auto;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-display);
+    font-size:16px;
+    font-weight:800;
+    line-height:1;
+    border:1.6px solid var(--line);
+    color:var(--accent);
+    background:var(--card);
+    font-variant-numeric:tabular-nums;
+    transition:background .18s, color .18s, border-color .18s;
+  }
+  .opt-label{flex:1 1 auto;min-width:0;}
+  .opt-marks{flex:0 0 auto;display:flex;gap:3px;}
+  .opt-marks .pip{
+    display:block;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--line);
+    transition:background .18s;
+  }
+  .opt[data-v="1"] .pip:nth-child(-n+1),
+  .opt[data-v="2"] .pip:nth-child(-n+2),
+  .opt[data-v="3"] .pip:nth-child(-n+3),
+  .opt[data-v="4"] .pip:nth-child(-n+4),
+  .opt[data-v="5"] .pip:nth-child(-n+5){background:var(--accent);}
+  .opt.selected{
+    background:var(--sel-bg);
+    border-color:var(--sel-bg);
+    color:var(--sel-ink);
+    box-shadow:3px 4px 0 rgba(60,30,25,.18);
+  }
+  .opt.selected .opt-num{
+    background:var(--sel-ink);
+    color:var(--sel-bg);
+    border-color:var(--sel-ink);
+  }
+  .opt.selected .pip{background:var(--sel-ink);}
+  .qfoot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:16px;
+    min-height:44px;
+  }
+  .linkish{
+    appearance:none;-webkit-appearance:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:8px 12px;
+    border:none;
+    border-radius:12px;
+    background:none;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    line-height:1.4;
+    touch-action:manipulation;
+  }
+  .linkish:focus-visible{outline:3px solid var(--accent-bright);outline-offset:2px;}
+
+  /* ================= 結果 ================= */
+  .res-topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding-top:calc(8px + env(safe-area-inset-top));
+    padding-bottom:2px;
+  }
+  .res-top-name{
+    min-width:0;
+    font-family:var(--font-display);
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:.03em;
+    color:var(--ink-soft);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .result-card{
+    margin-top:8px;
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:28px 24px 28px 24px / 24px 28px 24px 28px;
+    box-shadow:var(--shadow);
+    padding:22px 16px 20px;
+  }
+  .res-name{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(23px,6.2vw,31px);
+    line-height:1.35;
+    letter-spacing:.04em;
+    text-align:center;
+    margin:2px 0 4px;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .res-sub{
+    text-align:center;
+    font-size:13px;
+    color:var(--ink-soft);
+    letter-spacing:.03em;
+    margin:0 0 16px;
+    line-height:1.6;
+  }
+
+  /* 主役スタイルのヒーローカード（テープで貼った画用紙） */
+  .hero-res{
+    position:relative;
+    margin:2px 0 16px;
+    padding:22px 14px 15px;
+    border:2px solid var(--fc);
+    border-radius:26px 22px 26px 22px / 22px 26px 22px 26px;
+    background:var(--card-soft);
+    text-align:center;
+  }
+  .tape{
+    position:absolute;
+    width:62px;
+    height:18px;
+    top:-10px;
+    background:var(--tape);
+    border-radius:2px;
+    box-shadow:0 1px 2px rgba(0,0,0,.06);
+    z-index:0;
+  }
+  .tape-l{left:16px;transform:rotate(-6deg);}
+  .tape-r{right:16px;transform:rotate(5deg);background:var(--tape-2);}
+  .hr-kicker{
+    position:relative;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.12em;
+    color:var(--ink-soft);
+    margin:0 0 2px;
+  }
+  .hr-main{
+    position:relative;
+    display:inline-block;
+    font-family:var(--font-display);
+    font-size:clamp(40px,11.5vw,52px);
+    font-weight:800;
+    letter-spacing:.10em;
+    line-height:1.25;
+    margin:0;
+    padding:0 6px;
+    color:var(--fc);
+    text-decoration:underline;
+    text-decoration-style:wavy;
+    text-decoration-color:var(--fc);
+    text-decoration-thickness:2px;
+    text-underline-offset:9px;
+  }
+  .hr-en{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+    margin:8px 0 0;
+    line-height:1.6;
+  }
+  .hr-badges{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    margin-top:12px;
+  }
+  .hr-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 12px;
+    border-radius:999px;
+    border:1.6px solid var(--fc);
+    background:var(--card);
+    font-size:13px;
+    font-weight:800;
+    line-height:1.5;
+    white-space:nowrap;
+  }
+  .hr-badge i{
+    font-style:normal;
+    font-size:10.5px;
+    font-weight:800;
+    letter-spacing:.06em;
+    color:var(--fc);
+  }
+  .hr-badge b{color:var(--fc);font-weight:800;}
+  .hr-badge .tie{font-size:10.5px;font-weight:700;color:var(--ink-soft);}
+  .hr-pair{
+    margin:12px 0 0;
+    font-size:14.5px;
+    line-height:1.88;
+    text-align:left;
+    color:var(--ink);
+  }
+
+  .res-grid{display:flex;flex-direction:column;gap:14px;}
+  .map-wrap{
+    background:var(--card-soft);
+    border:1.6px solid var(--line-soft);
+    border-radius:22px;
+    padding:4px 2px 2px;
+    display:flex;
+    justify-content:center;
+  }
+  #map{
+    display:block;
+    width:100%;
+    max-width:420px;
+    height:auto;
+  }
+  .mp-bg{fill:var(--map-bg);stroke:var(--line-strong);stroke-width:1.6;}
+  .mp-mid{stroke:var(--line);stroke-width:1.1;stroke-dasharray:4 5;}
+  .mp-cap{
+    font-family:var(--font-body);
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+    fill:var(--ink-soft);
+  }
+  .mp-bub{animation:bubIn .5s ease both;}
+  @keyframes bubIn{from{opacity:0;}to{opacity:1;}}
+  .mp-nhalo{fill:none;stroke:var(--card-soft);stroke-width:4.5;stroke-linejoin:round;}
+  .mp-name{font-family:var(--font-display);font-size:14px;font-weight:800;letter-spacing:.02em;}
+  .mp-pct{font-family:var(--font-display);font-size:12px;font-weight:800;}
+  .mp-ring{fill:var(--card);fill-opacity:.85;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 2.6;}
+  .mp-star{fill:var(--accent-bright);stroke:var(--card);stroke-width:1.6;stroke-linejoin:round;}
+  .mp-you{animation:starPop .65s .25s cubic-bezier(.2,.8,.3,1) both;transform-box:fill-box;transform-origin:center;}
+  @keyframes starPop{from{transform:scale(.2);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .map-legend{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:4px 14px;
+    margin-top:7px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .map-legend .lg-star{color:var(--accent-bright);font-size:12px;font-style:normal;margin-right:2px;}
+  .map-legend .lg-bub{
+    display:inline-block;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--line-strong);
+    margin-right:4px;
+    vertical-align:-1px;
+  }
+  .axis-read{
+    margin-top:8px;
+    padding:9px 12px 10px;
+    border-radius:16px;
+    border:1.5px dashed var(--line);
+    background:var(--card-soft);
+    text-align:center;
+  }
+  .ar-line{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:baseline;
+    gap:0 6px;
+    font-size:13.5px;
+    font-weight:700;
+    margin:0;
+    line-height:1.6;
+  }
+  .ar-pair{white-space:nowrap;}
+  .ar-sep{color:var(--ink-soft);}
+  .ar-line b{
+    color:var(--accent);
+    font-weight:800;
+    font-variant-numeric:tabular-nums;
+  }
+  .ar-note{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin:2px 0 0;
+    line-height:1.55;
+  }
+
+  .sec-title{
+    font-family:var(--font-display);
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:.05em;
+    line-height:1.5;
+    margin:16px 2px 8px;
+  }
+  .detail-col .sec-title{margin-top:2px;}
+  .score-list{
+    list-style:none;
+    margin:0;
+    padding:4px 10px 2px;
+    border:1.6px solid var(--line-soft);
+    border-radius:20px 18px 20px 18px / 18px 20px 18px 20px;
+    background:var(--card-soft);
+  }
+  .score-row{
+    padding:9px 2px 10px;
+    border-bottom:1.5px dashed var(--line-soft);
+  }
+  .score-row:last-child{border-bottom:none;}
+  .score-top{
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  .s-dot{
+    flex:0 0 auto;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--fc);
+  }
+  .s-name{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:14.5px;
+    font-weight:800;
+    letter-spacing:.03em;
+    line-height:1.4;
+  }
+  .s-band{
+    flex:0 0 auto;
+    font-size:12px;
+    font-weight:700;
+    color:var(--fc);
+    white-space:nowrap;
+    line-height:1.4;
+  }
+  .s-pct{
+    flex:0 0 auto;
+    min-width:50px;
+    text-align:right;
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:800;
+    line-height:1.2;
+    color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .s-pct small{font-size:.6em;font-weight:700;margin-left:1px;}
+  .s-bar{
+    height:8px;
+    border-radius:999px;
+    background:var(--line-soft);
+    margin-top:6px;
+    overflow:hidden;
+  }
+  .s-bar span{
+    display:block;
+    height:100%;
+    border-radius:999px;
+    background:var(--fc);
+    transform-origin:left center;
+    animation:barGrow .7s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes barGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+  /* 主役・サブのスタイルカード */
+  .ms-card{
+    margin-top:16px;
+    padding:16px 14px 15px;
+    border:2px solid var(--fc);
+    border-radius:24px 20px 26px 22px / 22px 24px 20px 26px;
+    background:var(--card-soft);
+  }
+  .ms-sub{border-style:dashed;}
+  .ms-head{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:5px 8px;
+  }
+  .ms-role{
+    flex:0 0 auto;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.08em;
+    color:var(--card);
+    background:var(--fc);
+    padding:2px 10px;
+    border-radius:999px;
+    line-height:1.6;
+  }
+  .ms-sub .ms-role{
+    background:var(--card);
+    color:var(--fc);
+    border:1.5px solid var(--fc);
+  }
+  .ms-name{
+    flex:1 1 100%;
+    font-family:var(--font-display);
+    font-size:23px;
+    font-weight:800;
+    letter-spacing:.05em;
+    margin:0;
+    line-height:1.35;
+  }
+  .ms-en{
+    font-size:12px;
+    font-weight:700;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+    margin-left:3px;
+  }
+  .ms-pct{
+    margin-left:auto;
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:800;
+    color:var(--fc);
+    font-variant-numeric:tabular-nums;
+    line-height:1.2;
+  }
+  .ms-tag{
+    font-size:14px;
+    font-weight:800;
+    color:var(--fc);
+    margin:5px 0 8px;
+    line-height:1.6;
+  }
+  .ms-about{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.8;
+    margin:0 0 8px;
+  }
+  .ms-read{
+    font-size:15px;
+    line-height:1.9;
+    margin:0 0 12px;
+  }
+  .mst{display:flex;flex-direction:column;gap:9px;}
+  .mst-block{
+    border:1.5px dashed var(--line);
+    border-radius:16px;
+    padding:10px 12px 10px;
+    background:var(--card);
+  }
+  .mk{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-family:var(--font-body);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.04em;
+    line-height:1.7;
+    padding:1px 9px;
+    border-radius:999px;
+    margin:0;
+  }
+  .mst-block h4{
+    margin:0 0 6px;
+    font-size:13px;
+    font-weight:800;
+    line-height:1.4;
+  }
+  .mk-s{color:var(--good-ink);background:var(--good-bg);}
+  .mk-d{color:var(--warn-ink);background:var(--warn-bg);}
+  .mk-t{color:var(--tip-ink);background:var(--tip-bg);}
+  .mst-block ul{
+    margin:0;
+    padding:0 0 0 1.15em;
+    font-size:14.5px;
+    line-height:1.8;
+  }
+  .mst-block li{margin:2px 0;}
+  .msub-list{
+    list-style:none;
+    margin:9px 0 0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .msub-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    font-size:13.5px;
+    line-height:1.75;
+  }
+  .msub-list .mk{flex:0 0 auto;margin:1px 0 0;white-space:nowrap;}
+  .msub-list .msub-t{flex:1 1 auto;min-width:0;}
+
+  .style-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .sd-card{
+    border:1.6px solid var(--line);
+    border-radius:20px 18px 22px 18px / 18px 22px 18px 20px;
+    padding:14px 14px 12px;
+    background:var(--card-soft);
+  }
+  .sd-head{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:5px 8px;
+    margin-bottom:7px;
+  }
+  .sd-dot{
+    flex:0 0 auto;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--fc);
+  }
+  .sd-name{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:.04em;
+    line-height:1.4;
+    margin:0;
+  }
+  .sd-en{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+  }
+  .sd-score{
+    margin-left:auto;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.02em;
+    color:var(--fc);
+    white-space:nowrap;
+    line-height:1.5;
+    font-variant-numeric:tabular-nums;
+  }
+  .sd-about{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.75;
+    margin:0 0 7px;
+  }
+  .sd-text{
+    font-size:14.5px;
+    line-height:1.88;
+    margin:0;
+    color:var(--ink);
+  }
+  .sd-raw{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin:8px 0 0;
+    letter-spacing:.02em;
+  }
+
+  .scene-card{
+    margin-top:16px;
+    padding:16px 14px 14px;
+    border:1.6px dashed var(--line);
+    border-radius:22px;
+    background:var(--card-soft);
+  }
+  .memo-title{
+    font-family:var(--font-display);
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:.03em;
+    line-height:1.5;
+    margin:0 0 8px;
+  }
+  .scene-list{list-style:none;margin:0;padding:0;}
+  .scene-list li{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 1px;
+    border-bottom:1.5px dashed var(--line-soft);
+    font-size:13.5px;
+    line-height:1.6;
+  }
+  .scene-list li:last-child{border-bottom:none;}
+  .scene-when{flex:1 1 auto;min-width:0;}
+  .scene-style{
+    flex:0 0 auto;
+    font-size:13px;
+    font-weight:800;
+    color:var(--fc);
+    border:1.5px solid var(--fc);
+    border-radius:999px;
+    padding:2px 10px;
+    background:var(--card);
+    white-space:nowrap;
+    line-height:1.5;
+  }
+  .memo-note{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.75;
+    margin:10px 0 0;
+    padding-top:10px;
+    border-top:1px dashed var(--line-soft);
+  }
+
+  .actions{
+    display:flex;
+    flex-wrap:wrap;
+    flex-direction:column;
+    gap:10px;
+    margin-top:18px;
+  }
+  .btn-copy,.btn-prompt{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    min-height:54px;
+    padding:12px 14px;
+    border-radius:18px 16px 18px 16px / 16px 18px 16px 18px;
+    font-size:15.5px;
+    font-weight:800;
+    letter-spacing:.03em;
+    line-height:1.45;
+    text-align:center;
+    text-decoration:none;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .btn-copy{
+    appearance:none;-webkit-appearance:none;
+    border:none;
+    background:var(--sel-bg);
+    color:var(--sel-ink);
+    box-shadow:3px 4px 0 rgba(60,30,25,.18);
+  }
+  .btn-prompt{
+    border:2px solid var(--accent);
+    background:var(--card);
+    color:var(--accent);
+  }
+  .btn-copy:active,.btn-prompt:active{transform:scale(.985);}
+  .btn-copy:focus-visible,.btn-prompt:focus-visible{outline:3px solid var(--accent-bright);outline-offset:2px;}
+  .btn-ic{flex:0 0 auto;width:18px;height:18px;}
+  .manual-copy{width:100%;}
+  .manual-copy p{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:2px 0 6px;
+    text-align:center;
+  }
+  .manual-copy textarea{
+    display:block;
+    width:100%;
+    min-height:230px;
+    padding:10px 12px;
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink);
+    background:var(--card-soft);
+    border:1.6px solid var(--line);
+    border-radius:12px;
+    resize:vertical;
+  }
+  .result-foot{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:2px 10px;
+    margin-top:10px;
+  }
+  .disclaimer{
+    font-size:11.5px;
+    line-height:1.8;
+    color:var(--ink-soft);
+    margin:14px 0 0;
+    padding-top:12px;
+    border-top:1.5px dashed var(--line-soft);
+  }
+
+  .toast{
+    position:fixed;
+    left:0;
+    right:0;
+    margin:0 auto;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translateY(8px);
+    z-index:50;
+    width:fit-content;
+    max-width:calc(100vw - 40px);
+    padding:10px 18px;
+    border-radius:999px;
+    background:var(--toast-bg);
+    color:var(--toast-ink);
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.5;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    box-shadow:0 8px 22px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+  .web-hint{
+    font-size:12.5px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin:2px 0 0;
+    text-align:center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .s-bar span,.mp-bub,.mp-you{animation:none;}
+    .qprog span,.toast{transition:none;}
+  }
+
+  /* ================= 広い画面（タブレット・PC） ================= */
+  @media (min-width: 900px){
+    .wrap{max-width:980px;padding:0 28px;}
+    .home-narrow{max-width:720px;margin:0 auto;}
+    .hero{padding-top:calc(22px + env(safe-area-inset-top));}
+    .hero-art{width:330px;}
+    .result-card{padding:26px 26px 22px;}
+    .res-grid{
+      display:grid;
+      grid-template-columns:400px minmax(0,1fr);
+      gap:22px;
+      align-items:start;
+    }
+    .map-col{position:sticky;top:18px;}
+    .style-grid{grid-template-columns:1fr 1fr;gap:14px;}
+    .mst{flex-direction:row;}
+    .mst-block{flex:1 1 0;min-width:0;}
+    .actions{flex-direction:row;}
+    .actions .btn-copy,.actions .btn-prompt{flex:1 1 0;}
+    .actions .manual-copy,.actions .web-hint{flex:1 1 100%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============================== ホーム ============================== -->
+  <section id="screen-home" class="screen" aria-label="ホーム">
+    <div class="home-narrow">
+      <header class="hero">
+        <svg class="hero-art" viewBox="0 0 300 180" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-linecap="round">
+            <path d="M10 34 l7 -5" stroke="var(--c-competing)" stroke-width="3.4" opacity=".5" transform="rotate(-8 10 34)"/>
+            <path d="M286 44 l7 4" stroke="var(--c-collaborating)" stroke-width="3.4" opacity=".5"/>
+            <path d="M286 132 l6 -5" stroke="var(--c-accommodating)" stroke-width="3.4" opacity=".5"/>
+            <path d="M9 138 l7 3" stroke="var(--c-avoiding)" stroke-width="3.4" opacity=".5"/>
+            <circle cx="294" cy="88" r="2.4" fill="var(--c-compromising)" opacity=".6"/>
+            <circle cx="6" cy="88" r="2.4" fill="var(--c-compromising)" opacity=".6"/>
+          </g>
+          <g transform="rotate(-1.4 150 90)">
+            <rect x="24" y="16" width="252" height="148" rx="20" fill="var(--card)" stroke="var(--line-strong)" stroke-width="2"/>
+            <rect x="116" y="5" width="68" height="19" rx="2.5" fill="var(--tape)" transform="rotate(-3 150 14)"/>
+            <path d="M56 90 Q104 87 150 90 T244 90" fill="none" stroke="var(--line-strong)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M150 42 Q152 66 150 90 T150 140" fill="none" stroke="var(--line-strong)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M150 106 Q158 118 150 128" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round"/>
+            <circle cx="76" cy="62" r="10.5" fill="var(--c-competing)" fill-opacity=".86"/>
+            <circle cx="224" cy="62" r="8" fill="var(--c-collaborating)" fill-opacity=".86"/>
+            <circle cx="150" cy="90" r="11" fill="var(--c-compromising)" fill-opacity=".86"/>
+            <circle cx="76" cy="120" r="8" fill="var(--c-avoiding)" fill-opacity=".86"/>
+            <circle cx="224" cy="120" r="10.5" fill="var(--c-accommodating)" fill-opacity=".86"/>
+            <path d="M150 118 Q150 128 158 128 Q150 128 150 138 Q150 128 142 128 Q150 128 150 118 Z" fill="var(--accent-bright)" stroke="var(--card)" stroke-width="1.6" stroke-linejoin="round"/>
+            <g font-family="Hiragino Maru Gothic ProN, Hiragino Sans, sans-serif" font-size="10.5" font-weight="700" fill="var(--ink-soft)">
+              <text x="90" y="66">競争</text>
+              <text x="211" y="66" text-anchor="end">協調</text>
+              <text x="133" y="94" text-anchor="end">妥協</text>
+              <text x="90" y="124">回避</text>
+              <text x="211" y="124" text-anchor="end">順応</text>
+            </g>
+          </g>
+        </svg>
+        <h1>対立スタイル診断</h1>
+        <p class="hero-sub">もめごと絵地図<br>あなたは、もめごとをどうおさめる？</p>
+        <span class="hero-pill">TKIの5スタイル ・ 全25問</span>
+      </header>
+
+      <section id="peopleSection" class="panel" hidden aria-labelledby="peopleTitle">
+        <h2 class="panel-title" id="peopleTitle">これまでの絵地図</h2>
+        <p class="panel-sub">タップすると結果を開きます。途中のものは続きから答えられます。</p>
+        <div id="peopleList" class="people-list"></div>
+      </section>
+
+      <form id="startForm" class="panel start-panel" autocomplete="off" novalidate>
+        <h2 class="panel-title">だれの絵地図を描く？</h2>
+        <label class="field-label" for="nameInput">名前（ニックネームでOK）</label>
+        <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="例：しょこさん" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="field-hint">家族や友だちの名前も入れれば、結果を分けて保存できます。</p>
+        <button type="submit" class="btn-primary" id="startBtn">この名前で診断をはじめる</button>
+        <p class="start-meta">全25問 ・ 約3〜4分 ・ 1問ごとに自動保存</p>
+      </form>
+
+      <div id="samePanel" class="panel same-panel" hidden>
+        <p class="same-msg" id="sameMsg"></p>
+        <div class="same-actions">
+          <button type="button" class="btn-primary" id="samePrimary">結果を見る</button>
+          <button type="button" class="btn-secondary" id="sameRestart">もう一度はじめる（回答をクリア）</button>
+        </div>
+        <div class="same-center">
+          <button type="button" class="linkish" id="sameCancel">キャンセル</button>
+        </div>
+      </div>
+
+      <details class="panel about-panel">
+        <summary>対立スタイル（TKI）って？ 診断の中身</summary>
+        <div class="about-body">
+          <p><strong>TKI（トーマス＝キルマン対立モード）</strong>は、ケネス・トーマスとラルフ・キルマンが1974年に発表した、もめごと（対立）への向き合い方を5つのスタイルで見るモデルです。</p>
+          <p>たて軸が<strong>主張性</strong>（自分の希望をどこまで通そうとするか）、よこ軸が<strong>協調性</strong>（相手の希望をどこまでかなえようとするか）。この2つの組み合わせで、スタイルは5つに分かれます。</p>
+          <p><strong>5つのスタイル</strong>：競争（はっきり主張して勝ちにいく）／ 協調（両方が納得する第三の案を一緒に探す）／ 妥協（お互い少しずつ譲って素早く着地）／ 回避（いったん引いて波風を避ける）／ 順応（相手に譲って関係を守る）</p>
+          <p>この診断は、TKIの考え方をもとにした<strong>独自の25問（各スタイル5問・5段階）</strong>です。公式のTKIは2つの文から一方を選ぶ強制選択式（30組）なので、このページの点数は公式のTKIの数値とは比べられません。</p>
+          <p>大事なのは「どのスタイルにも良い・悪いがあるわけではない」ということ。5つのスタイルは、場面に応じて使い分けたい道具のようなものです。高く出たスタイルは「よく使うスタイル」で、得意・不得意ではありません。</p>
+          <p>※ 結果は「いまの自分の見え方」を写した鏡のようなもの。医学的な診断ではなく、採用・適性の判断にも使えません。</p>
+        </div>
+      </details>
+
+      <p class="footer-note">対立スタイル(TKI)診断 ／ GREEDY SHOKO</p>
+    </div>
+  </section>
+
+  <!-- ============================== 質問 ============================== -->
+  <section id="screen-quiz" class="screen" aria-label="質問" hidden>
+    <div class="quiz-narrow">
+      <div class="qbar">
+        <div class="qbar-row">
+          <button type="button" class="ghost-btn" id="quizHome">← ホーム</button>
+          <span class="q-person" id="qPerson"></span>
+          <span class="q-count" id="qCount" aria-live="polite">1 / 25</span>
+        </div>
+        <div class="qprog" aria-hidden="true"><span id="qprogFill"></span></div>
+      </div>
+      <p class="quiz-note">仕事でも家族でも友だちでも、何かでもめごとになったときの、ふだんの自分を思い浮かべて答えてください。タップすると次の質問へ進みます。</p>
+      <div class="qcard">
+        <p class="qnum" id="qNum">Q.1</p>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+        <div class="qfoot">
+          <button type="button" class="ghost-btn" id="prevBtn">← ひとつ前へ</button>
+          <button type="button" class="linkish" id="toResultBtn" hidden>結果へ戻る</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 結果 ============================== -->
+  <section id="screen-result" class="screen" aria-label="結果" hidden>
+    <div class="res-topbar">
+      <button type="button" class="ghost-btn" id="resHome">← ホーム</button>
+      <span class="res-top-name" id="resTopName"></span>
+    </div>
+    <article class="result-card" id="resultCard">
+      <h2 class="res-name" id="resName"></h2>
+      <p class="res-sub" id="resSub"></p>
+
+      <section class="hero-res" id="heroRes" aria-label="主役とサブのスタイル">
+        <div class="tape tape-l" aria-hidden="true"></div>
+        <div class="tape tape-r" aria-hidden="true"></div>
+        <p class="hr-kicker">あなたの主役スタイル</p>
+        <p class="hr-main" id="hrMain"></p>
+        <p class="hr-en" id="hrEn"></p>
+        <div class="hr-badges" id="hrBadges"></div>
+        <p class="hr-pair" id="hrPair"></p>
+      </section>
+
+      <div class="res-grid">
+        <div class="map-col">
+          <div class="map-wrap">
+            <svg id="map" viewBox="0 0 340 316" role="img" aria-labelledby="mapTitle mapDesc"></svg>
+          </div>
+          <div class="map-legend" aria-hidden="true">
+            <span><i class="lg-star">★</i>あなたの重心</span>
+            <span><i class="lg-bub"></i>スタイル（丸の大きさ＝スコア）</span>
+          </div>
+          <div class="axis-read">
+            <p class="ar-line"><span>あなたの重心</span><span class="ar-pair">主張性 <b id="arAssert">50</b>%</span><span class="ar-sep" aria-hidden="true">／</span><span class="ar-pair">協調性 <b id="arCoop">50</b>%</span></p>
+            <p class="ar-note">5つのスタイルのスコアから出した、あなたのいまの立ち位置です。</p>
+          </div>
+        </div>
+        <div class="detail-col">
+          <h3 class="sec-title">5つのスタイルのスコア</h3>
+          <ul class="score-list" id="scoreList"></ul>
+        </div>
+      </div>
+
+      <div id="mainCard"></div>
+      <div id="subCard"></div>
+
+      <section class="r-sec" aria-labelledby="sdTitle">
+        <h3 class="sec-title" id="sdTitle">5つのスタイルそれぞれの読み解き</h3>
+        <div class="style-grid" id="styleList"></div>
+      </section>
+
+      <section class="scene-card" aria-labelledby="sceneTitle">
+        <h3 class="memo-title" id="sceneTitle">こんな場面では、このスタイル</h3>
+        <ul class="scene-list" id="sceneList"></ul>
+        <p class="memo-note">※ どのスタイルにも良い・悪いがあります。大切なのは、場面に合ったスタイルを選べること。高く出たスタイルは「よく使うスタイル」で、得意・不得意ではありません。</p>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn-copy" id="copyBtn">
+          <svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="11" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9"/></svg>
+          結果をコピーしてLINEなどで送る
+        </button>
+        <p class="web-hint">結果はこの端末のブラウザに名前ごとに保存されます。<br>送るには、ボタンを押して出てくる文章をコピーしてね。</p>
+        <div class="manual-copy" id="manualCopy" hidden>
+          <p>下の文章を長押しして「コピー」してください</p>
+          <textarea id="manualText" readonly aria-label="コピー用の結果テキスト"></textarea>
+        </div>
+      </div>
+
+      <div class="result-foot">
+        <button type="button" class="linkish" id="editLink">回答を見直す</button>
+        <button type="button" class="linkish" id="homeLink2">別の人・ホームへ</button>
+      </div>
+
+      <p class="disclaimer">※ この診断は、トーマス＝キルマン対立モード（TKI、Thomas &amp; Kilmann, 1974）の考え方をもとにした独自の25問セルフチェックです。各スタイル5問（5〜25点）を0〜100%に換算した自己報告のスコアで、公式のTKI（強制選択式30組）の数値や、他の人との比較（偏差値・パーセンタイル）ではありません。医学的な診断や、採用・適性の判断には使えません。</p>
+    </article>
+    <p class="footer-note">対立スタイル(TKI)診断 ／ GREEDY SHOKO</p>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* ============================================================
+     質問（全25問・各スタイル5問）
+     Thomas-Kilmann の5モードをもとにした独自項目。
+     並びは5スタイルが固まらないようシャッフルしている。
+     ============================================================ */
+  var ITEMS = [
+    ["意見が食い違ったら、まず自分の考えをはっきり伝える。", "competing"],
+    ["食い違いが起きたら、両方が納得できる第三の案を一緒に探したい。", "collaborating"],
+    ["もめごとになりそうな話題は、いったん話を変えてやり過ごす。", "avoiding"],
+    ["相手が強くこだわっているなら、自分の意見は引っ込める。", "accommodating"],
+    ["意見が対立したら、お互い半分ずつ譲る折衷案を出したくなる。", "compromising"],
+
+    ["自分が正しいと思うことは、相手が反対しても引かない。", "competing"],
+    ["もめごとよりも関係を大事にして、相手に合わせるほうを選ぶ。", "accommodating"],
+    ["相手が本当は何を大事にしているのか、詳しく聞いてみたくなる。", "collaborating"],
+    ["長引かせるより、ほどほどのところで早めに決着をつけたい。", "compromising"],
+    ["意見がぶつかりそうなときは、その場から離れて冷静になりたい。", "avoiding"],
+
+    ["大事な場面では、自信をもって「こうしたい」と押し通す。", "competing"],
+    ["今は話しても仕方ないと思って、結論を先延ばしにする。", "avoiding"],
+    ["時間がかかっても、お互いの希望をできるだけ両方かなえたい。", "collaborating"],
+    ["自分が折れれば丸く収まるなら、それでいいと思う。", "accommodating"],
+    ["「じゃあ真ん中を取ろう」と提案するほうだ。", "compromising"],
+
+    ["話し合いでは、つい主導権を握って自分のペースに進めたくなる。", "competing"],
+    ["相手の案と自分の案を組み合わせて、もっと良い形にできないか考える。", "collaborating"],
+    ["相手の気持ちや事情を考えると、自分の希望は我慢しがちだ。", "accommodating"],
+    ["争いになりそうな場面では、あえて何も言わずに静かにする。", "avoiding"],
+    ["時間がないときは、お互いが少しずつ我慢する形でまとめる。", "compromising"],
+
+    ["譲れない一線があると、最後まで自分の案を通そうとする。", "competing"],
+    ["「ここは譲るから、ここは譲って」と条件をやり取りして落としどころを探す。", "compromising"],
+    ["もめごとは、お互いの考えを知る良いチャンスだと思う。", "collaborating"],
+    ["面倒な対立は、時間が解決してくれるのを待つほうだ。", "avoiding"],
+    ["「私は後回しでいいよ」と、自然にゆずってしまう。", "accommodating"]
+  ];
+
+  var ORDER = ["competing", "collaborating", "compromising", "avoiding", "accommodating"];
+  var BAND_LABELS = ["ほとんど使わない", "控えめ", "ほどほど", "よく使う", "得意な主力"];
+
+  var OPTIONS = [
+    { v: 1, label: "全然あてはまらない" },
+    { v: 2, label: "あまりあてはまらない" },
+    { v: 3, label: "どちらともいえない" },
+    { v: 4, label: "まああてはまる" },
+    { v: 5, label: "とてもあてはまる" }
+  ];
+
+  /* ============================================================
+     2軸マップ上の5スタイルの位置
+       x … 協調性（0=低い 〜 1=高い）
+       y … 主張性（0=低い 〜 1=高い）
+     ============================================================ */
+  var POS = {
+    competing:     { x: 0.16, y: 0.84 },
+    collaborating: { x: 0.84, y: 0.84 },
+    compromising:  { x: 0.50, y: 0.50 },
+    avoiding:      { x: 0.16, y: 0.16 },
+    accommodating: { x: 0.84, y: 0.16 }
+  };
+
+  /* ============================================================
+     5スタイルの読み解き
+     ============================================================ */
+  var STYLES = {
+    competing: {
+      jp: "競争", en: "Competing", cvar: "--c-competing",
+      tagline: "はっきり主張して、勝ちにいく",
+      about: "自分の意見や大事にしていることを、はっきり主張して通そうとするスタイル。主張性が高く協調性が低い位置にあり、急ぎの決断や、譲れないものを守るときに力を発揮します。",
+      bands: [
+        "「競争」をほとんど使わない配置。自分の意見を前に出すより、相手や場に合わせて丸くおさめることが多いでしょう。穏やかでいられる一方、大事な場面で「私はこう思う」を言いそびれていないか、ときどき確かめてみてください。",
+        "「競争」は控えめ。ふだんは相手に合わせますが、ここぞというときには自分の考えをはっきり伝えられます。押しが強すぎる印象を与えにくく、必要なときだけ主張できる人です。",
+        "「競争」はほどほど。自分から進んで押し通すことは多くないものの、大事なことではちゃんと意見を言えます。場面に応じて、主張するか引くかを選べる配置です。",
+        "「競争」をよく使う配置。意見が食い違うと、自分の考えをはっきり伝えて通そうとする場面が多いでしょう。決断が早く、周りを引っ張る力があります。そのぶん、相手が引き下がったままになっていないかにも目を向けると安心です。",
+        "「競争」が主力の配置。自分の考えをはっきり主張し、譲れないものは最後まで通そうとする力が強い人です。リーダー役や、急いで決めなければならない場面で力を発揮します。周りが本音を飲み込みやすいので、あとから意見を聞くひと手間が関係をやわらげます。"
+      ],
+      strengths: [
+        "決断が早く、いざというときに引っ張っていける",
+        "譲れない一線を守れるので、意志がはっきり伝わる"
+      ],
+      drains: [
+        "相手が引き下がり、本音を言ってもらえなくなることがある",
+        "「勝ち負け」になりやすく、あとに関係がぎくしゃくしやすい"
+      ],
+      tips: [
+        "主張の前に「私が大事にしたいのは〜」と理由をひとこと添える",
+        "相手の案のいいところを1つ言ってから、自分の案を出す"
+      ],
+      mainRead: "あなたのもめごと対応の主役は「競争」。はっきり主張して、自分の大事なものを守ろうとする力があります。あなたが「こうしたい」と一歩前に出ることで、迷っている場に方向が決まります。",
+      subRead: "脇役に「競争」があると、ふだんはやわらかく合わせる人でも、ここぞという場面ではしっかり意見を言える人になります。"
+    },
+    collaborating: {
+      jp: "協調", en: "Collaborating", cvar: "--c-collaborating",
+      tagline: "両方が納得する第三の案を、一緒に探す",
+      about: "自分の希望も相手の希望も、両方かなえようとするスタイル。主張性も協調性も高い位置にあり、対立を「一緒に解く問題」に変えます。時間はかかりますが、複雑で大事な問題ほど力を発揮します。",
+      bands: [
+        "「協調」をほとんど使わない配置。じっくり話し合って答えを探すより、折衷したり相手に合わせたりして決着をつけることが多いでしょう。急ぐ場面では合理的ですが、時間をかけるともっと良い案が生まれることもあります。",
+        "「協調」は控えめ。必要なら歩み寄れますが、基本は早めに決着するほうを好みます。大事な問題でだけ、時間をかけて一緒に案を探してみると新しい道が見つかります。",
+        "「協調」はほどほど。相手の考えを聞きつつ、自分の希望も伝えて、どちらもまあまあ納得できる形を探せます。ときには、もう一歩踏み込んで「両方かなう案」をねらってもいいかもしれません。",
+        "「協調」をよく使う配置。意見が食い違ったら、お互いの話を聞き、両方が納得できる案を探そうとするでしょう。話し合いの場をあたためる力があります。そのぶん時間がかかるので、期限だけは先に決めておくと安心です。",
+        "「協調」が主力の配置。両方の希望をていねいに聞き、第三の案を一緒に作ろうとする人です。複雑な問題や、関係を長く続けたい相手との対立で、とても力を発揮します。全部の問題に使うと疲れるので、大事な場面に絞るのが長く続けるコツです。"
+      ],
+      strengths: [
+        "両者が納得できる第三の案を作れる",
+        "相手の本音を引き出し、問題の根本を見つけられる"
+      ],
+      drains: [
+        "時間とエネルギーがかかり、疲れやすい",
+        "相手が話し合いに乗り気でないと、空回りして消耗する"
+      ],
+      tips: [
+        "全部の問題で使わず、大事な問題に絞る",
+        "先に「○時までに決める」と期限を決める"
+      ],
+      mainRead: "あなたのもめごと対応の主役は「協調」。食い違っても、両方が納得できる第三の案を一緒に探そうとします。あきらめずに話し合える力は、時間をかけても納得したい場面でこそ光ります。",
+      subRead: "脇役に「協調」があると、自分を通す・折れるのどちらかだけで終わらず、「両方いい方法はない？」と一歩聞いてみる余白が生まれます。"
+    },
+    compromising: {
+      jp: "妥協", en: "Compromising", cvar: "--c-compromising",
+      tagline: "お互い少しずつ譲って、素早く着地",
+      about: "お互いが少しずつ譲り、半分ずつ納得できる落としどころを探すスタイル。主張性も協調性も中くらいの位置にあり、時間がないときや、対等な立場どうしのまとめ役に向いています。",
+      bands: [
+        "「妥協」をほとんど使わない配置。折衷案で手早くまとめるより、自分の案を通すか、相手に合わせるか、はたまた引くかに分かれやすいでしょう。早く済ませたいときは、「半分ずつ」の案も選択肢に入れてみてください。",
+        "「妥協」は控えめ。必要なら折衷案を出しますが、ふだんは自分の案か相手の案かに寄りがちです。急ぎの場面で「じゃあ真ん中で」と言えると、切り上げがぐっと楽になります。",
+        "「妥協」はほどほど。ここぞというときは折衷案で手早く着地できます。片方に寄りすぎたときは、自分から「半分ずつ」を持ち出してもいいでしょう。",
+        "「妥協」をよく使う配置。意見が対立したら、お互い少しずつ譲る折衷案で早めに決着をつけるほうでしょう。手際よく話をまとめる力があります。そのぶん、本当は何が大事だったかが流されていないか、気をつけたいところです。",
+        "「妥協」が主力の配置。対立したら、お互い半分ずつ譲る形で素早く着地させる人です。時間がないときや、対等な立場どうしのまとめ役で力を発揮します。大事な問題では、着地の前に「本当は何が一番欲しいか」をひとつだけ確かめると、あとでモヤモヤしにくくなります。"
+      ],
+      strengths: [
+        "早く、公平感のある着地を作れる",
+        "双方が少しずつ満足できるので、納得感が残る"
+      ],
+      drains: [
+        "「半分ずつ」で終わると、本当の希望が置き去りになりやすい",
+        "大事な場面でもつい折衷にして、あとでモヤモヤすることがある"
+      ],
+      tips: [
+        "着地の前に「これだけは譲れない」を1つ決めておく",
+        "「期限つきの暫定案」として折衷し、あとで見直す"
+      ],
+      mainRead: "あなたのもめごと対応の主役は「妥協」。お互い少しずつ譲る落としどころを、手早く見つける力があります。芯を残したまま早く着地できるので、周りからは「話が早い人」として頼りにされやすいでしょう。",
+      subRead: "脇役に「妥協」があると、こだわりすぎそうなときに「ここは半分ずつ」と着地させられます。"
+    },
+    avoiding: {
+      jp: "回避", en: "Avoiding", cvar: "--c-avoiding",
+      tagline: "いったん引いて、波風を避ける",
+      about: "その場では争わず、話題をそらしたり、少し時間を置いたりするスタイル。主張性も協調性も低い位置にあり、どうでもよい争いを避け、冷静になる時間を作ります。",
+      bands: [
+        "「回避」をほとんど使わない配置。もめごとから逃げずに、その場で向き合うほうでしょう。粘り強さがある一方で、どうでもよい争いにもエネルギーを使ってしまわないか気をつけてください。",
+        "「回避」は控えめ。必要なときは距離を取れますが、基本はその場で話し合うほうを選びます。しんどい場面では、少し時間を置く選択もありだと知っておくと楽になります。",
+        "「回避」はほどほど。真正面からぶつかるより、少し引いて様子を見てから動くことができます。引くだけにならないよう、後で向き合う日だけは決めておくと安心です。",
+        "「回避」をよく使う配置。もめごとになりそうな場面では、その場を離れたり、話題を変えたりして波風を避けるほうでしょう。刺激から身を守るのが上手です。ただ、先延ばしにしたことが大きくなっていないか、ときどき見返してみてください。",
+        "「回避」が主力の配置。対立しそうな場面では、いったん引いて様子を見る人です。どうでもよい争いに巻き込まれにくく、ひとりで考えを整理するのが得意です。大事なことまで「まあいいか」と流してしまわないよう、向き合う日時を決めておくと安心です。"
+      ],
+      strengths: [
+        "不要な争いを避け、冷静になる時間を作れる",
+        "感情的にならず、落ち着いて様子を見られる"
+      ],
+      drains: [
+        "問題が残ったまま、あとで大きくなることがある",
+        "「何も思っていない」ように見られ、モヤモヤを抱えやすい"
+      ],
+      tips: [
+        "引くときは「今は話さないだけ」とひとこと伝える",
+        "後で向き合う日時を決めて、期限つきで引く"
+      ],
+      mainRead: "あなたのもめごと対応の主役は「回避」。いったん引いて距離を置き、波風を立てずにやり過ごす力があります。感情的になる前にすっと離れられるので、大きな衝突を避けやすい人です。",
+      subRead: "脇役に「回避」があると、燃え上がりそうな場面でいったん距離を置き、頭を冷やしてから戻る余白が生まれます。"
+    },
+    accommodating: {
+      jp: "順応", en: "Accommodating", cvar: "--c-accommodating",
+      tagline: "相手に譲って、関係を守る",
+      about: "自分の希望を控えめにして、相手に合わせるスタイル。主張性が低く協調性が高い位置にあり、関係を大事にします。相手が強いこだわりを持っているときや、自分のほうが間違っているかもしれないときに力を発揮します。",
+      bands: [
+        "「順応」をほとんど使わない配置。自分から折れて相手に合わせることは少ないでしょう。自分の希望を大切にできる一方、相手が遠慮しているときには、少しだけ先に譲ってみると関係がやわらぎます。",
+        "「順応」は控えめ。必要なら相手に合わせますが、ふだんは自分の意見もちゃんと言うほうです。大事な場面では、あえて引いてみるのもひとつの手です。",
+        "「順応」はほどほど。相手の希望に合わせることも、自分の意見を言うことも、場面に応じて選べます。大切なところでは、飲み込みすぎていないかだけ確かめてみてください。",
+        "「順応」をよく使う配置。もめごとよりも関係を大事にして、相手に合わせることを選ぶほうでしょう。相手を安心させるやわらかさがあります。そのぶん、自分の本音が後回しになりやすいので、ときどき「私はどうしたい？」と聞いてあげてください。",
+        "「順応」が主力の配置。相手を優先し、自分が折れることで丸く収めようとする人です。関係を守る力と、相手に安心感を与える包容力があります。遠慮が積もってしんどくなりやすいので、大事なことの前には「ここだけは譲れない」を1つ決めておくと、自分の気持ちも守れます。"
+      ],
+      strengths: [
+        "関係を大事にし、場を丸くおさめられる",
+        "相手を安心させる、やわらかい包容力がある"
+      ],
+      drains: [
+        "自分の本音が飲み込まれ、しんどさが残りやすい",
+        "「相手に悪いから」と合わせ続けて、あとで爆発しやすい"
+      ],
+      tips: [
+        "譲る前に「これは本当に譲っていいことか」を1度考える",
+        "飲み込んだ気持ちは、信頼できる人にひとこと話す"
+      ],
+      mainRead: "あなたのもめごと対応の主役は「順応」。もめごとよりも関係を大事にして、相手に合わせることを選ぶやわらかさがあります。あなたが折れることで場が丸く収まる場面は多く、相手も安心して本音を出しやすくなります。ただ、大事な希望まで飲み込んでいないかだけ、ときどき自分に聞いてあげてください。",
+      subRead: "脇役に「順応」があると、相手を立てるやわらかさが生まれます。そのぶん、自分の希望まで飲み込みすぎないように。"
+    }
+  };
+
+  /* ============================================================
+     主役 × サブ の組み合わせひとこと（20通り）
+     ============================================================ */
+  var PAIR = {
+    "competing>collaborating": "主役の「競争」に「協調」が加わると、自分を通すだけで終わらせず、相手の大事なことも聞いたうえで第三の案を探せるようになります。",
+    "competing>compromising": "主役の「競争」に「妥協」が加わると、押し切るところと折れるところの線引きができ、早めに着地できます。",
+    "competing>avoiding": "主役の「競争」に「回避」が加わると、本気のときだけ戦い、どうでもよいことであえて引けるので、無駄な争いが減ります。",
+    "competing>accommodating": "主役の「競争」に「順応」が加わると、ふだんは相手に合わせつつ、大事なところは譲らないメリハリが出ます。",
+    "collaborating>competing": "主役の「協調」に「競争」が加わると、相手に合わせるばかりでなく、大事なところでは自分の意見もはっきり伝えられます。",
+    "collaborating>compromising": "主役の「協調」に「妥協」が加わると、時間をかける場面と、早めに着地する場面を選び分けられます。",
+    "collaborating>avoiding": "主役の「協調」に「回避」が加わると、相手が乗り気でないときはいったん引いて、タイミングを待てます。",
+    "collaborating>accommodating": "主役の「協調」に「順応」が加わると、相手の希望をまず受け止めるやわらかさが出ます。大事な希望は飲み込みすぎないように。",
+    "compromising>competing": "主役の「妥協」に「競争」が加わると、四分六分くらいに自分よりに押す場面もつくれます。",
+    "compromising>collaborating": "主役の「妥協」に「協調」が加わると、折衷の前にいちど「両方かなう案はない？」と立ち止まれるので、大事な問題で後悔が減ります。",
+    "compromising>avoiding": "主役の「妥協」に「回避」が加わると、どうでもよい対立はそっと引いて、要るものだけで折り合えます。",
+    "compromising>accommodating": "主役の「妥協」に「順応」が加わると、折衷案が自分に不利になりやすいので、譲る前に「これで自分もまあ納得」を確かめると安心です。",
+    "avoiding>competing": "主役の「回避」に「競争」が加わると、引くだけではなく、ここぞというときにはちゃんと主張できます。",
+    "avoiding>collaborating": "主役の「回避」に「協調」が加わると、いったん引いたあとで、両方が納得できる案を探しに戻れます。",
+    "avoiding>compromising": "主役の「回避」に「妥協」が加わると、先延ばしにせず、早めに折り合って切り上げられます。",
+    "avoiding>accommodating": "主役の「回避」に「順応」が加わると、ぶつかりそうなときはそっと相手に合わせて収めがち。自分の希望はあとから誰かに話して、ためこまないように。",
+    "accommodating>competing": "主役の「順応」に「競争」が加わると、ふだんは合わせても、譲れない一線ではちゃんと自分の意見を言えます。",
+    "accommodating>collaborating": "主役の「順応」に「協調」が加わると、相手に合わせるだけでなく、「両方かなう方法はない？」と一緒に探せます。",
+    "accommodating>compromising": "主役の「順応」に「妥協」が加わると、一方的に折れるのではなく、半分ずつ譲る形で自分も納得して着地できます。",
+    "accommodating>avoiding": "主役の「順応」に「回避」が加わると、ぶつかりそうな場面でそっと身を引いてやり過ごしやすい配置。自分の希望をためこまないよう、話せる相手を持っておくと安心です。"
+  };
+
+  /* ============================================================
+     場面で選ぶヒント
+     ============================================================ */
+  var SCENES = [
+    { when: "急いで決めなきゃいけない", style: "competing" },
+    { when: "大事な問題で、話し合う時間はある", style: "collaborating" },
+    { when: "時間がなくて、対等な立場どうし", style: "compromising" },
+    { when: "どうでもいい争い・少し距離を置きたい", style: "avoiding" },
+    { when: "相手が強いこだわりを持っている・関係を最優先したい", style: "accommodating" }
+  ];
+
+  /* ============================================================
+     保存キー（1人・1問ごとに別キー）
+       tki_v1_person_<pid>   受検者の名前 {id,name,created,createdStr}
+       tki_v1_ans_<pid>_<n>  各回答 "1".."5"（n = 1..25）
+       tki_v1_step_<pid>     次に答える設問の位置（0..25）
+       tki_v1_result_<pid>   結果のキャッシュ {name,date,savedAt,scores,main,sub,axis}
+       tki_v1_current        いま開いている受検者の pid
+       tki_v1_latest         最後に開いた結果の読み解き用サマリー
+     ============================================================ */
+  var PREFIX = "tki_v1_";
+  var K_PERSON = PREFIX + "person_";
+  var K_ANS = PREFIX + "ans_";
+  var K_STEP = PREFIX + "step_";
+  var K_RESULT = PREFIX + "result_";
+  var K_CURRENT = PREFIX + "current";
+  var K_LATEST = PREFIX + "latest";
+
+  function ansKey(pid, idx0){ return K_ANS + pid + "_" + (idx0 + 1); }
+  function stepKey(pid){ return K_STEP + pid; }
+  function resultKey(pid){ return K_RESULT + pid; }
+  function personKey(pid){ return K_PERSON + pid; }
+
+  /* localStorage が使えない画面（プライベートブラウズ等）でも、
+     その場で最後まで受けられるよう、メモリにも控える */
+  var memStore = {};
+  function safeGet(key){
+    try{ var v = localStorage.getItem(key); if(v !== null) return v; }catch(e){}
+    return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+  }
+  function safeSet(key, val){
+    val = String(val);
+    try{ localStorage.setItem(key, val); return; }catch(e){}
+    memStore[key] = val;
+  }
+  function safeRemove(key){
+    try{ localStorage.removeItem(key); }catch(e){}
+    delete memStore[key];
+  }
+  function parseJSON(s){
+    if(!s) return null;
+    try{ return JSON.parse(s); }catch(e){ return null; }
+  }
+
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function slashDate(iso){ return iso ? String(iso).replace(/-/g, "/") : ""; }
+  function jpDate(iso){
+    var p = String(iso || "").split("-");
+    if(p.length === 3){ return (+p[0]) + "年" + (+p[1]) + "月" + (+p[2]) + "日"; }
+    return iso || "";
+  }
+
+  function newPid(){
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* ============ 受検者 ============ */
+  function getPerson(pid){
+    var p = parseJSON(safeGet(personKey(pid)));
+    if(p && p.id && p.name){ return p; }
+    return null;
+  }
+  function listPeople(){
+    var out = [];
+    var seen = {};
+    function addKey(k){
+      if(!k || k.indexOf(K_PERSON) !== 0){ return; }
+      var p = parseJSON(safeGet(k));
+      if(p && p.id && p.name && !seen[p.id]){
+        seen[p.id] = true;
+        out.push(p);
+      }
+    }
+    try{
+      for(var i = 0; i < localStorage.length; i++){ addKey(localStorage.key(i)); }
+    }catch(e){}
+    for(var mk in memStore){
+      if(Object.prototype.hasOwnProperty.call(memStore, mk)){ addKey(mk); }
+    }
+    out.sort(function(a, b){ return (b.created || 0) - (a.created || 0); });
+    return out;
+  }
+  function findPersonByName(name){
+    var people = listPeople();
+    for(var i = 0; i < people.length; i++){
+      if(people[i].name === name){ return people[i]; }
+    }
+    return null;
+  }
+
+  /* ============ 回答 ============ */
+  function getAnswers(pid){
+    var arr = [];
+    for(var i = 0; i < ITEMS.length; i++){ arr.push(safeGet(ansKey(pid, i))); }
+    return arr;
+  }
+  function isAnswered(pid, idx){ return safeGet(ansKey(pid, idx)) !== null; }
+  function answeredCount(pid){
+    var c = 0;
+    for(var i = 0; i < ITEMS.length; i++){ if(isAnswered(pid, i)){ c++; } }
+    return c;
+  }
+  function allAnswered(pid){ return answeredCount(pid) === ITEMS.length; }
+  function firstUnanswered(pid){
+    for(var i = 0; i < ITEMS.length; i++){ if(!isAnswered(pid, i)){ return i; } }
+    return -1;
+  }
+  function parseResult(pid){
+    var r = parseJSON(safeGet(resultKey(pid)));
+    if(r && r.scores && typeof r.scores === "object"){ return r; }
+    return null;
+  }
+
+  /* ============ 採点（各スタイル5問 / 5〜25点 / 0〜100%換算） ============ */
+  function computeScores(ans){
+    var raw = { competing: 0, collaborating: 0, compromising: 0, avoiding: 0, accommodating: 0 };
+    for(var i = 0; i < ITEMS.length; i++){
+      var v = parseInt(ans[i], 10);
+      if(isNaN(v) || v < 1 || v > 5){ v = 3; }
+      raw[ITEMS[i][1]] += v;
+    }
+    var out = {};
+    for(var j = 0; j < ORDER.length; j++){
+      var k = ORDER[j];
+      var r = raw[k];
+      var pct = Math.round((r - 5) / 20 * 100);
+      var band = pct < 20 ? 0 : pct < 40 ? 1 : pct < 60 ? 2 : pct < 80 ? 3 : 4;
+      out[k] = { raw: r, pct: pct, band: band };
+    }
+    return out;
+  }
+  function rankStyles(scores){
+    return ORDER.slice().sort(function(a, b){
+      var d = scores[b].pct - scores[a].pct;
+      if(d) return d;
+      return ORDER.indexOf(a) - ORDER.indexOf(b);
+    });
+  }
+  function mainStyle(scores){ return rankStyles(scores)[0]; }
+  function subStyle(scores){ return rankStyles(scores)[1]; }
+
+  /* 重心（5つのスタイルのスコアを重みにした、2軸マップ上の立ち位置） */
+  function axisOf(scores){
+    var sum = 0, wx = 0, wy = 0;
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      var w = scores[k].pct;
+      sum += w;
+      wx += w * POS[k].x;
+      wy += w * POS[k].y;
+    }
+    if(sum <= 0){
+      return { x: 0.5, y: 0.5, assert: 50, coop: 50 };
+    }
+    var x = wx / sum, y = wy / sum;
+    return { x: x, y: y, assert: Math.round(y * 100), coop: Math.round(x * 100) };
+  }
+
+  /* ============ 画面状態 ============ */
+  var state = {
+    pid: null,
+    qIndex: 0,
+    result: null,
+    samePid: null,
+    advancing: false
+  };
+  var advTimer = null;
+  var toastTimer = null;
+
+  function $(id){ return document.getElementById(id); }
+
+  function showScreen(name){
+    $("screen-home").hidden = (name !== "home");
+    $("screen-quiz").hidden = (name !== "quiz");
+    $("screen-result").hidden = (name !== "result");
+  }
+
+  function showToast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+  }
+
+  function round1(n){ return Math.round(n * 10) / 10; }
+  function f1(n){ return String(round1(n)); }
+
+  /* 星型（きらり）のパス */
+  function sparklePath(cx, cy, R){
+    return "M" + f1(cx) + " " + f1(cy - R)
+      + " Q" + f1(cx) + " " + f1(cy) + " " + f1(cx + R) + " " + f1(cy)
+      + " Q" + f1(cx) + " " + f1(cy) + " " + f1(cx) + " " + f1(cy + R)
+      + " Q" + f1(cx) + " " + f1(cy) + " " + f1(cx - R) + " " + f1(cy)
+      + " Q" + f1(cx) + " " + f1(cy) + " " + f1(cx) + " " + f1(cy - R) + " Z";
+  }
+
+  /* ============ ホーム描画 ============ */
+  function miniMapSvg(scores){
+    var x0 = 5, x1 = 39, y0 = 5, y1 = 41;
+    var mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    var out = '<svg viewBox="0 0 44 46" aria-hidden="true">';
+    out += '<line x1="' + x0 + '" y1="' + my + '" x2="' + x1 + '" y2="' + my + '" stroke="var(--line)" stroke-width="1"/>';
+    out += '<line x1="' + mx + '" y1="' + y0 + '" x2="' + mx + '" y2="' + y1 + '" stroke="var(--line)" stroke-width="1"/>';
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      var px = x0 + POS[k].x * (x1 - x0);
+      var py = y1 - POS[k].y * (y1 - y0);
+      var r = 2.2 + scores[k].pct * 0.036;
+      out += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="' + f1(r) + '" fill="var(' + STYLES[k].cvar + ')" fill-opacity=".8"/>';
+    }
+    var ax = axisOf(scores);
+    var ux = x0 + ax.x * (x1 - x0), uy = y1 - ax.y * (y1 - y0);
+    out += '<path d="' + sparklePath(ux, uy, 3.8) + '" fill="var(--accent-bright)" stroke="var(--card)" stroke-width=".9"/>';
+    out += '</svg>';
+    return out;
+  }
+
+  function renderPeople(){
+    var people = listPeople();
+    var sec = $("peopleSection");
+    var list = $("peopleList");
+    list.innerHTML = "";
+    if(!people.length){
+      sec.hidden = true;
+      return;
+    }
+    sec.hidden = false;
+    for(var i = 0; i < people.length; i++){
+      (function(p){
+        var count = answeredCount(p.id);
+        var complete = (count === ITEMS.length);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "person-card";
+
+        var mini = document.createElement("span");
+        mini.className = "person-mini";
+
+        var info = document.createElement("span");
+        info.className = "person-info";
+        var nm = document.createElement("span");
+        nm.className = "person-name";
+        nm.textContent = p.name;
+        var meta = document.createElement("span");
+        meta.className = "person-meta";
+
+        if(complete){
+          var res = parseResult(p.id);
+          var scores = (res && res.scores) ? res.scores : computeScores(getAnswers(p.id));
+          mini.innerHTML = miniMapSvg(scores);
+          var d = res && res.date ? res.date : (p.createdStr || "");
+          var mk = STYLES[mainStyle(scores)];
+          meta.textContent = "主役 " + mk.jp + " ・ " + slashDate(d);
+          btn.setAttribute("aria-label", p.name + " の結果を開く（主役 " + mk.jp + "）");
+        }else{
+          mini.innerHTML = '<svg viewBox="0 0 44 46" aria-hidden="true"><line x1="5" y1="23" x2="39" y2="23" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="2 3"/><line x1="22" y1="5" x2="22" y2="41" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="22" cy="23" r="2.2" fill="var(--accent)"/></svg>';
+          var cd = p.createdStr ? slashDate(p.createdStr) + " 開始 ・ " : "";
+          meta.textContent = cd + count + " / 25問";
+          btn.setAttribute("aria-label", p.name + " の続きから答える");
+        }
+        info.appendChild(nm);
+        info.appendChild(meta);
+        var arrow = document.createElement("span");
+        arrow.className = "person-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+        btn.appendChild(mini);
+        btn.appendChild(info);
+        btn.appendChild(arrow);
+        btn.addEventListener("click", function(){ openPerson(p.id); });
+        list.appendChild(btn);
+      })(people[i]);
+    }
+  }
+
+  function setStartInputDefault(){
+    var input = $("nameInput");
+    input.value = "";
+    input.placeholder = "例：あゆちゃん";
+  }
+
+  function hideSamePanel(){
+    $("samePanel").hidden = true;
+    state.samePid = null;
+  }
+
+  function showSamePanel(person){
+    state.samePid = person.id;
+    var count = answeredCount(person.id);
+    var complete = (count === ITEMS.length);
+    var msg = $("sameMsg");
+    var primary = $("samePrimary");
+    var restart = $("sameRestart");
+    if(complete){
+      var res = parseResult(person.id);
+      var d = res && res.date ? slashDate(res.date) : "";
+      msg.textContent = "「" + person.name + "」の絵地図はすでにあります" + (d ? "（" + d + " 受検）" : "") + "。";
+      primary.textContent = "結果を見る";
+      primary.setAttribute("data-act", "view");
+      restart.textContent = "もう一度はじめる（回答をクリア）";
+    }else{
+      msg.textContent = "「" + person.name + "」の回答が途中（" + count + " / 25問）あります。";
+      primary.textContent = "続きから（" + (Math.min(count + 1, 25)) + "問目）";
+      primary.setAttribute("data-act", "resume");
+      restart.textContent = "最初からはじめる（回答をクリア）";
+    }
+    $("samePanel").hidden = false;
+    try{ $("samePanel").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+  }
+
+  function startFlow(rawName){
+    var name = String(rawName || "").replace(/^\s+|\s+$/g, "");
+    if(!name){
+      showToast("名前を入れてください");
+      $("nameInput").focus();
+      return;
+    }
+    var existing = findPersonByName(name);
+    if(existing){
+      showSamePanel(existing);
+      return;
+    }
+    var pid = newPid();
+    var person = { id: pid, name: name, created: Date.now(), createdStr: todayStr() };
+    safeSet(personKey(pid), JSON.stringify(person));
+    safeSet(K_CURRENT, pid);
+    safeSet(stepKey(pid), "0");
+    hideSamePanel();
+    renderPeople();
+    state.pid = pid;
+    state.qIndex = 0;
+    state.result = null;
+    $("nameInput").value = "";
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  function clearAnswers(pid){
+    for(var i = 0; i < ITEMS.length; i++){ safeRemove(ansKey(pid, i)); }
+    safeRemove(stepKey(pid));
+    safeRemove(resultKey(pid));
+    var p = getPerson(pid);
+    var latest = safeGet(K_LATEST) || "";
+    if(p && latest.indexOf("名前: " + p.name + "\n") >= 0){ safeRemove(K_LATEST); }
+  }
+
+  function openPerson(pid){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    if(allAnswered(pid)){
+      showResult(pid, false);
+    }else{
+      resumeQuiz(pid);
+    }
+  }
+
+  function resumeQuiz(pid){
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    var saved = parseInt(safeGet(stepKey(pid)), 10);
+    var un = firstUnanswered(pid);
+    var idx = 0;
+    if(!isNaN(saved) && saved >= 0 && saved <= 24){
+      idx = saved;
+    }else if(un >= 0){
+      idx = un;
+    }
+    if(un >= 0 && isAnswered(pid, idx)){
+      idx = un;
+    }
+    state.qIndex = idx;
+    state.result = null;
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ 質問画面 ============ */
+  function renderQuestion(){
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    var person = getPerson(pid);
+    $("qPerson").textContent = person ? person.name : "";
+    $("qCount").textContent = (idx + 1) + " / 25";
+    $("qprogFill").style.width = Math.round(((idx + 1) / ITEMS.length) * 100) + "%";
+    $("qNum").textContent = "Q." + (idx + 1);
+    $("qText").textContent = ITEMS[idx][0];
+
+    var cur = safeGet(ansKey(pid, idx));
+    var opts = $("opts");
+    opts.innerHTML = "";
+    for(var i = 0; i < OPTIONS.length; i++){
+      (function(o){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.setAttribute("data-v", String(o.v));
+        b.setAttribute("role", "radio");
+        var sel = (cur === String(o.v));
+        b.setAttribute("aria-checked", sel ? "true" : "false");
+        if(sel){ b.classList.add("selected"); }
+
+        var num = document.createElement("span");
+        num.className = "opt-num";
+        num.textContent = String(o.v);
+        var lab = document.createElement("span");
+        lab.className = "opt-label";
+        lab.textContent = o.label;
+        var marks = document.createElement("span");
+        marks.className = "opt-marks";
+        marks.setAttribute("aria-hidden", "true");
+        for(var j = 0; j < 5; j++){
+          var pip = document.createElement("i");
+          pip.className = "pip";
+          marks.appendChild(pip);
+        }
+        b.appendChild(num);
+        b.appendChild(lab);
+        b.appendChild(marks);
+        b.addEventListener("click", function(){ selectOption(o.v); });
+        opts.appendChild(b);
+      })(OPTIONS[i]);
+    }
+    $("prevBtn").disabled = (idx === 0);
+    var canBack = allAnswered(pid) && !!parseResult(pid);
+    $("toResultBtn").hidden = !canBack;
+  }
+
+  function markSelected(v){
+    var btns = $("opts").querySelectorAll(".opt");
+    for(var i = 0; i < btns.length; i++){
+      var on = (btns[i].getAttribute("data-v") === String(v));
+      btns[i].classList.toggle("selected", on);
+      btns[i].setAttribute("aria-checked", on ? "true" : "false");
+    }
+  }
+
+  function selectOption(v){
+    if(state.advancing){ return; }
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    safeSet(ansKey(pid, idx), String(v));
+    markSelected(v);
+    state.advancing = true;
+    clearTimeout(advTimer);
+    advTimer = setTimeout(function(){
+      state.advancing = false;
+      if(idx < ITEMS.length - 1){
+        var next = idx + 1;
+        state.qIndex = next;
+        safeSet(stepKey(pid), String(next));
+        renderQuestion();
+        window.scrollTo(0, 0);
+      }else{
+        safeSet(stepKey(pid), "25");
+        if(allAnswered(pid)){
+          finishQuiz();
+        }else{
+          var un = firstUnanswered(pid);
+          state.qIndex = (un >= 0 ? un : idx);
+          renderQuestion();
+          window.scrollTo(0, 0);
+        }
+      }
+    }, 230);
+  }
+
+  function prevQuestion(){
+    if(state.advancing){ return; }
+    if(state.qIndex <= 0){ return; }
+    state.qIndex = state.qIndex - 1;
+    safeSet(stepKey(state.pid), String(state.qIndex));
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function editAnswers(){
+    if(!state.pid){ return; }
+    state.qIndex = 0;
+    safeSet(stepKey(state.pid), "0");
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  function finishQuiz(){
+    showResult(state.pid, true);
+    showToast("25問、おつかれさま！絵地図ができました");
+  }
+
+  /* ============ 結果画面 ============ */
+  function showResult(pid, isNew){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    var ans = getAnswers(pid);
+    var scores = computeScores(ans);
+    var prev = parseResult(pid);
+    var today = todayStr();
+    var date = (prev && prev.date) ? prev.date : today;
+    if(isNew || !prev){ date = today; }
+    var res = {
+      name: person.name,
+      date: date,
+      savedAt: Date.now(),
+      scores: scores,
+      main: mainStyle(scores),
+      sub: subStyle(scores),
+      axis: axisOf(scores)
+    };
+    safeSet(resultKey(pid), JSON.stringify(res));
+    safeSet(K_CURRENT, pid);
+    var latest = buildLatestText(res);
+    if(safeGet(K_LATEST) !== latest){ safeSet(K_LATEST, latest); }
+    state.pid = pid;
+    state.result = res;
+    renderResult(res);
+    showScreen("result");
+    window.scrollTo(0, 0);
+  }
+
+  /* 2軸マップ（横軸：協調性、縦軸：主張性） */
+  function mapSvgInner(scores){
+    var x0 = 30, x1 = 310, y0 = 36, y1 = 284;
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    var ax = axisOf(scores);
+    var out = "";
+    out += '<title id="mapTitle">2軸マップ（横軸：協調性、縦軸：主張性）</title>';
+    var desc = "";
+    for(var i = 0; i < ORDER.length; i++){
+      if(i){ desc += "、"; }
+      desc += STYLES[ORDER[i]].jp + " " + scores[ORDER[i]].pct + "%";
+    }
+    desc += "。あなたの重心は、主張性 " + ax.assert + "%、協調性 " + ax.coop + "%。";
+    out += '<desc id="mapDesc">' + desc + '</desc>';
+
+    out += '<rect class="mp-bg" x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" rx="20"/>';
+    out += '<line class="mp-mid" x1="' + cx + '" y1="' + y0 + '" x2="' + cx + '" y2="' + y1 + '"/>';
+    out += '<line class="mp-mid" x1="' + x0 + '" y1="' + cy + '" x2="' + x1 + '" y2="' + cy + '"/>';
+    out += '<text class="mp-cap" x="' + cx + '" y="' + (y0 - 13) + '" text-anchor="middle">▲ 主張性（高い）</text>';
+    out += '<text class="mp-cap" x="' + cx + '" y="' + (y1 + 25) + '" text-anchor="middle">▼ 主張性（低い）</text>';
+    out += '<text class="mp-cap" transform="rotate(-90 14 ' + cy + ')" x="14" y="' + cy + '" text-anchor="middle">協調性（低い）</text>';
+    out += '<text class="mp-cap" transform="rotate(90 326 ' + cy + ')" x="326" y="' + cy + '" text-anchor="middle">協調性（高い）</text>';
+
+    /* 5つのスタイル（丸の大きさ＝スコア） */
+    for(var j = 0; j < ORDER.length; j++){
+      var k = ORDER[j], st = STYLES[k], sc = scores[k];
+      var px = x0 + POS[k].x * (x1 - x0);
+      var py = y1 - POS[k].y * (y1 - y0);
+      var r = 7 + sc.pct * 0.15;
+      out += '<circle class="mp-bub" cx="' + f1(px) + '" cy="' + f1(py) + '" r="' + f1(r) + '" fill="var(' + st.cvar + ')" fill-opacity=".24" stroke="var(' + st.cvar + ')" stroke-width="2.6"/>';
+      var ly = (POS[k].y < 0.5) ? (py - r - 7) : (py + r + 17);
+      var lbl = st.jp + '<tspan class="mp-pct" dx="4">' + sc.pct + '%</tspan>';
+      out += '<text class="mp-nhalo mp-name" x="' + f1(px) + '" y="' + f1(ly) + '" text-anchor="middle">' + lbl + '</text>';
+      out += '<text class="mp-name" x="' + f1(px) + '" y="' + f1(ly) + '" text-anchor="middle" style="fill:var(' + st.cvar + ')">' + lbl + '</text>';
+    }
+
+    /* あなたの重心★ */
+    var ux = x0 + ax.x * (x1 - x0);
+    var uy = y1 - ax.y * (y1 - y0);
+    out += '<g class="mp-you">';
+    out += '<circle class="mp-ring" cx="' + f1(ux) + '" cy="' + f1(uy) + '" r="13.5"/>';
+    out += '<path class="mp-star" d="' + sparklePath(ux, uy, 8.2) + '"/>';
+    out += '</g>';
+    return out;
+  }
+
+  function scoreRowHtml(k, s){
+    var st = STYLES[k], sc = s[k];
+    return '<li class="score-row" style="--fc:var(' + st.cvar + ')">'
+      + '<div class="score-top">'
+      + '<span class="s-dot" aria-hidden="true"></span>'
+      + '<span class="s-name">' + st.jp + '</span>'
+      + '<span class="s-band">' + BAND_LABELS[sc.band] + '</span>'
+      + '<span class="s-pct">' + sc.pct + '<small>%</small></span>'
+      + '</div>'
+      + '<div class="s-bar" aria-hidden="true"><span style="width:' + sc.pct + '%"></span></div>'
+      + '</li>';
+  }
+
+  function mainCardHtml(key, s){
+    var st = STYLES[key], sc = s[key];
+    function list(arr){ return arr.map(function(t){ return '<li>' + t + '</li>'; }).join(""); }
+    return '<section class="ms-card" style="--fc:var(' + st.cvar + ')" aria-label="主役スタイル">'
+      + '<header class="ms-head">'
+      + '<span class="ms-role">主役スタイル</span>'
+      + '<span class="ms-pct">' + sc.pct + '%</span>'
+      + '<h3 class="ms-name">' + st.jp + '<span class="ms-en">' + st.en + '</span></h3>'
+      + '</header>'
+      + '<p class="ms-tag">' + st.tagline + '</p>'
+      + '<p class="ms-about">' + st.about + '</p>'
+      + '<p class="ms-read">' + st.mainRead + '</p>'
+      + '<div class="mst">'
+      + '<div class="mst-block"><h4><span class="mk mk-s">強み</span></h4><ul>' + list(st.strengths) + '</ul></div>'
+      + '<div class="mst-block"><h4><span class="mk mk-d">消耗ポイント</span></h4><ul>' + list(st.drains) + '</ul></div>'
+      + '<div class="mst-block"><h4><span class="mk mk-t">仲良くやるコツ</span></h4><ul>' + list(st.tips) + '</ul></div>'
+      + '</div>'
+      + '</section>';
+  }
+
+  function subCardHtml(key, s){
+    var st = STYLES[key], sc = s[key];
+    return '<section class="ms-card ms-sub" style="--fc:var(' + st.cvar + ')" aria-label="サブスタイル">'
+      + '<header class="ms-head">'
+      + '<span class="ms-role">サブスタイル</span>'
+      + '<span class="ms-pct">' + sc.pct + '%</span>'
+      + '<h3 class="ms-name">' + st.jp + '<span class="ms-en">' + st.en + '</span></h3>'
+      + '</header>'
+      + '<p class="ms-tag">' + st.tagline + '</p>'
+      + '<p class="ms-read" style="margin-bottom:0">' + st.subRead + '</p>'
+      + '<ul class="msub-list">'
+      + '<li><span class="mk mk-s">強み</span><span class="msub-t">' + st.strengths[0] + '</span></li>'
+      + '<li><span class="mk mk-d">消耗</span><span class="msub-t">' + st.drains[0] + '</span></li>'
+      + '<li><span class="mk mk-t">コツ</span><span class="msub-t">' + st.tips[0] + '</span></li>'
+      + '</ul>'
+      + '</section>';
+  }
+
+  function styleCardHtml(k, s){
+    var st = STYLES[k], sc = s[k];
+    return '<article class="sd-card" style="--fc:var(' + st.cvar + ')">'
+      + '<header class="sd-head">'
+      + '<span class="sd-dot" aria-hidden="true"></span>'
+      + '<h3 class="sd-name">' + st.jp + '</h3>'
+      + '<span class="sd-en">' + st.en + '</span>'
+      + '<span class="sd-score">' + sc.pct + '% ・ ' + BAND_LABELS[sc.band] + '</span>'
+      + '</header>'
+      + '<p class="sd-about">' + st.about + '</p>'
+      + '<p class="sd-text">' + st.bands[sc.band] + '</p>'
+      + '<p class="sd-raw">' + sc.raw + ' / 25点（5問・5〜25点の範囲）</p>'
+      + '</article>';
+  }
+
+  function renderResult(res){
+    var s = res.scores;
+    var main = res.main || mainStyle(s);
+    var sub = res.sub || subStyle(s);
+    var ax = res.axis || axisOf(s);
+    var mf = STYLES[main], sf = STYLES[sub];
+
+    $("resName").textContent = res.name + " の対立スタイル";
+    $("resSub").textContent = "対立スタイル(TKI)診断 ・ " + jpDate(res.date);
+    $("resTopName").textContent = res.name;
+
+    /* ヒーローカード */
+    $("heroRes").style.setProperty("--fc", "var(" + mf.cvar + ")");
+    $("hrMain").textContent = mf.jp;
+    $("hrEn").textContent = mf.en + " ／ " + mf.tagline;
+    var tie = (s[main].pct === s[sub].pct);
+    $("hrBadges").innerHTML =
+      '<span class="hr-badge" style="--fc:var(' + mf.cvar + ')"><i>主役</i>' + mf.jp + ' <b>' + s[main].pct + '%</b></span>'
+      + '<span class="hr-badge" style="--fc:var(' + sf.cvar + ')"><i>サブ</i>' + sf.jp + ' <b>' + s[sub].pct + '%</b>'
+      + (tie ? '<span class="tie">同点</span>' : '') + '</span>';
+    $("hrPair").textContent = PAIR[main + ">" + sub] || "";
+
+    /* 2軸マップ */
+    $("map").innerHTML = mapSvgInner(s);
+    $("arAssert").textContent = String(ax.assert);
+    $("arCoop").textContent = String(ax.coop);
+
+    /* スコア・カード類 */
+    $("scoreList").innerHTML = ORDER.map(function(k){ return scoreRowHtml(k, s); }).join("");
+    $("mainCard").innerHTML = mainCardHtml(main, s);
+    $("subCard").innerHTML = subCardHtml(sub, s);
+    $("styleList").innerHTML = ORDER.map(function(k){ return styleCardHtml(k, s); }).join("");
+    $("sceneList").innerHTML = SCENES.map(function(sc){
+      var st = STYLES[sc.style];
+      return '<li><span class="scene-when">' + sc.when + '</span><span class="scene-style" style="--fc:var(' + st.cvar + ')">' + st.jp + '</span></li>';
+    }).join("");
+
+    $("manualCopy").hidden = true;
+    $("manualText").value = "";
+  }
+
+  /* ============ コピー用テキスト ============ */
+  function buildLineText(res){
+    var s = res.scores;
+    var main = res.main || mainStyle(s);
+    var sub = res.sub || subStyle(s);
+    var ax = res.axis || axisOf(s);
+    var lines = [
+      "🤝 対立スタイル(TKI)診断",
+      res.name + " の対立スタイル ／ " + slashDate(res.date),
+      "",
+      "主役：" + STYLES[main].jp + "（" + STYLES[main].en + "）" + s[main].pct + "%",
+      "サブ：" + STYLES[sub].jp + "（" + STYLES[sub].en + "）" + s[sub].pct + "%",
+      ""
+    ];
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      lines.push("・" + STYLES[k].jp + "　" + s[k].pct + "%（" + s[k].raw + "/25点・" + BAND_LABELS[s[k].band] + "）");
+    }
+    lines.push("");
+    lines.push("主張性 " + ax.assert + "% ／ 協調性 " + ax.coop + "%");
+    var pair = PAIR[main + ">" + sub] || "";
+    if(pair){ lines.push("ひとこと：" + pair); }
+    lines.push("※ もめごとへの向き合い方を5つのスタイルで見る自己チェックです（公式TKIの数値ではありません）。");
+    return lines.join("\n");
+  }
+
+  function buildLatestText(res){
+    var s = res.scores;
+    var main = res.main || mainStyle(s);
+    var sub = res.sub || subStyle(s);
+    var ax = res.axis || axisOf(s);
+    var lines = [
+      "【対立スタイル(TKI)診断 最新結果】",
+      "名前: " + res.name,
+      "受検日: " + res.date,
+      "主役スタイル: " + STYLES[main].jp + "（" + s[main].pct + "%・" + BAND_LABELS[s[main].band] + "）",
+      "サブスタイル: " + STYLES[sub].jp + "（" + s[sub].pct + "%・" + BAND_LABELS[s[sub].band] + "）"
+    ];
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      lines.push(STYLES[k].jp + ": " + s[k].raw + "/25点（" + s[k].pct + "%・" + BAND_LABELS[s[k].band] + "）");
+    }
+    lines.push("主張性: " + ax.assert + "% ／ 協調性: " + ax.coop + "%");
+    var pair = PAIR[main + ">" + sub] || "";
+    if(pair){ lines.push("ひとこと: " + pair); }
+    lines.push("※ 各スタイル5問・5〜25点を0〜100%に換算した自己チェック。公式TKI（強制選択式30組）の数値ではありません。");
+    return lines.join("\n");
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+    }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyResult(){
+    if(!state.result){ return; }
+    var text = buildLineText(state.result);
+    /* ミニアプリの画面（iPhone等）ではブラウザのクリップボード書き込みが使えないため、
+       コピー用の文章を選択できるテキスト欄に必ず表示し、
+       旧式のコピーが使える環境ではあわせてクリップボードへも入れる */
+    var ok = false;
+    try{ ok = legacyCopy(text); }catch(e){ ok = false; }
+    $("manualText").value = text;
+    $("manualCopy").hidden = false;
+    try{ $("manualCopy").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+    if(ok){ showToast("コピーしました！LINEに貼ってね"); }
+    else{ showToast("下の文章を長押しして「コピー」してね"); }
+  }
+
+  /* ============ ナビゲーション ============ */
+  function goHome(){
+    hideSamePanel();
+    renderPeople();
+    setStartInputDefault();
+    state.result = null;
+    showScreen("home");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ イベント ============ */
+  $("startForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    startFlow($("nameInput").value);
+  });
+  $("nameInput").addEventListener("input", function(){
+    if(!$("samePanel").hidden){ hideSamePanel(); }
+  });
+  $("samePrimary").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    var act = this.getAttribute("data-act");
+    hideSamePanel();
+    if(act === "view"){ openPerson(pid); }
+    else{ resumeQuiz(pid); }
+  });
+  $("sameRestart").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    clearAnswers(pid);
+    hideSamePanel();
+    resumeQuiz(pid);
+    showToast("最初からはじめます");
+  });
+  $("sameCancel").addEventListener("click", hideSamePanel);
+
+  $("quizHome").addEventListener("click", goHome);
+  $("prevBtn").addEventListener("click", prevQuestion);
+  $("toResultBtn").addEventListener("click", function(){
+    if(state.pid && allAnswered(state.pid)){ showResult(state.pid, false); }
+  });
+
+  $("resHome").addEventListener("click", goHome);
+  $("homeLink2").addEventListener("click", goHome);
+  $("editLink").addEventListener("click", editAnswers);
+  $("copyBtn").addEventListener("click", copyResult);
+
+  window.addEventListener("keydown", function(e){
+    if($("screen-quiz").hidden){ return; }
+    if(e.metaKey || e.ctrlKey || e.altKey){ return; }
+    var t = e.target;
+    if(t && t.tagName && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")){ return; }
+    var k = e.key;
+    if(k >= "1" && k <= "5"){
+      e.preventDefault();
+      selectOption(parseInt(k, 10));
+    }else if(k === "ArrowLeft"){
+      e.preventDefault();
+      prevQuestion();
+    }
+  });
+
+  /* ============ 初期化（読み込み時は保存データを書き換えない） ============ */
+  renderPeople();
+  setStartInputDefault();
+  showScreen("home");
+})();
+</script>
+</body>
+</html>
