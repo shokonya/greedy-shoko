@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fdf6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a211c" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<title>🔥 モチベーション診断（全24問）</title>
+<style>
+/* =====================================================================
+   モチベーション診断 — 「こころの燃料びん ノート」
+   ---------------------------------------------------------------------
+   MOTIF: 温かなパステルの画用紙に、4色の手描きカードと燃料のびん。
+     ・4つの燃料＝4色のパステル（はちみつ・そらいろ・みんと・ももいろ）。
+       バー・ゲージ・カード・スコアに一貫して使う。
+     ・ゲージは外発（ももいろ）→成長（みんと）→意味（そらいろ）→
+       内発（はちみつ）のグラデーション。
+     ・手描き感：テープで留めたカード、少しゆがんだ角丸、破線の仕切り、
+       うっすらドット罫線、丸ゴシックの見出し。
+     ・ライト：生成り紙にパステル。ダーク：夜の画用紙に同じパステルを灯す。
+   ===================================================================== */
+  :root{
+    color-scheme: light dark;
+    --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    --font-display: "Jua", "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+
+    --bg: #fdf6ee;
+    --bg-2: #fbe7d6;
+    --card: #fffdf8;
+    --card-soft: #fcf5ea;
+    --ink: #44342f;
+    --ink-soft: #6b5750;
+    --ink-faint: #7f6c64;
+    --accent: #b0552a;
+    --accent-soft: #fbe3d6;
+    --gold: #8a6118;
+    --line: rgba(140,92,70,.30);
+    --line-soft: rgba(140,92,70,.16);
+    --line-strong: rgba(140,92,70,.56);
+    --shadow: 0 12px 28px rgba(120,80,50,.12), 0 1px 2px rgba(120,80,50,.08);
+    --bar-bg: rgba(253,246,238,.92);
+    --dot: rgba(160,110,80,.22);
+
+    --btn-bg1: #ad4a2b;
+    --btn-bg2: #b2532f;
+    --btn-ink: #fffaf4;
+    --sel-bg: #7a4630;
+    --sel-ink: #fffaf4;
+    --toast-bg: #4a352c;
+    --toast-ink: #fffaf2;
+
+    /* 4つの燃料の色（ゲージの左=外発 から 右=内発 の順に並ぶ） */
+    --c-fun: #9c5908;        /* 楽しさ・好奇心 — はちみつ */
+    --c-value: #2f68a0;      /* 意味・価値 — そらいろ */
+    --c-growth: #1c765b;     /* 成長・達成 — みんと */
+    --c-calm: #a5486a;       /* 安心・調和 — ももいろ */
+
+    /* ゲージのグラデーション（外発→内発） */
+    --g-out: #f0b3c7;
+    --g-m1: #a9dcc6;
+    --g-m2: #a9cdec;
+    --g-in: #f6cc7c;
+
+    /* 燃料のやわらかい地色 */
+    --q-fun: #fdeccb;
+    --q-value: #e1eefb;
+    --q-growth: #dbf2e8;
+    --q-calm: #fbe3ec;
+
+    /* テープ・下地のパステル */
+    --z-in: #fde3b0;
+    --z-mid: #fdf0c8;
+    --z-out: #f6dce8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #2a211c;
+      --bg-2: #1f1814;
+      --card: #362b25;
+      --card-soft: #40332b;
+      --ink: #fbf0e4;
+      --ink-soft: #dcc9bb;
+      --ink-faint: #c3ae9f;
+      --accent: #f0a07e;
+      --accent-soft: #4e372b;
+      --gold: #e8bc7a;
+      --line: rgba(244,200,170,.24);
+      --line-soft: rgba(244,200,170,.12);
+      --line-strong: rgba(244,200,170,.50);
+      --shadow: 0 14px 32px rgba(0,0,0,.42);
+      --bar-bg: rgba(42,33,28,.92);
+      --dot: rgba(245,205,175,.10);
+
+      --btn-bg1: #e79870;
+      --btn-bg2: #d98560;
+      --btn-ink: #2b1a12;
+      --sel-bg: #f3c3a8;
+      --sel-ink: #2b1a12;
+      --toast-bg: #fbf0e4;
+      --toast-ink: #2b1a12;
+
+      --c-fun: #f3c474;
+      --c-value: #8fc0e8;
+      --c-growth: #7fd2b0;
+      --c-calm: #f09cba;
+
+      --g-out: #7b4a60;
+      --g-m1: #34665a;
+      --g-m2: #33587a;
+      --g-in: #7b5c20;
+
+      --q-fun: #44381f;
+      --q-value: #23364b;
+      --q-growth: #1f3a31;
+      --q-calm: #46283a;
+
+      --z-in: #4a3a1f;
+      --z-mid: #463a22;
+      --z-out: #4a2f3c;
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.75;
+    color:var(--ink);
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 13% 6%, rgba(255,196,152,.20), transparent 42%),
+      radial-gradient(circle at 89% 8%, rgba(160,214,186,.18), transparent 40%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding-bottom:calc(44px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color:transparent;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:radial-gradient(var(--dot) .8px, transparent .8px);
+    background-size:18px 18px;
+    opacity:.42;
+  }
+  [hidden]{display:none !important;}
+  button,input,textarea{font:inherit;color:inherit;}
+  button{cursor:pointer;}
+  small{font-size:.72em;}
+  .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 14px;}
+
+  /* ================= ホーム ================= */
+  .hero{text-align:center;padding:calc(14px + env(safe-area-inset-top)) 6px 4px;}
+  .hero-art{display:block;width:min(258px,72vw);height:auto;margin:0 auto -2px;}
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(26px,7vw,36px);
+    line-height:1.32;
+    letter-spacing:.06em;
+    margin:0 0 4px;
+  }
+  .hero-underline{display:block;width:168px;height:10px;margin:0 auto 8px;}
+  .hero-sub{font-size:14px;color:var(--ink-soft);letter-spacing:.05em;margin:0 0 10px;line-height:1.65;}
+  .hero-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.05em;
+    color:var(--gold);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px 14px;
+    background:var(--card-soft);
+    line-height:1.5;
+  }
+
+  .panel{
+    position:relative;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:24px 20px 23px 21px / 20px 24px 21px 23px;
+    padding:18px 16px 16px;
+    box-shadow:var(--shadow);
+    margin-top:14px;
+  }
+  .panel-title{
+    font-family:var(--font-display);
+    font-size:18.5px;
+    font-weight:600;
+    letter-spacing:.04em;
+    line-height:1.45;
+    margin:0 0 2px;
+  }
+  .panel-sub{font-size:13px;color:var(--ink-soft);margin:0 0 12px;line-height:1.65;}
+
+  .people-list{display:flex;flex-direction:column;gap:10px;}
+  .person-card{
+    appearance:none;-webkit-appearance:none;
+    width:100%;
+    min-height:68px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    background:var(--card-soft);
+    border:1.5px solid var(--line);
+    border-radius:19px 17px 21px 18px / 18px 21px 17px 20px;
+    padding:9px 12px;
+    color:var(--ink);
+    transition:transform .08s, border-color .2s, box-shadow .2s;
+    touch-action:manipulation;
+  }
+  .person-card:active{transform:scale(.985);}
+  .person-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .person-mini{
+    flex:0 0 auto;
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:var(--card);
+    border:1px solid var(--line-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .person-mini svg{width:44px;height:46px;display:block;}
+  .person-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .person-name{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:17.5px;
+    letter-spacing:.03em;
+    line-height:1.4;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .person-meta{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .person-arrow{
+    flex:0 0 auto;
+    font-family:var(--font-display);
+    font-size:24px;
+    line-height:1;
+    color:var(--accent);
+    opacity:.85;
+  }
+
+  .field-label{display:block;font-size:13.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;}
+  .name-input{
+    display:block;
+    width:100%;
+    min-height:52px;
+    padding:12px 14px;
+    font-size:17px;
+    color:var(--ink);
+    background:var(--card-soft);
+    border:1.5px solid var(--line);
+    border-radius:15px 14px 16px 14px;
+    appearance:none;-webkit-appearance:none;
+  }
+  .name-input::placeholder{color:var(--ink-faint);opacity:1;}
+  .name-input:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+  .field-hint{font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin:8px 0 14px;}
+
+  .btn-primary{
+    appearance:none;-webkit-appearance:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    min-height:54px;
+    padding:13px 16px;
+    border:none;
+    border-radius:17px 15px 18px 16px;
+    font-size:16.5px;
+    font-weight:800;
+    letter-spacing:.04em;
+    line-height:1.4;
+    color:var(--btn-ink);
+    background:linear-gradient(135deg, var(--btn-bg1) 0%, var(--btn-bg2) 100%);
+    box-shadow:0 6px 16px rgba(72,35,22,.18);
+    transition:transform .08s, filter .2s;
+    touch-action:manipulation;
+  }
+  .btn-primary:active{transform:scale(.985);}
+  .btn-primary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .btn-secondary{
+    appearance:none;-webkit-appearance:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:50px;
+    padding:12px 14px;
+    border:1.5px solid var(--line);
+    border-radius:17px 15px 18px 16px;
+    background:var(--card-soft);
+    color:var(--ink);
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.4;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .btn-secondary:active{transform:scale(.985);}
+  .btn-secondary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .start-meta{text-align:center;font-size:12px;color:var(--ink-soft);margin:12px 0 0;letter-spacing:.02em;}
+
+  .same-panel{border-color:var(--accent);background:var(--card-soft);}
+  .same-msg{font-size:14.5px;font-weight:700;line-height:1.7;margin:0 0 12px;}
+  .same-actions{display:flex;flex-direction:column;gap:9px;}
+
+  .about-panel{background:var(--card-soft);}
+  .about-panel summary{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-height:44px;
+    padding:2px 2px;
+    cursor:pointer;
+    font-family:var(--font-display);
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.03em;
+    line-height:1.5;
+  }
+  .about-panel summary::-webkit-details-marker{display:none;}
+  .about-panel summary::after{
+    content:"＋";
+    flex:0 0 auto;
+    font-family:var(--font-body);
+    color:var(--accent);
+    font-size:18px;
+    line-height:1;
+  }
+  .about-panel[open] summary::after{content:"−";}
+  .about-body p{font-size:13.5px;color:var(--ink-soft);line-height:1.85;margin:10px 0;}
+  .about-body p strong{color:var(--ink);}
+  .about-body h3{
+    font-family:var(--font-display);
+    font-size:14.5px;
+    font-weight:600;
+    letter-spacing:.03em;
+    color:var(--ink);
+    margin:14px 0 4px;
+  }
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px;}
+  .about-grid.five{grid-template-columns:1fr;}
+  .ag-item{
+    background:var(--card);
+    border:1px solid var(--line-soft);
+    border-radius:14px 12px 15px 13px;
+    padding:8px 10px;
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+  .ag-item b{display:block;color:var(--ink);font-size:13.5px;line-height:1.5;}
+  .ag-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0;}
+  .ag-dot.fun{background:var(--c-fun);}
+  .ag-dot.value{background:var(--c-value);}
+  .ag-dot.growth{background:var(--c-growth);}
+  .ag-dot.calm{background:var(--c-calm);}
+
+  .footer-note{text-align:center;font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft);margin:18px 0 6px;}
+
+  /* ================= 質問 ================= */
+  .quiz-narrow{max-width:620px;margin:0 auto;}
+  .qbar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    margin:0 -14px;
+    padding:10px 16px 9px;
+    padding-top:calc(10px + env(safe-area-inset-top));
+    background:var(--bar-bg);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .qbar-row{display:flex;align-items:center;gap:8px;}
+  .ghost-btn{
+    appearance:none;-webkit-appearance:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    flex:0 0 auto;
+    min-height:44px;
+    padding:8px 12px;
+    border-radius:13px;
+    border:1px solid var(--line);
+    background:var(--card-soft);
+    color:var(--ink-soft);
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.3;
+    white-space:nowrap;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .ghost-btn:active{transform:scale(.97);}
+  .ghost-btn:disabled{opacity:.38;cursor:default;}
+  .ghost-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .q-person{
+    flex:1 1 auto;
+    min-width:0;
+    text-align:center;
+    font-family:var(--font-display);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.03em;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .q-count{
+    flex:0 0 auto;
+    min-width:58px;
+    text-align:right;
+    font-size:14px;
+    font-weight:800;
+    color:var(--gold);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.02em;
+  }
+  .qprog{height:8px;margin-top:8px;border-radius:999px;background:var(--line-soft);overflow:hidden;}
+  .qprog span{
+    display:block;
+    height:100%;
+    width:0;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--c-calm) 0%, var(--c-growth) 34%, var(--c-value) 67%, var(--c-fun) 100%);
+    transition:width .3s ease;
+  }
+  .quiz-note{font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:14px 4px 0;}
+  .qcard{
+    margin-top:10px;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:26px 21px 24px 22px / 22px 25px 21px 24px;
+    box-shadow:var(--shadow);
+    padding:20px 16px 14px;
+    position:relative;
+  }
+  .qcard::before{
+    content:"";
+    position:absolute;
+    top:-8px;
+    right:22px;
+    width:58px;
+    height:15px;
+    border-radius:3px;
+    background:var(--z-mid);
+    border:1px solid var(--line-soft);
+    transform:rotate(2.2deg);
+    opacity:.95;
+  }
+  .qnum{
+    font-family:var(--font-display);
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.16em;
+    color:var(--gold);
+    margin:0 0 6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .qtext{
+    font-family:var(--font-display);
+    font-size:clamp(19px,5.4vw,23px);
+    font-weight:600;
+    line-height:1.55;
+    letter-spacing:.03em;
+    margin:0 0 18px;
+    min-height:2.9em;
+    overflow-wrap:anywhere;
+  }
+  .opts{display:flex;flex-direction:column;gap:9px;}
+  .opt{
+    appearance:none;-webkit-appearance:none;
+    width:100%;
+    min-height:56px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    padding:9px 13px;
+    border-radius:17px 15px 18px 16px;
+    border:1.5px solid var(--line);
+    background:var(--card-soft);
+    color:var(--ink);
+    font-size:15.5px;
+    font-weight:600;
+    letter-spacing:.02em;
+    line-height:1.45;
+    transition:transform .08s, background .18s, border-color .18s, color .18s;
+    touch-action:manipulation;
+  }
+  .opt:active{transform:scale(.985);}
+  .opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .opt-num{
+    flex:0 0 auto;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-display);
+    font-size:16px;
+    font-weight:700;
+    line-height:1;
+    border:1.5px solid var(--line);
+    color:var(--gold);
+    background:var(--card);
+    font-variant-numeric:tabular-nums;
+    transition:background .18s, color .18s, border-color .18s;
+  }
+  .opt-label{flex:1 1 auto;min-width:0;}
+  .opt-marks{flex:0 0 auto;display:flex;gap:3px;}
+  .opt-marks .pip{display:block;width:5px;height:5px;border-radius:50%;background:var(--line);transition:background .18s;}
+  .opt[data-v="1"] .pip:nth-child(-n+1),
+  .opt[data-v="2"] .pip:nth-child(-n+2),
+  .opt[data-v="3"] .pip:nth-child(-n+3),
+  .opt[data-v="4"] .pip:nth-child(-n+4),
+  .opt[data-v="5"] .pip:nth-child(-n+5){background:var(--accent);}
+  .opt.selected{
+    background:var(--sel-bg);
+    border-color:var(--sel-bg);
+    color:var(--sel-ink);
+    box-shadow:0 6px 16px rgba(0,0,0,.18);
+  }
+  .opt.selected .opt-num{background:var(--sel-ink);color:var(--sel-bg);border-color:var(--sel-ink);}
+  .opt.selected .pip{background:var(--sel-ink);}
+  .qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;min-height:44px;}
+  .linkish{
+    appearance:none;-webkit-appearance:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:8px 12px;
+    border:none;
+    border-radius:12px;
+    background:none;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    line-height:1.4;
+    touch-action:manipulation;
+  }
+  .linkish:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+  /* ================= 結果 ================= */
+  .res-topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding-top:calc(8px + env(safe-area-inset-top));
+    padding-bottom:2px;
+  }
+  .res-top-name{
+    min-width:0;
+    font-family:var(--font-display);
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.03em;
+    color:var(--ink-soft);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .result-card{
+    position:relative;
+    margin-top:8px;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:28px 23px 26px 24px / 24px 27px 23px 26px;
+    box-shadow:var(--shadow);
+    padding:22px 16px 20px;
+  }
+  .result-card::before{
+    content:"";
+    position:absolute;
+    top:-9px;
+    left:26px;
+    width:74px;
+    height:18px;
+    border-radius:3px;
+    background:var(--z-in);
+    border:1px solid var(--line-soft);
+    transform:rotate(-2deg);
+    box-shadow:0 1px 2px rgba(0,0,0,.05);
+  }
+  .res-kicker{
+    text-align:center;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.1em;
+    color:var(--gold);
+    margin:0 0 2px;
+  }
+  .res-name{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(21px,6.2vw,30px);
+    line-height:1.35;
+    letter-spacing:.04em;
+    text-align:center;
+    margin:2px 0 4px;
+    overflow-wrap:anywhere;
+  }
+  .res-sub{
+    text-align:center;
+    font-size:13px;
+    color:var(--ink-soft);
+    letter-spacing:.03em;
+    margin:0 0 16px;
+    line-height:1.6;
+  }
+
+  .viz-block{min-width:0;}
+  .gauge-wrap,.chart-wrap{
+    background:var(--card-soft);
+    border:1px solid var(--line-soft);
+    border-radius:20px 18px 21px 19px;
+    padding:8px 2px 4px;
+    display:flex;
+    justify-content:center;
+  }
+  #gauge,#chart{display:block;width:100%;max-width:620px;height:auto;}
+  .gauge-cap{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    margin:8px 3px 0;
+  }
+  .gauge-cap b{
+    font-family:var(--font-display);
+    font-size:16px;
+    color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .g-border{fill:none;stroke:var(--line-strong);stroke-width:1.8;}
+  .g-div{stroke:var(--card);stroke-width:2;opacity:.9;}
+  .g-zlabel{font-family:var(--font-body);font-size:12.5px;font-weight:800;letter-spacing:.01em;}
+  .g-zsub{font-family:var(--font-body);font-size:10.5px;font-weight:600;fill:var(--ink-soft);}
+  .g-pct{font-family:var(--font-display);font-size:14.5px;font-weight:700;fill:var(--ink);font-variant-numeric:tabular-nums;}
+  .g-pct-sign{font-size:.62em;font-weight:600;}
+  .g-pin{transform-box:fill-box;transform-origin:center;animation:pinPop .6s cubic-bezier(.2,.8,.3,1) both;}
+  .g-halo{transform-box:fill-box;transform-origin:center;animation:pinPulse 2.7s ease-out .5s infinite;opacity:.25;}
+  @keyframes pinPop{from{transform:scale(.2);opacity:0;}to{transform:scale(1);opacity:1;}}
+  @keyframes pinPulse{0%{transform:scale(.85);opacity:.38;}72%{transform:scale(1.7);opacity:0;}100%{transform:scale(1.7);opacity:0;}}
+
+  .ch-label{font-family:var(--font-display);font-size:14.5px;font-weight:600;letter-spacing:.03em;fill:var(--ink);}
+  .ch-pct{font-family:var(--font-display);font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .ch-pct-sign{font-size:.6em;font-weight:600;}
+  .ch-track{fill:var(--line-soft);}
+  .ch-mid{stroke:var(--line-strong);stroke-width:1.2;stroke-dasharray:2 3;opacity:.55;}
+  .ch-band{font-family:var(--font-body);font-size:12px;font-weight:700;}
+  .ch-hint{font-family:var(--font-body);font-size:11px;font-weight:600;fill:var(--ink-soft);}
+  .ch-fill{transform-box:fill-box;transform-origin:left center;animation:chGrow .8s cubic-bezier(.2,.8,.3,1) both;}
+  @keyframes chGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+  .sec-title{
+    font-family:var(--font-display);
+    font-size:17px;
+    font-weight:600;
+    letter-spacing:.05em;
+    line-height:1.5;
+    margin:16px 2px 8px;
+  }
+  .score-note{font-size:11.5px;color:var(--ink-soft);line-height:1.7;margin:9px 3px 0;}
+  .position-note{
+    font-size:12.5px;
+    line-height:1.75;
+    color:var(--ink);
+    background:var(--card-soft);
+    border:1px dashed var(--line);
+    border-radius:13px 12px 14px 12px;
+    padding:8px 11px;
+    margin:10px 0 0;
+  }
+
+  .type-card{
+    position:relative;
+    margin-top:18px;
+    padding:18px 15px 16px;
+    border:1.5px solid var(--line);
+    border-radius:24px 20px 22px 21px / 21px 24px 20px 22px;
+    background:var(--card-soft);
+  }
+  .type-card.t-fun{--fc:var(--c-fun);--type-soft:var(--q-fun);}
+  .type-card.t-value{--fc:var(--c-value);--type-soft:var(--q-value);}
+  .type-card.t-growth{--fc:var(--c-growth);--type-soft:var(--q-growth);}
+  .type-card.t-calm{--fc:var(--c-calm);--type-soft:var(--q-calm);}
+  .type-card::before{
+    content:"";
+    position:absolute;
+    top:-8px;
+    left:22px;
+    width:66px;
+    height:16px;
+    border-radius:3px;
+    background:var(--type-soft);
+    border:1px solid var(--line-soft);
+    transform:rotate(-2.5deg);
+    box-shadow:0 1px 2px rgba(0,0,0,.05);
+  }
+  .type-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;}
+  .type-badge{
+    display:inline-flex;
+    align-items:center;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:.08em;
+    color:var(--fc);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:2px 10px;
+    background:var(--card);
+    line-height:1.7;
+  }
+  .type-patch{
+    display:block;
+    width:18px;
+    height:18px;
+    border-radius:5px 4px 6px 4px;
+    background:var(--type-soft);
+    border:1px solid var(--line-soft);
+    transform:rotate(5deg);
+  }
+  .type-name{
+    font-family:var(--font-display);
+    font-size:clamp(24px,6.2vw,30px);
+    font-weight:600;
+    line-height:1.4;
+    letter-spacing:.03em;
+    margin:2px 0 0;
+    color:var(--ink);
+    overflow-wrap:anywhere;
+  }
+  .type-alias{font-size:13px;font-weight:700;color:var(--fc);letter-spacing:.03em;line-height:1.6;margin:0 0 9px;}
+  .type-tagline{
+    font-family:var(--font-display);
+    font-size:17.5px;
+    font-weight:600;
+    line-height:1.6;
+    letter-spacing:.02em;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .type-summary{font-size:15px;line-height:1.9;margin:0 0 14px;color:var(--ink);overflow-wrap:anywhere;}
+  .note-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+  .aruba-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;}
+  .note-card{
+    background:var(--card);
+    border:1px solid var(--line-soft);
+    border-radius:18px 16px 19px 17px;
+    padding:12px 13px 11px;
+  }
+  .note-card h4{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--font-display);
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.03em;
+    line-height:1.5;
+    margin:0 0 7px;
+    color:var(--fc);
+  }
+  .note-ic{flex:0 0 auto;width:16px;height:16px;}
+  .note-card ul{list-style:none;margin:0;padding:0;}
+  .note-card li{
+    position:relative;
+    padding-left:15px;
+    font-size:14.2px;
+    line-height:1.78;
+    margin:6px 0;
+    overflow-wrap:anywhere;
+  }
+  .note-card li::before{
+    content:"";
+    position:absolute;
+    left:2px;
+    top:.72em;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--fc);
+    opacity:.7;
+  }
+
+  .actions{display:flex;flex-wrap:wrap;flex-direction:column;gap:10px;margin-top:18px;}
+  .btn-copy{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    min-height:54px;
+    padding:12px 14px;
+    border-radius:17px 15px 18px 16px;
+    font-size:15.5px;
+    font-weight:800;
+    letter-spacing:.03em;
+    line-height:1.45;
+    text-align:center;
+    text-decoration:none;
+    transition:transform .08s;
+    touch-action:manipulation;
+  }
+  .btn-copy{
+    appearance:none;-webkit-appearance:none;
+    border:none;
+    background:var(--sel-bg);
+    color:var(--sel-ink);
+    box-shadow:0 6px 16px rgba(0,0,0,.18);
+  }
+  .btn-copy:active{transform:scale(.985);}
+  .btn-copy:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .btn-ic{flex:0 0 auto;width:18px;height:18px;}
+  .web-hint{font-size:12.5px;line-height:1.75;color:var(--ink-soft);margin:2px 0 0;text-align:center;}
+  .manual-copy{width:100%;}
+  .manual-copy p{font-size:12.5px;color:var(--ink-soft);margin:2px 0 6px;text-align:center;}
+  .manual-copy textarea{
+    display:block;
+    width:100%;
+    min-height:250px;
+    padding:10px 12px;
+    font-size:16px;
+    line-height:1.7;
+    color:var(--ink);
+    background:var(--card-soft);
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    resize:vertical;
+  }
+  .result-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 10px;margin-top:10px;}
+  .disclaimer{
+    font-size:11.5px;
+    line-height:1.85;
+    color:var(--ink-soft);
+    margin:14px 0 0;
+    padding-top:12px;
+    border-top:1px dashed var(--line-soft);
+  }
+
+  .toast{
+    position:fixed;
+    left:0;
+    right:0;
+    margin:0 auto;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translateY(8px);
+    z-index:50;
+    width:fit-content;
+    max-width:calc(100vw - 40px);
+    padding:10px 18px;
+    border-radius:999px;
+    background:var(--toast-bg);
+    color:var(--toast-ink);
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1.5;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    box-shadow:0 8px 22px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+
+  @media (max-width: 360px){
+    .res-name{font-size:20px;}
+    .result-card{padding-left:13px;padding-right:13px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .g-pin,.g-halo,.ch-fill{animation:none;}
+    .qprog span,.toast{transition:none;}
+  }
+
+  /* ================= 広い画面（タブレット・PC） ================= */
+  @media (min-width: 900px){
+    .wrap{max-width:980px;padding:0 28px;}
+    .home-narrow{max-width:720px;margin:0 auto;}
+    .hero{padding-top:calc(22px + env(safe-area-inset-top));}
+    .hero-art{width:300px;}
+    .result-card{padding:26px 30px 24px;}
+    .aruba-grid{grid-template-columns:repeat(3,1fr);gap:12px;}
+    .note-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .actions{flex-direction:row;}
+    .actions .btn-copy{flex:1 1 0;}
+  .actions .web-hint{flex:1 1 100%;}
+    .actions .web-hint{flex:1 1 100%;}
+    .actions .manual-copy{flex:1 1 100%;}
+  }
+
+  /* ================= 追加：スペクトラムの目盛り・4つの燃料の読み解き ================= */
+  .g-tick{stroke:var(--card);stroke-width:1.4;stroke-dasharray:2.5 3;opacity:.95;}
+
+  .axis-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+  .axis-card{
+    background:var(--card-soft);
+    border:1px solid var(--line-soft);
+    border-radius:20px 17px 21px 18px / 18px 21px 17px 19px;
+    padding:12px 13px 11px;
+  }
+  .axis-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+  .axis-name{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    min-width:0;
+    font-family:var(--font-display);
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.03em;
+    line-height:1.5;
+    margin:0;
+  }
+  .axis-name .ag-dot{margin-right:0;}
+  .axis-pct{
+    margin-left:auto;
+    flex:0 0 auto;
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:700;
+    line-height:1.2;
+    font-variant-numeric:tabular-nums;
+  }
+  .axis-pct small{font-size:.62em;font-weight:600;}
+  .axis-track{height:10px;border-radius:999px;background:var(--line-soft);overflow:hidden;}
+  .axis-track span{display:block;height:100%;border-radius:999px;}
+  .axis-meta{font-size:12.5px;color:var(--ink-soft);line-height:1.75;margin:7px 0 0;}
+  .axis-band{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:.05em;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:0 8px;
+    background:var(--card);
+    line-height:1.7;
+    margin-right:4px;
+  }
+  .axis-read{font-size:14px;line-height:1.8;margin:6px 0 0;color:var(--ink);overflow-wrap:anywhere;}
+
+  @media (min-width: 900px){
+    .axis-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============================== ホーム ============================== -->
+  <section id="screen-home" class="screen" aria-label="ホーム">
+    <div class="home-narrow">
+      <header class="hero">
+        <svg class="hero-art" viewBox="0 0 280 172" aria-hidden="true" focusable="false">
+          <ellipse cx="140" cy="98" rx="92" ry="56" fill="var(--z-mid)" opacity=".85"/>
+          <path d="M44 158 C78 151 104 162 140 157 C176 152 202 163 236 156" fill="none" stroke="var(--line-strong)" stroke-width="1.4" stroke-dasharray="4 5" stroke-linecap="round"/>
+          <defs>
+            <clipPath id="hjar"><rect x="114" y="80" width="52" height="62" rx="9"/></clipPath>
+          </defs>
+          <rect x="104" y="70" width="72" height="80" rx="16" fill="var(--card)"/>
+          <g clip-path="url(#hjar)">
+            <path d="M110 80 H170 V92 Q156 97 140 92 T110 92 Z" fill="var(--c-fun)" opacity=".82"/>
+            <path d="M110 92 Q124 87 140 92 T170 92 V107 Q156 112 140 107 T110 107 Z" fill="var(--c-value)" opacity=".82"/>
+            <path d="M110 107 Q124 102 140 107 T170 107 V123 Q156 128 140 123 T110 123 Z" fill="var(--c-growth)" opacity=".82"/>
+            <path d="M110 123 Q124 118 140 123 T170 123 V148 H110 Z" fill="var(--c-calm)" opacity=".82"/>
+          </g>
+          <rect x="104" y="70" width="72" height="80" rx="16" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+          <line x1="113" y1="90" x2="113" y2="102" stroke="var(--card)" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <rect x="122" y="50" width="36" height="20" rx="6" fill="var(--card)" stroke="var(--accent)" stroke-width="2.2"/>
+          <line x1="125" y1="60" x2="155" y2="60" stroke="var(--accent)" stroke-width="1.4" opacity=".45"/>
+          <path d="M140 6 C148 20 157 26 157 37 C157 46 149 52 140 52 C131 52 123 46 123 37 C123 26 132 20 140 6 Z" fill="var(--c-fun)"/>
+          <path d="M140 26 C144 32 148 35 148 40 C148 45 144 48 140 48 C136 48 132 45 132 40 C132 35 136 32 140 26 Z" fill="var(--z-mid)"/>
+          <g opacity=".85">
+            <path d="M52 38 Q52 44 58 44 Q52 44 52 50 Q52 44 46 44 Q52 44 52 38 Z" fill="var(--c-value)"/>
+            <path d="M232 34 Q232 40 238 40 Q232 40 232 46 Q232 40 226 40 Q232 40 232 34 Z" fill="var(--c-fun)"/>
+            <path d="M246 106 Q246 110 250 110 Q246 110 246 114 Q246 110 242 110 Q246 106 246 106 Z" fill="var(--c-growth)"/>
+            <path d="M31 104 Q31 109 36 109 Q31 109 31 114 Q31 109 26 109 Q31 109 31 104 Z" fill="var(--c-calm)"/>
+          </g>
+          <g fill="var(--accent)" opacity=".5">
+            <circle cx="70" cy="120" r="1.7"/>
+            <circle cx="208" cy="126" r="1.7"/>
+            <circle cx="96" cy="60" r="1.5"/>
+            <circle cx="190" cy="62" r="1.5"/>
+            <circle cx="62" cy="84" r="1.4"/>
+            <circle cx="222" cy="86" r="1.4"/>
+          </g>
+          <g fill="none" stroke="var(--c-value)" stroke-width="1.5" stroke-linecap="round" opacity=".7">
+            <path d="M28 44 C19 37 24 26 34 28 C44 30 43 42 34 51"/>
+          </g>
+          <g fill="none" stroke="var(--c-growth)" stroke-width="1.5" stroke-linecap="round" opacity=".7">
+            <path d="M252 44 C243 37 248 26 258 28 C268 30 267 42 258 51"/>
+          </g>
+        </svg>
+        <h1>モチベーション診断</h1>
+        <svg class="hero-underline" viewBox="0 0 168 10" aria-hidden="true" focusable="false">
+          <path d="M4 6 C28 2 46 9 68 5 C92 1 112 9 136 5 C148 3 158 5 164 4" fill="none" stroke="var(--c-fun)" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+        </svg>
+        <p class="hero-sub">あなたの やる気は、なにから わいてくる？</p>
+        <span class="hero-pill">内発 ⇄ 外発 ／ 4つの燃料 ／ 全24問</span>
+      </header>
+
+      <section id="peopleSection" class="panel" hidden aria-labelledby="peopleTitle">
+        <h2 class="panel-title" id="peopleTitle">これまでの こころの燃料</h2>
+        <p class="panel-sub">タップすると結果を開きます。途中のものは続きから答えられます。</p>
+        <div id="peopleList" class="people-list"></div>
+      </section>
+
+      <form id="startForm" class="panel start-panel" autocomplete="off" novalidate>
+        <h2 class="panel-title">だれのモチベーションを調べる？</h2>
+        <label class="field-label" for="nameInput">名前（ニックネームでOK）</label>
+        <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="例：あゆちゃん" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="field-hint">家族や友だちの名前も入れれば、結果を分けて保存できます。</p>
+        <button type="submit" class="btn-primary" id="startBtn">この名前で診断をはじめる</button>
+        <p class="start-meta">全24問 ・ 約3〜4分 ・ 1問ごとに自動保存</p>
+      </form>
+
+      <div id="samePanel" class="panel same-panel" hidden>
+        <p class="same-msg" id="sameMsg"></p>
+        <div class="same-actions">
+          <button type="button" class="btn-primary" id="samePrimary">結果を見る</button>
+          <button type="button" class="btn-secondary" id="sameRestart">もう一度はじめる（回答をクリア）</button>
+        </div>
+        <div style="text-align:center;margin-top:6px;">
+          <button type="button" class="linkish" id="sameCancel">キャンセル</button>
+        </div>
+      </div>
+
+      <details class="panel about-panel">
+        <summary>モチベーションって？ 診断の中身</summary>
+        <div class="about-body">
+          <p><strong>内発的動機づけ・外発的動機づけ</strong>は、心理学の「自己決定理論（SDT：Ryan &amp; Deci）」で知られる考え方です。人のやる気は「ある／ない」の二択ではなく、<strong>「外から与えられるもの」から「心の内からわいてくるもの」まで、段階がある</strong>と考えられています。</p>
+          <p>この診断では、やる気のもとになる<strong>4つの燃料</strong>を6問ずつ・全24問で見ていきます。1〜5の5段階で答え、逆向きの質問も含めて採点します。</p>
+          <div class="about-grid">
+            <div class="ag-item"><b><span class="ag-dot fun"></span>楽しさ・好奇心</b>面白そう・ワクワクするから動く（内発）</div>
+            <div class="ag-item"><b><span class="ag-dot value"></span>意味・価値</b>自分の大事にしたい軸と合うから動く（同一化的）</div>
+            <div class="ag-item"><b><span class="ag-dot growth"></span>成長・達成</b>できるようになりたい・誇りたいから動く（取り入れ的）</div>
+            <div class="ag-item"><b><span class="ag-dot calm"></span>安心・調和</b>周りからの期待・安心や生活のために動く（外発的）</div>
+          </div>
+          <h3>2本のものさし</h3>
+          <p><strong>4つの燃料のバー</strong>：それぞれ6問の合計（6〜30点）を0〜100%に換算します。いちばん高い燃料が、あなたの「メインの燃料」です。</p>
+          <p><strong>内発 ⇄ 外発のスペクトラム</strong>：〈楽しさ〉〈意味〉は内発より、〈成長〉〈安心〉は外発よりに置き、4つの力の入れ具合のバランスから「内発度」を0〜100で出します。50が半々。右（100に近い）ほど「好き・納得」がエンジン、左（0に近い）ほど「期待・義務・生活のため」がエンジンの目安です。</p>
+          <p>質問は、自己決定理論（SDT）の4つの動機づけ（内発的・同一化的・取り入れ的・外発的）を参考に、このページ用に書き下ろしたオリジナル24項目です。研究で使われる尺度そのものではありません。</p>
+          <p>※ この診断は、やる気のクセを知るための自己理解ツールです。医学的な診断や、優劣を決めるものではありません。モチベーションは場面や体調、気分によっても変わります。外発的な動機づけも、暮らしや責任を支える大切な力です。</p>
+        </div>
+      </details>
+
+      <p class="footer-note">モチベーション診断（全24問） ／ GREEDY SHOKO</p>
+    </div>
+  </section>
+
+  <!-- ============================== 質問 ============================== -->
+  <section id="screen-quiz" class="screen" aria-label="質問" hidden>
+    <div class="quiz-narrow">
+      <div class="qbar">
+        <div class="qbar-row">
+          <button type="button" class="ghost-btn" id="quizHome">← ホーム</button>
+          <span class="q-person" id="qPerson"></span>
+          <span class="q-count" id="qCount" aria-live="polite">1 / 24</span>
+        </div>
+        <div class="qprog" aria-hidden="true"><span id="qprogFill"></span></div>
+      </div>
+      <p class="quiz-note">仕事でも趣味でも、ふだんの自分を思い浮かべて、どれくらい当てはまるかで答えてください。タップすると次の質問へ進みます。</p>
+      <div class="qcard">
+        <p class="qnum" id="qNum">Q.1</p>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+        <div class="qfoot">
+          <button type="button" class="ghost-btn" id="prevBtn">← ひとつ前へ</button>
+          <button type="button" class="linkish" id="toResultBtn" hidden>結果へ戻る</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 結果 ============================== -->
+  <section id="screen-result" class="screen" aria-label="結果" hidden>
+    <div class="res-topbar">
+      <button type="button" class="ghost-btn" id="resHome">← ホーム</button>
+      <span class="res-top-name" id="resTopName"></span>
+    </div>
+    <article class="result-card" id="resultCard">
+      <p class="res-kicker">判定結果</p>
+      <h2 class="res-name" id="resName"></h2>
+      <p class="res-sub" id="resSub"></p>
+
+      <div class="viz-block">
+        <h3 class="sec-title">内発 ⇄ 外発のスペクトラム</h3>
+        <div class="gauge-wrap">
+          <svg id="gauge" viewBox="0 0 360 134" role="img" aria-labelledby="gaugeTitle gaugeDesc"></svg>
+        </div>
+        <p class="gauge-cap" id="gaugeCap"></p>
+      </div>
+
+      <div class="viz-block">
+        <h3 class="sec-title">4つの燃料</h3>
+        <div class="chart-wrap">
+          <svg id="chart" viewBox="0 0 360 282" role="img" aria-labelledby="chartTitle chartDesc"></svg>
+        </div>
+        <p class="score-note">4つの燃料は、それぞれ6問（6〜30点）を0〜100%に換算。点線が50%のラインです。いちばん高い燃料が、あなたの「メインの燃料」。</p>
+        <p class="position-note" id="axisNote"></p>
+        <p class="position-note" id="positionNote" hidden></p>
+      </div>
+
+      <section class="type-card t-fun" id="typeCard" aria-labelledby="resType">
+        <div class="type-head">
+          <span class="type-badge">メインの燃料</span>
+          <span class="type-patch" aria-hidden="true"></span>
+        </div>
+        <h3 class="type-name" id="resType"></h3>
+        <p class="type-alias" id="resAlias"></p>
+        <p class="type-tagline" id="resTagline"></p>
+        <p class="type-summary" id="resSummary"></p>
+
+        <section class="note-card">
+          <h4>
+            <svg class="note-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 Q10 10 18.5 10 Q10 10 10 18.5 Q10 10 1.5 10 Q10 10 10 1.5 Z" fill="currentColor"/></svg>
+            強み
+          </h4>
+          <ul id="strengthList"></ul>
+        </section>
+
+        <div class="aruba-grid">
+          <section class="note-card">
+            <h4>
+              <svg class="note-ic" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="9.5" rx="2"/><path d="M7.5 7V4.5h5V7"/><path d="M10 10.2v3.4M8.3 11.9h3.4"/></svg>
+              仕事選びのヒント
+            </h4>
+            <ul id="workList"></ul>
+          </section>
+          <section class="note-card">
+            <h4>
+              <svg class="note-ic" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.5C10 16.5 3 12 3 7.6 3 5.1 5 3.2 7.3 3.2 8.7 3.2 9.7 4 10 4.9 10.3 4 11.3 3.2 12.7 3.2 15 3.2 17 5.1 17 7.6 17 12 10 16.5 10 16.5Z"/></svg>
+              趣味との向き合い方
+            </h4>
+            <ul id="hobbyList"></ul>
+          </section>
+          <section class="note-card">
+            <h4>
+              <svg class="note-ic" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5C11 6 6.5 7 6.5 12a4.5 4.5 0 0 0 9 0c0-2.2-1.2-3.4-2-4.6-.3 1.2-.9 1.8-1.6 2.2.3-2.5-.4-5.2-.9-7.1Z"/></svg>
+              エネルギーが切れる場面
+            </h4>
+            <ul id="drainList"></ul>
+          </section>
+        </div>
+
+        <div class="note-grid">
+          <section class="note-card">
+            <h4>
+              <svg class="note-ic" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16C4 9 8 4 16 4C16 12 11 16 4 16Z"/><path d="M4 16C7 12 10 9 14 6"/></svg>
+              燃料を長持ちさせるコツ
+            </h4>
+            <ul id="tipList"></ul>
+          </section>
+          <section class="note-card">
+            <h4>
+              <svg class="note-ic" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.5V9M8 15.5V5M12.5 15.5v-4M17 15.5V7"/></svg>
+              サブ燃料（2番目のエンジン）
+            </h4>
+            <ul id="subList"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section aria-labelledby="axisTitle">
+        <h3 class="sec-title" id="axisTitle">4つの燃料それぞれの読み解き</h3>
+        <div class="axis-grid" id="axisList"></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn-copy" id="copyBtn">
+          <svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="11" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9"/></svg>
+          結果をコピーしてLINEなどで送る
+        </button>
+        <p class="web-hint">結果はこの端末のブラウザに名前ごとに保存されます。<br>送るには、ボタンを押して出てくる文章をコピーしてね。</p>
+        <div class="manual-copy" id="manualCopy" hidden>
+          <p>下の文章を長押しして「コピー」してください</p>
+          <textarea id="manualText" readonly aria-label="コピー用の結果テキスト"></textarea>
+        </div>
+      </div>
+
+      <div class="result-foot">
+        <button type="button" class="linkish" id="editLink">回答を見直す</button>
+        <button type="button" class="linkish" id="homeLink2">別の人・ホームへ</button>
+      </div>
+
+      <p class="disclaimer">※ この診断は、心理学の自己決定理論（SDT：内発的・同一化的・取り入れ的・外発的動機づけ）の考え方を参考に、このページ用に書き下ろした全24問（4つの燃料×6問、1〜5の5段階・逆転項目あり）の自己チェックです。各燃料は6問の合計（6〜30点）を0〜100%に換算し、内発度は〈楽しさ＋意味〉と〈成長＋安心〉のバランスから0〜100で出した目安です。研究で使われる尺度そのものではなく、医学的な診断ではありません。やる気のもとは場面や体調、気分によっても変わります。</p>
+    </article>
+    <p class="footer-note">モチベーション診断（全24問） ／ GREEDY SHOKO</p>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     モチベーション診断 — 全24問（4つの燃料×6問）
+     各項目: [文, 燃料, 向き]
+       "fun"    … 楽しさ・好奇心（内発）       面白そう・ワクワクするから動く
+       "value"  … 意味・価値（同一化的）       自分の大事にしたい軸と合うから動く
+       "growth" … 成長・達成（取り入れ・向上） できるようになりたい・誇りたいから動く
+       "calm"   … 安心・調和（外発・義務）     周りからの期待・安心や生活のために動く
+       向き +1  … 「とても当てはまる(5)」が燃料の高さを表す（正方向）
+       向き -1  … 「とても当てはまる(5)」が燃料の低さを表す（逆方向 → 6 - 回答）
+     自己決定理論（SDT：Ryan & Deci）の4つの動機づけを参考に、
+     この診断用に書き下ろしたオリジナル項目。
+     ============================================================ */
+  var ITEMS = [
+    ["「面白そう」と思ったら、特になにももらえなくても、やってみたくなる", "fun", 1],
+    ["自分の大事にしていることと合っているかどうかで、やるかどうかを決める", "value", 1],
+    ["「できるようになりたい」「上手くなりたい」という気持ちが、行動の原動力になる", "growth", 1],
+    ["まわりの人に期待されていることに応えたい、という気持ちが力になる", "calm", 1],
+    ["ワクワクするほうを選ぶほうだ", "fun", 1],
+    ["「なぜそれをやるのか」に納得できると、力が出る", "value", 1],
+    ["前よりうまくできたとき、小さなことでも誇らしい気持ちになる", "growth", 1],
+    ["生活やお金の安心につながると分かると、がんばれる", "calm", 1],
+    ["夢中になっていると、時間を忘れてしまうことがよくある", "fun", 1],
+    ["人の役に立っている、と感じられるときがいちばん頑張れる", "value", 1],
+    ["目標を立てて、一つずつクリアしていくのが好きだ", "growth", 1],
+    ["人からどう見られるかを気にして、行動を合わせることが多い", "calm", 1],
+    ["やる気が出るのは、好きだからではなく「やらないと困るから」のことが多い", "fun", -1],
+    ["自分が大切にしたい価値観に沿っていれば、大変でも続けられる", "value", 1],
+    ["人に認められるくらい、しっかり成長したいと思っている", "growth", 1],
+    ["決められたことや約束は、嫌でもちゃんとやるほうだ", "calm", 1],
+    ["何かを始めるとき、まず「楽しそうかどうか」で選ぶ", "fun", 1],
+    ["意味や理由はあまり考えず、目の前のことにそのまま合わせるほうだ", "value", -1],
+    ["今の自分で十分だし、新しく何かを身につけたいとはあまり思わない", "growth", -1],
+    ["誰かに頼まれても、自分が興味を持てなければ断るほうだ", "calm", -1],
+    ["興味があっても、特に得になることがないなら、あまり時間は使わない", "fun", -1],
+    ["「これが自分の大事にしたいことだ」と言えるものが、あまりない", "value", -1],
+    ["うまくできそうにないことには、早めに見切りをつけるほうだ", "growth", -1],
+    ["評価やごほうびがなくても、やりたいことは自分からやるほうだ", "calm", -1]
+  ];
+
+  var ORDER = ["fun", "value", "growth", "calm"];
+  var AXES = {
+    fun: {
+      name: "楽しさ・好奇心",
+      short: "楽しさ",
+      hint: "面白そう・ワクワクで動く",
+      sdt: "内発",
+      cvar: "--c-fun",
+      read: {
+        hi: "「面白そう」が行動の合図。好奇心が湧いているとき、いちばんエネルギーが出ます。",
+        mid: "楽しいときはぐっと乗れるし、必要なら嫌々でも動ける、ちょうどいい力加減。",
+        lo: "「楽しいか」より「必要か」「大事か」で動くほう。ワクワクは、あとから付いてくることが多いみたい。"
+      },
+      subLine: "「面白そう」と思えることが、もう一つのエンジン。意味や成長が燃料のときでも、ここにワクワクが混ざると続きやすくなります。"
+    },
+    value: {
+      name: "意味・価値",
+      short: "意味",
+      hint: "大事な軸と合うから動く",
+      sdt: "同一化的",
+      cvar: "--c-value",
+      read: {
+        hi: "「これは自分の大事にしたいこと」と納得できたとき、力が長く続きます。",
+        mid: "意味を感じられれば動けるし、割り切りもできる。要領のいい付き合い方ができています。",
+        lo: "意味や理由を深く考えすぎず、目の前のことや目の前の人に合わせて動くほう。気楽さが長所です。"
+      },
+      subLine: "「これは大事」と思えることが、もう一つのエンジン。ワクワクや成長の陰で、あなたを支えてくれています。"
+    },
+    growth: {
+      name: "成長・達成",
+      short: "成長",
+      hint: "できるようになりたい・誇りたい",
+      sdt: "取り入れ的",
+      cvar: "--c-growth",
+      read: {
+        hi: "「できるようになりたい」「これだけは誇りたい」が、背中を押す力になります。",
+        mid: "上を目指す気持ちと、身の丈で満足する気持ちが、ほどよく両方あるようです。",
+        lo: "肩の力を抜いて、今の自分で十分と思える力がある。無理に背伸びしなくて大丈夫。"
+      },
+      subLine: "「できるようになりたい」が、もう一つのエンジン。楽しさや意味に加えて、上達の喜びがあると長続きします。"
+    },
+    calm: {
+      name: "安心・調和",
+      short: "安心",
+      hint: "期待に応えたい・安心のため",
+      sdt: "外発的",
+      cvar: "--c-calm",
+      read: {
+        hi: "まわりの期待や、生活の安心のためにしっかり動ける、責任感のある力があります。",
+        mid: "まわりと自分の気持ちの両方を見られる、バランスのいい力があります。",
+        lo: "人からどう見られるかより、自分の気持ちを大事にできる人。まわりの目に振り回されにくいです。"
+      },
+      subLine: "「安心・調和」が、もう一つのエンジン。好きや意味だけで走り続けず、生活の土台も大事にできる人です。"
+    }
+  };
+  var BAND_LABELS = ["かなり低め", "やや低め", "ふつう", "やや高め", "かなり高め"];
+  var IN_BANDS = [
+    { name: "外発ベース", desc: "安心・期待・義務がエンジン", cvar: "--c-calm" },
+    { name: "外発より", desc: "まわりや生活が後押し", cvar: "--c-calm" },
+    { name: "ハイブリッド", desc: "内と外、両方のエンジン", cvar: "--gold" },
+    { name: "内発より", desc: "好きと納得が後押し", cvar: "--c-fun" },
+    { name: "内発ベース", desc: "ワクワクがエンジン", cvar: "--c-fun" }
+  ];
+
+  var OPTIONS = [
+    { v: 1, label: "全く当てはまらない" },
+    { v: 2, label: "あまり当てはまらない" },
+    { v: 3, label: "どちらともいえない" },
+    { v: 4, label: "やや当てはまる" },
+    { v: 5, label: "とても当てはまる" }
+  ];
+
+  /* ============================================================
+     4つの「メインの燃料タイプ」の読み解き
+     ============================================================ */
+  var TYPES = {
+    fun: {
+      name: "ワクワク燃料",
+      sub: "好奇心・楽しさタイプ",
+      alias: "「面白そう！」が最高のエンジン",
+      tagline: "好きとワクワクに正直な心が、いちばんの燃料",
+      cvar: "--c-fun",
+      summary: "「楽しそう」「面白そう」と心が動いたとき、いちばん力が出るタイプ。やらされるより、自分から「やってみたい」と思えたことが原動力になります。好奇心はあなたのガソリンタンク。夢中になれるものがあると、時間も疲れも忘れて没頭できます。",
+      strengths: [
+        "「好き」を見つけるのがうまく、夢中になれる時間そのものが活力になる",
+        "好奇心から新しいことを始めるのが早く、学びも吸収もスピードに乗る",
+        "楽しそうに取り組む姿が、まわりの空気も明るくする"
+      ],
+      work: [
+        "「興味が持てるか」「ワクワクできるか」を、仕事選びの大事な軸にしてOK。給料や安定だけで選ぶと、ガソリンが入りにくくなります",
+        "好きなことの延長にある仕事（英語・お香・ハーブ・発信など）は、続けるほど燃料が増えていきやすい",
+        "決まった作業が続く日は、途中に「楽しいことを一つ」はさむと持ち直しやすい"
+      ],
+      hobby: [
+        "趣味は「続けなきゃ」と思わず、今ワクワクするほうへ自由に。複数あっても軽やかに行き来してOK",
+        "新しい講座や体験は「面白そう」で飛び込むのが、いちばんうまく回る",
+        "作ったもの・見つけたものを人に話すと、楽しさがさらに増幅する"
+      ],
+      drain: [
+        "やる気が湧かないのに「やらなきゃ」だけで続ける毎日は、じわじわガス欠に",
+        "「これが好きなはず」と自分に言い聞かせて、ワクワクより義務で動いているとき",
+        "新しい刺激が長く入ってこず、同じことの繰り返しが続くとき"
+      ],
+      tips: [
+        "「これをやったらワクワクする？」を、小さな選択のたびに自分に聞いてみる",
+        "ワクワクが切れかけたら、新しいことを増やすより「好きなことの中の新しいやり方」を試す",
+        "夢中になりすぎたら、こまめに水を飲んでひと休み。燃え尽きる前に区切る"
+      ]
+    },
+    value: {
+      name: "じぶん軸燃料",
+      sub: "意味・価値タイプ",
+      alias: "「これが大事」と思えるから動ける",
+      tagline: "意味を見つけられると、静かに長く燃えつづける",
+      cvar: "--c-value",
+      summary: "「これは自分の大事にしたいこと」と納得できたときに、いちばん力が出るタイプ。人の役に立つ実感や、自分の価値観に沿っているという感覚が、何よりの燃料です。騒がしいワクワクがなくても、意味があると分かっていれば、静かに、長く、粘り強く続けられます。",
+      strengths: [
+        "納得できるまで自分の「なぜ」を大切にできる、ぶれにくい軸がある",
+        "長く続けられ、大きな山でも意味を見出して乗り越えられる",
+        "人の役に立つ場面や、価値観の合う仲間といると、力が何倍にもなる"
+      ],
+      work: [
+        "「自分の大事にしたいことに合うか」「誰の役に立つのか」を、選ぶ軸にするのがおすすめ",
+        "意味を感じられないままの割り切りの仕事は、長く続けると息切れしやすい",
+        "自分の言葉で「なぜこれをやるのか」を説明できる環境だと、力を出し切れる"
+      ],
+      hobby: [
+        "趣味も「自分にとっての意味」があると続く。人に教える・配る・残す形にすると長続きする",
+        "流行りより「しっくりくるか」で選ぶと、満足が長持ちする"
+      ],
+      drain: [
+        "意味が見えないまま、決められたことをこなすだけの時間が続くとき",
+        "自分の大事にしてきた価値観をないがしろにされたり、嘘っぽいことを押しつけられるとき",
+        "「本当はこうしたい」を言えず、合わせてばかりいるとき"
+      ],
+      tips: [
+        "やる気が下がったら「これは自分にとって何のため？」を、紙に一つ書いてみる",
+        "日々の作業を、大切にしたい価値観とつなげて言葉にする",
+        "意味を感じる活動に、週に一つでも「自分のための時間」を予定表に入れておく"
+      ]
+    },
+    growth: {
+      name: "成長燃料",
+      sub: "成長・達成タイプ",
+      alias: "「できるようになりたい」が背中を押す",
+      tagline: "昨日の自分より一歩前へ。その積み重ねが喜び",
+      cvar: "--c-growth",
+      summary: "「できるようになりたい」「これだけは誇りたい」という気持ちが、あなたのエンジン。目標を立てて乗り越えたり、前より上手くなったりすると、はっきり「やる気が出た」と感じられます。上を目指す力があるぶん、自分に厳しくなりすぎない休息も大切です。",
+      strengths: [
+        "目標に向かってコツコツ積み上げる力があり、上達を楽しめる",
+        "「これは誇りたい」という思いが、踏ん張りどころでの力になる",
+        "できたことを自分でちゃんと認められると、次への力がわいてくる"
+      ],
+      work: [
+        "「できるようになりたいこと」が仕事の中にあるかどうかが、長続きのカギ",
+        "資格やスキルが増える、上達が見える環境だと力が出やすい",
+        "「ここまでできたら誇りだな」という小さな指標を、自分で作っておくと◎"
+      ],
+      hobby: [
+        "上達が感じられる趣味（楽器・語学・手仕事など）は、続けるほど燃料が増える",
+        "たまには「できた！」を自分で褒める時間を作ると、やる気が充電される"
+      ],
+      drain: [
+        "うまくできていないのに、できるふり・頑張り続けることを求められる場面",
+        "成長や目標が見えない、同じことの繰り返しだけの毎日",
+        "人と比べて「自分はまだまだ」を数え続け、進んだ分を見ていないとき"
+      ],
+      tips: [
+        "大きな目標の前に「今日の一歩」を一つだけ決める。終わったら線を引いて消す",
+        "「できたこと」を一日3つメモする。進んだ分を見れば、エネルギーが戻る",
+        "肩の力を抜く日も予定表に入れて、「休むのも次への準備」と決めておく"
+      ]
+    },
+    calm: {
+      name: "安心燃料",
+      sub: "安心・調和タイプ",
+      alias: "大切な人と、穏やかな毎日のために",
+      tagline: "「ちゃんとやる」が、あなたとまわりを守る",
+      cvar: "--c-calm",
+      summary: "まわりの期待に応えたい、生活やお金の安心を守りたい、という気持ちが力になるタイプ。約束を守り、決められたことをちゃんとやれる責任感の強さがあります。外からの力に見えますが、大事な人を思って動ける力は立派なエンジン。ただ、それだけに頼りすぎると自分が後回しになりがちです。",
+      strengths: [
+        "約束や期限を守る責任感があり、まわりから信頼される",
+        "生活の安心を守る現実的な力があり、暮らしのことを任せられる",
+        "人の期待を察する力があり、まわりが安心できる空気をつくる"
+      ],
+      work: [
+        "安定した収入や勤務時間、続けやすい職場環境は、あなたにとって大切な条件。そこは遠慮せず選んでOK",
+        "「自分の仕事が誰かの安心を支えている」と実感できると、力が出る",
+        "「まわりに迷惑をかけないこと」を大事にしつつ、自分の「やりたい」も一つ添えると長続きする"
+      ],
+      hobby: [
+        "一人で没頭するより、家族や友だちと共有できること、習慣として続くことが歩調に合う",
+        "「これは自分のための時間」と決めて、甘えずに楽しむ時間を取っていい"
+      ],
+      drain: [
+        "誰かの期待に応え続けて、自分の本音を後回しにしているとき",
+        "「ガマンすれば丸く収まる」を続けて、気づかないうちに疲れがたまっているとき",
+        "安心の土台（お金・健康・家族の予定）が見えなくなったとき"
+      ],
+      tips: [
+        "「私は今、誰のために・何のために動いてる？」を、時々確かめる",
+        "頼まれたらすぐ「はい」と言わず、ひと呼吸おいて「私の気持ちは？」と聞いてみる",
+        "自分が「ほっとする」小さな楽しみを、予定表に一言だけ書き込む"
+      ]
+    }
+  };
+
+  /* ============================================================
+     保存キー（1人・1問ごとに別キー）
+       motivation_v1_person_<pid>   受検者の名前 {id,name,created,createdStr}
+       motivation_v1_ans_<pid>_<n>  各回答 "1".."5"（n = 1..24）
+       motivation_v1_step_<pid>     次に答える設問の位置（0..24）
+       motivation_v1_result_<pid>   結果のキャッシュ {name,date,savedAt,scores,type}
+       motivation_v1_current        いま開いている受検者の pid
+       motivation_v1_latest         最後に開いた結果の読み解き用サマリー
+     ============================================================ */
+  var PREFIX = "motivation_v1_";
+  var K_PERSON = PREFIX + "person_";
+  var K_ANS = PREFIX + "ans_";
+  var K_STEP = PREFIX + "step_";
+  var K_RESULT = PREFIX + "result_";
+  var K_CURRENT = PREFIX + "current";
+  var K_LATEST = PREFIX + "latest";
+  var NQ = 24;
+
+  function ansKey(pid, idx0){ return K_ANS + pid + "_" + (idx0 + 1); }
+  function stepKey(pid){ return K_STEP + pid; }
+  function resultKey(pid){ return K_RESULT + pid; }
+  function personKey(pid){ return K_PERSON + pid; }
+
+  /* localStorage が使えない画面（プライベートブラウズ等）でも、
+     その場で最後まで受けられるよう、メモリにも控える */
+  var memStore = {};
+  function safeGet(key){
+    try{
+      var v = localStorage.getItem(key);
+      if(v !== null){ return v; }
+    }catch(e){}
+    return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+  }
+  function safeSet(key, val){
+    val = String(val);
+    try{ localStorage.setItem(key, val); return; }catch(e){}
+    memStore[key] = val;
+  }
+  function safeRemove(key){
+    try{ localStorage.removeItem(key); }catch(e){}
+    delete memStore[key];
+  }
+  function parseJSON(s){
+    if(!s){ return null; }
+    try{ return JSON.parse(s); }catch(e){ return null; }
+  }
+
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function slashDate(iso){ return iso ? String(iso).replace(/-/g, "/") : ""; }
+  function jpDate(iso){
+    var p = String(iso || "").split("-");
+    if(p.length === 3){ return (+p[0]) + "年" + (+p[1]) + "月" + (+p[2]) + "日"; }
+    return iso || "";
+  }
+
+  function newPid(){
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* ============ 受検者 ============ */
+  function getPerson(pid){
+    var p = parseJSON(safeGet(personKey(pid)));
+    if(p && p.id && p.name){ return p; }
+    return null;
+  }
+  function listPeople(){
+    var out = [], seen = {};
+    function addKey(k){
+      if(!k || k.indexOf(K_PERSON) !== 0){ return; }
+      var p = parseJSON(safeGet(k));
+      if(p && p.id && p.name && !seen[p.id]){ seen[p.id] = true; out.push(p); }
+    }
+    try{
+      for(var i = 0; i < localStorage.length; i++){ addKey(localStorage.key(i)); }
+    }catch(e){}
+    for(var mk in memStore){
+      if(Object.prototype.hasOwnProperty.call(memStore, mk)){ addKey(mk); }
+    }
+    out.sort(function(a, b){ return (b.created || 0) - (a.created || 0); });
+    return out;
+  }
+  function findPersonByName(name){
+    var people = listPeople();
+    for(var i = 0; i < people.length; i++){
+      if(people[i].name === name){ return people[i]; }
+    }
+    return null;
+  }
+
+  /* ============ 回答 ============ */
+  function getAnswers(pid){
+    var arr = [];
+    for(var i = 0; i < ITEMS.length; i++){ arr.push(safeGet(ansKey(pid, i))); }
+    return arr;
+  }
+  function isAnswered(pid, idx){ return safeGet(ansKey(pid, idx)) !== null; }
+  function answeredCount(pid){
+    var c = 0;
+    for(var i = 0; i < ITEMS.length; i++){ if(isAnswered(pid, i)){ c++; } }
+    return c;
+  }
+  function allAnswered(pid){ return answeredCount(pid) === ITEMS.length; }
+  function firstUnanswered(pid){
+    for(var i = 0; i < ITEMS.length; i++){ if(!isAnswered(pid, i)){ return i; } }
+    return -1;
+  }
+  function parseResult(pid){ return parseJSON(safeGet(resultKey(pid))); }
+
+  /* ============ 採点（各燃料6問 / 6〜30点 / 0〜100%換算） ============ */
+  function computeScores(ans){
+    var raw = { fun: 0, value: 0, growth: 0, calm: 0 };
+    for(var i = 0; i < ITEMS.length; i++){
+      var v = parseInt(ans[i], 10);
+      if(isNaN(v) || v < 1 || v > 5){ v = 3; }
+      var it = ITEMS[i];
+      raw[it[1]] += (it[2] > 0 ? v : 6 - v);
+    }
+    var out = {};
+    for(var j = 0; j < ORDER.length; j++){
+      var k = ORDER[j];
+      var r = raw[k];
+      var pct = Math.round((r - 6) / 24 * 100);
+      var avg = Math.round((r / 6) * 10) / 10;
+      var band = pct < 21 ? 0 : pct < 41 ? 1 : pct < 61 ? 2 : pct < 81 ? 3 : 4;
+      out[k] = { raw: r, pct: pct, avg: avg, band: band };
+    }
+    /* 内発度：〈楽しさ＋意味〉が高く、〈成長＋安心〉が低いほど100に近づく。
+       4つが同じくらいなら50（半々）。 */
+    var idx = Math.round(((out.fun.pct + out.value.pct) - (out.growth.pct + out.calm.pct) + 200) / 4);
+    idx = Math.max(0, Math.min(100, idx));
+    out.intrinsic = { pct: idx, band: idx < 20 ? 0 : idx < 40 ? 1 : idx < 60 ? 2 : idx < 80 ? 3 : 4 };
+    return out;
+  }
+  function rankTypes(s){
+    var arr = ORDER.slice();
+    arr.sort(function(a, b){
+      var d = s[b].pct - s[a].pct;
+      if(d !== 0){ return d; }
+      return ORDER.indexOf(a) - ORDER.indexOf(b);
+    });
+    return arr;
+  }
+  function getTypeKey(s){ return rankTypes(s)[0]; }
+
+  /* ============ 画面状態 ============ */
+  var state = {
+    pid: null,
+    qIndex: 0,
+    result: null,
+    samePid: null,
+    advancing: false
+  };
+  var advTimer = null;
+  var toastTimer = null;
+
+  function $(id){ return document.getElementById(id); }
+
+  function showScreen(name){
+    $("screen-home").hidden = (name !== "home");
+    $("screen-quiz").hidden = (name !== "quiz");
+    $("screen-result").hidden = (name !== "result");
+  }
+
+  function showToast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+  }
+
+  function round1(n){ return Math.round(n * 10) / 10; }
+
+  /* ============ 小さなゲージ（一覧用） ============ */
+  function miniGaugeSvg(scores, pid){
+    var pct = scores.intrinsic.pct;
+    var band = scores.intrinsic.band;
+    var col = "var(" + IN_BANDS[band].cvar + ")";
+    var x0 = 6, w = 32, y = 19, h = 10;
+    var px = x0 + (pct / 100) * w;
+    var gid = "mg" + String(pid || "x").replace(/[^a-zA-Z0-9_]/g, "");
+    return '<svg viewBox="0 0 44 46" aria-hidden="true">'
+      + '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="0">'
+      + '<stop offset="0" style="stop-color:var(--g-out)"/>'
+      + '<stop offset=".33" style="stop-color:var(--g-m1)"/>'
+      + '<stop offset=".66" style="stop-color:var(--g-m2)"/>'
+      + '<stop offset="1" style="stop-color:var(--g-in)"/></linearGradient></defs>'
+      + '<text x="22" y="13" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)" font-family="var(--font-display)">' + pct + '%</text>'
+      + '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="url(#' + gid + ')" stroke="var(--line-strong)" stroke-width="1.1"/>'
+      + '<circle cx="' + round1(px) + '" cy="' + (y + h / 2) + '" r="3.8" fill="var(--card)" stroke="' + col + '" stroke-width="2.2"/>'
+      + '</svg>';
+  }
+  function miniGaugePendingSvg(){
+    return '<svg viewBox="0 0 44 46" aria-hidden="true">'
+      + '<rect x="6" y="19" width="32" height="10" rx="5" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3"/>'
+      + '<path d="M22 8 C25 13 28 15 28 18.5 C28 21.5 25.3 23.5 22 23.5 C18.7 23.5 16 21.5 16 18.5 C16 15 19 13 22 8 Z" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>'
+      + '</svg>';
+  }
+
+  /* ============ ホーム描画 ============ */
+  function renderPeople(){
+    var people = listPeople();
+    var sec = $("peopleSection");
+    var list = $("peopleList");
+    list.innerHTML = "";
+    if(!people.length){
+      sec.hidden = true;
+      return;
+    }
+    sec.hidden = false;
+    for(var i = 0; i < people.length; i++){
+      (function(p){
+        var count = answeredCount(p.id);
+        var complete = (count === ITEMS.length);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "person-card";
+
+        var mini = document.createElement("span");
+        mini.className = "person-mini";
+
+        var info = document.createElement("span");
+        info.className = "person-info";
+        var nm = document.createElement("span");
+        nm.className = "person-name";
+        nm.textContent = p.name;
+        var meta = document.createElement("span");
+        meta.className = "person-meta";
+
+        if(complete){
+          var res = parseResult(p.id);
+          var scores = (res && res.scores) ? res.scores : computeScores(getAnswers(p.id));
+          mini.innerHTML = miniGaugeSvg(scores, p.id);
+          var tk = (res && res.type) ? res.type : getTypeKey(scores);
+          var d = res && res.date ? res.date : (p.createdStr || "");
+          meta.textContent = "受検日 " + slashDate(d) + " ・ " + TYPES[tk].name;
+          btn.setAttribute("aria-label", p.name + " の結果を開く");
+        }else{
+          mini.innerHTML = miniGaugePendingSvg();
+          var cd = p.createdStr ? slashDate(p.createdStr) + " 開始 ・ " : "";
+          meta.textContent = cd + count + " / " + NQ + "問";
+          btn.setAttribute("aria-label", p.name + " の続きから答える");
+        }
+        info.appendChild(nm);
+        info.appendChild(meta);
+        var arrow = document.createElement("span");
+        arrow.className = "person-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+        btn.appendChild(mini);
+        btn.appendChild(info);
+        btn.appendChild(arrow);
+        btn.addEventListener("click", function(){ openPerson(p.id); });
+        list.appendChild(btn);
+      })(people[i]);
+    }
+  }
+
+  function setStartInputDefault(){
+    var input = $("nameInput");
+    input.value = "";
+    input.placeholder = "例：あゆちゃん";
+  }
+
+  function hideSamePanel(){
+    $("samePanel").hidden = true;
+    state.samePid = null;
+  }
+
+  function showSamePanel(person){
+    state.samePid = person.id;
+    var count = answeredCount(person.id);
+    var complete = (count === ITEMS.length);
+    var msg = $("sameMsg");
+    var primary = $("samePrimary");
+    var restart = $("sameRestart");
+    if(complete){
+      var res = parseResult(person.id);
+      var d = res && res.date ? slashDate(res.date) : "";
+      msg.textContent = "「" + person.name + "」のモチベーションはすでにあります" + (d ? "（" + d + " 受検）" : "") + "。";
+      primary.textContent = "結果を見る";
+      primary.setAttribute("data-act", "view");
+      restart.textContent = "もう一度はじめる（回答をクリア）";
+    }else{
+      msg.textContent = "「" + person.name + "」の回答が途中（" + count + " / " + NQ + "問）あります。";
+      primary.textContent = "続きから（" + (Math.min(count + 1, NQ)) + "問目）";
+      primary.setAttribute("data-act", "resume");
+      restart.textContent = "最初からはじめる（回答をクリア）";
+    }
+    $("samePanel").hidden = false;
+    try{ $("samePanel").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+  }
+
+  function startFlow(rawName){
+    var name = String(rawName || "").replace(/^\s+|\s+$/g, "");
+    if(!name){
+      showToast("名前を入れてください");
+      $("nameInput").focus();
+      return;
+    }
+    var existing = findPersonByName(name);
+    if(existing){
+      showSamePanel(existing);
+      return;
+    }
+    var pid = newPid();
+    var person = { id: pid, name: name, created: Date.now(), createdStr: todayStr() };
+    safeSet(personKey(pid), JSON.stringify(person));
+    safeSet(K_CURRENT, pid);
+    safeSet(stepKey(pid), "0");
+    hideSamePanel();
+    renderPeople();
+    state.pid = pid;
+    state.qIndex = 0;
+    state.result = null;
+    $("nameInput").value = "";
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  function clearAnswers(pid){
+    for(var i = 0; i < ITEMS.length; i++){ safeRemove(ansKey(pid, i)); }
+    safeRemove(stepKey(pid));
+    safeRemove(resultKey(pid));
+    var p = getPerson(pid);
+    var latest = safeGet(K_LATEST) || "";
+    if(p && latest.indexOf("名前: " + p.name + "\n") >= 0){ safeRemove(K_LATEST); }
+  }
+
+  function openPerson(pid){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    if(allAnswered(pid)){
+      showResult(pid, false);
+    }else{
+      resumeQuiz(pid);
+    }
+  }
+
+  function resumeQuiz(pid){
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    var saved = parseInt(safeGet(stepKey(pid)), 10);
+    var un = firstUnanswered(pid);
+    var idx = 0;
+    if(!isNaN(saved) && saved >= 0 && saved <= (NQ - 1)){
+      idx = saved;
+    }else if(un >= 0){
+      idx = un;
+    }
+    if(un >= 0 && isAnswered(pid, idx)){
+      idx = un;
+    }
+    state.qIndex = idx;
+    state.result = null;
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ 質問画面 ============ */
+  function renderQuestion(){
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    var person = getPerson(pid);
+    $("qPerson").textContent = person ? person.name : "";
+    $("qCount").textContent = (idx + 1) + " / " + NQ;
+    $("qprogFill").style.width = Math.round(((idx + 1) / ITEMS.length) * 100) + "%";
+    $("qNum").textContent = "Q." + (idx + 1);
+    $("qText").textContent = ITEMS[idx][0];
+
+    var cur = safeGet(ansKey(pid, idx));
+    var opts = $("opts");
+    opts.innerHTML = "";
+    for(var i = 0; i < OPTIONS.length; i++){
+      (function(o){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.setAttribute("data-v", String(o.v));
+        b.setAttribute("role", "radio");
+        var sel = (cur === String(o.v));
+        b.setAttribute("aria-checked", sel ? "true" : "false");
+        if(sel){ b.classList.add("selected"); }
+
+        var num = document.createElement("span");
+        num.className = "opt-num";
+        num.textContent = String(o.v);
+        var lab = document.createElement("span");
+        lab.className = "opt-label";
+        lab.textContent = o.label;
+        var marks = document.createElement("span");
+        marks.className = "opt-marks";
+        marks.setAttribute("aria-hidden", "true");
+        for(var j = 0; j < 5; j++){
+          var pip = document.createElement("i");
+          pip.className = "pip";
+          marks.appendChild(pip);
+        }
+        b.appendChild(num);
+        b.appendChild(lab);
+        b.appendChild(marks);
+        b.addEventListener("click", function(){ selectOption(o.v); });
+        opts.appendChild(b);
+      })(OPTIONS[i]);
+    }
+    $("prevBtn").disabled = (idx === 0);
+    var canBack = allAnswered(pid) && !!parseResult(pid);
+    $("toResultBtn").hidden = !canBack;
+  }
+
+  function markSelected(v){
+    var btns = $("opts").querySelectorAll(".opt");
+    for(var i = 0; i < btns.length; i++){
+      var on = (btns[i].getAttribute("data-v") === String(v));
+      btns[i].classList.toggle("selected", on);
+      btns[i].setAttribute("aria-checked", on ? "true" : "false");
+    }
+  }
+
+  function selectOption(v){
+    if(state.advancing){ return; }
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    safeSet(ansKey(pid, idx), String(v));
+    markSelected(v);
+    state.advancing = true;
+    clearTimeout(advTimer);
+    advTimer = setTimeout(function(){
+      state.advancing = false;
+      if(idx < ITEMS.length - 1){
+        var next = idx + 1;
+        state.qIndex = next;
+        safeSet(stepKey(pid), String(next));
+        renderQuestion();
+        window.scrollTo(0, 0);
+      }else{
+        safeSet(stepKey(pid), String(NQ));
+        if(allAnswered(pid)){
+          finishQuiz();
+        }else{
+          var un = firstUnanswered(pid);
+          state.qIndex = (un >= 0 ? un : idx);
+          renderQuestion();
+          window.scrollTo(0, 0);
+        }
+      }
+    }, 230);
+  }
+
+  function prevQuestion(){
+    if(state.advancing){ return; }
+    if(state.qIndex <= 0){ return; }
+    state.qIndex = state.qIndex - 1;
+    safeSet(stepKey(state.pid), String(state.qIndex));
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function editAnswers(){
+    if(!state.pid){ return; }
+    state.qIndex = 0;
+    safeSet(stepKey(state.pid), "0");
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  function finishQuiz(){
+    showResult(state.pid, true);
+    showToast("24問、おつかれさま！燃料がわかりました");
+  }
+
+  /* ============ 結果画面 ============ */
+  function showResult(pid, isNew){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    var ans = getAnswers(pid);
+    var scores = computeScores(ans);
+    var typeKey = getTypeKey(scores);
+    var prev = parseResult(pid);
+    var today = todayStr();
+    var date = (prev && prev.date) ? prev.date : today;
+    if(isNew || !prev){ date = today; }
+    var res = {
+      name: person.name,
+      date: date,
+      savedAt: Date.now(),
+      scores: scores,
+      type: typeKey
+    };
+    safeSet(resultKey(pid), JSON.stringify(res));
+    safeSet(K_CURRENT, pid);
+    var latest = buildLatestText(res);
+    if(safeGet(K_LATEST) !== latest){ safeSet(K_LATEST, latest); }
+    state.pid = pid;
+    state.result = res;
+    renderResult(res);
+    showScreen("result");
+    window.scrollTo(0, 0);
+  }
+
+  function gaugeSvgInner(idx, bandIdx){
+    var bd = IN_BANDS[bandIdx];
+    var X = 20, W = 320, y = 60, h = 24;
+    var px = X + W * idx / 100;
+    function f(n){ return String(Math.round(n * 10) / 10); }
+    var col = "var(" + bd.cvar + ")";
+    var out = "";
+    out += '<title id="gaugeTitle">内発 ⇄ 外発のスペクトラム</title>';
+    out += '<desc id="gaugeDesc">内発度 ' + idx + '（0が外発的、100が内発的）。判定は' + bd.name + '、' + bd.desc + 'です。</desc>';
+    out += '<defs>';
+    out += '<linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="0">';
+    out += '<stop offset="0" style="stop-color:var(--g-out)"/>';
+    out += '<stop offset="0.32" style="stop-color:var(--g-m1)"/>';
+    out += '<stop offset="0.64" style="stop-color:var(--g-m2)"/>';
+    out += '<stop offset="1" style="stop-color:var(--g-in)"/>';
+    out += '</linearGradient>';
+    out += '<clipPath id="gClip"><rect x="' + X + '" y="' + y + '" width="' + W + '" height="' + h + '" rx="' + (h / 2) + '"/></clipPath>';
+    out += '</defs>';
+    out += '<g clip-path="url(#gClip)"><rect x="' + X + '" y="' + y + '" width="' + W + '" height="' + h + '" fill="url(#gGrad)"/></g>';
+    out += '<rect class="g-border" x="' + X + '" y="' + y + '" width="' + W + '" height="' + h + '" rx="' + (h / 2) + '"/>';
+    out += '<line class="g-tick" x1="' + (X + W / 2) + '" y1="' + (y - 4) + '" x2="' + (X + W / 2) + '" y2="' + (y + h + 4) + '"/>';
+    out += '<text class="g-zlabel" x="' + X + '" y="' + (y + h + 24) + '" text-anchor="start" style="fill:var(--c-calm)">外発的</text>';
+    out += '<text class="g-zlabel" x="' + (X + W) + '" y="' + (y + h + 24) + '" text-anchor="end" style="fill:var(--c-fun)">内発的</text>';
+    out += '<text class="g-zsub" x="' + X + '" y="' + (y + h + 41) + '" text-anchor="start">安心・期待・義務のため</text>';
+    out += '<text class="g-zsub" x="' + (X + W) + '" y="' + (y + h + 41) + '" text-anchor="end">ワクワク・好きだから</text>';
+    out += '<g class="g-pin" style="--pin:' + col + ';">';
+    out += '<circle class="g-halo" cx="' + f(px) + '" cy="31" r="19" fill="var(--pin)"/>';
+    out += '<path d="M' + f(px - 8) + ' 43 L' + f(px) + ' 57 L' + f(px + 8) + ' 43 Z" fill="var(--card)" stroke="var(--pin)" stroke-width="2.4" stroke-linejoin="round"/>';
+    out += '<circle cx="' + f(px) + '" cy="31" r="18" fill="var(--card)" stroke="var(--pin)" stroke-width="2.6"/>';
+    out += '<text class="g-pct" x="' + f(px) + '" y="36" text-anchor="middle">' + idx + '<tspan class="g-pct-sign">%</tspan></text>';
+    out += '<circle cx="' + f(px) + '" cy="' + (y + h / 2) + '" r="5" fill="var(--pin)" stroke="var(--card)" stroke-width="2"/>';
+    out += '</g>';
+    return out;
+  }
+
+  function chartSvgInner(s){
+    var out = "";
+    out += '<title id="chartTitle">4つの燃料のバーチャート</title>';
+    out += '<desc id="chartDesc">' + ORDER.map(function(k){
+      return AXES[k].name + ' ' + s[k].pct + '%、' + BAND_LABELS[s[k].band];
+    }).join("。") + '。</desc>';
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i], a = AXES[k], sc = s[k];
+      var y = 8 + i * 68;
+      var bw = Math.max(3, 352 * sc.pct / 100);
+      out += '<text class="ch-label" x="4" y="' + (y + 16) + '">' + a.name + '</text>';
+      out += '<text class="ch-pct" x="356" y="' + (y + 17) + '" text-anchor="end" style="fill:var(' + a.cvar + ')">' + sc.pct + '<tspan class="ch-pct-sign">%</tspan></text>';
+      out += '<rect class="ch-track" x="4" y="' + (y + 25) + '" width="352" height="14" rx="7"/>';
+      out += '<rect class="ch-fill" x="4" y="' + (y + 25) + '" width="' + round1(bw) + '" height="14" rx="7" style="fill:var(' + a.cvar + ');animation-delay:' + (0.12 + i * 0.12) + 's"/>';
+      out += '<line class="ch-mid" x1="180" y1="' + (y + 22) + '" x2="180" y2="' + (y + 42) + '"/>';
+      out += '<text class="ch-band" x="4" y="' + (y + 57) + '" style="fill:var(' + a.cvar + ')">' + BAND_LABELS[sc.band] + '</text>';
+      out += '<text class="ch-hint" x="356" y="' + (y + 57) + '" text-anchor="end">' + a.hint + '</text>';
+    }
+    return out;
+  }
+
+  var TOP_PHRASE = {
+    fun: "「面白そう」が行動の合図で、ワクワクが湧いたときに力が出るタイプ",
+    value: "「これは自分の大事にしたいこと」と納得できたときに、力が長く続くタイプ",
+    growth: "「できるようになりたい・誇りたい」が背中を押す力になるタイプ",
+    calm: "まわりの期待や生活の安心のために、しっかり動けるタイプ"
+  };
+  var LOW_PHRASE = {
+    fun: "「楽しいかどうか」より「必要かどうか」で動けるほう",
+    value: "意味や理由を深く考えすぎず、目の前のことに合わせて動けるほう",
+    growth: "背伸びをせず、今の自分で十分と思えるところがある",
+    calm: "まわりの目や義務より、自分の気持ちを大事にできるところがある"
+  };
+
+  function axisNoteText(s){
+    var top = ORDER[0], low = ORDER[0];
+    for(var i = 1; i < ORDER.length; i++){
+      if(s[ORDER[i]].pct > s[top].pct){ top = ORDER[i]; }
+      if(s[ORDER[i]].pct < s[low].pct){ low = ORDER[i]; }
+    }
+    var gap = s[top].pct - s[low].pct;
+    var out = "";
+    if(gap >= 15){
+      out += "いちばん高いのは〈" + AXES[top].name + "〉（" + s[top].pct + "%）。" + TOP_PHRASE[top] + "です。";
+      if(s[low].pct <= 40){
+        out += "いっぽう〈" + AXES[low].name + "〉は低め（" + s[low].pct + "%）で、" + LOW_PHRASE[low] + "。";
+      }
+    }else{
+      out += "4つの燃料が、けっこう そろっています（" + ORDER.map(function(k){ return AXES[k].short + " " + s[k].pct + "%"; }).join(" ／ ") + "）。場面によって、使うエンジンを切り替えられるタイプです。";
+    }
+    return out;
+  }
+
+  function axisCardHtml(k, sc){
+    var a = AXES[k];
+    var lvl = sc.band >= 3 ? "hi" : (sc.band === 2 ? "mid" : "lo");
+    return '<section class="axis-card">'
+      + '<div class="axis-head">'
+      + '<h4 class="axis-name"><span class="ag-dot ' + k + '"></span>' + a.name + '</h4>'
+      + '<span class="axis-pct" style="color:var(' + a.cvar + ')">' + sc.pct + '<small>%</small></span>'
+      + '</div>'
+      + '<div class="axis-track"><span style="width:' + sc.pct + '%;background:var(' + a.cvar + ')"></span></div>'
+      + '<p class="axis-meta"><span class="axis-band" style="color:var(' + a.cvar + ')">' + BAND_LABELS[sc.band] + '</span>' + a.sdt + ' ／ ' + a.hint + '</p>'
+      + '<p class="axis-read">' + a.read[lvl] + '</p>'
+      + '</section>';
+  }
+
+  function listHtml(arr){
+    return arr.map(function(t){ return '<li>' + t + '</li>'; }).join("");
+  }
+
+  function renderResult(res){
+    var s = res.scores;
+    var sorted = rankTypes(s);
+    var tk = res.type || sorted[0];
+    var type = TYPES[tk];
+    var idx = s.intrinsic.pct;
+    var iBand = s.intrinsic.band;
+    var bd = IN_BANDS[iBand];
+
+    $("resName").textContent = res.name + "のモチベーション";
+    $("resSub").textContent = "モチベーション診断 ・ " + jpDate(res.date);
+    $("resTopName").textContent = res.name;
+
+    $("gauge").innerHTML = gaugeSvgInner(idx, iBand);
+    $("gaugeCap").innerHTML = "内発度 <b>" + idx + "</b> ／ 100 ・ <span style=\"color:var(" + bd.cvar + ");font-weight:800\">" + bd.name + "</span><br>" + bd.desc;
+    $("chart").innerHTML = chartSvgInner(s);
+    $("axisNote").textContent = axisNoteText(s);
+
+    var bounds = [20, 40, 60, 80];
+    var nearBand = false;
+    for(var b = 0; b < bounds.length; b++){
+      if(Math.abs(idx - bounds[b]) <= 3){ nearBand = true; }
+    }
+    var tieTop = (s[sorted[0]].pct - s[sorted[1]].pct) <= 5;
+    var msgs = [];
+    if(tieTop){
+      msgs.push("いちばん高い燃料が2つ、ほぼ同じ高さです（〈" + AXES[sorted[0]].name + "〉と〈" + AXES[sorted[1]].name + "〉）。場面によってエンジンを切り替えられる、いいとこ取りのブレンドタイプ。両方の言葉を拾ってみてね。");
+    }
+    if(nearBand){
+      msgs.push("内発度がちょうど帯の境目あたりにいます。場面や体調によって、隣の帯にも揺れやすい位置です。");
+    }
+    $("positionNote").hidden = (msgs.length === 0);
+    $("positionNote").textContent = msgs.join(" ");
+
+    $("typeCard").className = "type-card t-" + tk;
+    $("resType").textContent = type.name;
+    $("resAlias").textContent = type.sub + " ／ " + type.alias;
+    $("resTagline").textContent = type.tagline;
+    $("resSummary").textContent = type.summary;
+    $("strengthList").innerHTML = listHtml(type.strengths);
+    $("workList").innerHTML = listHtml(type.work);
+    $("hobbyList").innerHTML = listHtml(type.hobby);
+    $("drainList").innerHTML = listHtml(type.drain);
+    $("tipList").innerHTML = listHtml(type.tips);
+
+    var sk = sorted[1];
+    $("subList").innerHTML = listHtml([
+      "あなたの2番目の燃料は〈" + AXES[sk].name + "〉（" + s[sk].pct + "%）。",
+      AXES[sk].subLine,
+      "1番の燃料が切れかけたときは、こちらに頼るのもおすすめ。"
+    ]);
+
+    var html = "";
+    for(var i = 0; i < ORDER.length; i++){ html += axisCardHtml(ORDER[i], s[ORDER[i]]); }
+    $("axisList").innerHTML = html;
+
+    $("manualCopy").hidden = true;
+    $("manualText").value = "";
+  }
+
+  /* ============ コピー用テキスト ============ */
+  function buildLineText(res){
+    var s = res.scores;
+    var tk = res.type || getTypeKey(s);
+    var t = TYPES[tk];
+    var bd = IN_BANDS[s.intrinsic.band];
+    var lines = [
+      "🔥 モチベーション診断（全24問）",
+      res.name + " のモチベーション ／ " + slashDate(res.date),
+      ""
+    ];
+    lines.push("内発度： " + s.intrinsic.pct + " / 100（" + bd.name + "：" + bd.desc + "）");
+    lines.push("4つの燃料");
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      var a = AXES[k];
+      var sc = s[k];
+      lines.push("・" + a.name + "　" + sc.pct + "%（6問平均 " + sc.avg + " / 5・" + BAND_LABELS[sc.band] + "）");
+    }
+    lines.push("");
+    lines.push("メインの燃料：" + t.name + "（" + t.sub + "）／" + t.alias);
+    lines.push("ひとこと：" + t.tagline);
+    lines.push("強み：" + t.strengths[0]);
+    lines.push("仕事選びのヒント：" + t.work[0]);
+    lines.push("燃料を長持ちさせるコツ：" + t.tips[0]);
+    lines.push("");
+    lines.push("※ 自己決定理論（SDT）の考え方を参考にした自己理解チェックです（医学的な診断ではありません）。");
+    return lines.join("\n");
+  }
+
+  function buildLatestText(res){
+    var s = res.scores;
+    var tk = res.type || getTypeKey(s);
+    var t = TYPES[tk];
+    var bd = IN_BANDS[s.intrinsic.band];
+    var lines = [
+      "【モチベーション診断 最新結果】",
+      "名前: " + res.name,
+      "受検日: " + res.date,
+      "メインの燃料: " + t.name + "（" + t.sub + "）／" + t.alias,
+      "内発度: " + s.intrinsic.pct + "/100（" + bd.name + "：" + bd.desc + "）"
+    ];
+    for(var i = 0; i < ORDER.length; i++){
+      var k = ORDER[i];
+      var a = AXES[k];
+      var sc = s[k];
+      lines.push(a.name + ": " + sc.raw + "/30点（" + sc.pct + "%・6問平均 " + sc.avg + "/5・" + BAND_LABELS[sc.band] + "）");
+    }
+    lines.push("ひとこと: " + t.tagline);
+    lines.push("※ 全24問（4つの燃料×6問、逆転項目あり）の自己報告スコア。各燃料は6〜30点を0〜100%換算、内発度は〈楽しさ＋意味〉−〈成長＋安心〉のバランスから0〜100に換算した目安。自己決定理論（SDT）を参考にした自己理解ツールで、医学的診断ではありません。");
+    return lines.join("\n");
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+    }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyResult(){
+    if(!state.result){ return; }
+    var text = buildLineText(state.result);
+    /* ミニアプリの画面（iPhone等）ではブラウザのクリップボード書き込みが使えないため、
+       コピー用の文章を選択できるテキスト欄に必ず表示し、
+       旧式のコピーが使える環境ではあわせてクリップボードへも入れる */
+    var ok = false;
+    try{ ok = legacyCopy(text); }catch(e){ ok = false; }
+    $("manualText").value = text;
+    $("manualCopy").hidden = false;
+    try{ $("manualCopy").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+    if(ok){ showToast("コピーしました！LINEに貼ってね"); }
+    else{ showToast("下の文章を長押しして「コピー」してね"); }
+  }
+
+  /* ============ ナビゲーション ============ */
+  function goHome(){
+    hideSamePanel();
+    renderPeople();
+    setStartInputDefault();
+    state.result = null;
+    showScreen("home");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ イベント ============ */
+  $("startForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    startFlow($("nameInput").value);
+  });
+  $("nameInput").addEventListener("input", function(){
+    if(!$("samePanel").hidden){ hideSamePanel(); }
+  });
+  $("samePrimary").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    var act = this.getAttribute("data-act");
+    hideSamePanel();
+    if(act === "view"){ openPerson(pid); }
+    else{ resumeQuiz(pid); }
+  });
+  $("sameRestart").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    clearAnswers(pid);
+    hideSamePanel();
+    resumeQuiz(pid);
+    showToast("最初からはじめます");
+  });
+  $("sameCancel").addEventListener("click", hideSamePanel);
+
+  $("quizHome").addEventListener("click", goHome);
+  $("prevBtn").addEventListener("click", prevQuestion);
+  $("toResultBtn").addEventListener("click", function(){
+    if(state.pid && allAnswered(state.pid)){ showResult(state.pid, false); }
+  });
+
+  $("resHome").addEventListener("click", goHome);
+  $("homeLink2").addEventListener("click", goHome);
+  $("editLink").addEventListener("click", editAnswers);
+  $("copyBtn").addEventListener("click", copyResult);
+
+  window.addEventListener("keydown", function(e){
+    if($("screen-quiz").hidden){ return; }
+    if(e.metaKey || e.ctrlKey || e.altKey){ return; }
+    var t = e.target;
+    if(t && t.tagName && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")){ return; }
+    var k = e.key;
+    if(k >= "1" && k <= "5"){
+      e.preventDefault();
+      selectOption(parseInt(k, 10));
+    }else if(k === "ArrowLeft"){
+      e.preventDefault();
+      prevQuestion();
+    }
+  });
+
+  /* ============ 初期化（読み込み時は保存データを書き換えない） ============ */
+  renderPeople();
+  setStartInputDefault();
+  showScreen("home");
+
+})();
+</script>
+</body>
+</html>
