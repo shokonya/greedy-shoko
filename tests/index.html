@@ -380,7 +380,7 @@
         <input id="memo-sakinorva" class="memo-input" type="text" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="例: Ne 27.4 / Ni 24.0 … グラント ESTJ">
       </div>
 
-      <p class="shot-note">📸 手入力しなくても、結果画面のこの表（見本はダミー数値です）をスクショで送るだけでOK！</p>
+      <p class="shot-note">📸 手入力しなくても、結果画面のこの表（見本はダミー数値です）のスクショを、そのまましょこさんへLINEで送るだけでOK！</p>
       <img class="sample-img" src="./sakinorva-sample-guide.png" alt="サキノルバ結果のスクショ見本（ダミー数値）" width="864" height="1152" loading="lazy" decoding="async">
     </article>
   </section>
@@ -427,7 +427,7 @@
       url:"https://www.16personalities.com/ja",
       external:true,
       placeholder:"例: ISFP-T 冒険家（内向81・現実60・感情65・探索82・激動70）",
-      note:"※ 外部サイトなので自動取得はされません。手入力しなくても、「タイプ名（例：冒険家／建築家）＋5つの％グラフ」のスクショを送るだけでもOKです！" },
+      note:"※ 外部サイトなので自動取得はされません。手入力しなくても、「タイプ名（例：冒険家／建築家）＋5つの％グラフ」のスクショを、そのまましょこさんへLINEで送るだけでOKです！" },
     { id:"bigfive", n:3, group:1, emoji:"🌌",
       title:"ビッグファイブ性格診断（全50問）",
       desc:"5つの性格の星で自分を読む",
@@ -1132,7 +1132,7 @@
     var memo = memoOf(t).replace(/\s*\n\s*/g, " ").trim();
     if(t.id === "p16"){
       if(memo) return memo;
-      return isChecked(t) ? "16Personalities：スクショで送ります（または未受検）" : "";
+      return isChecked(t) ? "16Personalities：スクショで送ります" : "";
     }
     var s = (auto && auto.summary) ? auto.summary : "";
     if(memo) s += (s ? " ／ メモ: " : "") + memo;
