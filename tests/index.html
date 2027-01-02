@@ -259,6 +259,41 @@
   }
   .copyfallback .btn{width:100%;}
 
+  /* ---------- おまけ枠（深掘りしたい人向け・16本のカウント外） ---------- */
+  .extra-section{
+    margin:28px 0 6px;padding:14px 12px 16px;
+    background:linear-gradient(165deg,#fffdf5 0%,#fff6e1 58%,#fff1f7 100%);
+    border:2px dashed #ecc98c;border-radius:24px;
+    box-shadow:0 8px 22px rgba(170,140,80,.10);
+  }
+  .extra-heading{
+    display:flex;align-items:center;gap:8px;margin:2px 2px 4px;
+    font-size:15.5px;line-height:1.45;font-weight:800;color:#8a5624;letter-spacing:.01em;
+  }
+  .extra-heading .gdot{width:8px;height:8px;border-radius:50%;background:#e0a458;display:inline-block;flex:0 0 auto;}
+  .extra-lead{margin:0 2px 12px;font-size:12px;line-height:1.65;color:#8b7350;}
+
+  .extra-card{
+    background:var(--card);border:1.5px solid #eed9b4;border-radius:20px;
+    padding:13px 12px 13px;box-shadow:0 5px 16px rgba(150,120,70,.08);
+  }
+  .extra-card .test-title{margin-bottom:5px;}
+  .extra-card .test-desc{margin-bottom:8px;}
+  .warn-callout{
+    margin:0 0 10px;padding:10px 12px;border-radius:14px;
+    background:#fff3c9;border:1.5px solid #f0d27a;color:#7a5312;
+    font-size:12.5px;font-weight:700;line-height:1.65;
+  }
+  .shot-note{
+    margin:12px 0 0;padding:9px 11px;border-radius:12px;
+    background:#f3edff;border:1px solid #ddd0f5;color:#5a459a;
+    font-size:12.5px;font-weight:700;line-height:1.6;
+  }
+  .sample-img{
+    max-width:340px;width:100%;border-radius:14px;display:block;margin:10px auto 0;height:auto;
+    box-shadow:0 6px 18px rgba(120,100,160,.16);
+  }
+
   @media (max-width:359px){
     .pill{padding:8px 10px;font-size:12.5px;}
     .test-card{grid-template-columns:48px minmax(0,1fr);column-gap:8px;padding:10px 10px 10px 8px;}
@@ -323,6 +358,32 @@
 
   <main id="list" aria-label="診断一覧"></main>
 
+  <!-- ============ おまけ枠（16本のカウント外・任意） ============ -->
+  <section class="extra-section" id="extraSection" aria-labelledby="extraHeading">
+    <h2 class="extra-heading" id="extraHeading"><span class="gdot" aria-hidden="true"></span>おまけ：もっと深掘りしたい人向け</h2>
+    <p class="extra-lead">上の16本とは別枠の、任意のおまけです。進捗（〇 / 16）にも「まだのもの」にも入りません。気が向いた人だけどうぞ☕️</p>
+
+    <article class="extra-card" data-id="sakinorva">
+      <h3 class="test-title"><span class="emoji" aria-hidden="true">🔬</span><span class="test-title-text">サキノルバ認知機能検査（全96問・無料）</span> <span class="badge ext">外部サイト</span></h3>
+      <p class="test-desc">16Personalitiesのさらに奥にある「8つの思考回路（Ne・Ni・Fe・Fi・Se・Si・Te・Ti）」のバランスがわかります！</p>
+
+      <p class="warn-callout">⚠️ めちゃくちゃ当たるけど広告が多いです！画面の上下に出る広告をうっかりタップしないよう、気をつけてスクロールしてやってみてください。</p>
+
+      <div class="card-foot">
+        <span class="meta">全96問・無料</span>
+        <a class="go-btn" href="https://sakinorva.net/functions?lang=ja" target="_blank" rel="noopener" aria-label="サキノルバ認知機能検査をうける（新しいタブで開く）">うける →</a>
+      </div>
+
+      <div class="memo-row">
+        <label class="memo-label" for="memo-sakinorva">結果メモ（任意・書かなくてもOK）</label>
+        <input id="memo-sakinorva" class="memo-input" type="text" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="例: Ne 27.4 / Ni 24.0 … グラント ESTJ">
+      </div>
+
+      <p class="shot-note">📸 手入力しなくても、結果画面のこの表（見本はダミー数値です）をスクショで送るだけでOK！</p>
+      <img class="sample-img" src="./sakinorva-sample-guide.png" alt="サキノルバ結果のスクショ見本（ダミー数値）" width="864" height="1152" loading="lazy" decoding="async">
+    </article>
+  </section>
+
   <footer>
     <p>自己理解テスト 全16診断ポータル</p>
     <p class="footnote">このページのチェック・メモ・お名前は、このスマホ（ブラウザ）の中だけに保存されます。どこにも送信されません。</p>
@@ -345,6 +406,8 @@
 
   var PORTAL_URL = "https://shokonya.github.io/greedy-shoko/tests/";
   var STORE_KEY = "greedy_shoko_tests_portal_v1";
+  /* おまけ枠（サキノルバ）のメモも、同じ保存（state.memo）の中に置く。16本のカウントには入れない */
+  var SAKINORVA_MEMO_KEY = "sakinorva";
 
   /* =========================================================
      16の診断マスタ（並び順・URLは固定）
@@ -807,6 +870,9 @@
   function memoOf(t){
     return (typeof state.memo[t.id] === "string") ? state.memo[t.id] : "";
   }
+  function sakinorvaMemo(){
+    return (typeof state.memo[SAKINORVA_MEMO_KEY] === "string") ? state.memo[SAKINORVA_MEMO_KEY] : "";
+  }
   function progressMessage(n){
     if(n >= 16) return "全16診断コンプリート！🎉 おつかれさまでした！";
     if(n === 0) return "気になるものから1つ、はじめてみよう🌱";
@@ -1118,6 +1184,11 @@
       lines.push("");
       lines.push("▽ まだのもの（" + unfinished.length + "件）: " + unfinished.join("、"));
     }
+    var sakMemo = sakinorvaMemo().replace(/\s*\n\s*/g, " ").trim();
+    if(sakMemo){
+      lines.push("");
+      lines.push("【おまけ】サキノルバ認知機能検査：" + sakMemo);
+    }
     lines.push("");
     lines.push("▶ みんなもここから: " + PORTAL_URL);
     return lines.join("\n");
@@ -1203,6 +1274,20 @@
     });
     nameInput.addEventListener("change", function(){ state.name = nameInput.value; saveState(); });
 
+    /* おまけ枠：サキノルバの結果メモ（任意・16本の完了数には関係しない） */
+    var sakMemoInput = document.getElementById("memo-sakinorva");
+    if(sakMemoInput){
+      sakMemoInput.value = sakinorvaMemo();
+      sakMemoInput.addEventListener("input", function(){
+        state.memo[SAKINORVA_MEMO_KEY] = sakMemoInput.value;
+        saveStateSoon();
+      });
+      sakMemoInput.addEventListener("change", function(){
+        state.memo[SAKINORVA_MEMO_KEY] = sakMemoInput.value;
+        saveState();
+      });
+    }
+
     var pills = document.querySelectorAll(".filters .pill");
     for(var i = 0; i < pills.length; i++){
       (function(btn){
@@ -1241,6 +1326,8 @@
       TESTS.forEach(function(t){
         if(cardRefs[t.id]) cardRefs[t.id].memo.value = "";
       });
+      var sakMemoInputReset = document.getElementById("memo-sakinorva");
+      if(sakMemoInputReset) sakMemoInputReset.value = "";
       saveState();
       refreshAll();
       toast("リセットしました");
