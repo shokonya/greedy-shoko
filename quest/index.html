@@ -69,6 +69,8 @@
     box-shadow:0 2px 0 rgba(169,124,80,.55);
   }
   .mini-btn:active{transform:translateY(2px); box-shadow:none;}
+  .topbar-actions{flex:0 0 auto; display:flex; align-items:center; gap:6px;}
+  .topbar-actions .mini-btn{padding:6px 9px;}
 
   .site-head{position:relative; text-align:center; padding:20px 4px 10px; overflow:hidden;}
   .cloud{position:absolute; font-size:26px; opacity:.85; pointer-events:none; user-select:none; animation:floatCloud 7s ease-in-out infinite alternate;}
@@ -614,6 +616,9 @@
   .foot .foot-note{margin-top:4px; font-size:10px; font-weight:600; line-height:1.7; opacity:.9;}
 
   @media (max-width:359px){
+    .topbar{gap:6px; padding:8px 10px;}
+    .topbar-actions{gap:4px;}
+    .topbar-actions .mini-btn{font-size:10.5px; padding:5px 6px; min-height:34px;}
     .stat{grid-template-columns:104px minmax(0,1fr) 40px;}
     .stat-name{font-size:10.5px;}
     .node-btn{width:122px;}
@@ -634,11 +639,16 @@
 </head>
 <body>
 
+<audio id="bgmAudio" src="./bgm.mp3" loop preload="auto" playsinline aria-hidden="true"></audio>
+
 <div class="wrap">
 
   <div class="topbar" id="topbar">
     <div class="topbar-title">🏝️ じぶんさがしの島</div>
-    <button type="button" class="mini-btn" id="sfxBtn" aria-pressed="true">🔊 音 ON</button>
+    <div class="topbar-actions">
+      <button type="button" class="mini-btn" id="sfxBtn" aria-pressed="true">🔊 音 ON</button>
+      <button type="button" class="mini-btn" id="bgmBtn" aria-pressed="true">🎵 BGM ON</button>
+    </div>
   </div>
 
   <header class="site-head">
@@ -985,6 +995,8 @@
   var PORTAL_URL = "https://shokonya.github.io/greedy-shoko/tests/";
   var STORE_KEY = "greedy_shoko_tests_portal_v1";
   var SFX_KEY = "greedy_shoko_quest_sfx_v1";
+  var BGM_KEY = "greedy_shoko_quest_bgm_v1";
+  var BGM_VOLUME = 0.32;
   var STATUS_BACKUP_KEY = "greedy_shoko_quest_status_v1";
   var SAKINORVA_MEMO_KEY = "sakinorva";
   var LINE_SHARE = "https://line.me/R/msg/text/?";
@@ -1157,6 +1169,8 @@
     if(sfxPref === "on" || sfxPref === "off") state.sfx = sfxPref;
     if(state.sfx === "on") sfxEnabled = true;
     else if(state.sfx === "off") sfxEnabled = false;
+    var bgmPref = lsGet(BGM_KEY);
+    bgmEnabled = (bgmPref !== "off");
 
     /* /tests/ がポータルを上書きしても、島だけの きろくを 復元する */
     var hasQ = !!(j && (j.questStatus || j.questEvents));
@@ -1814,12 +1828,85 @@
   }
 
   /* =========================================================
+     島BGM（やさしい ループ音楽 bgm.mp3）
+     ========================================================= */
+  var bgmAudio = null;
+  var bgmBtn = null;
+  var bgmEnabled = true;
+  var bgmUnlocked = false;
+  var bgmFadeTimer = null;
+
+  function bgmSetVolume(v){
+    if(!bgmAudio) return;
+    try{ bgmAudio.volume = Math.max(0, Math.min(1, v)); }catch(e){}
+  }
+  function bgmFadeTo(target, ms, done){
+    if(!bgmAudio){ if(done) done(); return; }
+    if(bgmFadeTimer){ clearInterval(bgmFadeTimer); bgmFadeTimer = null; }
+    var from = 0;
+    try{ from = Number(bgmAudio.volume); }catch(e){ from = 0; }
+    if(!isFinite(from)) from = 0;
+    if(!ms || ms <= 0){
+      bgmSetVolume(target);
+      if(done) done();
+      return;
+    }
+    var t0 = Date.now();
+    bgmFadeTimer = setInterval(function(){
+      var t = Math.min(1, (Date.now() - t0) / ms);
+      bgmSetVolume(from + (target - from) * t);
+      if(t >= 1){
+        clearInterval(bgmFadeTimer); bgmFadeTimer = null;
+        if(done) done();
+      }
+    }, 50);
+  }
+  function tryStartBgm(){
+    if(!bgmEnabled || !bgmAudio) return;
+    if(!bgmAudio.paused){
+      bgmFadeTo(BGM_VOLUME, 300);
+      return;
+    }
+    bgmSetVolume(0);
+    var p = null;
+    try{ p = bgmAudio.play(); }catch(e){ return; }
+    if(p && typeof p.then === "function"){
+      p.then(function(){
+        bgmUnlocked = true;
+        if(!bgmEnabled){ try{ bgmAudio.pause(); }catch(e){} return; }
+        bgmFadeTo(BGM_VOLUME, 900);
+      }).catch(function(){ /* 自動再生が まだ ゆるされない時は 次の タップで */ });
+    } else {
+      bgmUnlocked = true;
+      bgmFadeTo(BGM_VOLUME, 900);
+    }
+  }
+  function stopBgm(){
+    if(!bgmAudio) return;
+    var a = bgmAudio;
+    bgmFadeTo(0, 220, function(){
+      if(bgmEnabled) return;
+      try{ if(!a.paused) a.pause(); }catch(e){}
+    });
+  }
+  function applyBgmUI(){
+    if(!bgmBtn) return;
+    bgmBtn.textContent = bgmEnabled ? "🎵 BGM ON" : "🎵 BGM OFF";
+    bgmBtn.setAttribute("aria-pressed", bgmEnabled ? "true" : "false");
+  }
+  function bgmOnGesture(ev){
+    if(ev && ev.target && ev.target.closest && ev.target.closest("#bgmBtn")) return;
+    tryStartBgm();
+  }
+
+  /* =========================================================
      DOM 参照
      ========================================================= */
   var $ = function(id){ return document.getElementById(id); };
   var heroWin = $("heroWin"), profileTitle = $("profileTitle"), heroLv = $("heroLv"), heroTitle = $("heroTitle");
   var xpBar = $("xpBar"), xpFill = $("xpFill"), xpText = $("xpText"), unlockBanner = $("unlockBanner");
   var statsGrid = $("statsGrid"), sfxBtn = $("sfxBtn");
+  bgmBtn = $("bgmBtn"); bgmAudio = $("bgmAudio");
   var mapArea = $("mapArea"), heroToken = $("heroToken"), heroTokenInner = $("heroTokenInner");
   var animalLayer = $("animalLayer"), animalBubble = $("animalBubble");
   var count1 = $("count1"), count2 = $("count2"), countBonus = $("countBonus");
@@ -3064,6 +3151,11 @@
     loadAll();
     sfxEnabled = (state.sfx !== "off");
     applySfxUI();
+    applyBgmUI();
+    if(bgmAudio){
+      if(!bgmEnabled && !bgmAudio.paused){ stopBgm(); }
+      else if(bgmEnabled && bgmUnlocked && bgmAudio.paused && document.visibilityState === "visible"){ tryStartBgm(); }
+    }
     refreshAll({});
     if(activeShrineId) syncShrineModal(activeShrineId);
   }
@@ -3107,6 +3199,13 @@
       applySfxUI();
       if(sfxEnabled){ unlockAudio(); sfx("clear"); toast("🔊 おとを ON にしたよ"); }
       else { toast("🔇 おとを けしたよ"); }
+    });
+    bgmBtn.addEventListener("click", function(){
+      bgmEnabled = !bgmEnabled;
+      try{ localStorage.setItem(BGM_KEY, bgmEnabled ? "on" : "off"); }catch(e){}
+      applyBgmUI();
+      if(bgmEnabled){ tryStartBgm(); sfx("tap"); toast("🎵 BGMを ならしたよ"); }
+      else { stopBgm(); sfx("tap"); toast("🎵 BGMを とめたよ"); }
     });
     $("editNameBtn").addEventListener("click", function(){ sfx("tap"); openNameModal(true); });
     $("scrollBtn").addEventListener("click", function(){ openScroll(); });
@@ -3323,6 +3422,9 @@
 
     document.addEventListener("pointerdown", unlockAudio, { passive:true });
     document.addEventListener("keydown", unlockAudio, { passive:true });
+    document.addEventListener("pointerdown", bgmOnGesture, { passive:true });
+    document.addEventListener("click", bgmOnGesture, { passive:true });
+    document.addEventListener("keydown", bgmOnGesture, { passive:true });
 
     var resizeTimer = null;
     window.addEventListener("resize", function(){
@@ -3342,6 +3444,8 @@
     if(state.sfx === "on") sfxEnabled = true;
     else if(state.sfx === "off") sfxEnabled = false;
     applySfxUI();
+    bgmSetVolume(BGM_VOLUME);
+    applyBgmUI();
     buildRestoreTargets();
     buildMap();
     bindEvents();
@@ -3360,7 +3464,7 @@
     window.addEventListener("focus", externalRefresh);
     window.addEventListener("pageshow", function(){ externalRefresh(); });
     window.addEventListener("storage", function(ev){
-      if(ev && ev.key !== null && ev.key !== STORE_KEY && ev.key !== SFX_KEY && ev.key !== STATUS_BACKUP_KEY && !isAutoKey(ev.key)) return;
+      if(ev && ev.key !== null && ev.key !== STORE_KEY && ev.key !== SFX_KEY && ev.key !== BGM_KEY && ev.key !== STATUS_BACKUP_KEY && !isAutoKey(ev.key)) return;
       externalRefresh();
     });
 
@@ -3390,7 +3494,8 @@
     openEvent: function(){ triggerEncounter(null); },
     openScroll: function(){ openScroll(); },
     refresh: function(){ refreshAll({ silentSound: true }); },
-    doneCount: function(){ return doneCount(); }
+    doneCount: function(){ return doneCount(); },
+    bgm: function(){ return { enabled: bgmEnabled, unlocked: bgmUnlocked, paused: bgmAudio ? bgmAudio.paused : null, volume: bgmAudio ? bgmAudio.volume : null, currentTime: bgmAudio ? bgmAudio.currentTime : null }; }
   };
 
   if(document.readyState === "loading"){
