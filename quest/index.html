@@ -1073,6 +1073,137 @@
   .goshuin.utaki .gs-name{color:#235239;}
   .sei-foot-note{margin:10px 0 0; font-size:10px; font-weight:700; color:var(--ink-soft); line-height:1.6; text-align:center;}
   .omikuji-zone,.seichi-zone,.uranai-zone{scroll-margin-top:62px;}
+
+  /* ---------- ⛩️ 聖地カード：ちいさな サムネイル ---------- */
+  .sei-thumbwrap{position:relative; flex:0 0 auto; width:90px; height:58px;}
+  .sei-thumb{display:block; width:100%; height:100%; object-fit:cover; border-radius:12px; border:2.5px solid #d8b892; background:#f3e5c9; box-shadow:0 2px 0 rgba(124,86,51,.18);}
+  .t-shrine .sei-thumb{border-color:#d98a74;}
+  .t-temple .sei-thumb{border-color:#c2a071;}
+  .t-utaki .sei-thumb{border-color:#7fb595;}
+  .sei-thumbwrap .sei-emoji{position:absolute; left:-5px; bottom:-5px; width:26px; height:26px; font-size:14px; border-width:1.8px; box-shadow:0 0 0 2px #fffdf6;}
+
+  /* ---------- ⛩️ 聖地フルスクリーン参拝シーン（RPGコマンド式） ---------- */
+  .sei-scene{
+    position:fixed; inset:0; z-index:140; display:flex; flex-direction:column; overflow:hidden;
+    background:#241a12; color:#fff; animation:seiSceneIn .45s ease both;
+    padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
+  }
+  @keyframes seiSceneIn{from{opacity:0;} to{opacity:1;}}
+  .sei-scene-bg{position:absolute; inset:0; overflow:hidden; pointer-events:none;}
+  .sei-scene-ken{position:absolute; inset:0; animation:seiKen 34s ease-in-out both;}
+  .sei-scene-img{display:block; width:100%; height:100%; object-fit:cover; object-position:center; opacity:0; filter:blur(18px) saturate(1.08); transform:scale(1.16); animation:seiBgIn .9s ease-out .04s forwards; user-select:none; -webkit-user-drag:none;}
+  @keyframes seiBgIn{from{opacity:0;} to{opacity:.92;}}
+  @keyframes seiKen{from{transform:scale(1.03);} to{transform:scale(1.1);}}
+  .sei-scene-light{position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,247,214,.06), rgba(255,255,255,0) 45%, rgba(30,18,8,.34) 100%);}
+  .sei-scene-light::after{content:""; position:absolute; inset:0; background:radial-gradient(120% 70% at 78% 6%, rgba(255,250,220,.26), rgba(255,250,220,0) 55%); opacity:.85;}
+  .sei-scene.mood-morning .sei-scene-light{background:linear-gradient(180deg, rgba(255,198,120,.42) 0%, rgba(255,226,180,.14) 44%, rgba(255,205,150,.22) 100%);}
+  .sei-scene.mood-morning .sei-scene-light::after{background:radial-gradient(120% 70% at 86% 4%, rgba(255,236,180,.62), rgba(255,236,180,0) 58%);}
+  .sei-scene.mood-day .sei-scene-light{background:linear-gradient(180deg, rgba(255,249,222,.2) 0%, rgba(190,232,255,.05) 45%, rgba(40,30,15,.32) 100%);}
+  .sei-scene.mood-day .sei-scene-light::after{background:radial-gradient(110% 60% at 80% 0%, rgba(255,252,228,.5), rgba(255,252,228,0) 55%);}
+  .sei-scene.mood-evening .sei-scene-light{background:linear-gradient(180deg, rgba(255,128,80,.42) 0%, rgba(255,160,110,.12) 42%, rgba(70,40,110,.4) 100%);}
+  .sei-scene.mood-evening .sei-scene-light::after{background:radial-gradient(120% 70% at 82% 14%, rgba(255,190,110,.6), rgba(255,190,110,0) 60%);}
+  .sei-scene.mood-night .sei-scene-light{background:linear-gradient(180deg, rgba(16,22,66,.62) 0%, rgba(22,28,74,.32) 46%, rgba(8,12,38,.62) 100%);}
+  .sei-scene.mood-night .sei-scene-light::after{background:radial-gradient(90% 55% at 50% 8%, rgba(180,196,255,.3), rgba(180,196,255,0) 60%);}
+  .sei-scene.mood-newyear .sei-scene-light{background:linear-gradient(180deg, rgba(255,170,140,.22) 0%, rgba(255,226,170,.06) 44%, rgba(255,180,140,.18) 100%);}
+  .sei-scene.mood-newyear .sei-scene-light::after{background:radial-gradient(120% 70% at 82% 3%, rgba(255,236,170,.45), rgba(255,214,130,0) 60%);}
+
+  .sei-scene-top{position:relative; z-index:3; display:flex; align-items:flex-start; gap:8px; padding:10px 10px 30px; background:linear-gradient(180deg, rgba(28,18,10,.78) 0%, rgba(28,18,10,.46) 58%, rgba(28,18,10,0) 100%);}
+  .sei-back{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:3px; min-height:42px; padding:6px 12px;
+    font-family:inherit; font-size:12.5px; font-weight:900; color:#fff7e6; background:rgba(255,250,240,.16);
+    border:2px solid rgba(255,240,214,.78); border-radius:999px; cursor:pointer; touch-action:manipulation; white-space:nowrap;
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .sei-back:active{transform:translateY(1px); background:rgba(255,250,240,.3);}
+  .sei-scene-titles{min-width:0; flex:1 1 auto; padding-top:1px;}
+  .sei-scene-name{margin:0; font-size:clamp(15px,4.6vw,19px); font-weight:900; line-height:1.3; color:#fffdf4; text-shadow:0 1px 2px rgba(0,0,0,.65), 0 2px 10px rgba(0,0,0,.45); overflow-wrap:anywhere;}
+  .sei-scene-yomi{display:block; font-size:9.5px; font-weight:800; color:rgba(255,246,224,.88); letter-spacing:.03em; text-shadow:0 1px 2px rgba(0,0,0,.6);}
+  .sei-scene-god{margin:2px 0 0; font-size:10px; font-weight:700; line-height:1.45; color:rgba(255,248,232,.95); text-shadow:0 1px 2px rgba(0,0,0,.75); overflow-wrap:anywhere;}
+  .sei-scene-god b{display:inline-block; font-size:9px; font-weight:900; color:#5a2a10; background:#ffe2a6; border-radius:6px; padding:0 5px; margin-right:4px; white-space:nowrap;}
+  .sei-scene-hz{display:inline-block; margin:4px 0 0; font-size:10px; font-weight:900; color:#6b3a00; background:linear-gradient(135deg,#fff0b0,#ffd76e); border:1.5px solid #e0a63a; border-radius:999px; padding:1px 9px; box-shadow:0 1px 4px rgba(0,0,0,.25);}
+
+  .sei-stage{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:0 12px; pointer-events:none; overflow:hidden;}
+  .sei-art-frame{position:relative; z-index:1; width:100%; max-width:560px; aspect-ratio:8/5; max-height:100%; border-radius:16px; overflow:hidden; background:#2a1f16; border:3px solid rgba(255,249,235,.9); box-shadow:0 12px 30px rgba(0,0,0,.45), 0 0 0 6px rgba(255,250,240,.16); animation:seiArtIn .7s cubic-bezier(.2,.9,.3,1) both .08s;}
+  .sei-scene-art{display:block; width:100%; height:100%; object-fit:cover; object-position:center; animation:seiArtKen 26s ease-in-out both; user-select:none; -webkit-user-drag:none;}
+  .sei-art-frame::after{content:""; position:absolute; inset:0; pointer-events:none;}
+  .sei-scene.mood-morning .sei-art-frame::after{background:linear-gradient(180deg, rgba(255,200,130,.24), rgba(255,230,190,.04) 50%, rgba(255,210,150,.16));}
+  .sei-scene.mood-day .sei-art-frame::after{background:linear-gradient(180deg, rgba(255,250,225,.10), rgba(255,255,255,0) 50%, rgba(255,246,225,.06));}
+  .sei-scene.mood-evening .sei-art-frame::after{background:linear-gradient(180deg, rgba(255,130,80,.26), rgba(255,170,120,.06) 50%, rgba(120,70,130,.2));}
+  .sei-scene.mood-night .sei-art-frame::after{background:linear-gradient(180deg, rgba(24,30,80,.38), rgba(30,36,84,.14) 50%, rgba(10,14,44,.36));}
+  .sei-scene.mood-newyear .sei-art-frame::after{background:linear-gradient(180deg, rgba(255,170,140,.16), rgba(255,230,170,.03) 50%, rgba(255,190,150,.12));}
+  @keyframes seiArtIn{from{opacity:0; transform:translateY(14px) scale(.97);} to{opacity:1; transform:none;}}
+  @keyframes seiArtKen{from{transform:scale(1.0);} to{transform:scale(1.06);}}
+  .sei-fx{position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden;}
+  .sei-ripple{position:absolute; left:50%; top:49%; border-radius:50%; border:3px solid rgba(255,242,180,.95); box-shadow:0 0 16px rgba(255,232,140,.9), inset 0 0 10px rgba(255,240,180,.5); animation:seiRipple 1.15s ease-out both;}
+  @keyframes seiRipple{0%{transform:scale(.3); opacity:1;} 70%{opacity:.7;} 100%{transform:scale(2.6); opacity:0;}}
+  .sei-spark{position:absolute; line-height:1; text-shadow:0 0 8px rgba(255,240,170,.95); animation:seiSpark 1.1s ease-out both;}
+  @keyframes seiSpark{0%{opacity:0; transform:translate(0,0) scale(.4) rotate(0deg);} 25%{opacity:1;} 100%{opacity:0; transform:translate(var(--dx,0px), var(--dy,-16px)) scale(1.25) rotate(50deg);}}
+  .sei-smoke{position:absolute; top:60%; width:36px; height:36px; margin-left:-18px; border-radius:50%; background:radial-gradient(circle, rgba(255,253,246,.95) 0%, rgba(255,248,232,.5) 42%, rgba(255,248,232,0) 72%); filter:blur(1.6px); animation:seiSmoke 2.8s ease-out both;}
+  @keyframes seiSmoke{0%{opacity:0; transform:translate(0,0) scale(.5);} 18%{opacity:.95;} 100%{opacity:0; transform:translate(var(--sx,12px), -150px) scale(2.1);}}
+  .sei-beam{position:absolute; top:-12%; height:120%; background:linear-gradient(180deg, rgba(255,250,205,.62), rgba(255,250,205,.12) 55%, rgba(255,250,205,0)); transform:rotate(20deg); transform-origin:top center; filter:blur(1.5px); animation:seiBeam 2.4s ease-out both;}
+  @keyframes seiBeam{0%{opacity:0; transform:rotate(20deg) translateY(-20px);} 25%{opacity:.95;} 100%{opacity:0; transform:rotate(20deg) translateY(40px);}}
+  .sei-glow{position:absolute; left:50%; top:48%; width:220px; height:220px; margin:-110px 0 0 -110px; border-radius:50%; background:radial-gradient(circle, rgba(255,244,200,.75) 0%, rgba(255,230,160,.28) 45%, rgba(255,230,160,0) 70%); animation:seiGlow 1.6s ease-out both;}
+  @keyframes seiGlow{0%{opacity:0; transform:scale(.5);} 30%{opacity:1;} 100%{opacity:0; transform:scale(1.25);}}
+
+  .sei-stamp-host{position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:0 12px; pointer-events:none;}
+  .sei-bigstamp{position:relative; width:154px; min-height:154px; padding:10px 8px 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; background:rgba(255,247,239,.95); border:4px double #c8322b; border-radius:16px; color:#c8322b; box-shadow:0 10px 26px rgba(0,0,0,.4), 0 0 0 5px rgba(255,247,239,.35); transform:rotate(-8deg); animation:seiStampDrop .58s cubic-bezier(.2,1.5,.3,1) both;}
+  .sei-bigstamp.shrine{border-radius:50%;}
+  .sei-bigstamp.temple{background:rgba(255,253,246,.96); color:#2b2520;}
+  .sei-bigstamp.utaki{border-radius:50%; border-color:#2f6b4f; color:#235239; background:rgba(241,249,242,.96);}
+  .sei-bigstamp .bs-ico{font-size:26px; line-height:1.1;}
+  .sei-bigstamp .bs-kicker{font-size:8.5px; font-weight:900; letter-spacing:.18em; opacity:.85;}
+  .sei-bigstamp .bs-name{font-size:16px; font-weight:900; line-height:1.2; text-align:center; letter-spacing:.04em; overflow-wrap:anywhere; max-width:130px;}
+  .sei-bigstamp .bs-date{font-size:10.5px; font-weight:900; letter-spacing:.06em; margin-top:3px; font-variant-numeric:tabular-nums;}
+  .sei-bigstamp .bs-seal{position:absolute; right:8px; top:8px; width:22px; height:22px; border-radius:50%; background:#c8322b; color:#fff; font-size:10px; font-weight:900; display:flex; align-items:center; justify-content:center;}
+  .sei-bigstamp.shrine .bs-seal, .sei-bigstamp.utaki .bs-seal{display:none;}
+  .sei-bigstamp::before{content:""; position:absolute; inset:-9px; border-radius:inherit; border:2px dashed rgba(200,50,43,.5); opacity:0; animation:seiStampRing .7s ease-out .25s forwards;}
+  .sei-bigstamp.utaki::before{border-color:rgba(47,107,79,.55);}
+  @keyframes seiStampDrop{0%{opacity:0; transform:scale(2.2) rotate(-20deg);} 55%{opacity:1; transform:scale(.93) rotate(-8deg);} 100%{opacity:1; transform:scale(1) rotate(-8deg);}}
+  @keyframes seiStampRing{0%{opacity:.9; transform:scale(.9);} 100%{opacity:0; transform:scale(1.22);}}
+  .sei-stamp-cap{margin:0; max-width:100%; padding:4px 12px; border-radius:999px; background:rgba(30,20,10,.62); color:#fff7e6; font-size:11.5px; font-weight:900; text-align:center; line-height:1.45; text-shadow:0 1px 2px rgba(0,0,0,.5); animation:seiCapIn .35s ease .35s both;}
+  @keyframes seiCapIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  .sei-cmd{position:relative; z-index:4; margin:0 8px 8px; padding:8px 9px 9px; background:linear-gradient(180deg,#fffaf0 0%,#fff2da 100%); border:3px solid #a97c50; border-radius:18px; box-shadow:inset 0 0 0 2px #fffdf4, 0 5px 0 rgba(50,30,12,.4), 0 12px 26px rgba(0,0,0,.4); color:var(--ink); max-height:64vh; overflow-y:auto; -webkit-overflow-scrolling:touch; animation:seiCmdUp .45s cubic-bezier(.2,.9,.3,1.12) both .12s;}
+  @keyframes seiCmdUp{from{opacity:0; transform:translateY(26px);} to{opacity:1; transform:none;}}
+  .sei-msg{margin:0; padding:7px 10px; min-height:46px; display:flex; align-items:center; border-radius:12px; background:#fffdf6; border:2px solid #d8b892; box-shadow:inset 0 2px 0 rgba(196,160,110,.22); font-size:12.5px; font-weight:800; line-height:1.55; color:#5a4030; overflow-wrap:anywhere;}
+  .sei-msg.pop{animation:seiMsgPop .3s ease;}
+  @keyframes seiMsgPop{from{transform:scale(.97); opacity:.4;} to{transform:scale(1); opacity:1;}}
+  .sei-cmds{display:flex; flex-direction:column; gap:6px; margin-top:7px;}
+  .sei-cmd-btn{position:relative; display:flex; align-items:center; gap:7px; width:100%; min-height:48px; font-family:inherit; font-size:14px; font-weight:900; line-height:1.3; color:#7d6a55; background:#fffdf8; border:2.5px solid #e3d2b8; border-radius:14px; padding:6px 10px; text-align:left; cursor:pointer; touch-action:manipulation; box-shadow:0 2px 0 rgba(150,120,80,.22); transition:transform .1s ease, box-shadow .1s ease, background .2s ease, opacity .2s ease;}
+  .sei-cmd-btn .sei-cur{flex:0 0 auto; width:14px; font-size:11px; color:#e2553c; opacity:0; text-align:center;}
+  .sei-cmd-btn .sei-ico{flex:0 0 auto; font-size:19px; line-height:1;}
+  .sei-cmd-btn .sei-tx{flex:1 1 auto; min-width:0; overflow-wrap:anywhere;}
+  .sei-cmd-btn .sei-chk{flex:0 0 auto; font-size:11.5px; font-weight:900; color:#3f9a6e; opacity:0;}
+  .sei-cmd-btn.is-done .sei-chk{opacity:1;}
+  .sei-cmd-btn.is-done{color:#3f8a63; background:#eefaf1; border-color:#9fd4b2; opacity:.92; box-shadow:0 2px 0 rgba(80,150,110,.2);}
+  .sei-cmd-btn.is-wait{opacity:.62;}
+  .sei-cmd-btn.is-next{opacity:1; color:#7a2e1a; background:linear-gradient(180deg,#fff6d8,#ffe89b); border-color:#d9a13a; box-shadow:0 3px 0 #c98a2a, 0 0 0 3px rgba(255,214,107,.4); animation:seiNextPulse 1.5s ease-in-out infinite;}
+  .sei-cmd-btn.is-next .sei-cur{opacity:1; animation:seiCaret .8s steps(2, start) infinite;}
+  .sei-cmd-btn.is-next .sei-chk{opacity:0;}
+  .sei-cmd-btn.is-next:active{transform:translateY(3px); box-shadow:0 0 0 #c98a2a, 0 0 0 3px rgba(255,214,107,.4); animation:none;}
+  .sei-scene.type-shrine .sei-cmd-btn.is-next{color:#8c2a1a; background:linear-gradient(180deg,#fff3ea,#ffc9b2); border-color:#d96a4c; box-shadow:0 3px 0 #b3402e, 0 0 0 3px rgba(255,150,120,.32);}
+  .sei-scene.type-temple .sei-cmd-btn.is-next{color:#513b22; background:linear-gradient(180deg,#fff7e0,#f0d7a6); border-color:#b08a52; box-shadow:0 3px 0 #7d6247, 0 0 0 3px rgba(200,160,100,.32);}
+  .sei-scene.type-utaki .sei-cmd-btn.is-next{color:#1f4a32; background:linear-gradient(180deg,#f0fbf2,#bfe5c9); border-color:#4e9a6c; box-shadow:0 3px 0 #2f6b4f, 0 0 0 3px rgba(120,190,150,.32);}
+  @keyframes seiNextPulse{0%,100%{filter:brightness(1);} 50%{filter:brightness(1.07);}}
+  @keyframes seiCaret{0%,100%{transform:translateX(0);} 50%{transform:translateX(2px);}}
+  .sei-extra{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;}
+  .sei-extra:empty{display:none;}
+  .sei-mantra-inline{flex:1 1 auto; min-height:42px; font-size:12px; padding:6px 10px;}
+  .sei-mantra-card{margin:7px 0 0; padding:7px 10px; border-radius:12px; background:linear-gradient(180deg,#fbf6ff,#efe3ff); border:2px dashed #a98ae0; color:#5a2d8a; font-size:12.5px; font-weight:900; line-height:1.5; overflow-wrap:anywhere; animation:seiMsgPop .28s ease;}
+  .sei-mantra-card small{display:block; margin-top:2px; font-size:9.5px; font-weight:700; color:#8a7aa8;}
+  .sei-done-btns{display:flex; flex-direction:column; gap:6px; margin-top:7px;}
+  .sei-done-btns .btn{width:100%; min-height:48px; font-size:13.5px;}
+  @media (max-width:359px){
+    .sei-thumbwrap{width:78px; height:52px;}
+    .sei-cmd-btn{font-size:13px; min-height:46px;}
+    .sei-msg{font-size:11.5px;}
+    .sei-bigstamp{width:136px; min-height:136px;}
+    .sei-back{font-size:11.5px; padding:6px 10px;}
+  }
+  @media (max-height:600px){
+    .sei-scene-top{padding-bottom:14px;}
+    .sei-cmd{max-height:70vh;}
+  }
 </style>
 </head>
 <body>
@@ -1373,6 +1504,33 @@
     <div class="shrine-list sei-list" id="seichiList"></div>
     <p class="sei-foot-note">🔮 干支（守り本尊）を「うらないの館」で えらぶと、その守り本尊に ゆかりのある お寺に「⭐ あなたの守り本尊ゆかり」と ご真言ボタンが 出るよ。</p>
   </section>
+
+  <!-- ============ ⛩️ 聖地フルスクリーン参拝シーン（RPGコマンド式） ============ -->
+  <div class="sei-scene" id="seiScene" role="dialog" aria-modal="true" aria-labelledby="seiSceneName" hidden>
+    <div class="sei-scene-bg" aria-hidden="true">
+      <div class="sei-scene-ken"><img class="sei-scene-img" id="seiSceneImg" src="" alt=""></div>
+      <div class="sei-scene-light"></div>
+    </div>
+    <header class="sei-scene-top">
+      <button type="button" class="sei-back" id="seiSceneBack">← もどる</button>
+      <div class="sei-scene-titles">
+        <h2 class="sei-scene-name" id="seiSceneName"></h2>
+        <p class="sei-scene-god" id="seiSceneGod"></p>
+        <p class="sei-scene-hz" id="seiSceneHz" hidden>⭐ あなたの守り本尊ゆかり</p>
+      </div>
+    </header>
+    <div class="sei-stage" id="seiStage">
+      <div class="sei-art-frame"><img class="sei-scene-art" id="seiSceneArt" src="" alt=""></div>
+      <div class="sei-fx" id="seiFx" aria-hidden="true"></div>
+      <div class="sei-stamp-host" id="seiStampHost"></div>
+    </div>
+    <footer class="sei-cmd" id="seiCmd">
+      <p class="sei-msg" id="seiMsg" role="status" aria-live="polite"></p>
+      <div class="sei-cmds" id="seiCmds"></div>
+      <div class="sei-extra" id="seiExtra"></div>
+      <div class="sei-mantra-card" id="seiMantraCard" hidden></div>
+    </footer>
+  </div>
 
   <footer class="foot">
     <p>じぶんさがしの島 🏝️</p>
@@ -4062,7 +4220,7 @@
     var match = (hz && s.honzon && s.honzon.indexOf(hz.buddha) !== -1) ? hz : null;
     var h = '';
     h += '<article class="sei-card ' + t.cls + '" data-sei-card="' + s.id + '">';
-    h += '<div class="sei-head"><span class="sei-emoji" aria-hidden="true">' + s.emoji + '</span><div class="sei-titles">';
+    h += '<div class="sei-head"><div class="sei-thumbwrap"><img class="sei-thumb" src="seichi-art/' + s.id + '.jpg" loading="lazy" decoding="async" width="800" height="500" alt=""><span class="sei-emoji" aria-hidden="true">' + s.emoji + '</span></div><div class="sei-titles">';
     h += '<div class="sei-name-row"><h3 class="sei-name">' + esc(s.name) + '<span class="sei-yomi">' + esc(s.yomi) + '</span></h3><span class="sei-type">' + t.mark + ' ' + t.label + '</span></div>';
     h += '<p class="sei-place">📍 ' + esc(s.pref) + ' ・ ' + esc(s.area) + '</p></div></div>';
     h += '<div class="sei-body">';
@@ -4079,7 +4237,7 @@
       if(openMantra[s.id]) h += '<p class="sei-mantra">' + esc(hz.mantra) + '<small>' + esc(hz.buddha) + 'のご真言（' + esc(hz.zodiac) + '年）・心の中で 唱えても OK</small></p>';
       h += '</div>';
     }
-    h += '<div class="sei-foot"><button type="button" class="btn sei-go ' + t.goCls + '" data-sei-go="' + s.id + '">' + (s.type === "shrine" ? "⛩ " : (s.type === "temple" ? "🙏 " : "🌿 ")) + t.go + '</button>';
+    h += '<div class="sei-foot"><button type="button" class="btn sei-go ' + t.goCls + '" data-sei-go="' + s.id + '">🙏 ' + (gojoin[s.id] ? "もう一度 おまいり" : "おまいりする") + '</button>';
     h += '<div class="sei-stamp-slot">' + stampHtml(s) + '</div></div>';
     h += '</article>';
     return h;
@@ -4146,16 +4304,18 @@
       });
     }catch(e){}
   }
-  function doSeichiGo(id){
-    var s = findSeichi(id);
-    if(!s) return;
+  function recordGojoin(s, noToast){
+    var id = s.id;
     var was = !!gojoin[id];
     var n = jstParts();
     gojoin[id] = { date:n.y + "-" + pad2(n.m) + "-" + pad2(n.d), at:Date.now() };
     saveGojoin(gojoin);
-    playSeichiSound(s.type);
     renderSeichi();
     var cnt = gojoinCount();
+    if(noToast){
+      if(!was && cnt >= SEICHI.length) confetti(30);
+      return { first:!was, count:cnt };
+    }
     if(!was){
       if(cnt >= SEICHI.length){
         confetti(30);
@@ -4166,6 +4326,322 @@
     } else {
       toast((s.type === "utaki" ? "🌿「" : (s.type === "shrine" ? "⛩「" : "🙏「")) + s.short + "」に また お参りしたよ");
     }
+    return { first:!was, count:cnt };
+  }
+  function doSeichiGo(id){
+    var s = findSeichi(id);
+    if(!s) return;
+    playSeichiSound(s.type);
+    return recordGojoin(s);
+  }
+
+  /* =========================================================
+     ⛩️ 聖地フルスクリーン参拝シーン（RPGコマンド式）
+     ・聖地カードの「おまいりする」で その聖地専用の全画面シーンへ
+     ・神社：二礼 → 柏手 → 一礼 ／ お寺：一礼 → お線香 → おりん・合掌 ／ 御嶽：深呼吸 → 祈る
+     ・順番に進めると 次のコマンドが ハイライト。全部終えると 日付入りご朱印をポンッ！
+     ========================================================= */
+  var seiSceneState = null;
+  var seiTimers = [];
+  var SEI_STEPS = {
+    shrine: [
+      { key:"rei2", ic:"🙇", label:"二礼する" },
+      { key:"clap", ic:"👏", label:"柏手を打つ" },
+      { key:"rei1", ic:"🙏", label:"一礼する" }
+    ],
+    temple: [
+      { key:"rei1", ic:"🙇", label:"一礼する" },
+      { key:"incense", ic:"🪔", label:"お線香を供える" },
+      { key:"orin", ic:"🔔", label:"おりん・合掌" }
+    ],
+    utaki: [
+      { key:"breath", ic:"🌿", label:"静かに深呼吸" },
+      { key:"pray", ic:"🙏", label:"心を合わせて祈る" }
+    ]
+  };
+  var SEI_LINES = {
+    shrine: {
+      intro:"静かな境内に入ったよ。心を落ち着けて おまいりしよう。",
+      after:[
+        "ぺこり… 二礼できたよ。つぎは 柏手を打とう！",
+        "パンパン！ 音が 境内に ひびいたよ。つぎは 一礼しよう。",
+        "おまいりが できたよ！ ご朱印を いただいたよ ✨"
+      ]
+    },
+    temple: {
+      intro:"静かな境内に入ったよ。まずは 一礼から はじめよう。",
+      after:[
+        "一礼できたよ。つぎは お線香を 供えよう。",
+        "やさしい煙が ゆらりと 立ちのぼったよ。つぎは おりんを鳴らして 合掌しよう。",
+        "澄んだ おりんの音が ひびいたよ。おまいりが できたよ！ ご朱印を いただいたよ ✨"
+      ]
+    },
+    utaki: {
+      intro:"緑にかこまれた 静かな聖地。まずは 静かに 深呼吸してみよう。",
+      after:[
+        "すーっ、はーっ。心が しずかになったよ。つぎは 心を合わせて 祈ろう。",
+        "やさしい木漏れ日が さしたよ。おまいりが できたよ！ ご朱印を いただいたよ ✨"
+      ]
+    }
+  };
+  function clearSeiTimers(){
+    for(var i = 0; i < seiTimers.length; i++){ try{ clearTimeout(seiTimers[i]); }catch(e){} }
+    seiTimers = [];
+  }
+  function seiLater(fn, ms){ seiTimers.push(setTimeout(fn, ms)); }
+  function seichiArtUrl(id){ return "seichi-art/" + id + ".jpg"; }
+  function seiSceneType(s){ return (s && SEICHI_TYPES[s.type]) ? s.type : "shrine"; }
+  function seiHonzonMatch(s){
+    var hz = selectedHonzon();
+    if(hz && s && s.honzon && s.honzon.indexOf(hz.buddha) !== -1) return hz;
+    return null;
+  }
+  function seiSkyMood(){
+    var n = jstParts();
+    var h = n.h;
+    var mood = (h >= 5 && h < 10) ? "morning" : (h >= 10 && h < 16) ? "day" : (h >= 16 && h < 19) ? "evening" : "night";
+    var ny = (n.m === 1 && n.d >= 1 && n.d <= 3);
+    return { mood:mood, newyear:ny };
+  }
+  function seiMsgSet(text, pop){
+    if(!seiMsg) return;
+    seiMsg.textContent = text;
+    if(pop){
+      seiMsg.classList.remove("pop");
+      void seiMsg.offsetWidth;
+      seiMsg.classList.add("pop");
+    }
+  }
+  function openSeiScene(id){
+    var s = findSeichi(id);
+    if(!s || !seiScene) return;
+    var type = seiSceneType(s);
+    var hz = seiHonzonMatch(s);
+    var mood = seiSkyMood();
+    clearSeiTimers();
+    seiSceneState = { id:id, s:s, type:type, steps:SEI_STEPS[type], step:0, finished:false, hz:hz, mantraOpen:false };
+    seiScene.className = "sei-scene type-" + type + " mood-" + mood.mood + (mood.newyear ? " mood-newyear" : "");
+    try{ seiSceneImg.src = seichiArtUrl(s.id); seiSceneImg.alt = ""; seiSceneArt.src = seichiArtUrl(s.id); seiSceneArt.alt = s.name + "の 参拝イラスト"; }catch(e){}
+    seiSceneName.textContent = s.name;
+    seiSceneGod.innerHTML = '<b>' + esc(s.godLab) + '</b>' + esc(s.god);
+    seiSceneHz.hidden = !hz;
+    seiStampHost.innerHTML = "";
+    seiFx.innerHTML = "";
+    seiMantraCard.hidden = true; seiMantraCard.innerHTML = "";
+    seiMsgSet(SEI_LINES[type].intro, false);
+    renderSeiScene();
+    seiScene.hidden = false;
+    updateBodyLock();
+    try{ if(seiSceneBack) seiSceneBack.focus({ preventScroll:true }); }catch(e){}
+    sfx("chime");
+  }
+  function closeSeiScene(){
+    var lastId = seiSceneState ? seiSceneState.id : null;
+    clearSeiTimers();
+    if(seiScene) seiScene.hidden = true;
+    if(seiFx) seiFx.innerHTML = "";
+    if(seiStampHost) seiStampHost.innerHTML = "";
+    seiSceneState = null;
+    updateBodyLock();
+    if(lastId){
+      try{
+        var b = seichiList ? seichiList.querySelector('[data-sei-go="' + lastId + '"]') : null;
+        if(b) b.focus({ preventScroll:true });
+      }catch(e){}
+    }
+  }
+  function renderSeiScene(){
+    var st = seiSceneState;
+    if(!st) return;
+    var steps = st.steps;
+    var h = "";
+    if(st.finished){
+      h += '<div class="sei-done-btns">';
+      h += '<button type="button" class="btn gold" data-sei-again="' + st.id + '">🔁 もういちど おまいり</button>';
+      h += '<button type="button" class="btn paper" data-sei-tolist="1">← 聖地一覧へ もどる</button>';
+      h += '</div>';
+    } else {
+      for(var i = 0; i < steps.length; i++){
+        var cls = "sei-cmd-btn" + (i < st.step ? " is-done" : (i === st.step ? " is-next" : " is-wait"));
+        h += '<button type="button" class="' + cls + '" data-sei-step="' + i + '"' + (i === st.step ? ' aria-current="step"' : '') + '>' +
+          '<span class="sei-cur" aria-hidden="true">▶</span>' +
+          '<span class="sei-ico" aria-hidden="true">' + steps[i].ic + '</span>' +
+          '<span class="sei-tx">' + esc(steps[i].label) + '</span>' +
+          '<span class="sei-chk" aria-hidden="true">✓ できた</span>' +
+          '</button>';
+      }
+    }
+    seiCmds.innerHTML = h;
+    if(st.hz){
+      seiExtra.innerHTML = '<button type="button" class="btn gold sm sei-mantra-inline" data-sei-scene-mantra="1" aria-expanded="' + (st.mantraOpen ? "true" : "false") + '">🔔 ご真言を となえる</button>';
+    } else {
+      seiExtra.innerHTML = "";
+    }
+    if(st.hz && st.mantraOpen){
+      seiMantraCard.hidden = false;
+      seiMantraCard.innerHTML = esc(st.hz.mantra) + '<small>' + esc(st.hz.buddha) + 'のご真言（' + esc(st.hz.zodiac) + '年）・心の中で 唱えても OK</small>';
+    } else {
+      seiMantraCard.hidden = true;
+      seiMantraCard.innerHTML = "";
+    }
+  }
+  function toggleSeiMantra(){
+    var st = seiSceneState;
+    if(!st || !st.hz) return;
+    st.mantraOpen = !st.mantraOpen;
+    sfx(st.mantraOpen ? "chime" : "tap");
+    renderSeiScene();
+  }
+  function doSeiSceneStep(idx){
+    var st = seiSceneState;
+    if(!st || st.finished) return;
+    if(typeof idx !== "number" || idx !== st.step){
+      var cur = st.steps[st.step];
+      if(cur){
+        sfx("tap");
+        seiMsgSet("つぎは「" + cur.ic + " " + cur.label + "」だよ。ゆっくりで いいよ。", true);
+      }
+      return;
+    }
+    var step = st.steps[idx];
+    playSeiStepFx(st, step);
+    st.step++;
+    if(st.step >= st.steps.length){
+      st.finished = true;
+      if(st.type === "temple" && st.hz) st.mantraOpen = true;
+      seiMsgSet(SEI_LINES[st.type].after[idx], true);
+      renderSeiScene();
+      seiLater(function(){ finishSeiScene(); }, 520);
+    } else {
+      seiMsgSet(SEI_LINES[st.type].after[idx], true);
+      renderSeiScene();
+    }
+  }
+  function finishSeiScene(){
+    var st = seiSceneState;
+    if(!st) return;
+    var s = st.s;
+    var res = recordGojoin(s, true);
+    var g = gojoin[s.id];
+    var cls = st.type === "shrine" ? "shrine" : (st.type === "temple" ? "temple" : "utaki");
+    var ico = st.type === "shrine" ? "⛩" : (st.type === "temple" ? "🙏" : "🌿");
+    var seal = st.type === "temple" ? '<span class="bs-seal">朱</span>' : "";
+    var cnt = res.count;
+    var cap = (res.first && cnt >= SEICHI.length) ? "🎉 " + cnt + "/" + SEICHI.length + " コンプリート！ 👑 ご朱印帳が いっぱいに なったよ" :
+      (res.first ? "ご朱印 " + cnt + " / " + SEICHI.length + " ✨" : "また おまいりしたね ✨ ご朱印 " + cnt + " / " + SEICHI.length);
+    seiStampHost.innerHTML = '<div class="sei-bigstamp ' + cls + '" role="img" aria-label="' + esc(s.name) + ' の ご朱印 ' + esc(fmtStampDate(g.date)) + '">' + seal +
+      '<span class="bs-ico" aria-hidden="true">' + ico + '</span><span class="bs-kicker">ご朱印</span>' +
+      '<span class="bs-name">' + esc(s.short) + '</span><span class="bs-date">' + esc(fmtStampDate(g.date)) + '</span></div>' +
+      '<p class="sei-stamp-cap">' + esc(cap) + '</p>';
+    playSeiStampSound();
+    if(res.first) confetti(cnt >= SEICHI.length ? 36 : 16);
+  }
+  function playSeiStepFx(st, step){
+    var ctx = sfxEnabled ? getCtx() : null;
+    try{
+      if(step.key === "rei2" || step.key === "rei1"){
+        if(ctx){ tone(ctx, 523.25, 0, 0.26, "sine", 0.05); tone(ctx, 392, 0.04, 0.3, "triangle", 0.025); }
+      } else if(step.key === "clap"){
+        if(ctx){ clapNoise(ctx, 0.0); clapNoise(ctx, 0.3); }
+        seiRippleBurst(4);
+      } else if(step.key === "incense"){
+        if(ctx){ tone(ctx, 659.25, 0, 0.5, "sine", 0.035); tone(ctx, 783.99, 0.14, 0.6, "sine", 0.025); }
+        seiSmokeBurst();
+      } else if(step.key === "orin"){
+        if(ctx){ orinBell(ctx, 0.0, 0.07); orinBell(ctx, 1.0, 0.03); }
+        seiRippleBurst(2);
+        seiGlowFlash();
+      } else if(step.key === "breath"){
+        if(ctx){ tone(ctx, 440, 0, 0.5, "sine", 0.03, 523.25); tone(ctx, 392, 0.55, 0.6, "sine", 0.03, 329.63); }
+        seiBeamBurst(3);
+      } else if(step.key === "pray"){
+        if(ctx){ [523.25, 659.25, 783.99].forEach(function(f, i){ tone(ctx, f, i * 0.08, 0.7, "sine", 0.045); }); tone(ctx, 261.63, 0, 0.9, "triangle", 0.03); }
+        seiBeamBurst(6);
+        seiRippleBurst(3);
+        seiGlowFlash();
+      }
+    }catch(e){}
+  }
+  function playSeiStampSound(){
+    if(!sfxEnabled) return;
+    var ctx = getCtx();
+    if(!ctx) return;
+    try{
+      tone(ctx, 196, 0, 0.22, "sine", 0.1, 98);
+      tone(ctx, 523.25, 0.07, 0.5, "sine", 0.05);
+      tone(ctx, 783.99, 0.15, 0.6, "sine", 0.045);
+      tone(ctx, 1046.5, 0.24, 0.7, "sine", 0.04);
+    }catch(e){}
+  }
+  function seiRippleBurst(n){
+    if(!seiFx || prefersReduced()) return;
+    for(var i = 0; i < n; i++){
+      (function(i){
+        var sz = 34 + i * 16;
+        var r = document.createElement("span");
+        r.className = "sei-ripple";
+        r.style.width = sz + "px"; r.style.height = sz + "px";
+        r.style.marginLeft = (-sz / 2) + "px"; r.style.marginTop = (-sz / 2) + "px";
+        r.style.animationDelay = (i * 0.12) + "s";
+        seiFx.appendChild(r);
+        seiLater(function(){ if(r.parentNode) r.parentNode.removeChild(r); }, 1500 + i * 140);
+      })(i);
+    }
+    var sp = ["✨", "🌟", "💫", "✨"];
+    for(var k = 0; k < 8; k++){
+      (function(k){
+        var spEl = document.createElement("span");
+        spEl.className = "sei-spark";
+        spEl.textContent = sp[k % sp.length];
+        var ang = (Math.PI * 2 * k) / 8 + Math.random() * 0.4;
+        var rad = 52 + Math.random() * 46;
+        spEl.style.left = "calc(50% + " + (Math.cos(ang) * rad).toFixed(0) + "px)";
+        spEl.style.top = "calc(49% + " + (Math.sin(ang) * rad * 0.8).toFixed(0) + "px)";
+        spEl.style.setProperty("--dx", (Math.cos(ang) * 22).toFixed(0) + "px");
+        spEl.style.setProperty("--dy", (Math.sin(ang) * 22 - 10).toFixed(0) + "px");
+        spEl.style.animationDelay = (0.05 + Math.random() * 0.2).toFixed(2) + "s";
+        spEl.style.fontSize = (13 + Math.floor(Math.random() * 8)) + "px";
+        seiFx.appendChild(spEl);
+        seiLater(function(){ if(spEl.parentNode) spEl.parentNode.removeChild(spEl); }, 1700);
+      })(k);
+    }
+  }
+  function seiSmokeBurst(){
+    if(!seiFx || prefersReduced()) return;
+    for(var i = 0; i < 7; i++){
+      (function(i){
+        var s = document.createElement("span");
+        s.className = "sei-smoke";
+        var x = Math.random() * 60 - 30;
+        s.style.left = "calc(50% + " + x.toFixed(0) + "px)";
+        s.style.animationDelay = (i * 0.16).toFixed(2) + "s";
+        s.style.setProperty("--sx", ((x > 0 ? -1 : 1) * (10 + Math.random() * 22)).toFixed(0) + "px");
+        seiFx.appendChild(s);
+        seiLater(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 3800);
+      })(i);
+    }
+    seiGlowFlash();
+  }
+  function seiBeamBurst(n){
+    if(!seiFx || prefersReduced()) return;
+    for(var i = 0; i < n; i++){
+      (function(i){
+        var b = document.createElement("span");
+        b.className = "sei-beam";
+        b.style.left = (18 + Math.random() * 64) + "%";
+        b.style.width = (18 + Math.floor(Math.random() * 26)) + "px";
+        b.style.animationDelay = (i * 0.14).toFixed(2) + "s";
+        seiFx.appendChild(b);
+        seiLater(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 3000);
+      })(i);
+    }
+  }
+  function seiGlowFlash(){
+    if(!seiFx || prefersReduced()) return;
+    var g = document.createElement("span");
+    g.className = "sei-glow";
+    seiFx.appendChild(g);
+    seiLater(function(){ if(g.parentNode) g.parentNode.removeChild(g); }, 1800);
   }
 
   /* =========================================================
@@ -4667,6 +5143,8 @@
   var miniCountUra = $("miniCountUra"), uraCount = $("uraCount");
   var shinriZone = $("shinriZone"), uranaiZone = $("uranaiZone"), tabShinri = $("tabShinri"), tabUranai = $("tabUranai");
   var seichiZone = $("seichiZone"), tabSei = $("tabSei"), seichiList = $("seichiList"), seiFilters = $("seiFilters"), seiCount = $("seiCount");
+  var seiScene = $("seiScene"), seiSceneImg = $("seiSceneImg"), seiSceneArt = $("seiSceneArt"), seiSceneName = $("seiSceneName"), seiSceneGod = $("seiSceneGod"), seiSceneHz = $("seiSceneHz"), seiSceneBack = $("seiSceneBack");
+  var seiMsg = $("seiMsg"), seiCmds = $("seiCmds"), seiExtra = $("seiExtra"), seiMantraCard = $("seiMantraCard"), seiFx = $("seiFx"), seiStampHost = $("seiStampHost"), seiCmd = $("seiCmd");
   var shinriCrown = $("shinriCrown"), tabShinriBadge = $("tabShinriBadge"), tabUranaiBadge = $("tabUranaiBadge"), tabSeiBadge = $("tabSeiBadge");
   var volTracks = $("volTracks"), volTrackNow = $("volTrackNow"), nyBadge = $("nyBadge"), towerChip = $("towerChip"), unlockSub = $("unlockSub");
   var omkResult = $("omkResult"), omkDate = $("omkDate"), omkAlmanac = $("omkAlmanac"), omkKyusei = $("omkKyusei"), omkBirthYear = $("omkBirthYear"), omkEarly = $("omkEarly");
@@ -5961,7 +6439,7 @@
      オーバーレイのスクロールロック
      ========================================================= */
   function updateBodyLock(){
-    var any = !nameOverlay.hidden || !shrineOverlay.hidden || !scrollOverlay.hidden || !encOverlay.hidden || !fallbackBox.hidden || !restoreOverlay.hidden;
+    var any = !nameOverlay.hidden || !shrineOverlay.hidden || !scrollOverlay.hidden || !encOverlay.hidden || !fallbackBox.hidden || !restoreOverlay.hidden || (seiScene && !seiScene.hidden);
     document.body.classList.toggle("modal-open", any);
   }
 
@@ -6151,7 +6629,7 @@
       }
       if(!hit) return;
       var goId = hit.getAttribute("data-sei-go");
-      if(goId){ doSeichiGo(goId); return; }
+      if(goId){ openSeiScene(goId); return; }
       var mId = hit.getAttribute("data-sei-mantra");
       if(mId){
         openMantra[mId] = !openMantra[mId];
@@ -6166,6 +6644,23 @@
       sfx("tap");
       renderSeichi();
     });
+    /* ⛩️ 聖地フルスクリーン参拝シーン：もどる・コマンド・ご真言・もういちど */
+    if(seiScene){
+      seiScene.addEventListener("click", function(ev){
+        var t = ev.target;
+        if(!t || !t.closest) return;
+        if(t.closest("#seiSceneBack") || t.closest("[data-sei-tolist]")){ sfx("tap"); closeSeiScene(); return; }
+        var again = t.closest("[data-sei-again]");
+        if(again){ sfx("tap"); openSeiScene(again.getAttribute("data-sei-again")); return; }
+        var sb = t.closest("[data-sei-step]");
+        if(sb){ doSeiSceneStep(Number(sb.getAttribute("data-sei-step"))); return; }
+        var mb = t.closest("[data-sei-scene-mantra]");
+        if(mb){ toggleSeiMantra(); return; }
+      });
+      document.addEventListener("keydown", function(ev){
+        if((ev.key === "Escape" || ev.key === "Esc") && seiScene && !seiScene.hidden){ closeSeiScene(); }
+      });
+    }
     $("backToShinri").addEventListener("click", function(){
       switchZone("shinri");
       try{ window.scrollTo({ top:0, behavior: prefersReduced() ? "auto" : "smooth" }); }catch(e){ window.scrollTo(0,0); }
@@ -6523,6 +7018,16 @@
     autoTrackAt: function(m, d, h){ return autoTrackKey({ m:m, d:d, h:h }); },
     seichi: function(){ return { count: gojoinCount(), total: SEICHI.length, stamps: gojoin, filter: seiFilter }; },
     seichiGo: doSeichiGo,
+    seichiOpen: openSeiScene,
+    seichiScene: function(){
+      var st = seiSceneState;
+      if(!st) return { open: !!(seiScene && !seiScene.hidden) };
+      return { open: !!(seiScene && !seiScene.hidden), id: st.id, type: st.type, step: st.step, total: st.steps.length,
+        finished: st.finished, mantraOpen: st.mantraOpen, hasHz: !!st.hz, mood: seiScene.className };
+    },
+    seichiStep: doSeiSceneStep,
+    seichiMantra: toggleSeiMantra,
+    seichiClose: closeSeiScene,
     omikuji: function(y, m, d, h, mi){
       var n = jstParts();
       var yy = y || n.y, mm = m || n.m, dd = d || n.d;
