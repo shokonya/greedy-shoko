@@ -1,0 +1,3404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#cdeeff">
+<meta name="format-detection" content="telephone=no">
+<title>じぶんさがしの島 🏝️</title>
+<style>
+  :root{
+    color-scheme: light;
+    --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    --sky:#a9dcff;
+    --sky-2:#dff4ff;
+    --meadow:#dcf3c9;
+    --meadow-2:#c9eab2;
+    --cream:#fffaf0;
+    --cream-2:#fff3dd;
+    --wood:#a97c50;
+    --wood-deep:#7c5633;
+    --wood-soft:#d8c0a0;
+    --ink:#5a4636;
+    --ink-soft:#8a7460;
+    --ink-faint:#ab9884;
+    --leaf:#7cc576;
+    --teal:#4fb8ae;
+    --coral:#ff9a8a;
+    --butter:#ffd66b;
+    --butter-deep:#d9a13a;
+    --rose:#ffb3c1;
+    --lav:#b9a6f0;
+    --peach:#ffc08f;
+    --ok:#3f9a6e;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    line-height:1.6;
+    background:linear-gradient(180deg,#a9dcff 0%,#cdeeff 16%,#e9f8ff 30%,#eef9e3 48%,#f8f6e7 100%);
+    background-attachment:fixed;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  body.modal-open{overflow:hidden;}
+  .wrap{position:relative; z-index:1; max-width:640px; margin:0 auto; padding:0 12px;}
+
+  /* ---------- 上部バー ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin:0 -12px; padding:8px 12px;
+    background:rgba(255,250,240,.92);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-bottom:2px solid rgba(169,124,80,.35);
+  }
+  .topbar-title{
+    font-size:13px; font-weight:900; color:var(--wood-deep); letter-spacing:.03em;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;
+  }
+  .mini-btn{
+    flex:0 0 auto; font-family:inherit; font-size:12px; font-weight:800; color:var(--wood-deep);
+    background:#fffdf6; border:2px solid var(--wood); border-radius:999px;
+    padding:6px 11px; min-height:36px; cursor:pointer; touch-action:manipulation; white-space:nowrap;
+    box-shadow:0 2px 0 rgba(169,124,80,.55);
+  }
+  .mini-btn:active{transform:translateY(2px); box-shadow:none;}
+
+  .site-head{position:relative; text-align:center; padding:20px 4px 10px; overflow:hidden;}
+  .cloud{position:absolute; font-size:26px; opacity:.85; pointer-events:none; user-select:none; animation:floatCloud 7s ease-in-out infinite alternate;}
+  .cloud.c1{left:2%; top:10px;}
+  .cloud.c2{right:4%; top:24px; font-size:20px; animation-delay:1.5s;}
+  .cloud.c3{left:22%; top:60px; font-size:16px; opacity:.6; animation-delay:.8s;}
+  @keyframes floatCloud{from{transform:translateX(0);}to{transform:translateX(8px);}}
+  .kicker{margin:0; font-size:11px; font-weight:800; color:#3f8f86; letter-spacing:.12em;}
+  .game-title{
+    margin:4px 0 0; font-size:clamp(22px,6.8vw,30px); line-height:1.25; font-weight:900;
+    color:#6b4a2a; letter-spacing:.05em;
+    text-shadow:0 2px 0 #fffaf0, 0 3px 0 rgba(255,250,240,.8), 0 6px 12px rgba(90,70,40,.16);
+  }
+  .site-sub{margin:6px auto 0; font-size:12px; font-weight:700; color:var(--ink-soft); max-width:420px; line-height:1.5;}
+
+  /* ---------- カード（どうぶつの森ふう ふんわり木の枠） ---------- */
+  .card{
+    position:relative;
+    background:var(--cream);
+    border:3px solid var(--wood);
+    border-radius:20px;
+    box-shadow:inset 0 0 0 2px #fffdf6, 0 5px 0 rgba(124,86,51,.24), 0 12px 22px rgba(90,70,40,.14);
+    padding:14px 13px;
+  }
+  .bubble-win{
+    position:relative;
+    background:#fffaf0;
+    border:2.5px solid var(--wood);
+    border-radius:16px;
+    box-shadow:inset 0 0 0 2px #fffdf6, 0 4px 0 rgba(124,86,51,.18), 0 8px 16px rgba(90,70,40,.12);
+    padding:12px 13px;
+  }
+  .cursor{
+    display:inline-block; font-size:11px; color:var(--wood);
+    animation: blink 1s steps(2, start) infinite;
+  }
+  .bubble-win > .cursor{position:absolute; right:10px; bottom:5px;}
+  @keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+
+  /* ---------- 島プロフィール ---------- */
+  .hero-win{margin-top:2px;}
+  .hero-win.complete{
+    box-shadow:inset 0 0 0 2px #fffdf6, 0 0 0 3px rgba(255,214,107,.7), 0 0 22px rgba(255,214,107,.65), 0 5px 0 rgba(124,86,51,.24);
+  }
+  .profile-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .profile-title{margin:0; font-size:15px; font-weight:900; color:var(--wood-deep); letter-spacing:.02em; overflow-wrap:anywhere; line-height:1.35;}
+  .pencil-btn{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:2px solid var(--wood);
+    background:#fffdf6; font-size:14px; cursor:pointer; line-height:1; padding:0;
+    box-shadow:0 2px 0 rgba(169,124,80,.55); touch-action:manipulation;
+  }
+  .pencil-btn:active{transform:translateY(2px); box-shadow:none;}
+  .hero-top{display:flex; align-items:center; gap:10px; margin-top:8px;}
+  .hero-avatar{
+    flex:0 0 auto; width:56px; height:56px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fffef5,#ffe9bd);
+    border:2.5px solid var(--wood);
+    box-shadow:inset 0 0 0 2px #fffdf6, 0 3px 0 rgba(169,124,80,.35);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-avatar svg{width:30px; height:36px; display:block;}
+  .hero-id{min-width:0; flex:1 1 auto;}
+  .hero-lv-row{display:flex; flex-wrap:wrap; align-items:center; gap:5px;}
+  .lv-chip{
+    display:inline-block; font-size:12px; font-weight:900; color:#5a3c12;
+    background:linear-gradient(180deg,#ffe89b,#ffd363); border:2px solid var(--wood);
+    border-radius:999px; padding:1px 9px; letter-spacing:.02em; white-space:nowrap;
+    box-shadow:0 2px 0 rgba(169,124,80,.45);
+  }
+  .title-chip{
+    display:inline-block; font-size:12px; font-weight:800; color:#2f7d75;
+    background:#dcf5f1; border:1.5px solid #93d5cd; border-radius:999px; padding:1px 9px;
+    white-space:nowrap;
+  }
+  .xp-wrap{margin-top:5px;}
+  .xp-head{display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-bottom:2px;}
+  .xp-label{font-size:10.5px; font-weight:800; color:#3f8f86; letter-spacing:.03em;}
+  .xp-text{font-size:10.5px; font-weight:800; color:var(--ink-soft);}
+  .xp-bar{
+    height:14px; border-radius:999px; background:#f3e7cf; border:2px solid var(--wood); overflow:hidden;
+    box-shadow:inset 0 1px 2px rgba(124,86,51,.2);
+  }
+  .xp-fill{
+    height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(90deg,#8fe0a8,#ffd66b 55%,#ff9a8a);
+    transition:width .55s cubic-bezier(.22,.8,.3,1);
+  }
+
+  .unlock-banner{
+    margin-top:10px; padding:8px 10px; border-radius:14px; text-align:center;
+    font-size:12.5px; font-weight:900; color:#7a4a00;
+    background:linear-gradient(135deg,#fff0b8,#ffd978 60%,#ffc9d8);
+    border:2px solid var(--butter-deep); box-shadow:0 0 12px rgba(255,214,107,.7);
+    animation:glowPulse 2s ease-in-out infinite;
+  }
+  @keyframes glowPulse{50%{box-shadow:0 0 20px rgba(255,214,107,1);}}
+
+  .stats{margin-top:10px; display:flex; flex-direction:column; gap:6px;}
+  .stat{
+    display:grid; grid-template-columns:120px minmax(0,1fr) 44px; gap:2px 8px; align-items:center;
+    background:#fffdf6; border:1.5px solid #ead9b9; border-radius:14px; padding:5px 9px;
+  }
+  .stat-label{display:flex; align-items:center; gap:4px; min-width:0;}
+  .stat-ico{font-size:13px; flex:0 0 auto;}
+  .stat-name{font-size:11px; font-weight:800; color:#5a4636; line-height:1.25; overflow-wrap:anywhere;}
+  .stat-name small{display:block; font-size:9px; font-weight:800; color:var(--ink-faint); letter-spacing:.04em;}
+  .stat-mid{min-width:0;}
+  .stat-bar{height:9px; border-radius:999px; background:#f1e6cf; border:1.5px solid var(--wood-soft); overflow:hidden;}
+  .stat-fill{height:100%; width:0%; border-radius:999px; transition:width .6s cubic-bezier(.22,.8,.3,1);}
+  .stat-fill.hp{background:linear-gradient(90deg,#ffc2cf,#ff9a8a);}
+  .stat-fill.mp{background:linear-gradient(90deg,#a8dcf7,#77bfe8);}
+  .stat-fill.kind{background:linear-gradient(90deg,#ffd7b0,#ffb07a);}
+  .stat-fill.tough{background:linear-gradient(90deg,#bfe9a8,#7cc576);}
+  .stat-fill.fuel{background:linear-gradient(90deg,#ffe89b,#ffbe55);}
+  .stat-fill.freedom{background:linear-gradient(90deg,#d6c9fb,#b9a6f0);}
+  .stat-src{font-size:9.5px; font-weight:700; color:var(--ink-faint); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .stat-val{font-size:15px; font-weight:900; text-align:right; color:#6b4a2a; line-height:1; font-variant-numeric:tabular-nums;}
+  .stat.locked .stat-val{font-size:12px; color:#c2b29c;}
+  .stat.locked .stat-fill{width:0% !important;}
+  .stat.locked .stat-bar{background:repeating-linear-gradient(135deg,#f1e6cf 0 4px,#faf3e3 4px 8px);}
+
+  .quick-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:11px;}
+  .quick-sub{margin:6px 2px 0; font-size:10.5px; line-height:1.55; color:var(--ink-soft);}
+  .quick-sub b{color:var(--wood-deep);}
+  .hero-foot{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;}
+  .hero-foot #eventBtn{grid-column:1 / -1;}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    font-family:inherit; font-weight:800; font-size:13px; line-height:1.3;
+    min-height:46px; padding:9px 10px; border-radius:14px; cursor:pointer; text-decoration:none;
+    border:2.5px solid var(--wood); color:var(--wood-deep); background:#fffdf6;
+    box-shadow:0 3px 0 rgba(169,124,80,.65);
+    transition:transform .07s ease, box-shadow .07s ease, filter .15s ease;
+    touch-action:manipulation; text-align:center;
+  }
+  .btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(169,124,80,.65);}
+  .btn.gold, .btn.primary{background:linear-gradient(180deg,#ffe89b,#ffd363); color:#5a3c12;}
+  .btn.teal{background:linear-gradient(180deg,#9fe4dd,#6fcdc4); color:#144f49;}
+  .btn.paper{background:#fffdf6; color:#6b4a2a;}
+  .btn.line{background:#06c755; color:#fff; border-color:#0a6b35; box-shadow:0 3px 0 #0a6b35;}
+  .btn.line:active{box-shadow:0 1px 0 #0a6b35;}
+  .btn.ghost{background:#f6eedd; color:#8a7460;}
+  .btn.mini{flex:1 1 0; min-width:0; min-height:42px; font-size:12px; padding:7px 6px;}
+  .btn.sm{min-height:42px; font-size:12px; padding:7px 10px;}
+  .btn.big{width:100%; min-height:50px; font-size:14.5px; margin-top:8px;}
+  .btn:focus-visible, .node-btn:focus-visible, .choice:focus-visible, .mini-btn:focus-visible, .pencil-btn:focus-visible, .close-x:focus-visible, .mini-area:focus-visible, .stroller:focus-visible{
+    outline:3px solid rgba(79,184,174,.6); outline-offset:2px;
+  }
+
+  /* ---------- せかいの地図（ミニマップ） ---------- */
+  .minimap{margin-top:12px; padding:10px 10px 8px;}
+  .minimap-title{margin:0 0 6px; font-size:12.5px; font-weight:900; color:var(--wood-deep); text-align:center; letter-spacing:.04em;}
+  .minimap-row{position:relative; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px;}
+  .minimap-row::before{
+    content:""; position:absolute; left:12%; right:12%; top:20px; border-top:3px dotted #c9a06a; z-index:0;
+  }
+  .mini-area{
+    position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:1px;
+    background:#fffdf6; border:2px solid #c9a06a; border-radius:14px; padding:5px 2px 4px;
+    font-family:inherit; cursor:pointer; touch-action:manipulation; color:var(--ink);
+    box-shadow:0 2px 0 rgba(201,160,106,.45);
+  }
+  .mini-area:active{transform:translateY(2px); box-shadow:none;}
+  .mini-ico{font-size:20px; line-height:1.1;}
+  .mini-name{font-size:10px; font-weight:900; color:var(--wood-deep); line-height:1.3; text-align:center;}
+  .mini-count{font-size:9.5px; font-weight:800; color:#2f7d75; background:#dcf5f1; border-radius:999px; padding:0 6px; white-space:nowrap;}
+  .minimap-note{margin:6px 0 0; text-align:center; font-size:9.5px; font-weight:700; color:var(--ink-faint);}
+
+  /* ---------- ワールドマップ（島） ---------- */
+  .map-area{position:relative; margin-top:14px; overflow:hidden;}
+  .region{position:relative; margin:0 0 16px; padding:12px 10px 12px; scroll-margin-top:62px;}
+  .region-head{display:flex; align-items:center; justify-content:space-between; gap:6px;}
+  .region-head h2{margin:0; font-size:15px; font-weight:900; letter-spacing:.02em; line-height:1.35;}
+  .region-1 .region-head h2{color:#3d7a48;}
+  .region-2 .region-head h2{color:#2f6f68;}
+  .region-3 .region-head h2{color:#8a5a1c;}
+  .region-count{
+    flex:0 0 auto; font-size:11px; font-weight:900; color:#2f7d75; background:#dcf5f1;
+    border:1.5px solid #93d5cd; border-radius:999px; padding:1px 9px; white-space:nowrap;
+  }
+  .region-lead{margin:2px 0 8px; font-size:11px; color:var(--ink-soft); line-height:1.5;}
+  .region-map{
+    position:relative; border-radius:14px; border:2px solid rgba(169,124,80,.5);
+    padding:28px 6px 10px; overflow:hidden;
+  }
+  .region-1 .region-map{background-color:#e1f4d2; background-image:repeating-conic-gradient(#ecf8e0 0% 25%, #d6eec3 0% 50%); background-size:28px 28px;}
+  .region-2 .region-map{background-color:#d7efc8; background-image:repeating-conic-gradient(#e3f4d7 0% 25%, #cbe7b8 0% 50%); background-size:28px 28px;}
+  .region-3 .region-map{background-color:#fbf0d8; background-image:repeating-conic-gradient(#fff6e4 0% 25%, #f5e4c2 0% 50%); background-size:28px 24px;}
+  .path-svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:visible;}
+  .deco{position:absolute; z-index:0; pointer-events:none; font-size:14px; line-height:1; opacity:.6; user-select:none;}
+
+  .node-wrap{position:relative; z-index:1; display:flex; width:100%; margin:0 0 4px;}
+  .node-wrap.right{justify-content:flex-end;}
+  .node-btn{
+    flex:0 0 auto; width:132px; max-width:47%;
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    background:none; border:none; padding:4px 0; cursor:pointer; font-family:inherit; color:var(--ink);
+    touch-action:manipulation;
+  }
+  .node-medal{
+    position:relative; width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:25px; line-height:1;
+    background:radial-gradient(circle at 34% 28%, #fffef6, #ffedc9 68%, #f6d79b);
+    border:3px solid var(--wood);
+    box-shadow:inset 0 -3px 0 rgba(169,124,80,.22), 0 4px 0 rgba(169,124,80,.4);
+    transition:transform .12s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .node-btn:active .node-medal{transform:translateY(2px) scale(.98);}
+  .node-badge{
+    position:absolute; top:-7px; right:-9px; width:24px; height:24px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:900; line-height:1;
+    border:2px solid #fffaf0; box-shadow:0 2px 3px rgba(90,70,40,.35);
+  }
+  .node-label{
+    font-size:11px; font-weight:800; line-height:1.3; text-align:center; color:var(--wood-deep);
+    background:#fffdf6; border:1.5px solid #d3b68e; border-radius:10px; padding:1px 7px;
+    max-width:100%; overflow-wrap:anywhere; box-shadow:0 2px 0 rgba(169,124,80,.28);
+  }
+  .node-state{font-size:9.5px; font-weight:800; letter-spacing:.02em; color:var(--ink-faint);}
+  .node-btn.st-done .node-medal{
+    border-color:var(--butter-deep);
+    background:radial-gradient(circle at 34% 28%, #fffbe6, #ffe58f 62%, #ffc94f);
+    box-shadow:inset 0 -3px 0 rgba(180,120,20,.25), 0 0 0 3px rgba(255,214,107,.45), 0 0 14px rgba(255,214,107,.85), 0 4px 0 rgba(169,124,80,.4);
+  }
+  .node-btn.st-done .node-badge{background:linear-gradient(180deg,#ffe58f,#ffbe44); border-color:#fffaf0;}
+  .node-btn.st-done .node-state{color:#b07d1b;}
+  .node-btn.st-unknown .node-medal{
+    border-color:#e09a3c; border-style:dashed;
+    background:radial-gradient(circle at 34% 28%, #fffdf2, #fff0c2 70%, #ffe29a);
+  }
+  .node-btn.st-unknown .node-badge{background:#ffbf66; color:#5a3b05; border-color:#fff6df; animation:pulseQ 1.3s ease-in-out infinite;}
+  .node-btn.st-unknown .node-state{color:#b06c1c;}
+  .node-btn.st-todo .node-badge{background:#ffd0da; border-color:#fffaf0;}
+  .node-btn.st-todo .node-state{color:var(--ink-faint);}
+  @keyframes pulseQ{
+    0%,100%{transform:scale(1); box-shadow:0 0 0 0 rgba(255,168,72,.65), 0 2px 3px rgba(90,70,40,.35);}
+    50%{transform:scale(1.18); box-shadow:0 0 0 6px rgba(255,168,72,0), 0 2px 3px rgba(90,70,40,.35);}
+  }
+
+  .hero-token{
+    position:absolute; left:0; top:0; z-index:6; width:42px; height:46px; pointer-events:none;
+    transition:transform .75s cubic-bezier(.34,1.25,.5,1); will-change:transform;
+  }
+  .hero-token.no-anim{transition:none;}
+  .hero-token-inner{width:42px; height:46px; filter:drop-shadow(0 4px 2px rgba(90,70,40,.35)); transform-origin:50% 100%;}
+  .hero-token-inner svg{width:100%; height:100%; display:block;}
+  .hero-token-inner.hop{animation:hop .62s ease;}
+  @keyframes hop{0%{transform:translateY(0);}35%{transform:translateY(-14px);}70%{transform:translateY(0);}85%{transform:translateY(-4px);}100%{transform:translateY(0);}}
+
+  /* ---------- あるく どうぶつたち ---------- */
+  .animal-layer{position:absolute; inset:0; z-index:5; pointer-events:none; overflow:hidden;}
+  .stroller{
+    position:absolute; top:var(--y,50%); left:-10%; width:34px; height:34px; margin-left:-17px;
+    display:flex; align-items:center; justify-content:center;
+    background:none; border:none; padding:0; cursor:pointer; pointer-events:auto;
+    animation:strollR var(--dur,50s) linear infinite; animation-delay:var(--delay,0s);
+    font-size:22px; line-height:1; touch-action:manipulation;
+    filter:drop-shadow(0 3px 2px rgba(90,70,40,.3));
+  }
+  .stroller.reverse{animation-name:strollL;}
+  @keyframes strollR{from{left:-8%;}to{left:108%;}}
+  @keyframes strollL{from{left:108%;}to{left:-8%;}}
+  .stroller .st-emoji{display:inline-block; animation:bob .9s ease-in-out infinite alternate;}
+  @keyframes bob{from{transform:translateY(0) rotate(-3deg);}to{transform:translateY(-3px) rotate(3deg);}}
+  .animal-layer.paused .stroller{animation-play-state:paused;}
+  .animal-layer.paused .st-emoji{animation-play-state:paused;}
+  .animal-bubble{
+    position:absolute; z-index:8; pointer-events:auto; background:#fffaf0; border:2.5px solid var(--wood); border-radius:16px;
+    box-shadow:inset 0 0 0 2px #fffdf6, 0 4px 0 rgba(124,86,51,.22), 0 10px 18px rgba(90,70,40,.18);
+    padding:9px 11px; text-align:center; animation:popIn .18s ease;
+  }
+  .animal-bubble::after{
+    content:""; position:absolute; left:50%; bottom:-9px; margin-left:-7px;
+    width:12px; height:12px; background:#fffaf0; border-right:2.5px solid var(--wood); border-bottom:2.5px solid var(--wood);
+    transform:rotate(45deg);
+  }
+  .animal-bubble.below::after{bottom:auto; top:-9px; border-right:none; border-bottom:none; border-left:2.5px solid var(--wood); border-top:2.5px solid var(--wood);}
+  @keyframes popIn{0%{transform:scale(.8); opacity:.2;}100%{transform:scale(1); opacity:1;}}
+  .ab-text{margin:0; font-size:12.5px; font-weight:900; color:var(--wood-deep); line-height:1.55;}
+  .ab-sub{margin:3px 0 0; font-size:10.5px; font-weight:700; color:var(--ink-soft); line-height:1.5;}
+  .ab-btn{width:100%; margin-top:7px;}
+
+  .bonus-info{margin-top:4px;}
+  .warn-callout{
+    margin:0 0 8px; padding:9px 11px; border-radius:14px;
+    background:#fff3c9; border:1.5px solid #f0d27a; color:#7a5312;
+    font-size:12px; font-weight:700; line-height:1.6;
+  }
+  .shot-note{
+    margin:8px 0 0; padding:8px 10px; border-radius:14px;
+    background:#e6f4ff; border:1px solid #b9dcf5; color:#2f678a;
+    font-size:12px; font-weight:700; line-height:1.55;
+  }
+  .sample-img{
+    max-width:320px; width:100%; border-radius:14px; display:block; margin:10px auto 0; height:auto;
+    box-shadow:0 6px 18px rgba(120,100,60,.2);
+  }
+
+  /* ---------- オーバーレイ共通 ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:80; background:rgba(70,55,35,.5);
+    display:flex; align-items:flex-end; justify-content:center;
+    padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+  .overlay.center{align-items:center;}
+  @media (min-width:560px){ .overlay{align-items:center;} }
+  .sheet{
+    width:100%; max-width:520px; max-height:88vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    padding:16px 14px 16px; border-radius:20px; animation:sheetUp .22s ease;
+  }
+  @keyframes sheetUp{from{transform:translateY(24px); opacity:.4;}to{transform:none; opacity:1;}}
+  .close-x{
+    position:absolute; top:8px; right:8px; width:40px; height:40px; border-radius:50%;
+    border:2px solid var(--wood); background:#fffdf6; color:var(--wood-deep);
+    font-size:15px; font-weight:900; cursor:pointer; box-shadow:0 2px 0 rgba(169,124,80,.6); z-index:2;
+  }
+  .close-x:active{transform:translateY(2px); box-shadow:none;}
+
+  /* ---------- ばしょモーダル ---------- */
+  .sheet-head{display:flex; align-items:center; gap:10px; padding-right:40px;}
+  .sheet-emoji{
+    flex:0 0 auto; width:50px; height:50px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:24px; line-height:1;
+    background:radial-gradient(circle at 34% 28%, #fffef6, #ffedc9 68%, #f6d79b);
+    border:2.5px solid var(--wood); box-shadow:0 3px 0 rgba(169,124,80,.4);
+  }
+  .sheet-kicker{margin:0; font-size:10.5px; font-weight:800; color:var(--butter-deep); letter-spacing:.06em;}
+  .sheet-titles h2{margin:1px 0 0; font-size:16px; font-weight:900; line-height:1.4; color:var(--wood-deep); overflow-wrap:anywhere;}
+  .sheet-desc{margin:8px 0 4px; font-size:12.5px; line-height:1.6; color:var(--ink-soft);}
+  .sheet-meta{display:flex; align-items:center; flex-wrap:wrap; gap:6px; font-size:11px; font-weight:700; color:var(--ink-faint);}
+  .badge-ext{display:inline-block; font-size:10px; font-weight:800; border-radius:999px; padding:1px 8px; background:#ffe9d6; color:#a15a26; border:1px solid #f2cfa9; white-space:nowrap;}
+  .memo-toggle{
+    margin-left:auto; font-family:inherit; font-size:11px; font-weight:800; color:#2f7d75;
+    background:#e6f7f4; border:1.5px solid #93d5cd; border-radius:999px; padding:3px 9px; cursor:pointer;
+    min-height:30px; touch-action:manipulation;
+  }
+
+  .auto-box{margin-top:8px; padding:8px 10px; background:linear-gradient(135deg,#eef0ff,#fff6ec); border:1.5px solid #cfd0f2; border-radius:14px;}
+  .auto-top{display:flex; align-items:flex-start; flex-wrap:wrap; gap:5px;}
+  .pill-auto{flex:0 0 auto; font-size:10px; font-weight:800; color:#4f4a9a; background:#e2e0ff; border-radius:999px; padding:1px 8px; white-space:nowrap;}
+  .auto-sum{font-size:12px; font-weight:700; color:#4a3d63; line-height:1.55; overflow-wrap:anywhere; flex:1 1 140px; min-width:0;}
+  .auto-det{margin-top:2px;}
+  .auto-det summary{font-size:11px; font-weight:700; color:#5f4d9a; cursor:pointer; padding:2px 0;}
+  .auto-det pre{margin:4px 0 0; padding:7px 9px; background:#fff; border:1px dashed var(--wood-soft); border-radius:10px; font-family:inherit; font-size:11px; line-height:1.55; color:var(--ink-soft); white-space:pre-wrap; overflow-wrap:anywhere; max-height:180px; overflow-y:auto;}
+  .auto-empty{margin-top:8px; padding:7px 10px; font-size:11.5px; color:var(--ink-soft); background:#fdf7ea; border:1px dashed var(--wood-soft); border-radius:12px; line-height:1.55;}
+
+  .choice-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-top:10px;}
+  .choice{
+    font-family:inherit; font-weight:800; font-size:12px; line-height:1.25; color:var(--wood-deep);
+    min-height:48px; padding:6px 4px; border-radius:14px; border:2.5px solid var(--wood);
+    background:#fffdf6; box-shadow:0 3px 0 rgba(169,124,80,.6); cursor:pointer; touch-action:manipulation;
+    transition:transform .07s ease, box-shadow .07s ease, background .15s ease;
+  }
+  .choice:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(169,124,80,.6);}
+  .choice.active[data-choice="done"]{background:linear-gradient(180deg,#c8f0d8,#98dfb8); color:#14513a; box-shadow:0 0 0 3px rgba(124,197,118,.4), 0 3px 0 #3f8f66;}
+  .choice.active[data-choice="todo"]{background:linear-gradient(180deg,#e6f1ff,#c3dcff); color:#2a4672; box-shadow:0 0 0 3px rgba(119,170,232,.4), 0 3px 0 #4a6fa5;}
+  .choice.active[data-choice="unknown"]{background:linear-gradient(180deg,#ffeeb8,#ffd97a); color:#5a3b05; box-shadow:0 0 0 3px rgba(255,190,85,.45), 0 3px 0 #c08a2a;}
+
+  .restore-flow{margin-top:9px; padding:9px 10px; background:#fff6e3; border:1.5px dashed var(--wood-soft); border-radius:14px;}
+  .restore-lead{margin:0 0 6px; font-size:11.5px; font-weight:800; color:var(--wood-deep);}
+  .restore-btns{display:flex; flex-direction:column; gap:6px;}
+
+  .sos-box, .ask-box{margin-top:10px; animation:sheetUp .2s ease;}
+  .sos-title{margin:0 0 5px; font-size:13px; font-weight:900; color:var(--wood-deep);}
+  .sos-msg{
+    margin:0 0 8px; padding:8px 9px; background:#fff; border:1.5px dashed #e2b877; border-radius:12px;
+    font-size:12px; font-weight:700; line-height:1.6; color:#5a4636; white-space:pre-wrap; overflow-wrap:anywhere;
+  }
+  .sos-btns{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+
+  .memo-wrap{margin-top:10px;}
+  .type-btns{margin-bottom:8px; padding:8px 9px; background:#eefaf5; border:1.5px solid #b7e3d0; border-radius:14px;}
+  .type-grid{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+  .type-chip{
+    font-family:inherit; font-size:11.5px; font-weight:800; color:#1f6b5f;
+    background:#fff; border:2px solid #7fcfc4; border-radius:999px; padding:6px 10px;
+    cursor:pointer; min-height:38px; touch-action:manipulation; box-shadow:0 2px 0 rgba(127,207,196,.6);
+  }
+  .type-chip.active{background:linear-gradient(180deg,#b7eee6,#7fd6cb); color:#0f4a42; box-shadow:0 0 0 3px rgba(79,184,174,.3), 0 2px 0 #2f8d84;}
+  .type-chip:active{transform:translateY(2px); box-shadow:none;}
+  .memo-row{display:flex; flex-direction:column; gap:3px;}
+  .memo-label{font-size:11.5px; font-weight:800; color:var(--ink-soft);}
+  .memo-input{
+    width:100%; min-width:0; height:44px; padding:0 12px;
+    border:2px solid var(--wood-soft); border-radius:12px; background:#fffdf8; color:var(--ink);
+    font-family:inherit; font-size:16px;
+  }
+  .memo-input:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(79,184,174,.2);}
+  .ext-note{margin:6px 0 0; font-size:11px; line-height:1.55; color:#8a5624; background:#fff1d6; border-radius:10px; padding:6px 9px; font-weight:700;}
+
+  .modal-restore{margin-top:10px; padding-top:8px; border-top:1.5px dashed var(--wood-soft);}
+  .restore-toggle{
+    width:100%; font-family:inherit; font-size:11.5px; font-weight:800; color:#2f7d75;
+    background:#e9f8f5; border:1.5px solid #93d5cd; border-radius:12px; padding:8px 8px; cursor:pointer;
+    min-height:42px; touch-action:manipulation; text-align:center; line-height:1.4;
+  }
+  .restore-toggle:active{transform:translateY(1px);}
+  .restore-box{margin-top:6px; display:flex; flex-direction:column; gap:6px;}
+  .restore-text{
+    width:100%; border:2px solid var(--wood-soft); border-radius:12px; padding:8px 10px;
+    font-family:inherit; font-size:14px; line-height:1.5; color:var(--ink); background:#fff; resize:vertical;
+  }
+  .restore-text:focus{outline:none; border-color:var(--teal);}
+  .restore-select{
+    width:100%; height:42px; border:2px solid var(--wood-soft); border-radius:12px; background:#fff;
+    font-family:inherit; font-size:15px; color:var(--ink); padding:0 8px;
+  }
+  .restore-title{margin:0 30px 4px 0; font-size:15.5px; font-weight:900; color:var(--wood-deep); line-height:1.4;}
+  .restore-desc{margin:0 0 8px; font-size:11.5px; line-height:1.6; color:var(--ink-soft);}
+
+  /* ---------- じぶんのまきもの ---------- */
+  .scroll-overlay{
+    display:block; overflow-y:auto; -webkit-overflow-scrolling:touch; background:rgba(70,55,35,.55);
+    padding:14px 10px calc(24px + env(safe-area-inset-bottom)); z-index:90;
+  }
+  .scroll-wrap{position:relative; width:100%; max-width:560px; margin:0 auto; padding-top:44px;}
+  .scroll-close{top:0; right:0;}
+  .scroll-rod{
+    height:16px; border-radius:999px; border:2px solid #7c5633;
+    background:linear-gradient(180deg,#f0d49c,#c99a5c 55%,#9a6c38);
+    box-shadow:0 3px 6px rgba(0,0,0,.25);
+  }
+  .scroll-paper{
+    position:relative; margin:-4px 5px; padding:20px 13px 20px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.6), transparent 60px),
+      repeating-linear-gradient(180deg, rgba(180,140,70,.09) 0 1px, transparent 1px 26px),
+      linear-gradient(160deg,#fffaf0,#fbeed3 60%,#f7e3bd);
+    border-left:2px solid #cfa75e; border-right:2px solid #cfa75e;
+    border-radius:10px;
+    box-shadow:inset 0 8px 14px -8px rgba(120,80,20,.35), inset 0 -8px 14px -8px rgba(120,80,20,.35);
+  }
+  .scroll-head{text-align:center;}
+  .scroll-kicker{margin:0; font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--butter-deep);}
+  .scroll-title{margin:4px 0 6px; font-size:clamp(18px,5.2vw,23px); font-weight:900; color:#5a3c1a; letter-spacing:.03em; overflow-wrap:anywhere;}
+  .scroll-lv{margin:0; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:5px;}
+  .scroll-acorn{display:inline-block; font-size:11px; font-weight:800; color:#7a5312; background:#fff3c9; border:1.5px solid #f0d27a; border-radius:999px; padding:1px 8px;}
+  .scroll-complete{
+    margin:9px auto 0; padding:7px 10px; border-radius:14px; font-size:12.5px; font-weight:900; color:#7a4a00;
+    background:linear-gradient(135deg,#fff0b8,#ffd978 60%,#ffc9d8); border:2px solid var(--butter-deep);
+    box-shadow:0 0 12px rgba(255,214,107,.7);
+  }
+  .scroll-progress{margin:8px 0 0; font-size:11.5px; font-weight:700; color:#8a6a3a;}
+  .scroll-stats{display:grid; grid-template-columns:1fr 1fr; gap:5px 8px; margin-top:12px;}
+  .sstat{display:flex; align-items:center; justify-content:space-between; gap:4px; background:#fffdf6cc; border:1.5px solid #e2cfa4; border-radius:10px; padding:5px 7px;}
+  .sstat-name{font-size:10.5px; font-weight:800; color:#4a3a1f; line-height:1.25;}
+  .sstat-name small{display:block; font-size:8.5px; color:#9a8358; letter-spacing:.04em;}
+  .sstat-val{font-size:15px; font-weight:900; color:#3a2a55; font-variant-numeric:tabular-nums;}
+  .sstat.locked .sstat-val{font-size:11px; color:#a69a82;}
+  .scroll-h{margin:15px 0 5px; font-size:13px; font-weight:900; color:#7a5312; letter-spacing:.02em;}
+  .scroll-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px;}
+  .scroll-list li{display:flex; align-items:flex-start; gap:6px; padding:5px 7px; border-radius:10px; background:#fffdf680; border:1px solid #ead9b6;}
+  .scroll-list li.off{opacity:.62;}
+  .scroll-list .tick{flex:0 0 auto; font-size:12px; line-height:1.5;}
+  .sli{min-width:0; display:flex; flex-direction:column;}
+  .sli b{font-size:11.5px; font-weight:800; color:#5a3c1a; line-height:1.4;}
+  .sli span{font-size:11px; color:#6b5640; line-height:1.5; overflow-wrap:anywhere;}
+  .scroll-note{margin:14px 0 0; padding:8px 10px; border-radius:12px; background:#e9f8f5; border:1px solid #a8dcd4; color:#2f6f68; font-size:11.5px; font-weight:700; line-height:1.55;}
+  .scroll-btns{display:flex; flex-direction:column; gap:6px; margin-top:10px;}
+  .scroll-btns .btn.big{margin-top:0;}
+  .cursor-row{display:flex; justify-content:flex-end; padding:4px 6px 0;}
+
+  /* ---------- なまえ入力 ---------- */
+  .name-overlay{z-index:190; padding:14px;}
+  .name-box{width:100%; max-width:400px; padding:18px 16px 20px; text-align:center; animation:sheetUp .24s ease;}
+  .name-npc{font-size:34px; line-height:1;}
+  .name-kicker{margin:2px 0 0; font-size:10.5px; font-weight:800; color:var(--butter-deep); letter-spacing:.08em;}
+  .name-title{margin:4px 0 4px; font-size:17px; font-weight:900; color:var(--wood-deep); line-height:1.4;}
+  .name-sub{margin:0 0 10px; font-size:11.5px; color:var(--ink-soft); line-height:1.55;}
+  .name-input{
+    width:100%; height:50px; padding:0 12px; text-align:center;
+    border:2.5px solid var(--wood); border-radius:14px; background:#fff; color:var(--ink);
+    font-family:inherit; font-size:17px; font-weight:800;
+  }
+  .name-input:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(79,184,174,.25);}
+  .name-input.shake{animation:shake .35s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}50%{transform:translateX(5px);}75%{transform:translateX(-3px);}}
+  .name-err{margin:6px 0 0; font-size:11.5px; font-weight:800; color:#c04a5e;}
+  .name-btns{display:flex; flex-direction:column; gap:6px;}
+
+  /* ---------- あるあるイベント ---------- */
+  .enc-overlay{z-index:130; align-items:center;}
+  .enc-box{width:100%; max-width:440px; padding:15px 14px 22px; text-align:center; animation:encPop .28s cubic-bezier(.2,1.5,.4,1);}
+  @keyframes encPop{0%{transform:scale(.86); opacity:.3;}100%{transform:scale(1); opacity:1;}}
+  .enc-kicker{margin:0; font-size:11.5px; font-weight:900; color:var(--butter-deep); letter-spacing:.04em;}
+  .enc-emoji{font-size:44px; line-height:1.1; margin:4px 0 2px;}
+  .enc-text{margin:4px 0 12px; font-size:14.5px; font-weight:800; line-height:1.7; color:var(--wood-deep); white-space:pre-line; text-align:left;}
+  .enc-choices{display:flex; flex-direction:column; gap:8px;}
+  .enc-choice{width:100%; min-height:50px; font-size:13.5px; padding:8px 10px; text-align:center;}
+  .enc-outcome{margin-top:2px; padding:10px 10px 12px; background:#eefaf3; border:2px dashed #86d5ac; border-radius:14px;}
+  .enc-out-title{margin:0 0 2px; font-size:11px; font-weight:900; color:var(--ok); letter-spacing:.08em;}
+  .enc-out-text{margin:0 0 8px; font-size:14px; font-weight:800; line-height:1.65; color:#23624a;}
+  .enc-outcome .btn{width:100%;}
+  .enc-outcome .btn + .btn{margin-top:6px;}
+  .enc-insight{margin:6px 0 8px; padding:9px 10px; background:#fffaf0; border:1.5px solid #e8cfa3; border-radius:12px; text-align:left;}
+  .enc-insight p{margin:0; font-size:12px; font-weight:700; line-height:1.65; color:#6b4a2a;}
+  .enc-insight p + p{margin-top:4px;}
+
+  /* ---------- レベルアップ popup ---------- */
+  .lv-popup{
+    position:fixed; left:50%; top:15%; transform:translateX(-50%); z-index:150;
+    width:min(88vw,330px); text-align:center; pointer-events:none; padding:14px 12px 18px;
+  }
+  .lv-popup.pop{animation:lvPop .5s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes lvPop{0%{transform:translateX(-50%) scale(.6); opacity:0;}100%{transform:translateX(-50%) scale(1); opacity:1;}}
+  .lv-main{margin:0; font-size:20px; font-weight:900; color:#7a4a00; letter-spacing:.05em; text-shadow:0 2px 0 #fff3c9;}
+  .lv-sub{margin:4px 0 0; font-size:15px; font-weight:900; color:#2f7d75; line-height:1.45;}
+  .lv-spark{position:absolute; font-size:16px; opacity:0; pointer-events:none;}
+  .lv-spark.s1{left:-4px; top:-8px;}
+  .lv-spark.s2{right:-2px; top:-6px;}
+  .lv-spark.s3{left:4px; bottom:0;}
+  .lv-spark.s4{right:4px; bottom:2px;}
+  .lv-popup.pop .lv-spark{animation:sparkFly .75s ease-out forwards;}
+  .lv-popup.pop .lv-spark.s2{animation-delay:.06s;}
+  .lv-popup.pop .lv-spark.s3{animation-delay:.12s;}
+  .lv-popup.pop .lv-spark.s4{animation-delay:.18s;}
+  @keyframes sparkFly{0%{opacity:1; transform:scale(.3);}100%{opacity:0; transform:scale(1.8) translateY(-8px);}}
+
+  /* ---------- トースト・紙吹雪・コピー用 ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+    background:#fffaf0; color:var(--wood-deep); border:2.5px solid var(--wood); font-size:12.5px; font-weight:800;
+    padding:9px 15px; border-radius:999px; box-shadow:0 4px 0 rgba(124,86,51,.25), 0 8px 18px rgba(90,70,40,.25);
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+    z-index:170; max-width:calc(100vw - 24px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  #fxLayer{position:fixed; inset:0; z-index:160; pointer-events:none; overflow:hidden;}
+  .confetti-piece{position:absolute; top:-28px; font-size:18px; animation:confFall linear forwards; will-change:transform;}
+  @keyframes confFall{0%{transform:translateY(0) rotate(0deg); opacity:1;}100%{transform:translateY(108vh) rotate(340deg); opacity:.85;}}
+  .heart-piece{position:fixed; font-size:17px; pointer-events:none; animation:heartUp 1s ease-out forwards;}
+  @keyframes heartUp{0%{transform:translateY(0) scale(.6); opacity:1;}100%{transform:translateY(-48px) scale(1.25); opacity:0;}}
+
+  .copyfallback{position:fixed; inset:0; background:rgba(70,55,35,.55); z-index:180; display:flex; align-items:flex-end; justify-content:center; padding:10px;}
+  .copyfallback-inner{width:100%; max-width:560px; background:#fffaf0; border:3px solid var(--wood); border-radius:20px; padding:14px; display:flex; flex-direction:column; gap:8px;}
+  .copyfallback-title{margin:0; font-size:13px; font-weight:800; color:var(--wood-deep); text-align:center;}
+  .copyfallback-text{width:100%; min-height:170px; max-height:44vh; border:2px solid var(--wood-soft); border-radius:12px; padding:10px; font-family:inherit; font-size:13px; line-height:1.6; color:var(--ink); background:#fff; resize:vertical;}
+
+  .foot{margin-top:20px; padding:12px 6px 6px; text-align:center; color:var(--ink-soft);}
+  .foot p{margin:0; font-size:11.5px; font-weight:800;}
+  .foot .foot-note{margin-top:4px; font-size:10px; font-weight:600; line-height:1.7; opacity:.9;}
+
+  @media (max-width:359px){
+    .stat{grid-template-columns:104px minmax(0,1fr) 40px;}
+    .stat-name{font-size:10.5px;}
+    .node-btn{width:122px;}
+    .choice-row{gap:4px;}
+    .choice{font-size:11px; padding:5px 2px;}
+    .sos-btns{grid-template-columns:1fr;}
+    .quick-grid{grid-template-columns:1fr;}
+    .scroll-stats{grid-template-columns:1fr;}
+    .mini-name{font-size:9px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important;}
+    .cursor{opacity:1;}
+    .stroller{left:24%;}
+    .stroller.reverse{left:66%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="topbar" id="topbar">
+    <div class="topbar-title">🏝️ じぶんさがしの島</div>
+    <button type="button" class="mini-btn" id="sfxBtn" aria-pressed="true">🔊 音 ON</button>
+  </div>
+
+  <header class="site-head">
+    <span class="cloud c1" aria-hidden="true">☁️</span>
+    <span class="cloud c2" aria-hidden="true">☁️</span>
+    <span class="cloud c3" aria-hidden="true">☁️</span>
+    <p class="kicker">こころの たびの スローライフ</p>
+    <h1 class="game-title">じぶんさがしの島 🏝️</h1>
+    <p class="site-sub">のんびり巡って「じぶんのまきもの」を完成させよう！</p>
+  </header>
+
+  <!-- ============ 島プロフィール ============ -->
+  <section class="card hero-win" id="heroWin" aria-label="島プロフィール">
+    <div class="profile-head">
+      <h2 class="profile-title" id="profileTitle">ぼうけんしゃさんの 島プロフィール</h2>
+      <button type="button" class="pencil-btn" id="editNameBtn" aria-label="なまえを かえる">✏️</button>
+    </div>
+
+    <div class="hero-top">
+      <div class="hero-avatar" aria-hidden="true">
+        <svg viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+          <rect x="4" y="0" width="4" height="1" fill="#b7a6f2"/>
+          <rect x="3" y="1" width="6" height="1" fill="#c7b8f7"/>
+          <rect x="2" y="2" width="8" height="2" fill="#b7a6f2"/>
+          <rect x="1" y="4" width="10" height="1" fill="#9583dc"/>
+          <rect x="6" y="1" width="1" height="1" fill="#ffe07a"/>
+          <rect x="5" y="2" width="1" height="1" fill="#ffd76a"/>
+          <rect x="3" y="5" width="6" height="3" fill="#ffe2c8"/>
+          <rect x="4" y="6" width="1" height="1" fill="#5a4636"/>
+          <rect x="7" y="6" width="1" height="1" fill="#5a4636"/>
+          <rect x="5" y="7" width="2" height="1" fill="#ffd0b8"/>
+          <rect x="2" y="8" width="8" height="3" fill="#7fc8e8"/>
+          <rect x="2" y="8" width="8" height="1" fill="#a8dbf5"/>
+          <rect x="5" y="8" width="2" height="3" fill="#fff3c9"/>
+          <rect x="1" y="8" width="1" height="2" fill="#ffe2c8"/>
+          <rect x="10" y="8" width="1" height="2" fill="#ffe2c8"/>
+          <rect x="2" y="11" width="3" height="2" fill="#8a6640"/>
+          <rect x="7" y="11" width="3" height="2" fill="#8a6640"/>
+        </svg>
+      </div>
+      <div class="hero-id">
+        <div class="hero-lv-row">
+          <span class="lv-chip" id="heroLv">Lv.0/16</span>
+          <span class="title-chip" id="heroTitle">たびだちの村人</span>
+        </div>
+        <div class="xp-wrap">
+          <div class="xp-head">
+            <span class="xp-label">💚 しあわせ度</span>
+            <span class="xp-text" id="xpText">0 / 16</span>
+          </div>
+          <div class="xp-bar" id="xpBar" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-label="しあわせ度（たんけんした ばしょの数）">
+            <div class="xp-fill" id="xpFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unlock-banner" id="unlockBanner" hidden>👑 16/16 コンプリート！ じぶんのまきものが ひらいたよ！</div>
+
+    <div class="stats" id="statsGrid"></div>
+
+    <div class="quick-grid">
+      <button type="button" class="btn gold" id="scrollBtn">📜 じぶんのまきもの</button>
+      <a class="btn paper" id="itemsLink" href="../tests/">🎒 もちもの（一覧）</a>
+    </div>
+    <p class="quick-sub">🎒 <b>もちもの（一覧）</b>を ひらくと、全16診断の チェックリストが ひらきます（この島の すすみ具合も 自動で 同期されるよ）。</p>
+
+    <div class="hero-foot">
+      <button type="button" class="btn mini gold" id="eventBtn">🎲 ひとやすみイベント</button>
+      <button type="button" class="btn mini teal" id="restoreBtn">📥 結果を貼り付けて復元</button>
+      <button type="button" class="btn mini ghost" id="resetBtn">🗑 リセット</button>
+    </div>
+  </section>
+
+  <!-- ============ せかいの地図（ミニマップ） ============ -->
+  <section class="card minimap" aria-label="せかいの地図">
+    <h2 class="minimap-title">🗺️ せかいの地図</h2>
+    <div class="minimap-row">
+      <button type="button" class="mini-area" data-target="reg1">
+        <span class="mini-ico" aria-hidden="true">🌱</span>
+        <span class="mini-name">はじまりの広場</span>
+        <span class="mini-count" id="miniCount1">0 / 5</span>
+      </button>
+      <button type="button" class="mini-area" data-target="reg2">
+        <span class="mini-ico" aria-hidden="true">🏘️</span>
+        <span class="mini-name">こころの森の街</span>
+        <span class="mini-count" id="miniCount2">0 / 11</span>
+      </button>
+      <button type="button" class="mini-area" data-target="reg3">
+        <span class="mini-ico" aria-hidden="true">🗼</span>
+        <span class="mini-name">展望タワー</span>
+        <span class="mini-count" id="miniCount3">おまけ</span>
+      </button>
+    </div>
+    <p class="minimap-note">タップすると その ばしょへ ジャンプ！</p>
+  </section>
+
+  <!-- ============ 島のマップ ============ -->
+  <main class="map-area" id="mapArea" aria-label="島の ちず">
+    <div class="hero-token" id="heroToken" aria-hidden="true">
+      <div class="hero-token-inner" id="heroTokenInner">
+        <svg viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+          <rect x="4" y="0" width="4" height="1" fill="#b7a6f2"/>
+          <rect x="3" y="1" width="6" height="1" fill="#c7b8f7"/>
+          <rect x="2" y="2" width="8" height="2" fill="#b7a6f2"/>
+          <rect x="1" y="4" width="10" height="1" fill="#9583dc"/>
+          <rect x="6" y="1" width="1" height="1" fill="#ffe07a"/>
+          <rect x="5" y="2" width="1" height="1" fill="#ffd76a"/>
+          <rect x="3" y="5" width="6" height="3" fill="#ffe2c8"/>
+          <rect x="4" y="6" width="1" height="1" fill="#5a4636"/>
+          <rect x="7" y="6" width="1" height="1" fill="#5a4636"/>
+          <rect x="5" y="7" width="2" height="1" fill="#ffd0b8"/>
+          <rect x="2" y="8" width="8" height="3" fill="#7fc8e8"/>
+          <rect x="2" y="8" width="8" height="1" fill="#a8dbf5"/>
+          <rect x="5" y="8" width="2" height="3" fill="#fff3c9"/>
+          <rect x="1" y="8" width="1" height="2" fill="#ffe2c8"/>
+          <rect x="10" y="8" width="1" height="2" fill="#ffe2c8"/>
+          <rect x="2" y="11" width="3" height="2" fill="#8a6640"/>
+          <rect x="7" y="11" width="3" height="2" fill="#8a6640"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="animal-layer" id="animalLayer">
+      <button type="button" class="stroller" data-animal="dog" style="--y:14%; --dur:48s; --delay:-6s;" aria-label="あるいている いぬ（タップしてみる）"><span class="st-emoji">🐶</span></button>
+      <button type="button" class="stroller reverse" data-animal="cat" style="--y:38%; --dur:60s; --delay:-26s;" aria-label="あるいている ねこ（タップしてみる）"><span class="st-emoji">🐱</span></button>
+      <button type="button" class="stroller" data-animal="wolf" style="--y:63%; --dur:54s; --delay:-14s;" aria-label="あるいている おおかみ（タップしてみる）"><span class="st-emoji">🐺</span></button>
+      <button type="button" class="stroller reverse" data-animal="squirrel" style="--y:85%; --dur:44s; --delay:-32s;" aria-label="あるいている りす（タップしてみる）"><span class="st-emoji">🐿️</span></button>
+      <div class="animal-bubble" id="animalBubble" hidden></div>
+    </div>
+
+    <section class="card region region-1" id="reg1" aria-labelledby="reg1Title">
+      <div class="region-head">
+        <h2 id="reg1Title">🌱 はじまりの広場</h2>
+        <span class="region-count" id="count1">0 / 5</span>
+      </div>
+      <p class="region-lead">まずは ここから！ 基本の5診断。</p>
+      <div class="region-map" id="map1"></div>
+    </section>
+
+    <section class="card region region-2" id="reg2" aria-labelledby="reg2Title">
+      <div class="region-head">
+        <h2 id="reg2Title">🏘️ こころの森の街</h2>
+        <span class="region-count" id="count2">0 / 11</span>
+      </div>
+      <p class="region-lead">もっと深く じぶんを しりたい人へ。街を あるいて おみせを たずねよう。</p>
+      <div class="region-map" id="map2"></div>
+    </section>
+
+    <section class="card region region-3" id="reg3" aria-labelledby="reg3Title">
+      <div class="region-head">
+        <h2 id="reg3Title">🗼 展望タワー</h2>
+        <span class="region-count" id="countBonus">おまけ（カウント外）</span>
+      </div>
+      <p class="region-lead">おまけ・サキノルバ認知機能検査（全96問・無料）。16本の カウントには 入らない 展望タワーだよ。</p>
+      <div class="region-map" id="map3"></div>
+      <div class="bonus-info">
+        <p class="warn-callout">⚠️ めちゃくちゃ当たるけど広告が多いです！ 画面の上下に出る広告を うっかりタップしないよう、気をつけて スクロールして やってみてください。</p>
+        <p class="shot-note">📸 手入力しなくても、結果画面のこの表（見本はダミー数値です）のスクショを、そのまましょこさんへLINEで送るだけでOK！</p>
+        <img class="sample-img" id="sampleImg" src="../tests/sakinorva-sample-guide.png" alt="サキノルバ結果のスクショ見本（ダミー数値）" width="864" height="1152" loading="lazy" decoding="async">
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>じぶんさがしの島 🏝️</p>
+    <p class="foot-note">この島の きろく（なまえ・チェック・メモ・ステータス・どんぐり）は、この スマホ（ブラウザ）の中だけに 保存されます。どこにも 送信されません。テスト本体の けっかも 同じ ブラウザに 保存され、自動で よみこまれます。</p>
+  </footer>
+</div>
+
+<!-- ============ ばしょ モーダル ============ -->
+<div class="overlay" id="shrineOverlay" hidden>
+  <div class="sheet card" id="shrineSheet" role="dialog" aria-modal="true" aria-labelledby="shrineTitle">
+    <button type="button" class="close-x" id="shrineClose" aria-label="とじる">✕</button>
+    <div class="sheet-head">
+      <span class="sheet-emoji" id="shrineEmoji" aria-hidden="true">🌙✨</span>
+      <div class="sheet-titles">
+        <p class="sheet-kicker" id="shrineKicker">ほこら 01</p>
+        <h2 id="shrineTitle">…</h2>
+      </div>
+    </div>
+    <p class="sheet-desc" id="shrineDesc"></p>
+    <div class="sheet-meta">
+      <span id="shrineMeta"></span>
+      <span class="badge-ext" id="shrineExt" hidden>外部サイト</span>
+      <button type="button" class="memo-toggle" id="memoToggle">✏️ メモ</button>
+    </div>
+
+    <div class="auto-box" id="shrineAuto" hidden>
+      <div class="auto-top">
+        <span class="pill-auto">自動取得</span>
+        <span class="auto-sum" id="shrineAutoSum"></span>
+      </div>
+      <details class="auto-det" id="shrineAutoDet" hidden>
+        <summary>くわしく見る</summary>
+        <pre id="shrineAutoDetail"></pre>
+      </details>
+    </div>
+    <p class="auto-empty" id="shrineAutoEmpty" hidden></p>
+
+    <div class="choice-row" role="group" aria-label="すすみ具合">
+      <button type="button" class="choice" data-choice="done">✅ やった！</button>
+      <button type="button" class="choice" data-choice="todo">⬜ やってない</button>
+      <button type="button" class="choice" data-choice="unknown">❓ わからない！</button>
+    </div>
+
+    <div class="restore-flow" id="restoreFlow" hidden>
+      <p class="restore-lead">けっかの きろくが まだ ないみたい。どっちで すすむ？</p>
+      <div class="restore-btns">
+        <button type="button" class="btn paper sm" id="btnHaveResult">📝 けっかがわかる（入力／選択）</button>
+        <button type="button" class="btn paper sm" id="btnNoResult">📩 けっかがわからない（しょこさんにきく）</button>
+      </div>
+    </div>
+
+    <div class="bubble-win sos-box" id="sosBox" hidden>
+      <p class="sos-title">🏠 案内所（しょこさん）に聞く</p>
+      <p class="sos-msg" id="sosText"></p>
+      <div class="sos-btns">
+        <button type="button" class="btn gold sm" id="sosCopy">📋 SOSメッセージをコピー</button>
+        <a class="btn line sm" id="sosLine" href="#" target="_blank" rel="noopener">💬 LINEでひらく</a>
+      </div>
+      <span class="cursor" aria-hidden="true">▼</span>
+    </div>
+
+    <div class="bubble-win ask-box" id="askBox" hidden>
+      <p class="sos-title">📩 しょこさんに きいてみる</p>
+      <p class="sos-msg" id="askText"></p>
+      <div class="sos-btns">
+        <button type="button" class="btn gold sm" id="askCopy">📋 メッセージをコピー</button>
+        <a class="btn line sm" id="askLine" href="#" target="_blank" rel="noopener">💬 LINEでひらく</a>
+      </div>
+      <span class="cursor" aria-hidden="true">▼</span>
+    </div>
+
+    <div class="memo-wrap" id="memoWrap" hidden>
+      <div class="type-btns" id="typeBtns" hidden>
+        <p class="memo-label">はすすはすぴの タイプ（タップで えらぶ）</p>
+        <div class="type-grid" id="typeGrid"></div>
+      </div>
+      <div class="memo-row">
+        <label class="memo-label" id="shrineMemoLabel" for="shrineMemo">結果メモ（任意）</label>
+        <input id="shrineMemo" class="memo-input" type="text" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+      </div>
+      <p class="ext-note" id="shrineMemoNote" hidden></p>
+    </div>
+
+    <div class="modal-restore">
+      <button type="button" class="restore-toggle" id="shrineRestoreToggle">📥 しょこさんからもらった結果を貼り付け（復元）</button>
+      <div class="restore-box" id="shrineRestoreBox" hidden>
+        <textarea id="shrineRestoreText" class="restore-text" rows="2" placeholder="SHOKO_QUEST:… のコード、または 結果メモの文章を そのまま 貼り付け"></textarea>
+        <button type="button" class="btn teal sm" id="shrineRestoreGo">📥 よみこむ</button>
+      </div>
+    </div>
+
+    <a class="btn primary big" id="shrineGo" href="#" target="_blank" rel="noopener">🚪 たずねる →</a>
+  </div>
+</div>
+
+<!-- ============ じぶんのまきもの ============ -->
+<div class="overlay scroll-overlay" id="scrollOverlay" hidden>
+  <div class="scroll-wrap" role="dialog" aria-modal="true" aria-labelledby="scrollTitle">
+    <button type="button" class="close-x scroll-close" id="scrollCloseX" aria-label="とじる">✕</button>
+    <div class="scroll-rod"></div>
+    <div class="scroll-paper" id="scrollPaper"></div>
+    <div class="scroll-rod" style="margin-top:-4px;"></div>
+  </div>
+</div>
+
+<!-- ============ なまえ入力 ============ -->
+<div class="overlay center name-overlay" id="nameOverlay" hidden>
+  <div class="bubble-win name-box" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+    <div class="name-npc" aria-hidden="true">🦉</div>
+    <p class="name-kicker" id="nameKicker">🏠 案内所の ふくろう</p>
+    <h2 class="name-title" id="nameTitle">ぼうけんしゃの なまえは？</h2>
+    <p class="name-sub" id="nameSub">「じぶんのまきもの」に のる なまえだよ。あとから いつでも かえられるよ！</p>
+    <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="なまえを いれてね" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+    <p class="name-err" id="nameErr" hidden>なまえを いれてから すすもう！</p>
+    <div class="name-btns">
+      <button type="button" class="btn gold big" id="nameSave">はじめる！</button>
+      <button type="button" class="btn paper big" id="nameCancel" hidden>やめる</button>
+    </div>
+    <span class="cursor" aria-hidden="true">▼</span>
+  </div>
+</div>
+
+<!-- ============ とつぜんの あるあるイベント ============ -->
+<div class="overlay enc-overlay" id="encOverlay" hidden>
+  <div class="bubble-win enc-box" role="dialog" aria-modal="true" aria-labelledby="encKicker">
+    <p class="enc-kicker" id="encKicker">🎲 とつぜんの あるあるイベント！</p>
+    <div class="enc-emoji" id="encEmoji" aria-hidden="true">🎒</div>
+    <p class="enc-text" id="encText"></p>
+    <div class="enc-choices" id="encChoices"></div>
+    <div class="enc-outcome" id="encOutcome" hidden>
+      <p class="enc-out-title">✨ けっか</p>
+      <p class="enc-out-text" id="encOutcomeText"></p>
+      <button type="button" class="btn paper sm" id="encInsightBtn">📖 あるある解説を読む</button>
+      <div class="enc-insight" id="encInsight" hidden></div>
+      <button type="button" class="btn gold" id="encOk">▶ つづける</button>
+    </div>
+    <span class="cursor" aria-hidden="true">▼</span>
+  </div>
+</div>
+
+<!-- ============ 復元ドロワー ============ -->
+<div class="overlay center" id="restoreOverlay" hidden>
+  <div class="card sheet" role="dialog" aria-modal="true" aria-labelledby="restoreTitle" style="max-width:480px">
+    <button type="button" class="close-x" id="restoreClose" aria-label="とじる">✕</button>
+    <h2 class="restore-title" id="restoreTitle">📥 しょこさんからもらった結果を貼り付け（復元）</h2>
+    <p class="restore-desc">「SHOKO_QUEST:…」の コードを 貼ると、なまえ・クリアずみの ばしょ・メモ・はすすはすぴタイプ・ステータスが いっきに 復元されるよ。結果メモの 文章だけでも OK（そのときは どの ばしょか えらんでね）。</p>
+    <textarea id="globalRestoreText" class="restore-text" rows="3" placeholder="SHOKO_QUEST:… または 結果メモの文章"></textarea>
+    <label class="memo-label" for="globalRestoreTarget" style="display:block; margin-top:8px;">メモだけのとき：どの ばしょ？</label>
+    <select id="globalRestoreTarget" class="restore-select"><option value="">— えらぶ —</option></select>
+    <button type="button" class="btn gold big" id="globalRestoreGo">📥 よみこむ</button>
+    <button type="button" class="btn paper big" id="restoreClose2">とじる</button>
+  </div>
+</div>
+
+<!-- ============ レベルアップ popup ============ -->
+<div class="bubble-win lv-popup" id="lvPopup" hidden role="status" aria-live="polite">
+  <span class="lv-spark s1" aria-hidden="true">✨</span>
+  <span class="lv-spark s2" aria-hidden="true">🌟</span>
+  <span class="lv-spark s3" aria-hidden="true">💫</span>
+  <span class="lv-spark s4" aria-hidden="true">✨</span>
+  <p class="lv-main" id="lvMain">レベルアップ！</p>
+  <p class="lv-sub" id="lvSub">Lv.1 になった！🎉</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="fxLayer" aria-hidden="true"></div>
+
+<div class="copyfallback" id="copyFallback" hidden>
+  <div class="copyfallback-inner" role="dialog" aria-modal="true" aria-labelledby="fallbackTitle">
+    <p class="copyfallback-title" id="fallbackTitle">下の文章を長押しして「コピー」してね</p>
+    <textarea id="fallbackText" class="copyfallback-text" readonly rows="10" aria-label="コピー用の文章"></textarea>
+    <button type="button" class="btn primary" id="fallbackClose">とじる</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var QUEST_URL = "https://shokonya.github.io/greedy-shoko/quest/";
+  var PORTAL_URL = "https://shokonya.github.io/greedy-shoko/tests/";
+  var STORE_KEY = "greedy_shoko_tests_portal_v1";
+  var SFX_KEY = "greedy_shoko_quest_sfx_v1";
+  var STATUS_BACKUP_KEY = "greedy_shoko_quest_status_v1";
+  var SAKINORVA_MEMO_KEY = "sakinorva";
+  var LINE_SHARE = "https://line.me/R/msg/text/?";
+
+  /* =========================================================
+     島の ばしょマスタ（16本 + おまけ）
+     ========================================================= */
+  var TESTS = [
+    { id:"check", n:1, region:1, kind:"ひろば", emoji:"🌙✨", short:"はすすはすぴ診断",
+      title:"はすすはすぴ診断（HSS型HSP・全30問）",
+      desc:"繊細さ×好奇心の4タイプチェック",
+      meta:"全30問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/check/",
+      placeholder:"結果をメモ（例: 外向的HSS型HSP）" },
+    { id:"p16", n:2, region:1, kind:"ひろば", emoji:"🧩", short:"16タイプ診断",
+      title:"公式 16タイプ性格診断（16Personalities・全60問）",
+      desc:"世界でいちばん有名な16タイプ診断",
+      meta:"全60問・約8分",
+      url:"https://www.16personalities.com/ja",
+      external:true,
+      placeholder:"例: ISFP-T 冒険家（内向81・現実60・感情65・探索82・激動70）" },
+    { id:"bigfive", n:3, region:1, kind:"ひろば", emoji:"🌌", short:"ビッグファイブ",
+      title:"ビッグファイブ性格診断（全50問）",
+      desc:"5つの性格の星で自分を読む",
+      meta:"全50問・約5分",
+      url:"https://shokonya.github.io/greedy-shoko/bigfive/",
+      placeholder:"結果をメモ（例: 開放性78%）" },
+    { id:"strengths", n:4, region:1, kind:"ひろば", emoji:"💎", short:"24の強み",
+      title:"24の強み診断（全48問）",
+      desc:"あなたの中に輝く24の才能を見つける",
+      meta:"全48問・約5分",
+      url:"https://shokonya.github.io/greedy-shoko/strengths/",
+      placeholder:"結果をメモ（例: 1位 創造性）" },
+    { id:"enneagram", n:5, region:1, kind:"ひろば", emoji:"🌹", short:"エニアグラム",
+      title:"エニアグラム診断（全45問）",
+      desc:"9つのタイプとウイングで本質を知る",
+      meta:"全45問・約5分",
+      url:"https://shokonya.github.io/greedy-shoko/enneagram/",
+      placeholder:"結果をメモ（例: タイプ4w5）" },
+    { id:"egogram", n:6, region:2, kind:"おみせ", emoji:"🏛️", short:"エゴグラム",
+      title:"エゴグラム診断（全50問）",
+      desc:"5つの心のバランスをチェック",
+      meta:"全50問・約5分",
+      url:"https://shokonya.github.io/greedy-shoko/egogram/",
+      placeholder:"結果をメモ（例: こころの形）" },
+    { id:"attachment", n:7, region:2, kind:"おみせ", emoji:"🏠", short:"愛着スタイル",
+      title:"愛着スタイル診断（全36問）",
+      desc:"人との距離のとり方・愛着のかたち",
+      meta:"全36問・約4分",
+      url:"https://shokonya.github.io/greedy-shoko/attachment/",
+      placeholder:"結果をメモ（例: 安定型）" },
+    { id:"disc", n:8, region:2, kind:"おみせ", emoji:"🏪", short:"DISC",
+      title:"DISC行動スタイル診断（全32問）",
+      desc:"行動スタイルを4タイプで見る",
+      meta:"全32問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/disc/",
+      placeholder:"結果をメモ（例: I×Sタイプ）" },
+    { id:"tki", n:9, region:2, kind:"おみせ", emoji:"☕", short:"対立スタイル",
+      title:"対立スタイル(TKI)診断（全25問）",
+      desc:"ぶつかったときの対処スタイル",
+      meta:"全25問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/tki/",
+      placeholder:"結果をメモ（例: 協調型）" },
+    { id:"decision", n:10, region:2, kind:"おみせ", emoji:"🛍️", short:"決断スタイル",
+      title:"決断スタイル診断（全18問）",
+      desc:"選ぶときのクセ・決め方のタイプ",
+      meta:"全18問・約2分",
+      url:"https://shokonya.github.io/greedy-shoko/decision/",
+      placeholder:"結果をメモ（例: マキシマイザー）" },
+    { id:"coping", n:11, region:2, kind:"おみせ", emoji:"🍵", short:"コーピング",
+      title:"ストレスコーピング診断（全25問）",
+      desc:"ストレスとの付き合い方を見つける",
+      meta:"全25問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/coping/",
+      placeholder:"結果をメモ（例: メイン回復タイプ）" },
+    { id:"vak", n:12, region:2, kind:"おみせ", emoji:"🎨", short:"VAK感覚",
+      title:"VAK感覚タイプ診断（全24問）",
+      desc:"目・耳・体、どの感覚で世界をとらえる？",
+      meta:"全24問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/vak/",
+      placeholder:"結果をメモ（例: 視覚型）" },
+    { id:"resilience", n:13, region:2, kind:"おみせ", emoji:"🌻", short:"レジリエンス",
+      title:"レジリエンス診断（全25問）",
+      desc:"心の回復力・立ち直り方を知る",
+      meta:"全25問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/resilience/",
+      placeholder:"結果をメモ（例: 総合スコア）" },
+    { id:"selfesteem", n:14, region:2, kind:"おみせ", emoji:"🏫", short:"自己肯定感",
+      title:"自己肯定感×効力感バランス診断（全20問）",
+      desc:"「自分は大丈夫」と思える心のバランス",
+      meta:"全20問・約2分",
+      url:"https://shokonya.github.io/greedy-shoko/self-esteem/",
+      placeholder:"結果をメモ（例: 判定タイプ）" },
+    { id:"eq", n:15, region:2, kind:"おみせ", emoji:"💐", short:"EQ診断",
+      title:"EQ（感情知能）診断（全24問）",
+      desc:"感情を理解して上手に使う力",
+      meta:"全24問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/eq/",
+      placeholder:"結果をメモ（例: いちばん輝く力）" },
+    { id:"motivation", n:16, region:2, kind:"おみせ", emoji:"🏕️", short:"モチベーション",
+      title:"モチベーション診断（全24問）",
+      desc:"何にワクワクして動くタイプ？",
+      meta:"全24問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/motivation/",
+      placeholder:"結果をメモ（例: メインの燃料）" }
+  ];
+
+  var BONUS = {
+    id:"sakinorva", bonus:true, n:0, region:3, kind:"タワー", emoji:"🔮", short:"サキノルバ",
+    title:"サキノルバ認知機能検査（全96問・無料）",
+    desc:"16Personalitiesのさらに奥にある「8つの思考回路（Ne・Ni・Fe・Fi・Se・Si・Te・Ti）」のバランスがわかります！",
+    meta:"全96問・無料",
+    url:"https://sakinorva.net/functions?lang=ja",
+    external:true,
+    placeholder:"例: Ne 27.4 / Ni 24.0 … グラント ESTJ"
+  };
+
+  var CHECK_TYPES = [
+    { key:"hse_hss", label:"外向的HSS型HSP", hsp:8, hss:8 },
+    { key:"intro_hss", label:"内向的HSS型HSP", hsp:8, hss:7 },
+    { key:"pure_hsp", label:"純HSP", hsp:8, hss:3 },
+    { key:"pure_hss", label:"HSS型", hsp:3, hss:8 },
+    { key:"balance", label:"バランス型", hsp:3, hss:3 }
+  ];
+
+  var AUTO_KEY_PREFIXES = [
+    "hsshsp_hse_check30_", "bf5_v1_", "sc.", "enn:v1:", "ego_v1_", "attach_v1_",
+    "disc_v1_", "tki_v1_", "decision_v1_", "coping_v1_", "vak_v1_", "resilience_v1_",
+    "self_esteem_v1_", "eq_v1_", "motivation_v1_"
+  ];
+
+  var OFFS = [4, 14, 2, 16, 6, 12, 2, 14, 8, 16, 4];
+  var DECO_SETS = {
+    1: [[78,4,"☁️"],[8,16,"🌼"],[74,30,"🦋"],[6,54,"🌱"],[80,64,"🌷"],[28,42,"✨"],[46,86,"🍀"]],
+    2: [[78,3,"🏡"],[6,11,"🌳"],[74,20,"☁️"],[8,36,"⛲"],[80,46,"🌳"],[24,58,"🌷"],[72,70,"🏘️"],[8,84,"🌿"],[50,30,"🐦"]],
+    3: [[78,8,"☁️"],[10,24,"✨"],[76,56,"🎈"],[12,62,"🌤️"]]
+  };
+
+  /* =========================================================
+     保存（ポータルと同じキーを共有）
+     ========================================================= */
+  var state = { name:"", state:{}, memo:{}, questStatus:{}, questEvents:{}, sfx:null, acorns:0, typeCheck:"", statOverride:null };
+  var sfxEnabled = true;
+
+  function lsGet(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+
+  function freshState(){
+    return { name:"", state:{}, memo:{}, questStatus:{}, questEvents:{}, sfx:null, acorns:0, typeCheck:"", statOverride:null };
+  }
+
+  function loadAll(){
+    var j = null;
+    try{
+      var raw = lsGet(STORE_KEY);
+      if(raw){ var parsed = JSON.parse(raw); if(parsed && typeof parsed === "object") j = parsed; }
+    }catch(e){ j = null; }
+    state = freshState();
+    if(j){
+      if(typeof j.name === "string") state.name = j.name;
+      if(j.state && typeof j.state === "object") state.state = j.state;
+      if(j.memo && typeof j.memo === "object") state.memo = j.memo;
+      if(j.questStatus && typeof j.questStatus === "object") state.questStatus = j.questStatus;
+      if(j.questEvents && typeof j.questEvents === "object") state.questEvents = j.questEvents;
+      if(j.sfx === "on" || j.sfx === "off") state.sfx = j.sfx;
+      if(typeof j.acorns === "number" && isFinite(j.acorns)) state.acorns = Math.max(0, Math.floor(j.acorns));
+      if(typeof j.typeCheck === "string") state.typeCheck = j.typeCheck;
+      if(j.statOverride && typeof j.statOverride === "object") state.statOverride = j.statOverride;
+    }
+    var sfxPref = lsGet(SFX_KEY);
+    if(sfxPref === "on" || sfxPref === "off") state.sfx = sfxPref;
+    if(state.sfx === "on") sfxEnabled = true;
+    else if(state.sfx === "off") sfxEnabled = false;
+
+    /* /tests/ がポータルを上書きしても、島だけの きろくを 復元する */
+    var hasQ = !!(j && (j.questStatus || j.questEvents));
+    if(!hasQ){
+      try{
+        var braw = lsGet(STATUS_BACKUP_KEY);
+        if(braw){
+          var bj = JSON.parse(braw);
+          var emptyPortal = !j || (state.name === "" && Object.keys(state.state).length === 0 && Object.keys(state.memo).length === 0);
+          if(!emptyPortal && bj && typeof bj === "object"){
+            if(bj.questStatus && typeof bj.questStatus === "object"){
+              state.questStatus = Object.assign({}, bj.questStatus, state.questStatus || {});
+            }
+            if(bj.questEvents && typeof bj.questEvents === "object"){
+              state.questEvents = Object.assign({}, bj.questEvents, state.questEvents || {});
+            }
+            if(!j || typeof j.acorns !== "number"){ if(typeof bj.acorns === "number") state.acorns = bj.acorns; }
+            if(!j || typeof j.typeCheck !== "string"){ if(typeof bj.typeCheck === "string") state.typeCheck = bj.typeCheck; }
+            if(!j || !j.statOverride){ if(bj.statOverride && typeof bj.statOverride === "object") state.statOverride = bj.statOverride; }
+          }
+        }
+      }catch(e){}
+    }
+  }
+
+  function saveAll(){
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        v:1, name:state.name, state:state.state, memo:state.memo,
+        questStatus:state.questStatus, questEvents:state.questEvents,
+        sfx: sfxEnabled ? "on" : "off",
+        acorns: state.acorns, typeCheck: state.typeCheck, statOverride: state.statOverride
+      }));
+    }catch(e){}
+    try{
+      localStorage.setItem(STATUS_BACKUP_KEY, JSON.stringify({
+        questStatus:state.questStatus, questEvents:state.questEvents,
+        acorns: state.acorns, typeCheck: state.typeCheck, statOverride: state.statOverride
+      }));
+    }catch(e){}
+    try{ localStorage.setItem(SFX_KEY, sfxEnabled ? "on" : "off"); }catch(e){}
+  }
+
+  /* =========================================================
+     UTF-8 安全 base64（SHOKO_QUEST 復元コード用）
+     ========================================================= */
+  function b64EncodeUtf8(str){
+    try{
+      if(window.TextEncoder){
+        var bytes = new TextEncoder().encode(str);
+        var bin = "";
+        for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+    }catch(e){}
+    try{ return btoa(unescape(encodeURIComponent(str))); }catch(e){ return ""; }
+  }
+  function b64DecodeUtf8(b64){
+    var s = String(b64 || "").replace(/\s/g, "").replace(/-/g, "+").replace(/_/g, "/");
+    while(s.length % 4) s += "=";
+    var bin = atob(s);
+    try{
+      if(window.TextDecoder){
+        var bytes = new Uint8Array(bin.length);
+        for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+    }catch(e){}
+    return decodeURIComponent(escape(bin));
+  }
+
+  /* =========================================================
+     自動取得：15本のテストの結果をポータルと同じルールで読む
+     ========================================================= */
+  function linesOf(text){
+    return String(text).replace(/\r/g, "").split("\n")
+      .map(function(l){ return l.replace(/^\s+/, "").replace(/\s+$/, ""); })
+      .filter(function(l){ return l.length > 0; });
+  }
+  function fieldOf(lines, label){
+    for(var i = 0; i < lines.length; i++){
+      var l = lines[i];
+      if(l.indexOf(label + ": ") === 0) return l.slice(label.length + 2);
+      if(l.indexOf(label + "：") === 0) return l.slice(label.length + 1).trim();
+    }
+    return "";
+  }
+  function stripBand(v){
+    return String(v || "").replace(/(\d+(?:\.\d+)?%)・[^・（）／\s]+/g, "$1");
+  }
+  function cleanDetail(lines){
+    var arr = [];
+    for(var i = 0; i < lines.length; i++){
+      var l = lines[i];
+      if(!l || l.indexOf("※") === 0) continue;
+      if(l.length > 110) continue;
+      arr.push(l);
+      if(arr.length >= 14) break;
+    }
+    return arr.join("\n");
+  }
+  function fallbackSummary(lines){
+    for(var i = 0; i < lines.length; i++){
+      var l = lines[i];
+      if(l.indexOf("【") === 0) continue;
+      if(/^(名前|受検日)[:：]/.test(l)) continue;
+      if(l.indexOf("※") === 0) continue;
+      return l.length > 90 ? l.slice(0, 90) + "…" : l;
+    }
+    return "";
+  }
+  function fromText(key, parser){
+    try{
+      var t = lsGet(key);
+      if(!t || typeof t !== "string" || !t.replace(/\s/g, "")) return null;
+      var r = parser(t);
+      if(!r || !r.summary) return null;
+      return r;
+    }catch(e){ return null; }
+  }
+
+  var CHECK_NAMES = {
+    hse_hss:"外向的HSS型HSP（HSS型HSE）",
+    intro_hss:"内向的HSS型HSP（HSS型HSP）",
+    social_hsp:"外向型HSP（HSE・社交的HSP）",
+    pure_hsp:"内向型HSP（HSP）",
+    pure_hss:"非HSP・HSS型（刺激追求型）",
+    balance:"穏やかバランス型（非HSP・非HSS）"
+  };
+  function checkStats(){
+    try{
+      var P = "hsshsp_hse_check30_";
+      if(lsGet(P + "done") !== "1") return null;
+      var s = { hsp:0, hss:0, hse:0, contra:0 }, total = 0;
+      for(var i = 1; i <= 30; i++){
+        if(lsGet(P + "a" + i) === "1"){
+          total++;
+          if(i <= 10) s.hsp++;
+          else if(i <= 20) s.hss++;
+          else if(i <= 25) s.hse++;
+          else s.contra++;
+        }
+      }
+      if(total < 1) return null;
+      var isHsp = s.hsp >= 5 || (s.hsp >= 4 && s.contra >= 2);
+      var isHss = s.hss >= 5;
+      var key, full = false;
+      if(isHsp && isHss){
+        if(s.hse >= 5 || (s.hse >= 4 && s.hss >= 6)){ key = "hse_hss"; full = total >= 27; }
+        else key = "intro_hss";
+      } else if(isHsp){
+        key = (s.hse >= 4) ? "social_hsp" : "pure_hsp";
+      } else if(!isHsp && isHss){
+        key = "pure_hss";
+      } else {
+        key = "balance";
+      }
+      var name = (full && key === "hse_hss") ? ("特濃フルスペック・" + CHECK_NAMES[key]) : CHECK_NAMES[key];
+      var summary = name + "｜HSP " + s.hsp + "/10・HSS " + s.hss + "/10・HSE " + s.hse + "/5";
+      var detail = [
+        "タイプ: " + name,
+        "HSP " + s.hsp + "/10 ・ HSS " + s.hss + "/10 ・ HSE " + s.hse + "/5 ・ 矛盾 " + s.contra + "/5",
+        "合計 " + total + "/30 問"
+      ].join("\n");
+      return { key:key, hsp:s.hsp, hss:s.hss, hse:s.hse, contra:s.contra, total:total, summary:summary, detail:detail };
+    }catch(e){ return null; }
+  }
+  function readCheck(){ return checkStats(); }
+  function typeByKey(k){
+    for(var i = 0; i < CHECK_TYPES.length; i++){ if(CHECK_TYPES[i].key === k) return CHECK_TYPES[i]; }
+    return null;
+  }
+  function keyFromLabel(txt){
+    var s = String(txt || "");
+    if(/外向的\s*HSS/.test(s) || /HSS型HSE/.test(s) || /外向的HSS/.test(s)) return "hse_hss";
+    if(/内向的\s*HSS/.test(s)) return "intro_hss";
+    if(/純\s*HSP/.test(s) || /内向型HSP/.test(s)) return "pure_hsp";
+    if(/HSS型/.test(s) && !/HSP/.test(s)) return "pure_hss";
+    if(/バランス/.test(s)) return "balance";
+    if(/外向型HSP/.test(s)) return "social_hsp";
+    return "";
+  }
+  function isTypeLabel(txt){
+    var s = String(txt || "");
+    for(var i = 0; i < CHECK_TYPES.length; i++){ if(s.indexOf(CHECK_TYPES[i].label) >= 0) return true; }
+    return /HSS|HSP|バランス/.test(s);
+  }
+  function effectiveCheck(){
+    var raw = checkStats();
+    if(raw) return raw;
+    if(state.typeCheck){
+      var ct = typeByKey(state.typeCheck);
+      if(ct){
+        return { key:ct.key, hsp:ct.hsp, hss:ct.hss, hse:0, contra:0, total:0, inputted:true,
+          summary: ct.label + "（入力）", detail: "タイプ: " + ct.label + "（タップで入力）" };
+      }
+    }
+    return null;
+  }
+
+  function parseBigfive(t){
+    var lines = linesOf(t);
+    var order = [["外向性","外向性"],["協調性","協調性"],["誠実性","誠実性"],["神経症傾向（感受性）","感受性"],["開放性","開放性"]];
+    var parts = [];
+    order.forEach(function(p){
+      var v = fieldOf(lines, p[0]);
+      var m = v.match(/^(\d+)\/(\d+)点（(\d+)%/);
+      if(m) parts.push(p[1] + m[3] + "%");
+    });
+    var star = fieldOf(lines, "いちばん輝いている星");
+    var summary = parts.join("・");
+    if(star) summary += (summary ? "｜" : "") + "いちばん輝く星: " + star;
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function readStrengths(){
+    try{
+      var raw = lsGet("sc.latest");
+      if(!raw) return null;
+      var j = JSON.parse(raw);
+      if(!j || !j.ranking || !j.ranking.length) return null;
+      var VN = { wisdom:"知恵", courage:"勇気", humanity:"人間性", justice:"正義", temperance:"節制", transcendence:"超越性" };
+      var top = j.ranking.slice(0, 3).map(function(r, i){ return (i + 1) + "位 " + r.name + " " + r.score + "/10"; }).join("・");
+      var tv = "", tvv = -1;
+      if(j.virtues && typeof j.virtues === "object"){
+        Object.keys(j.virtues).forEach(function(k){
+          if(typeof j.virtues[k] === "number" && j.virtues[k] > tvv){ tvv = j.virtues[k]; tv = (VN[k] || k); }
+        });
+      }
+      var summary = top + (tv !== "" ? "｜美徳トップ: " + tv + " " + tvv + "%" : "");
+      var dl = j.ranking.slice(0, 8).map(function(r, i){ return (i + 1) + "位 " + r.name + " " + r.score + "/10"; });
+      if(j.virtues && typeof j.virtues === "object"){
+        dl.push("美徳: " + Object.keys(j.virtues).map(function(k){ return (VN[k] || k) + " " + j.virtues[k] + "%"; }).join("・"));
+      }
+      return { summary: summary, detail: dl.join("\n") };
+    }catch(e){ return null; }
+  }
+
+  function readEnneagram(){
+    try{
+      var raw = lsGet("enn:v1:latestSummary");
+      if(!raw) return null;
+      var j = JSON.parse(raw);
+      if(!j || !j.typeLabel) return null;
+      var summary = j.typeLabel + (j.tritype ? "｜トライタイプ " + j.tritype : "");
+      var dl = ["タイプ: " + j.typeLabel + (j.tritype ? "（トライタイプ " + j.tritype + "）" : "")];
+      if(j.scores && j.scores.length === 9){
+        dl.push("9タイプのスコア(/25): " + j.scores.map(function(v, i){ return (i + 1) + ":" + v; }).join(" "));
+      }
+      if(j.growthTo) dl.push("成長の矢印: タイプ" + j.growthTo + (j.stressTo ? " ／ ストレス時: タイプ" + j.stressTo : ""));
+      return { summary: summary, detail: dl.join("\n") };
+    }catch(e){ return null; }
+  }
+
+  function parseEgogram(t){
+    var lines = linesOf(t);
+    var shape = fieldOf(lines, "こころの形");
+    var strong = "", low = "";
+    for(var i = 0; i < lines.length; i++){
+      var m = lines[i].match(/^いちばん強い心: (\S+) ／ 控えめな心: (\S+)/);
+      if(m){ strong = m[1]; low = m[2]; break; }
+    }
+    var summary = shape ? ("こころの形: " + shape) : "";
+    if(strong) summary += (summary ? "｜" : "") + "いちばん強い心: " + strong + "・控えめ: " + low;
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseAttachment(t){
+    var lines = linesOf(t);
+    var type = fieldOf(lines, "判定タイプ");
+    var pos = fieldOf(lines, "位置");
+    var summary = type + (pos ? "｜" + pos : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseDisc(t){
+    var lines = linesOf(t);
+    var main = fieldOf(lines, "メインタイプ");
+    var sub = fieldOf(lines, "サブタイプ");
+    var summary = main + (sub ? "｜サブ: " + sub : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseTki(t){
+    var lines = linesOf(t);
+    var main = stripBand(fieldOf(lines, "主役スタイル"));
+    var sub = stripBand(fieldOf(lines, "サブスタイル"));
+    var summary = main ? ("主役: " + main + (sub ? "｜サブ: " + sub : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseDecision(t){
+    var lines = linesOf(t);
+    var type = fieldOf(lines, "判定タイプ");
+    var tot = fieldOf(lines, "総合").match(/^(\d+)\/100/);
+    var summary = type + (tot ? "｜総合 " + tot[1] + "/100" : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseCoping(t){
+    var lines = linesOf(t);
+    var main = stripBand(fieldOf(lines, "メイン回復タイプ"));
+    var sub = stripBand(fieldOf(lines, "サブ回復タイプ"));
+    var summary = main ? ("メイン: " + main + (sub ? "｜サブ: " + sub : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseVak(t){
+    var lines = linesOf(t);
+    var mainRaw = fieldOf(lines, "メイン感覚タイプ");
+    var main = stripBand(mainRaw.split("／ キャッチ")[0].split(" ／ キャッチ")[0].split(" ／")[0].trim());
+    var sub = stripBand(fieldOf(lines, "サブ感覚タイプ"));
+    var summary = main ? ("メイン: " + main + (sub ? "｜サブ: " + sub : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseResilience(t){
+    var lines = linesOf(t);
+    var total = fieldOf(lines, "総合スコア");
+    var main = stripBand(fieldOf(lines, "メイン回復タイプ"));
+    var summary = total ? ("総合 " + total + (main ? "｜メイン: " + main : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseSelfEsteem(t){
+    var lines = linesOf(t);
+    var type = fieldOf(lines, "判定タイプ");
+    var pos = fieldOf(lines, "位置");
+    var summary = type + (pos ? "｜" + pos : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseEq(t){
+    var lines = linesOf(t);
+    var mainRaw = fieldOf(lines, "いちばん輝く力");
+    var main = stripBand(mainRaw.split("／ キャッチ")[0].split(" ／ キャッチ")[0].split(" ／")[0].trim());
+    var second = stripBand(fieldOf(lines, "2番手"));
+    var bal = fieldOf(lines, "総合バランス").match(/^(\d+)%/);
+    var summary = main ? ("いちばん輝く力: " + main + (second ? "｜2番手: " + second : "") + (bal ? "｜総合バランス " + bal[1] + "%" : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseMotivation(t){
+    var lines = linesOf(t);
+    var fuel = fieldOf(lines, "メインの燃料");
+    var intr = fieldOf(lines, "内発度").match(/^(\d+)\/100/);
+    var summary = fuel + (intr ? "｜内発度 " + intr[1] + "/100" : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  var AUTO_READERS = {
+    check: readCheck,
+    bigfive: function(){ return fromText("bf5_v1_latest", parseBigfive); },
+    strengths: readStrengths,
+    enneagram: readEnneagram,
+    egogram: function(){ return fromText("ego_v1_latest", parseEgogram); },
+    attachment: function(){ return fromText("attach_v1_latest", parseAttachment); },
+    disc: function(){ return fromText("disc_v1_latest", parseDisc); },
+    tki: function(){ return fromText("tki_v1_latest", parseTki); },
+    decision: function(){ return fromText("decision_v1_latest", parseDecision); },
+    coping: function(){ return fromText("coping_v1_latest", parseCoping); },
+    vak: function(){ return fromText("vak_v1_latest", parseVak); },
+    resilience: function(){ return fromText("resilience_v1_latest", parseResilience); },
+    selfesteem: function(){ return fromText("self_esteem_v1_latest", parseSelfEsteem); },
+    eq: function(){ return fromText("eq_v1_latest", parseEq); },
+    motivation: function(){ return fromText("motivation_v1_latest", parseMotivation); }
+  };
+
+  var autoResults = {};
+  function readAllAuto(){
+    var out = {};
+    TESTS.forEach(function(t){
+      if(t.id === "p16"){ out[t.id] = null; return; }
+      try{ out[t.id] = AUTO_READERS[t.id] ? AUTO_READERS[t.id]() : null; }
+      catch(e){ out[t.id] = null; }
+    });
+    return out;
+  }
+  function isAutoKey(key){
+    if(!key) return false;
+    for(var i = 0; i < AUTO_KEY_PREFIXES.length; i++){
+      if(key.indexOf(AUTO_KEY_PREFIXES[i]) === 0) return true;
+    }
+    return false;
+  }
+
+  /* =========================================================
+     ステータス計算
+     ========================================================= */
+  function clampPct(v){
+    v = Math.round(Number(v));
+    if(!isFinite(v)) return 0;
+    return Math.max(0, Math.min(100, v));
+  }
+  function latestText(key){
+    var t = lsGet(key);
+    if(!t || typeof t !== "string" || !t.replace(/\s/g, "")) return null;
+    return t;
+  }
+  function bigfivePct(){
+    try{
+      var t = latestText("bf5_v1_latest");
+      if(!t) return null;
+      var lines = linesOf(t);
+      var map = { "外向性":"E", "協調性":"A", "誠実性":"C", "神経症傾向（感受性）":"N", "開放性":"O" };
+      var out = {};
+      lines.forEach(function(l){
+        Object.keys(map).forEach(function(label){
+          if(l.indexOf(label + ":") === 0 || l.indexOf(label + "：") === 0){
+            var m = l.match(/[（(](\d+)%/);
+            if(m) out[map[label]] = parseInt(m[1], 10);
+          }
+        });
+      });
+      return Object.keys(out).length ? out : null;
+    }catch(e){ return null; }
+  }
+  function statEq(){
+    try{
+      var t = latestText("eq_v1_latest"); if(!t) return null;
+      var v = fieldOf(linesOf(t), "共感・他者理解");
+      var m = v.match(/[（(](\d+)%/);
+      return m ? parseInt(m[1], 10) : null;
+    }catch(e){ return null; }
+  }
+  function statEgogramNP(){
+    try{
+      var t = latestText("ego_v1_latest"); if(!t) return null;
+      var lines = linesOf(t);
+      for(var i = 0; i < lines.length; i++){
+        if(/^NP[（(]/.test(lines[i])){
+          var m = lines[i].match(/[（(](\d+)%・/);
+          if(m) return parseInt(m[1], 10);
+        }
+      }
+      return null;
+    }catch(e){ return null; }
+  }
+  function statResilience(){
+    try{
+      var t = latestText("resilience_v1_latest"); if(!t) return null;
+      var v = fieldOf(linesOf(t), "総合スコア");
+      var m = v.match(/^(\d+)%/);
+      return m ? parseInt(m[1], 10) : null;
+    }catch(e){ return null; }
+  }
+  function statMotivation(){
+    try{
+      var t = latestText("motivation_v1_latest"); if(!t) return null;
+      var v = fieldOf(linesOf(t), "内発度");
+      var m = v.match(/^(\d+)\/100/);
+      return m ? parseInt(m[1], 10) : null;
+    }catch(e){ return null; }
+  }
+
+  var STAT_DEFS = [
+    { key:"hp", icon:"💗", label:"せんさいさ", sub:"HP", cls:"hp", lock:"はすすはすぴ/ビッグファイブ", ov:"hsp" },
+    { key:"mp", icon:"✨", label:"こうきしん", sub:"MP", cls:"mp", lock:"はすすはすぴ/ビッグファイブ", ov:"hss" },
+    { key:"kind", icon:"🤝", label:"やさしさ", sub:"こころ", cls:"kind", lock:"EQ/エゴグラム", ov:"empathy" },
+    { key:"tough", icon:"🛡️", label:"タフさ", sub:"まもり", cls:"tough", lock:"レジリエンス", ov:"resilience" },
+    { key:"fuel", icon:"🔥", label:"じぶんのねんりょう", sub:"げんき", cls:"fuel", lock:"モチベーション", ov:"motivation" },
+    { key:"freedom", icon:"🕊️", label:"じゆう人ど", sub:"ひらめき", cls:"freedom", lock:"ビッグファイブ", ov:"free" }
+  ];
+
+  function computeStats(){
+    var rawCk = checkStats();
+    var ck = effectiveCheck();
+    var bf = bigfivePct();
+    var eq = statEq(), np = statEgogramNP(), res = statResilience(), mot = statMotivation();
+    var out = {};
+    if(ck) out.hp = { value: clampPct(ck.hsp * 10), src: ck.inputted ? "はすすはすぴ（入力）" : "はすすはすぴ" };
+    else if(bf && typeof bf.N === "number") out.hp = { value: clampPct(bf.N), src: "ビッグファイブ" };
+    if(ck) out.mp = { value: clampPct(ck.hss * 10), src: ck.inputted ? "はすすはすぴ（入力）" : "はすすはすぴ" };
+    else if(bf && typeof bf.O === "number") out.mp = { value: clampPct(bf.O), src: "ビッグファイブ" };
+    if(eq != null) out.kind = { value: clampPct(eq), src: "EQ診断" };
+    else if(np != null) out.kind = { value: clampPct(np), src: "エゴグラム" };
+    if(res != null) out.tough = { value: clampPct(res), src: "レジリエンス" };
+    if(mot != null) out.fuel = { value: clampPct(mot), src: "モチベーション" };
+    if(bf && typeof bf.C === "number") out.freedom = { value: clampPct(100 - bf.C), src:"ビッグファイブ" };
+
+    var so = state.statOverride;
+    if(so && typeof so === "object"){
+      /* 貼り付けの hsp/hss は、実際の回答（rawCk）が ないときは タップ入力より 優先する */
+      if(typeof so.hsp === "number" && (!out.hp || (!rawCk && ck && ck.inputted))) out.hp = { value: clampPct(so.hsp * 10), src: "貼り付け" };
+      if(typeof so.hss === "number" && (!out.mp || (!rawCk && ck && ck.inputted))) out.mp = { value: clampPct(so.hss * 10), src: "貼り付け" };
+      if(!out.kind && typeof so.empathy === "number") out.kind = { value: clampPct(so.empathy), src: "貼り付け" };
+      if(!out.tough && typeof so.resilience === "number") out.tough = { value: clampPct(so.resilience), src: "貼り付け" };
+      if(!out.fuel && typeof so.motivation === "number") out.fuel = { value: clampPct(so.motivation), src: "貼り付け" };
+      if(!out.freedom && typeof so.free === "number") out.freedom = { value: clampPct(so.free), src: "貼り付け" };
+    }
+
+    return STAT_DEFS.map(function(d){
+      var o = out[d.key];
+      return {
+        key:d.key, icon:d.icon, label:d.label, sub:d.sub, cls:d.cls,
+        value: o ? o.value : null,
+        src: o ? o.src : "",
+        lock: d.lock
+      };
+    });
+  }
+
+  /* =========================================================
+     状態（すすみ具合）
+     ========================================================= */
+  function findShrine(id){
+    if(id === BONUS.id) return BONUS;
+    for(var i = 0; i < TESTS.length; i++){ if(TESTS[i].id === id) return TESTS[i]; }
+    return null;
+  }
+  function memoOf(t){
+    return (typeof state.memo[t.id] === "string") ? state.memo[t.id] : "";
+  }
+  function isCleared(t){
+    if(t.bonus) return state.questStatus[t.id] === "done";
+    if(state.questStatus[t.id] === "unknown") return false;
+    var m = state.state[t.id];
+    if(m === true) return true;
+    if(m === false) return false;
+    if(autoResults[t.id]) return true;
+    if(state.questStatus[t.id] === "done") return true;
+    return false;
+  }
+  function statusOf(t){
+    if(isCleared(t)) return "done";
+    if(state.questStatus[t.id] === "unknown") return "unknown";
+    return "todo";
+  }
+  function doneCount(){
+    var n = 0;
+    TESTS.forEach(function(t){ if(statusOf(t) === "done") n++; });
+    return n;
+  }
+  function latestClearedId(){
+    for(var i = TESTS.length - 1; i >= 0; i--){
+      if(statusOf(TESTS[i]) === "done") return TESTS[i].id;
+    }
+    return null;
+  }
+  function titleOf(n){
+    if(n >= 16) return "じぶんマスター👑";
+    if(n >= 10) return "もうすぐ勇者";
+    if(n >= 5) return "探究の旅人";
+    if(n >= 1) return "みならい冒険者";
+    return "たびだちの村人";
+  }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function getAcorns(){
+    return (typeof state.acorns === "number" && isFinite(state.acorns)) ? Math.max(0, Math.floor(state.acorns)) : 0;
+  }
+
+  /* =========================================================
+     Web Audio やわらか マリンバ・ベルの効果音（sine / triangle のみ）
+     ========================================================= */
+  var audioCtx = null;
+  function getCtx(){
+    if(!sfxEnabled) return null;
+    try{
+      if(!audioCtx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        audioCtx = new AC();
+      }
+      if(audioCtx.state === "suspended"){ try{ audioCtx.resume(); }catch(e){} }
+      return audioCtx;
+    }catch(e){ return null; }
+  }
+  function unlockAudio(){
+    if(!sfxEnabled) return;
+    getCtx();
+  }
+  function tone(ctx, freq, start, dur, type, vol, slideTo){
+    try{
+      if(!ctx) return;
+      var t0 = ctx.currentTime + start;
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, t0);
+      if(slideTo){ try{ osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); }catch(e){} }
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0003, vol), t0 + 0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t0); osc.stop(t0 + dur + 0.06);
+      /* マリンバっぽい やわらかい 倍音を うすく のせる */
+      if(type !== "triangle"){
+        var osc2 = ctx.createOscillator();
+        var g2 = ctx.createGain();
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(freq * 2, t0);
+        g2.gain.setValueAtTime(0.0001, t0);
+        g2.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.22), t0 + 0.012);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.min(dur, 0.14));
+        osc2.connect(g2); g2.connect(ctx.destination);
+        osc2.start(t0); osc2.stop(t0 + dur + 0.06);
+      }
+    }catch(e){}
+  }
+  function sfx(kind){
+    try{
+      if(!sfxEnabled) return;
+      var ctx = getCtx();
+      if(!ctx) return;
+      if(kind === "tap"){
+        tone(ctx, 784, 0, 0.09, "sine", 0.045, 880);
+      } else if(kind === "clear"){
+        [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){
+          tone(ctx, f, i * 0.075, 0.17, "sine", 0.06);
+        });
+        tone(ctx, 261.63, 0, 0.3, "triangle", 0.03);
+      } else if(kind === "levelup"){
+        var seq1 = [[523.25,0,.12],[659.25,.12,.12],[783.99,.24,.12],[1046.5,.36,.22],[783.99,.62,.1],[1046.5,.72,.1],[1318.5,.82,.34]];
+        seq1.forEach(function(s){ tone(ctx, s[0], s[1], s[2], "sine", 0.065); });
+        tone(ctx, 261.63, 0.36, 0.22, "triangle", 0.035);
+        tone(ctx, 392.0, 0.82, 0.34, "triangle", 0.035);
+        tone(ctx, 2093, 1.12, 0.22, "sine", 0.025);
+      } else if(kind === "complete"){
+        var seq2 = [[523.25,0,.1],[659.25,.08,.1],[783.99,.16,.1],[1046.5,.24,.14],[1318.5,.4,.1],[1568,.5,.1],[2093,.6,.26]];
+        seq2.forEach(function(s){ tone(ctx, s[0], s[1], s[2], "sine", 0.06); });
+        [[261.63,.6,.55],[329.63,.6,.55],[392,.6,.55],[523.25,.6,.55]].forEach(function(s){ tone(ctx, s[0], s[1], s[2], "triangle", 0.035); });
+        tone(ctx, 1046.5, 0.98, 0.4, "sine", 0.04);
+        tone(ctx, 1318.5, 0.98, 0.4, "sine", 0.035);
+      } else if(kind === "unknown"){
+        tone(ctx, 493.88, 0, 0.15, "sine", 0.055, 440);
+        tone(ctx, 392, 0.17, 0.22, "sine", 0.055, 349.23);
+      } else if(kind === "copy"){
+        tone(ctx, 1318.5, 0, 0.14, "sine", 0.05);
+        tone(ctx, 1975.5, 0.08, 0.18, "sine", 0.045);
+      } else if(kind === "chime"){
+        tone(ctx, 1046.5, 0, 0.18, "sine", 0.055);
+        tone(ctx, 1318.5, 0.09, 0.22, "sine", 0.05);
+      } else if(kind === "happy"){
+        tone(ctx, 783.99, 0, 0.13, "sine", 0.055);
+        tone(ctx, 987.77, 0.09, 0.13, "sine", 0.055);
+        tone(ctx, 1174.66, 0.18, 0.24, "sine", 0.055);
+        tone(ctx, 1568, 0.3, 0.2, "sine", 0.03);
+      }
+    }catch(e){}
+  }
+
+  /* =========================================================
+     DOM 参照
+     ========================================================= */
+  var $ = function(id){ return document.getElementById(id); };
+  var heroWin = $("heroWin"), profileTitle = $("profileTitle"), heroLv = $("heroLv"), heroTitle = $("heroTitle");
+  var xpBar = $("xpBar"), xpFill = $("xpFill"), xpText = $("xpText"), unlockBanner = $("unlockBanner");
+  var statsGrid = $("statsGrid"), sfxBtn = $("sfxBtn");
+  var mapArea = $("mapArea"), heroToken = $("heroToken"), heroTokenInner = $("heroTokenInner");
+  var animalLayer = $("animalLayer"), animalBubble = $("animalBubble");
+  var count1 = $("count1"), count2 = $("count2"), countBonus = $("countBonus");
+  var miniCount1 = $("miniCount1"), miniCount2 = $("miniCount2"), miniCount3 = $("miniCount3");
+  var shrineOverlay = $("shrineOverlay"), shrineSheet = $("shrineSheet");
+  var scrollOverlay = $("scrollOverlay"), scrollPaper = $("scrollPaper");
+  var nameOverlay = $("nameOverlay"), nameInput = $("nameInput"), nameErr = $("nameErr");
+  var encOverlay = $("encOverlay");
+  var restoreOverlay = $("restoreOverlay");
+  var lvPopup = $("lvPopup"), lvMain = $("lvMain"), lvSub = $("lvSub");
+  var toastEl = $("toast"), fxLayer = $("fxLayer");
+  var fallbackBox = $("copyFallback"), fallbackText = $("fallbackText");
+
+  var shrineEmoji = $("shrineEmoji"), shrineKicker = $("shrineKicker"), shrineTitle = $("shrineTitle");
+  var shrineDesc = $("shrineDesc"), shrineMeta = $("shrineMeta"), shrineExt = $("shrineExt");
+  var shrineAuto = $("shrineAuto"), shrineAutoSum = $("shrineAutoSum"), shrineAutoDet = $("shrineAutoDet"), shrineAutoDetail = $("shrineAutoDetail");
+  var shrineAutoEmpty = $("shrineAutoEmpty");
+  var restoreFlow = $("restoreFlow"), btnHaveResult = $("btnHaveResult"), btnNoResult = $("btnNoResult");
+  var sosBox = $("sosBox"), sosText = $("sosText"), sosLine = $("sosLine"), sosCopy = $("sosCopy");
+  var askBox = $("askBox"), askText = $("askText"), askLine = $("askLine"), askCopy = $("askCopy");
+  var memoWrap = $("memoWrap"), typeBtns = $("typeBtns"), typeGrid = $("typeGrid");
+  var shrineMemo = $("shrineMemo"), shrineMemoLabel = $("shrineMemoLabel"), shrineMemoNote = $("shrineMemoNote");
+  var shrineRestoreToggle = $("shrineRestoreToggle"), shrineRestoreBox = $("shrineRestoreBox"), shrineRestoreText = $("shrineRestoreText"), shrineRestoreGo = $("shrineRestoreGo");
+  var memoToggle = $("memoToggle");
+  var shrineGo = $("shrineGo");
+  var encKicker = $("encKicker"), encEmoji = $("encEmoji"), encText = $("encText"), encChoices = $("encChoices");
+  var encOutcome = $("encOutcome"), encOutcomeText = $("encOutcomeText"), encInsightBtn = $("encInsightBtn"), encInsight = $("encInsight"), encOk = $("encOk");
+  var choiceBtns = Array.prototype.slice.call(shrineOverlay.querySelectorAll(".choice-row .choice"));
+  var strollers = Array.prototype.slice.call(document.querySelectorAll(".stroller"));
+
+  var activeShrineId = null;
+  var prevLevel = null;
+  var heroTargetId = null;
+  var lastHeroKey = "";
+  var scrollCelebrated = false;
+  var nameEditMode = false;
+  var memoOpen = false;
+  var currentAnimal = null;
+  var bubbleTimer = null;
+
+  /* =========================================================
+     トースト・レベルアップ・紙吹雪・ハート
+     ========================================================= */
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2800);
+  }
+  var lvTimer = null;
+  function levelUpPopup(main, sub){
+    lvMain.textContent = main;
+    lvSub.textContent = sub;
+    lvPopup.hidden = false;
+    lvPopup.classList.remove("pop");
+    void lvPopup.offsetWidth;
+    lvPopup.classList.add("pop");
+    clearTimeout(lvTimer);
+    lvTimer = setTimeout(function(){ lvPopup.hidden = true; }, 2800);
+  }
+  function prefersReduced(){
+    try{ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){ return false; }
+  }
+  function confetti(count){
+    try{
+      if(!fxLayer || prefersReduced()) return;
+      var emojis = ["✨", "🌟", "💫", "⭐", "🎉", "📜", "👑", "🍃", "🌼"];
+      for(var i = 0; i < count; i++){
+        (function(){
+          var s = document.createElement("span");
+          s.className = "confetti-piece";
+          s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          s.style.left = (2 + Math.random() * 94) + "vw";
+          s.style.fontSize = (12 + Math.floor(Math.random() * 9)) + "px";
+          s.style.animationDelay = (Math.random() * 0.5).toFixed(2) + "s";
+          s.style.animationDuration = (1.9 + Math.random() * 1.2).toFixed(2) + "s";
+          fxLayer.appendChild(s);
+          setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 3900);
+        })();
+      }
+    }catch(e){}
+  }
+  function floatHearts(btn){
+    try{
+      if(!btn || !fxLayer || prefersReduced()) return;
+      var r = btn.getBoundingClientRect();
+      var em = ["💕", "✨", "💖", "🌰", "💕"];
+      for(var i = 0; i < em.length; i++){
+        (function(i){
+          var s = document.createElement("span");
+          s.className = "heart-piece";
+          s.textContent = em[i];
+          s.style.left = (r.left + r.width / 2 + (Math.random() * 36 - 18)).toFixed(0) + "px";
+          s.style.top = (r.top + 4).toFixed(0) + "px";
+          s.style.animationDelay = (i * 0.06).toFixed(2) + "s";
+          fxLayer.appendChild(s);
+          setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 1400);
+        })(i);
+      }
+    }catch(e){}
+  }
+
+  /* =========================================================
+     コピー
+     ========================================================= */
+  function showFallback(text){
+    fallbackText.value = text;
+    fallbackBox.hidden = false;
+    updateBodyLock();
+    setTimeout(function(){
+      try{ fallbackText.focus(); fallbackText.select(); fallbackText.setSelectionRange(0, text.length); }catch(e){}
+    }, 60);
+  }
+  function legacyCopy(text){
+    var ok = false;
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try{
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, okMsg){
+    okMsg = okMsg || "コピーしました！";
+    function done(ok){
+      if(ok){ toast(okMsg); }
+      else { showFallback(text); toast("下の文章を長押しでコピーしてね"); }
+    }
+    try{
+      if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        navigator.clipboard.writeText(text).then(
+          function(){ done(true); },
+          function(){ done(legacyCopy(text)); }
+        );
+      } else {
+        done(legacyCopy(text));
+      }
+    }catch(e){ done(legacyCopy(text)); }
+  }
+
+  /* =========================================================
+     島プロフィール描画
+     ========================================================= */
+  function renderHero(n){
+    var nm = state.name.trim() || "ぼうけんしゃ";
+    profileTitle.textContent = nm + "さんの 島プロフィール";
+    heroLv.textContent = "Lv." + n + "/16";
+    heroTitle.textContent = titleOf(n);
+    var pct = Math.round((n / 16) * 100);
+    xpFill.style.width = pct + "%";
+    xpBar.setAttribute("aria-valuenow", String(n));
+    xpBar.setAttribute("aria-valuetext", n + " / 16");
+    xpText.textContent = n + " / 16（" + pct + "%）";
+    var complete = n >= 16;
+    unlockBanner.hidden = !complete;
+    heroWin.classList.toggle("complete", complete);
+  }
+  function renderStats(){
+    var st = computeStats();
+    var html = "";
+    st.forEach(function(s){
+      var locked = s.value === null;
+      html += '<div class="stat' + (locked ? " locked" : "") + '">'
+        + '<div class="stat-label"><span class="stat-ico" aria-hidden="true">' + s.icon + '</span><span class="stat-name">' + s.label + '<small>' + s.sub + '</small></span></div>'
+        + '<div class="stat-mid"><div class="stat-bar"><div class="stat-fill ' + s.cls + '" style="width:' + (locked ? 0 : s.value) + '%"></div></div>'
+        + '<div class="stat-src">' + (locked ? ("かいほう：" + s.lock) : ("自動取得：" + s.src)) + '</div></div>'
+        + '<div class="stat-val">' + (locked ? "？？？" : esc(String(s.value))) + '</div>'
+        + '</div>';
+    });
+    statsGrid.innerHTML = html;
+  }
+
+  /* =========================================================
+     島のマップ構築・描画
+     ========================================================= */
+  function buildNode(t, i, reg){
+    var wrap = document.createElement("div");
+    wrap.className = "node-wrap " + (i % 2 === 0 ? "left" : "right");
+    var off = OFFS[i % OFFS.length];
+    if(i % 2 === 0) wrap.style.paddingLeft = off + "%";
+    else wrap.style.paddingRight = off + "%";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "node-btn";
+    btn.setAttribute("data-id", t.id);
+    btn.innerHTML = '<span class="node-medal"><span class="node-emoji" aria-hidden="true">' + t.emoji + '</span><span class="node-badge" aria-hidden="true"></span></span>'
+      + '<span class="node-label"></span><span class="node-state"></span>';
+    btn.querySelector(".node-label").textContent = t.short;
+    btn.addEventListener("click", function(){ onNodeClick(t.id); });
+    wrap.appendChild(btn);
+    return wrap;
+  }
+  function addDecos(mapEl, reg){
+    var set = DECO_SETS[reg] || [];
+    set.forEach(function(d){
+      var s = document.createElement("span");
+      s.className = "deco";
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = d[2];
+      s.style.left = d[0] + "%";
+      s.style.top = d[1] + "%";
+      mapEl.appendChild(s);
+    });
+  }
+  function addSvg(mapEl){
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "path-svg");
+    svg.setAttribute("aria-hidden", "true");
+    mapEl.appendChild(svg);
+  }
+  function buildMap(){
+    [1, 2].forEach(function(reg){
+      var mapEl = $("map" + reg);
+      addSvg(mapEl);
+      var idx = 0;
+      TESTS.filter(function(t){ return t.region === reg; }).forEach(function(t){
+        mapEl.appendChild(buildNode(t, idx, reg));
+        idx++;
+      });
+      addDecos(mapEl, reg);
+    });
+    var map3 = $("map3");
+    addSvg(map3);
+    map3.appendChild(buildNode(BONUS, 0, 3));
+    addDecos(map3, 3);
+  }
+
+  function paintNode(id, st){
+    var btn = mapArea.querySelector('.node-btn[data-id="' + id + '"]');
+    if(!btn) return;
+    btn.classList.remove("st-done", "st-todo", "st-unknown");
+    btn.classList.add(st === "done" ? "st-done" : st === "unknown" ? "st-unknown" : "st-todo");
+    var badge = btn.querySelector(".node-badge");
+    if(badge) badge.textContent = st === "done" ? "👑" : st === "unknown" ? "?" : "🚩";
+    var stEl = btn.querySelector(".node-state");
+    if(stEl) stEl.textContent = st === "done" ? "クリア！" : st === "unknown" ? "おたすけ待ち" : "まだ";
+    var t = findShrine(id);
+    if(t){
+      btn.setAttribute("aria-label", t.title + "（" + (st === "done" ? "クリアずみ" : st === "unknown" ? "おたすけ待ち" : "まだ") + "）");
+    }
+  }
+  function renderMap(){
+    var d1 = 0, c1 = 0, d2 = 0, c2 = 0;
+    TESTS.forEach(function(t){
+      var st = statusOf(t);
+      paintNode(t.id, st);
+      if(t.region === 1){ c1++; if(st === "done") d1++; }
+      else { c2++; if(st === "done") d2++; }
+    });
+    count1.textContent = d1 + " / " + c1;
+    count2.textContent = d2 + " / " + c2;
+    miniCount1.textContent = d1 + " / " + c1;
+    miniCount2.textContent = d2 + " / " + c2;
+    var bst = statusOf(BONUS);
+    paintNode(BONUS.id, bst);
+    countBonus.textContent = bst === "done" ? "チャレンジずみ" : bst === "unknown" ? "おたすけ待ち" : "おまけ（カウント外）";
+    miniCount3.textContent = bst === "done" ? "チャレンジずみ" : "おまけ";
+  }
+
+  function drawPaths(){
+    ["map1", "map2", "map3"].forEach(function(mid){
+      var mapEl = $(mid);
+      if(!mapEl) return;
+      var svg = mapEl.querySelector(".path-svg");
+      if(!svg) return;
+      var mr = mapEl.getBoundingClientRect();
+      if(mr.width < 10) return;
+      var nodes = mapEl.querySelectorAll(".node-wrap");
+      var pts = [];
+      for(var i = 0; i < nodes.length; i++){
+        var medal = nodes[i].querySelector(".node-medal");
+        if(!medal) continue;
+        var r = medal.getBoundingClientRect();
+        pts.push({ x: r.left + r.width / 2 - mr.left, y: r.top + r.height / 2 - mr.top });
+      }
+      svg.setAttribute("viewBox", "0 0 " + mr.width.toFixed(1) + " " + mr.height.toFixed(1));
+      if(pts.length < 2){ svg.innerHTML = ""; return; }
+      var d = "M" + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+      for(var j = 1; j < pts.length; j++){
+        var p0 = pts[j - 1], p1 = pts[j];
+        var my = (p0.y + p1.y) / 2;
+        d += " C" + p0.x.toFixed(1) + " " + my.toFixed(1) + ", " + p1.x.toFixed(1) + " " + my.toFixed(1) + ", " + p1.x.toFixed(1) + " " + p1.y.toFixed(1);
+      }
+      svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#c79a5e" stroke-width="7" stroke-opacity=".28" stroke-linecap="round"></path>'
+        + '<path d="' + d + '" fill="none" stroke="#f0c878" stroke-width="3.4" stroke-dasharray="0.5 9" stroke-linecap="round"></path>';
+    });
+  }
+
+  function positionHero(animate){
+    if(!heroTargetId) return;
+    var node = mapArea.querySelector('.node-btn[data-id="' + heroTargetId + '"]');
+    if(!node) return;
+    var medal = node.querySelector(".node-medal");
+    if(!medal) return;
+    var m = medal.getBoundingClientRect();
+    var mr = mapArea.getBoundingClientRect();
+    if(mr.width < 10) return;
+    var x = m.left + m.width / 2 - mr.left - 21;
+    var y = m.top - mr.top - 40;
+    var key = Math.round(x) + "," + Math.round(y);
+    if(key === lastHeroKey && !animate) return;
+    lastHeroKey = key;
+    if(!animate) heroToken.classList.add("no-anim");
+    heroToken.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+    if(animate){ hop(); }
+    if(!animate){ void heroToken.offsetWidth; heroToken.classList.remove("no-anim"); }
+  }
+  function hop(){
+    if(!heroTokenInner) return;
+    heroTokenInner.classList.remove("hop");
+    void heroTokenInner.offsetWidth;
+    heroTokenInner.classList.add("hop");
+  }
+  function moveHeroTo(id, animate){
+    heroTargetId = id;
+    positionHero(!!animate);
+  }
+  var layoutRaf = null;
+  function scheduleLayout(){
+    if(layoutRaf) cancelAnimationFrame(layoutRaf);
+    layoutRaf = requestAnimationFrame(function(){
+      layoutRaf = null;
+      drawPaths();
+      if(!heroTargetId) heroTargetId = latestClearedId() || TESTS[0].id;
+      positionHero(false);
+      if(!animalBubble.hidden && currentAnimal){ placeBubble(currentAnimal); }
+    });
+  }
+  heroTokenInner.addEventListener("animationend", function(){ heroTokenInner.classList.remove("hop"); });
+
+  /* =========================================================
+     あるく どうぶつたち
+     ========================================================= */
+  function placeBubble(btn){
+    var mr = mapArea.getBoundingClientRect();
+    var ar = btn.getBoundingClientRect();
+    var bw = Math.min(250, Math.max(160, mr.width - 16));
+    animalBubble.style.width = bw + "px";
+    var bh = animalBubble.offsetHeight || 90;
+    var x = ar.left + ar.width / 2 - mr.left - bw / 2;
+    x = Math.max(8, Math.min(mr.width - bw - 8, x));
+    var y = ar.top - mr.top - bh - 12;
+    var below = false;
+    if(y < 4){ y = ar.bottom - mr.top + 12; below = true; }
+    animalBubble.style.left = x.toFixed(1) + "px";
+    animalBubble.style.top = y.toFixed(1) + "px";
+    animalBubble.classList.toggle("below", below);
+  }
+  function showAnimalBubble(btn, html){
+    hideAnimalBubble(false);
+    if(!btn) return;
+    currentAnimal = btn;
+    animalLayer.classList.add("paused");
+    animalBubble.innerHTML = html;
+    animalBubble.hidden = false;
+    placeBubble(btn);
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function(){ hideAnimalBubble(true); }, 12000);
+  }
+  function hideAnimalBubble(resume){
+    animalBubble.hidden = true;
+    animalBubble.innerHTML = "";
+    currentAnimal = null;
+    if(resume !== false) animalLayer.classList.remove("paused");
+    clearTimeout(bubbleTimer);
+  }
+  function onAnimalClick(btn){
+    var kind = btn.getAttribute("data-animal");
+    var em = btn.querySelector(".st-emoji");
+    sfx("chime");
+    if(kind === "dog"){
+      showAnimalBubble(btn, '<p class="ab-text">「……って、よく見たら 🐺 オオカミやった！！」</p><p class="ab-sub">なでようと 思ったら… オオカミでした。</p>');
+      if(em){
+        em.textContent = "🐺";
+        setTimeout(function(){ em.textContent = "🐶"; }, 1800);
+      }
+    } else if(kind === "cat"){
+      showAnimalBubble(btn, '<p class="ab-text">「……って、よく見たら 🐆 ジャガーやった！！」</p><p class="ab-sub">にゃーん と なく ジャガー、かわいい。</p>');
+      if(em){
+        em.textContent = "🐆";
+        setTimeout(function(){ em.textContent = "🐱"; }, 1800);
+      }
+    } else if(kind === "wolf"){
+      showAnimalBubble(btn, '<p class="ab-text">「ただのおおかみかと 思ったら、めちゃくちゃ 甘えんぼうやった！」</p><p class="ab-sub">なでなで してほしくて 待ってるみたい。</p><button type="button" class="btn gold sm ab-btn" data-ab-action="event">🎲 あるあるイベントを みる</button>');
+    } else if(kind === "squirrel"){
+      showAnimalBubble(btn, '<p class="ab-text">「🌰 どんぐり ある？」</p><p class="ab-sub">もっている どんぐり： ' + getAcorns() + 'こ</p><button type="button" class="btn gold sm ab-btn" data-ab-action="acorn">🌰 どんぐりをあげる</button>');
+    }
+  }
+  animalBubble.addEventListener("click", function(ev){
+    var el = ev.target;
+    var act = null;
+    while(el && el !== animalBubble){
+      if(el.getAttribute && el.getAttribute("data-ab-action")){ act = el; break; }
+      el = el.parentNode;
+    }
+    if(!act) return;
+    var a = act.getAttribute("data-ab-action");
+    var btn = currentAnimal;
+    if(a === "event"){
+      hideAnimalBubble(true);
+      sfx("tap");
+      triggerEncounter(null);
+    } else if(a === "acorn"){
+      state.acorns = getAcorns() + 1;
+      saveAll();
+      sfx("happy");
+      floatHearts(btn);
+      if(btn){
+        showAnimalBubble(btn, '<p class="ab-text">「もぐもぐ… ありがとう！ どんぐり +1（なかよし度UP）」</p><p class="ab-sub">もっている どんぐり： ' + state.acorns + 'こ</p><button type="button" class="btn gold sm ab-btn" data-ab-action="acorn">🌰 もういちど あげる</button>');
+      }
+    }
+  });
+
+  /* =========================================================
+     ばしょ モーダル
+     ========================================================= */
+  function updateSos(t){
+    var nm = state.name.trim() || "ぼうけんしゃ";
+    var msg = "【" + nm + "さんの冒険SOS】「" + t.title + "」の進め方や見方がわかりません〜！教えてください🙏";
+    sosText.textContent = msg;
+    sosLine.href = LINE_SHARE + encodeURIComponent(msg);
+  }
+  function updateAsk(t){
+    var nm = state.name.trim() || "ぼうけんしゃ";
+    var msg = "【" + nm + "さん】「" + t.title + "」前に受けたけど結果がわからないので、コピペ用の結果教えて〜！🙏";
+    askText.textContent = msg;
+    askLine.href = LINE_SHARE + encodeURIComponent(msg);
+  }
+  function hasResultFor(t){
+    if(t.bonus) return memoOf(t).replace(/\s/g, "") !== "";
+    if(autoResults[t.id] && autoResults[t.id].summary) return true;
+    return memoOf(t).replace(/\s/g, "") !== "";
+  }
+  function renderTypeBtns(){
+    var cur = effectiveCheck();
+    var curKey = cur ? cur.key : "";
+    var html = "";
+    CHECK_TYPES.forEach(function(ct){
+      // social_hsp は「外向型HSP（社交的HSP）」なので 外向的HSS には しない
+      var on = (curKey === ct.key) || (ct.key === "pure_hsp" && curKey === "social_hsp");
+      html += '<button type="button" class="type-chip' + (on ? " active" : "") + '" data-type="' + ct.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(ct.label) + '</button>';
+    });
+    typeGrid.innerHTML = html;
+  }
+  function setChoiceUI(t){
+    var st = statusOf(t);
+    var qs = state.questStatus[t.id];
+    var sel = "";
+    if(st === "unknown") sel = "unknown";
+    else if(st === "done") sel = "done";
+    else if(qs === "todo" || state.state[t.id] === false) sel = "todo";
+    choiceBtns.forEach(function(b){
+      var on = b.getAttribute("data-choice") === sel;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var isUnknown = sel === "unknown";
+    sosBox.hidden = !isUnknown;
+    if(isUnknown) updateSos(t);
+    if(!isUnknown) askBox.hidden = true;
+    /* ✅やった！なのに けっかの きろくが ない → 入力／選択 か しょこさんに きく */
+    restoreFlow.hidden = !(st === "done" && !hasResultFor(t));
+    updateAsk(t);
+    if(t.id === "check") renderTypeBtns();
+  }
+  function updateModalAuto(id){
+    if(!activeShrineId || id !== activeShrineId) return;
+    var t = findShrine(id);
+    if(!t) return;
+    var a = t.bonus ? null : autoResults[id];
+    if(a && a.summary){
+      shrineAuto.hidden = false;
+      shrineAutoSum.textContent = a.summary;
+      if(a.detail){ shrineAutoDet.hidden = false; shrineAutoDetail.textContent = a.detail; }
+      else { shrineAutoDet.hidden = true; shrineAutoDetail.textContent = ""; }
+      shrineAutoEmpty.hidden = true;
+    } else {
+      shrineAuto.hidden = true;
+      if(t.external || t.bonus){
+        shrineAutoEmpty.hidden = true;
+      } else {
+        shrineAutoEmpty.hidden = false;
+        shrineAutoEmpty.textContent = "まだ きろくが ないみたい。ここで たずねて もどってくると、けっかが 自動で のるよ！";
+      }
+    }
+    setChoiceUI(t);
+  }
+  function syncMemoWrap(t){
+    var hasMemo = memoOf(t).replace(/\s/g, "") !== "";
+    var show = memoOpen || hasMemo;
+    memoWrap.hidden = !show;
+    memoToggle.textContent = show ? "✏️ メモをとじる" : "✏️ メモ";
+    if(t.id === "check"){
+      typeBtns.hidden = !show;
+    } else {
+      typeBtns.hidden = true;
+    }
+  }
+  function openShrine(id){
+    var t = findShrine(id);
+    if(!t) return;
+    sfx("tap");
+    hideAnimalBubble(true);
+    activeShrineId = id;
+    memoOpen = false;
+    shrineEmoji.textContent = t.emoji;
+    shrineKicker.textContent = t.bonus ? "🗼 展望タワー（おまけ・カウント外）" : (t.kind + " " + pad2(t.n));
+    shrineTitle.textContent = t.title;
+    shrineDesc.textContent = t.desc;
+    shrineMeta.textContent = t.meta;
+    shrineExt.hidden = !t.external;
+    shrineMemoLabel.textContent = t.id === "p16" ? "結果メモ（タイプ名や5つの％をメモ）" : (t.bonus ? "結果メモ（任意・書かなくてもOK）" : "結果メモ");
+    shrineMemo.placeholder = t.placeholder || "結果をメモ";
+    shrineMemo.value = memoOf(t);
+    if(t.id === "p16"){
+      shrineMemoNote.hidden = false;
+      shrineMemoNote.textContent = "※ 外部サイトなので、手入力しなくても「タイプ名＋％グラフ」のスクショを、そのまましょこさんへLINEで送るだけでOK！";
+    } else if(t.bonus){
+      shrineMemoNote.hidden = false;
+      shrineMemoNote.textContent = "※ 外部サイトなので、手入力しなくても結果表のスクショを、そのまましょこさんへLINEで送るだけでOK！";
+    } else {
+      shrineMemoNote.hidden = true;
+      shrineMemoNote.textContent = "";
+    }
+    askBox.hidden = true;
+    shrineRestoreBox.hidden = true;
+    shrineRestoreText.value = "";
+    typeBtns.hidden = true;
+    shrineGo.href = t.url;
+    shrineGo.textContent = "🚪 たずねる →";
+    shrineGo.setAttribute("aria-label", t.title + " を たずねる（新しいタブで開く）");
+    updateModalAuto(id);
+    syncMemoWrap(t);
+    shrineOverlay.hidden = false;
+    shrineSheet.scrollTop = 0;
+    updateBodyLock();
+  }
+  function closeShrine(){
+    shrineOverlay.hidden = true;
+    activeShrineId = null;
+    updateBodyLock();
+  }
+  function pickType(key){
+    var ct = typeByKey(key);
+    if(!ct) return;
+    state.typeCheck = key;
+    state.state.check = true;
+    state.questStatus.check = "done";
+    var curMemo = (typeof state.memo.check === "string") ? state.memo.check : "";
+    if(curMemo.trim() === "" || isTypeLabel(curMemo)) state.memo.check = ct.label;
+    saveAll();
+    var res = refreshAll({ hopId: "check" });
+    if(!res.leveled) sfx("clear");
+    toast("🌙✨「" + ct.label + "」で きろくしたよ！");
+    if(activeShrineId === "check") syncShrineModal("check");
+  }
+  function choose(id, choice){
+    var t = findShrine(id);
+    if(!t) return;
+    if(choice === "done"){
+      if(t.bonus){
+        state.questStatus[t.id] = "done";
+        saveAll();
+        sfx("clear");
+        toast("🔮 展望タワーを きろくしたよ！");
+        renderMap(); setChoiceUI(t); moveHeroTo(t.id, true); scheduleLayout();
+      } else {
+        state.state[t.id] = true;
+        state.questStatus[t.id] = "done";
+        saveAll();
+        askBox.hidden = true;
+        var res = refreshAll({ hopId: t.id });
+        if(!res.leveled){
+          sfx("clear");
+          toast("✅ クリア！" + t.short + "を たんけんずみに したよ✨");
+        }
+      }
+    } else if(choice === "todo"){
+      if(t.bonus){ state.questStatus[t.id] = "todo"; }
+      else { state.state[t.id] = false; state.questStatus[t.id] = "todo"; }
+      saveAll();
+      sfx("tap");
+      askBox.hidden = true;
+      refreshAll({ silentSound: true });
+      toast("⬜ まだ だね！いつでも もどってきてね");
+    } else {
+      state.questStatus[t.id] = "unknown";
+      if(!t.bonus && state.state[t.id] === true){ state.state[t.id] = false; }
+      saveAll();
+      sfx("unknown");
+      askBox.hidden = true;
+      refreshAll({ silentSound: true });
+      toast("❓ だいじょうぶ！案内所（しょこさん）に きいてみよう🏠");
+    }
+    if(activeShrineId === id){ setChoiceUI(findShrine(id)); }
+  }
+  function onNodeClick(id){
+    moveHeroTo(id, true);
+    openShrine(id);
+  }
+  function syncShrineModal(id){
+    var t = findShrine(id);
+    if(!t) return;
+    if(document.activeElement !== shrineMemo){
+      shrineMemo.value = memoOf(t);
+    }
+    updateModalAuto(id);
+    syncMemoWrap(t);
+  }
+
+  /* =========================================================
+     復元（SHOKO_QUEST コード / メモ貼り付け）
+     ========================================================= */
+  function applyQuestCode(json){
+    var before = doneCount();
+    var gotName = false;
+    if(typeof json.name === "string" && json.name.replace(/\s/g, "") !== ""){
+      state.name = json.name.trim().slice(0, 20);
+      gotName = true;
+    }
+    var valid = {};
+    TESTS.forEach(function(t){ valid[t.id] = t; });
+    valid[BONUS.id] = BONUS;
+
+    if(json.memo && typeof json.memo === "object"){
+      Object.keys(json.memo).forEach(function(k){
+        if(valid[k] && typeof json.memo[k] === "string"){
+          var v = json.memo[k].replace(/^\s+|\s+$/g, "").slice(0, 300);
+          state.memo[k] = v;
+          if(v !== ""){
+            if(k === BONUS.id){ state.questStatus[k] = "done"; }
+            else { state.state[k] = true; state.questStatus[k] = "done"; }
+          }
+          if(k === "check" && v !== ""){
+            var kk = keyFromLabel(v);
+            if(kk) state.typeCheck = kk;
+          }
+        }
+      });
+    }
+    if(json.state && typeof json.state === "object"){
+      Object.keys(json.state).forEach(function(k){
+        if(valid[k] && json.state[k] === true){
+          if(k === BONUS.id){ state.questStatus[k] = "done"; }
+          else { state.state[k] = true; state.questStatus[k] = "done"; }
+        }
+      });
+    }
+    if(typeof json.typeCheck === "string" && typeByKey(json.typeCheck)){
+      state.typeCheck = json.typeCheck;
+      if(state.state.check !== true){ state.state.check = true; state.questStatus.check = "done"; }
+      if(!state.memo.check || isTypeLabel(state.memo.check)) state.memo.check = typeByKey(json.typeCheck).label;
+    }
+    if(json.stats && typeof json.stats === "object"){
+      var so = (state.statOverride && typeof state.statOverride === "object") ? state.statOverride : {};
+      var num = function(v){ var x = Number(v); return (v !== null && v !== "" && isFinite(x)) ? x : null; };
+      var hsp = num(json.stats.hsp);
+      if(hsp !== null) so.hsp = hsp <= 10 ? Math.max(0, Math.min(10, Math.round(hsp))) : Math.round(Math.max(0, Math.min(100, hsp)) / 10);
+      var hss = num(json.stats.hss);
+      if(hss !== null) so.hss = hss <= 10 ? Math.max(0, Math.min(10, Math.round(hss))) : Math.round(Math.max(0, Math.min(100, hss)) / 10);
+      var emp = num(json.stats.empathy); if(emp !== null) so.empathy = clampPct(emp);
+      var rsl = num(json.stats.resilience); if(rsl !== null) so.resilience = clampPct(rsl);
+      var mot = num(json.stats.motivation); if(mot !== null) so.motivation = clampPct(mot);
+      var fre = num(json.stats.free); if(fre !== null) so.free = clampPct(fre);
+      state.statOverride = so;
+    }
+    if(typeof json.acorns === "number" && isFinite(json.acorns)){
+      state.acorns = Math.max(0, Math.floor(json.acorns));
+    }
+    saveAll();
+    if(gotName && !nameOverlay.hidden) closeNameModal();
+    var hop = latestClearedId();
+    var res = refreshAll({ silentSound: true, noMilestone: true, hopId: hop || undefined });
+    var after = doneCount();
+    var newly = Math.max(0, after - before);
+    if(after >= 16 && newly > 0){
+      levelUpPopup("レベルアップ！ Lv.16", "じぶんマスター 👑 まきものが かんせい！");
+      sfx("complete");
+      confetti(42);
+    } else if(res.leveled){
+      levelUpPopup("レベルアップ！", "Lv." + after + " になった！🎉");
+      sfx("levelup");
+    } else {
+      sfx("levelup");
+    }
+    var msg;
+    if(after >= 16 && newly > 0) msg = "復元しました！16/16 コンプリート！👑";
+    else if(newly > 0) msg = "復元しました！" + newly + "この ばしょが クリアに！";
+    else msg = "復元しました！";
+    toast(msg);
+    if(activeShrineId) syncShrineModal(activeShrineId);
+    if(!scrollOverlay.hidden) renderScroll();
+    return { ok:true, newly:newly, message:msg };
+  }
+  function applyRestore(raw, targetId){
+    var txt = String(raw || "").replace(/^\s+|\s+$/g, "");
+    if(!txt){ toast("はじめに コードかメモを 貼り付けてね"); return { ok:false }; }
+    if(/SHOKO_QUEST[:：]/.test(txt)){
+      var m = txt.match(/SHOKO_QUEST[:：]\s*([A-Za-z0-9+/=_\-\s]+)/);
+      var json = null;
+      try{ if(m) json = JSON.parse(b64DecodeUtf8(m[1].trim())); }catch(e){ json = null; }
+      if(!json || typeof json !== "object" || Object.prototype.toString.call(json) === "[object Array]"){
+        toast("コードを よみこめなかった…。もういちど コピペして みてね");
+        return { ok:false };
+      }
+      return applyQuestCode(json);
+    }
+    if(targetId){
+      var t = findShrine(targetId);
+      if(!t){ toast("どの ばしょか えらんでね"); return { ok:false }; }
+      state.memo[t.id] = txt.slice(0, 300);
+      if(t.bonus){ state.questStatus[t.id] = "done"; }
+      else {
+        state.state[t.id] = true;
+        state.questStatus[t.id] = "done";
+        if(t.id === "check"){ var kk = keyFromLabel(txt); if(kk) state.typeCheck = kk; }
+      }
+      saveAll();
+      var res = refreshAll({ hopId: t.id, silentSound: true, noMilestone: true });
+      if(res.leveled){
+        if(doneCount() >= 16){ levelUpPopup("レベルアップ！ Lv.16", "じぶんマスター 👑 まきものが かんせい！"); sfx("complete"); confetti(42); }
+        else { levelUpPopup("レベルアップ！", "Lv." + doneCount() + " になった！🎉"); sfx("levelup"); }
+      } else {
+        sfx("clear");
+      }
+      toast("「" + t.short + "」に メモを ほぞんしたよ！✅");
+      if(activeShrineId === t.id) syncShrineModal(t.id);
+      if(!scrollOverlay.hidden) renderScroll();
+      return { ok:true };
+    }
+    toast("どの ばしょの けっかな？ えらんでから よみこんでね");
+    return { ok:false };
+  }
+
+  /* =========================================================
+     じぶんのまきもの
+     ========================================================= */
+  function summaryForCopy(t){
+    var auto = autoResults[t.id];
+    var memo = memoOf(t).replace(/\s*\n\s*/g, " ").trim();
+    if(t.id === "p16"){
+      if(memo) return memo;
+      return isCleared(t) ? "16Personalities：スクショで送ります" : "";
+    }
+    if(t.bonus){
+      if(memo) return memo;
+      return state.questStatus[t.id] === "done" ? "スクショで送ります" : "";
+    }
+    var s = (auto && auto.summary) ? auto.summary : "";
+    if(!s && t.id === "check" && state.typeCheck && typeByKey(state.typeCheck)) s = typeByKey(state.typeCheck).label;
+    if(memo && memo !== s) s += (s ? " ／ メモ: " : "") + memo;
+    if(!s && isCleared(t)) s = "クリア！";
+    return s;
+  }
+  function buildScrollText(){
+    var nm = state.name.trim() || "ぼうけんしゃ";
+    var n = doneCount();
+    var lines = [];
+    lines.push("【" + nm + "の じぶんのまきもの】");
+    lines.push("Lv." + n + "/16　" + titleOf(n));
+    if(n >= 16) lines.push("👑 全16診断 コンプリート！じぶんマスター！");
+    lines.push("");
+    lines.push("▼ 島プロフィール");
+    computeStats().forEach(function(s){
+      lines.push("・" + s.label + "（" + s.sub + "）: " + (s.value === null ? "？？？" : s.value));
+    });
+    lines.push("");
+    lines.push("▼ はじまりの広場（はじまりの5つ）");
+    TESTS.filter(function(t){ return t.region === 1; }).forEach(function(t){
+      var done = isCleared(t);
+      lines.push(t.n + ". " + t.title + ": " + (done ? (summaryForCopy(t) || "クリア！") : "まだ（未挑戦）"));
+    });
+    lines.push("");
+    lines.push("▼ こころの森の街（こころの11）");
+    TESTS.filter(function(t){ return t.region === 2; }).forEach(function(t){
+      var done = isCleared(t);
+      lines.push(t.n + ". " + t.title + ": " + (done ? (summaryForCopy(t) || "クリア！") : "まだ（未挑戦）"));
+    });
+    var sm = memoOf(BONUS);
+    if(sm || state.questStatus[BONUS.id] === "done"){
+      lines.push("");
+      lines.push("【おまけ】サキノルバ認知機能検査: " + (sm || "チャレンジ済み（スクショで送ります）"));
+    }
+    lines.push("");
+    lines.push("▶ じぶんさがしの島: " + QUEST_URL);
+    return lines.join("\n");
+  }
+  function renderScroll(){
+    var nm = state.name.trim() || "ぼうけんしゃ";
+    var n = doneCount();
+    var complete = n >= 16;
+    var st = computeStats();
+    var html = "";
+    html += '<div class="scroll-head">';
+    html += '<p class="scroll-kicker">📜 じぶんの まきもの</p>';
+    html += '<h2 class="scroll-title" id="scrollTitle">' + esc(nm) + ' の じぶんのまきもの</h2>';
+    html += '<p class="scroll-lv"><span class="lv-chip">Lv.' + n + '/16</span> <span class="title-chip">' + esc(titleOf(n)) + '</span>' + (getAcorns() > 0 ? ' <span class="scroll-acorn">🌰 どんぐり ' + getAcorns() + 'こ</span>' : '') + '</p>';
+    if(complete) html += '<div class="scroll-complete">👑 ぜんぶの ばしょを めぐった！ じぶんマスター たんじょう！</div>';
+    else html += '<div class="scroll-progress">あと ' + (16 - n) + ' この ばしょで まきものが かんせい！</div>';
+    html += '</div>';
+
+    html += '<div class="scroll-stats">';
+    st.forEach(function(s){
+      html += '<div class="sstat' + (s.value === null ? " locked" : "") + '"><span class="sstat-name">' + s.icon + ' ' + s.label + '<small>' + s.sub + '</small></span><span class="sstat-val">' + (s.value === null ? "？？？" : esc(String(s.value))) + '</span></div>';
+    });
+    html += '</div>';
+
+    [1, 2].forEach(function(reg){
+      html += '<h3 class="scroll-h">' + (reg === 1 ? "🌱 はじまりの広場（はじまりの5つ）" : "🏘️ こころの森の街（こころの11）") + '</h3>';
+      html += '<ul class="scroll-list">';
+      TESTS.filter(function(t){ return t.region === reg; }).forEach(function(t){
+        var done = isCleared(t);
+        var sum = done ? (summaryForCopy(t) || "クリア！") : "まだ のこっているよ";
+        html += '<li class="' + (done ? "on" : "off") + '"><span class="tick" aria-hidden="true">' + (done ? "✅" : "⬜") + '</span><div class="sli"><b>' + pad2(t.n) + ' ' + esc(t.emoji) + ' ' + esc(t.short) + '</b><span>' + esc(sum) + '</span></div></li>';
+      });
+      html += '</ul>';
+    });
+
+    var sm = memoOf(BONUS);
+    if(sm || state.questStatus[BONUS.id] === "done"){
+      html += '<h3 class="scroll-h">🗼 展望タワー（おまけ）</h3>';
+      html += '<ul class="scroll-list"><li class="on"><span class="tick" aria-hidden="true">🔮</span><div class="sli"><b>サキノルバ認知機能検査（全96問・無料）</b><span>' + esc(sm || "チャレンジずみ（スクショで送ります）") + '</span></div></li></ul>';
+    }
+
+    html += '<p class="scroll-note">このまま スクショして 保存してもOK！16Personalitiesやサキノルバの スクショは、そのまま しょこさんへLINEで 送ってね。</p>';
+    html += '<div class="scroll-btns">';
+    html += '<button type="button" class="btn gold big" data-action="copy">📋 まきものをコピーして送る！</button>';
+    html += '<a class="btn line big" id="scrollLine" data-action="line" href="#" target="_blank" rel="noopener">💬 LINEで開く</a>';
+    html += '<button type="button" class="btn teal big" data-action="restore">📥 しょこさんからもらった結果を貼り付け（復元）</button>';
+    html += '<button type="button" class="btn paper" data-action="close">とじる</button>';
+    html += '</div>';
+    html += '<div class="cursor-row"><span class="cursor" aria-hidden="true">▼</span></div>';
+    scrollPaper.innerHTML = html;
+    var lineEl = scrollPaper.querySelector("#scrollLine");
+    if(lineEl) lineEl.href = LINE_SHARE + encodeURIComponent(buildScrollText());
+  }
+  function openScroll(){
+    sfx("tap");
+    hideAnimalBubble(true);
+    renderScroll();
+    scrollOverlay.hidden = false;
+    scrollOverlay.scrollTop = 0;
+    updateBodyLock();
+    if(doneCount() >= 16 && !scrollCelebrated){
+      scrollCelebrated = true;
+      confetti(26);
+    }
+  }
+  function closeScroll(){
+    scrollOverlay.hidden = true;
+    updateBodyLock();
+  }
+
+  /* =========================================================
+     とつぜんの あるあるイベント（はすすはすぴタイプ別 + あるある解説）
+     ========================================================= */
+  var EVENTS = {
+    hsshsp: [
+      { id:"hsshsp_1", emoji:"🎒",
+        text:"新しい冒険に ワクワク 飛び出した！\n…が、30分後に バッテリーが 20% に なった！",
+        choices:[
+          { label:"☕ ひとりで充電", outcome:"HPかいふく！ 回復のプロやね！⚡" },
+          { label:"🔥 気合いで突っ走る", outcome:"こうきしんMAX！ …あとで3時間ねよう😴" }
+        ],
+        insight:"HSS型HSPは ワクワクへの ブーストが 強いぶん、神経の バッテリーも はやく 減りやすい。\n予定の あいまに「ひとりで 休む 10分」を 先に 決めておくと、楽しく 走りきれるよ。" },
+      { id:"hsshsp_2", emoji:"🔔",
+        text:"通知音が ぴろん♪ と鳴った。\n…気になって、頭の中で 会議が 始まった！",
+        choices:[
+          { label:"📵 いったん伏せる", outcome:"平和が かえってきた！ 心の静けさ Lv.UP🌙" },
+          { label:"👀 3秒だけ見る", outcome:"3秒のつもりが…30分。今日はもう おしまい！🍵" }
+        ],
+        insight:"すぐ反応する 好奇心と、気になって 考えずに いられない 繊細さの 両方から 起きる あるある。\n通知は「あとで 見る」と 決めておくと、頭の 会議が はじまりにくいよ。" },
+      { id:"hsshsp_3", emoji:"📝",
+        text:"『完璧な計画』を 立てた！\n翌日、やる気の 賞味期限が 切れていた。",
+        choices:[
+          { label:"🌿 今日は3割でOK", outcome:"ゆるっと前進！ 0より えらい！🌱" },
+          { label:"✨ 新しい計画を練る", outcome:"わくわくは タダ！ 計画づくりも 冒険のうち📐" }
+        ],
+        insight:"やる気は「計画した瞬間」に ピークが きやすいタイプ。\n計画は 小さく 3つに 分けて、1つ できたら えらぶ くらいが ちょうどいいよ。" },
+      { id:"hsshsp_4", emoji:"🎪",
+        text:"面白そうな イベントを 3つ 見つけた。\n…全部 同じ日だ！",
+        choices:[
+          { label:"🎯 ひとつに しぼる", outcome:"選んだら 全力で 楽しもう！🎟️" },
+          { label:"🗓️ どれも あきらめない", outcome:"体力の配分は…冒険者の知恵に おまかせ！🪄" }
+        ],
+        insight:"好奇心が いっぱいで、全部 魅力的に 見えるから。\n「いちばん ワクワクする 1つ」を 選ぶと、あとで 後悔が すくなくて すむよ。" },
+      { id:"hsshsp_5", emoji:"🍃",
+        text:"賑やかな 宴会のあと、急に しーん…。\nえ、今の 私 どっち？",
+        choices:[
+          { label:"🛋️ ひとりで ぼーっとする", outcome:"切りかえ完了！ じぶんに もどる時間🌙" },
+          { label:"🎵 音楽を かける", outcome:"気分を チャージ！ 明日も たのしく🎧" }
+        ],
+        insight:"外で はしゃぐ 自分も、ひとりに もどる 自分も、どちらも ほんものの じぶん。\n帰ったら まず「ひとりで ぼーっと する 時間」を とると、切りかえが スムーズだよ。" }
+    ],
+    hsp: [
+      { id:"hsp_1", emoji:"🌳",
+        text:"木かげの ベンチを 見つけた。\n…ここ、すごく 落ち着く。",
+        choices:[
+          { label:"🪑 しばらく 腰かける", outcome:"HPが じんわり 回復。木かげの 達人🌿" },
+          { label:"📷 景色を メモする", outcome:"小さな きづきが 宝物に。観察力 Lv.UP👀" }
+        ],
+        insight:"静かな 場所で 気持ちが ゆるむのは、繊細な センサーが 休める 場所を 知っているから。\nお気に入りの「安心スポット」を 2〜3こ 決めておくと、疲れたときに すぐ 回復できるよ。" },
+      { id:"hsp_2", emoji:"🔇",
+        text:"大きな音が して、びっくりした。\n…でも、もう 落ち着いてきた。",
+        choices:[
+          { label:"🌬️ ゆっくり 深呼吸", outcome:"だいじょうぶ、ちゃんと もどれたね🍵" },
+          { label:"🎧 静かな音に きりかえる", outcome:"自分の ペースに へんかん完了🌙" }
+        ],
+        insight:"大きな音に びっくりするのは、危険を 早く 見つける 大切な センサーのはたらき。\nゆっくり 息を はくと、体が「もう だいじょうぶ」と わかっていくよ。" },
+      { id:"hsp_3", emoji:"☁️",
+        text:"空の 雲が ゆっくり 流れてる。\n…なんだか いい。",
+        choices:[
+          { label:"☕ 何もしないを 楽しむ", outcome:"なにもしないも 立派な クエスト✨" },
+          { label:"✏️ 心に うかんだことを 書く", outcome:"心の お掃除完了。すっきり📖" }
+        ],
+        insight:"ぼーっと 景色を 見る時間は、頭の 情報を 整理する 大事な 充電時間。\n「何もしない 時間」も 予定に 入れておくと、罪悪感なく 休めるよ。" },
+      { id:"hsp_4", emoji:"🎁",
+        text:"思ってもない やさしい言葉を もらった。\n…じーん。",
+        choices:[
+          { label:"💌 その気持ちを かみしめる", outcome:"あたたかい 気持ちは ずっと 残るよ💗" },
+          { label:"🌸 お返しを 考えてみる", outcome:"やさしさは ぐるぐる まわる🌸" }
+        ],
+        insight:"やさしい 言葉は 心に 深く しみやすく、忘れにくい 宝物に なる。\nうれしかった 言葉は メモに のこしておくと、落ち込んだ日に 力を もらえるよ。" },
+      { id:"hsp_5", emoji:"🛏️",
+        text:"人に 合わせすぎて、ちょっと つかれたな…。",
+        choices:[
+          { label:"🌙 今日は 早めに おやすみ", outcome:"休息も 冒険の 一部。おつかれさま🌛" },
+          { label:"🙋 ひとつだけ 正直に いってみる", outcome:"自分の 気持ち、ちゃんと 届いたね🌱" }
+        ],
+        insight:"相手に 合わせようと がんばりすぎた 合図かも。\n「今日は ここまで」と 先に 区切りを 決めておくと、遠慮せず 休めるよ。" }
+    ],
+    hss: [
+      { id:"hss_1", emoji:"💎",
+        text:"キラキラの 宝箱を 見つけた！\n…開ける前に、別の 宝箱も 見えてきた！",
+        choices:[
+          { label:"🗺️ ひとつずつ 開ける", outcome:"コツコツが 実を結ぶ。発見 Lv.UP✨" },
+          { label:"🏃 次の村へ ひとっ飛び！", outcome:"フットワーク 軽やか！ ま、いっか 戻ろう🎒" }
+        ],
+        insight:"面白いものが 目に入ると すぐ 反応する 好奇心の なせるわざ。\n「いま 開けている 宝箱」に 印を つけておくと、迷子に ならないよ。" },
+      { id:"hss_2", emoji:"🗻",
+        text:"次の村が 見えてきた！\n…あれ、いま いる村の クエスト まだ 途中だ。",
+        choices:[
+          { label:"✅ いまの村を まず クリア", outcome:"やりとげた！ 達成感 MAX🏅" },
+          { label:"🌀 両方 いっぺんに はじめる", outcome:"好奇心の 爆走！ たまには 地図を 見よう🧭" }
+        ],
+        insight:"先の 楽しいことに 気持ちが 引っぱられやすい タイプ。\n「ひとつ 終わったら 次」と 順番を 決めると、達成感が ちゃんと たまるよ。" },
+      { id:"hss_3", emoji:"🎢",
+        text:"新しいこと はじめた！\n…3日目、もう 次の 新しいことが 気になる。",
+        choices:[
+          { label:"🔥 いまのを あと1日 つづける", outcome:"つづいた！ それだけで 大金星🌟" },
+          { label:"🎨 気になる方も のぞいてみる", outcome:"好奇心は 止まらない！ 広がる じぶんの地図🗺️" }
+        ],
+        insight:"新しいことの ワクワクは、始めた 瞬間が いちばん 強い。\n「あと1日」の ルールを つけると、続いた 実感が 次の 自信に つながるよ。" },
+      { id:"hss_4", emoji:"🎁",
+        text:"ワクワクが いっぱいで、今日は もう 頭が いっぱい！",
+        choices:[
+          { label:"📜 とりあえず メモに にげる", outcome:"メモは 最高の 魔法の書！ あとで ゆっくり📖" },
+          { label:"💤 ひと眠りして から 考える", outcome:"明日の じぶんに パス！ それも 立派な 作戦😴" }
+        ],
+        insight:"ワクワクが いっぱいだと、頭の中が いっぱいに なりやすい。\n思いついたことは すぐ メモに 出して 頭の 外に おくと、すっきり 休めるよ。" }
+    ],
+    balance: [
+      { id:"balance_1", emoji:"🔥",
+        text:"たき火の まわりで、みんなの 話が はずんでいる。\n…いい時間だ。",
+        choices:[
+          { label:"🍵 お茶を いれて まわす", outcome:"ほっとする ひと息。やさしさ＋1🍵" },
+          { label:"👂 みんなの 話を 聞き上手に", outcome:"安心を くばる 名人だね✨" }
+        ],
+        insight:"人が 集まる あたたかい 輪が 心地いいのは、バランス力のある 人ならでは。\nお茶を いれる ひとてまが、みんなの 安心に つながるよ。" },
+      { id:"balance_2", emoji:"🗺️",
+        text:"地図を 広げた。\n…近道さえ あれば、どこへだって いけそう。",
+        choices:[
+          { label:"🚶 自分の ペースで 進む", outcome:"マイペースが いちばん つよい！🛡️" },
+          { label:"⚖️ のんびり ルートを 選ぶ", outcome:"ゆっくり 着くのも いい旅。景色も たのしんで🌼" }
+        ],
+        insight:"無理なく 進める ペースを 自然に 選べるのが 強み。\n近道に こだわらず「楽しい ルート」を 選ぶと、旅そのものが ごほうびに なるよ。" },
+      { id:"balance_3", emoji:"🏕️",
+        text:"旅の 仲間が 迷っている。\n…どうやって 助けよう？",
+        choices:[
+          { label:"💡 そっと ヒントを 出す", outcome:"えらい！ 見守る やさしさ💗" },
+          { label:"🧭 いっしょに 地図を 見る", outcome:"ひとりじゃない！ チームワーク＋1🤝" }
+        ],
+        insight:"まわりを よく 見ていて、さりげなく 助けられる 人。\n「答えを 教える」より「いっしょに 考える」が、相手の 力も のばすよ。" },
+      { id:"balance_4", emoji:"🛤️",
+        text:"今日も コツコツ 歩いた。\n…気づけば だいぶ 先まで 来ていた！",
+        choices:[
+          { label:"🌟 ここまで来た じぶんを ほめる", outcome:"自分みがきの 達人！ じぶんポイント＋100✨" },
+          { label:"🌱 明日も 同じ ペースで", outcome:"安定の 旅人は つよい！🐢" }
+        ],
+        insight:"コツコツ 続けられるのは、大きな 才能。\n進んだ 距離は 見えにくいから、ときどき 振り返って 自分を ほめてあげてね。" }
+    ],
+    general: [
+      { id:"general_1", emoji:"🎒",
+        text:"ぶんぶん 散歩していたら、見覚えのない 道に でた。\n…これは もしや 冒険？",
+        choices:[
+          { label:"🧭 地図を たしかめる", outcome:"地図は 冒険の 味方！ たのしくなってきた✨" },
+          { label:"🚶 そのまま 歩いてみる", outcome:"寄り道も 冒険のうち！ 発見＋1🌿" }
+        ],
+        insight:"見慣れない 道に ワクワクするのは、好奇心が ちゃんと はたらいている しるし。\n迷ったら 地図を 見る。安心して 冒険を 楽しめるよ。" },
+      { id:"general_2", emoji:"✨",
+        text:"鏡の前で 立ち止まった。\n…なんだか 今日の じぶん、ちょっと いいかも？",
+        choices:[
+          { label:"📸 その気分を メモする", outcome:"じぶんの いいところ 保存完了🗒️" },
+          { label:"💗 じぶんに やさしく する", outcome:"やさしさの 花が さいたね！🌸" }
+        ],
+        insight:"自分を ちょっと いいかもと 思える 瞬間は、自己理解の 大切な 第一歩。\nその 気分を メモして おくと、落ち込んだときの 味方に なるよ。" },
+      { id:"general_3", emoji:"🔮",
+        text:"『じぶんって なにタイプ？』って 考えてみた。\n…まずは はすすはすぴ診断を 受けてみる？",
+        choices:[
+          { label:"🌙✨ 診断に いってみる", outcome:"はじまりの広場で 待ってるよ！⛩️" },
+          { label:"🍵 今日は のんびりする", outcome:"それも いい！ 知りたいときが いいときだよ🌿" }
+        ],
+        insight:"「じぶんって なにタイプ？」と 思ったら、それは 自分を 知りたい サイン。\nはすすはすぴ診断は 3分で できるから、気が 向いたときに のぞいてみてね。" },
+      { id:"general_4", emoji:"🗺️",
+        text:"この地図、まだ まっしろな ところが たくさん ある。\n…全部 まわったら どうなるんだろう？",
+        choices:[
+          { label:"🌟 コツコツ 進む", outcome:"一歩ずつで じゅうぶん！ じぶんの地図が うまっていく📜" },
+          { label:"🎲 気になる ばしょから", outcome:"気になる方から 行こう！ ワクワクが いちばんの 道しるべ✨" }
+        ],
+        insight:"まだ 知らない じぶんが たくさん ある、ということ。\n全部 まわらなくて 大丈夫。気になる ひとつから はじめるのが いちばん。"
+      }
+    ]
+  };
+
+  function poolKeyForCheck(key){
+    if(!key) return "general";
+    if(key === "hse_hss" || key === "intro_hss") return "hsshsp";
+    if(key === "social_hsp" || key === "pure_hsp") return "hsp";
+    if(key === "pure_hss") return "hss";
+    if(key === "balance") return "balance";
+    return "general";
+  }
+  function pickEvent(poolKey){
+    var pool = EVENTS[poolKey] || EVENTS.general;
+    var unseen = pool.filter(function(ev){ return !state.questEvents["ev:" + ev.id]; });
+    var list = unseen.length ? unseen : pool;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+  function triggerEncounter(milestoneN){
+    if(!nameOverlay.hidden) return;
+    var ck = effectiveCheck();
+    var poolKey = ck ? poolKeyForCheck(ck.key) : "general";
+    var ev = pickEvent(poolKey);
+    state.questEvents["ev:" + ev.id] = 1;
+    if(milestoneN != null) state.questEvents["ms:" + milestoneN] = 1;
+    saveAll();
+    openEncounter(ev, milestoneN);
+  }
+  function openEncounter(ev, milestoneN){
+    encKicker.textContent = milestoneN != null ? ("🎉 Lv." + milestoneN + " きねん！ とつぜんの あるあるイベント！") : "🎲 ひとやすみ あるあるイベント！";
+    encEmoji.textContent = ev.emoji;
+    encText.textContent = ev.text;
+    encOutcome.hidden = true;
+    encChoices.hidden = false;
+    encChoices.innerHTML = "";
+    encInsight.hidden = true;
+    encInsight.innerHTML = "";
+    encInsightBtn.textContent = "📖 あるある解説を読む";
+    ev.choices.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice enc-choice";
+      b.textContent = c.label;
+      b.addEventListener("click", function(){
+        sfx("clear");
+        encChoices.hidden = true;
+        encOutcome.hidden = false;
+        encOutcomeText.textContent = c.outcome;
+        encInsight.hidden = true;
+        encInsightBtn.textContent = "📖 あるある解説を読む";
+        encInsight.innerHTML = "";
+        if(ev.insight){
+          String(ev.insight).split("\n").forEach(function(line){
+            var p = document.createElement("p");
+            p.textContent = line;
+            encInsight.appendChild(p);
+          });
+        }
+        try{ encInsightBtn.focus(); }catch(e){}
+      });
+      encChoices.appendChild(b);
+    });
+    encOverlay.hidden = false;
+    updateBodyLock();
+    sfx("unknown");
+  }
+  function closeEncounter(){
+    encOverlay.hidden = true;
+    updateBodyLock();
+  }
+  var MILESTONES = [1, 3, 6, 10, 13];
+  function maybeMilestone(n, prev){
+    if(MILESTONES.indexOf(n) < 0) return;
+    var key = "ms:" + n;
+    if(state.questEvents[key]) return;
+    state.questEvents[key] = 1;
+    saveAll();
+    setTimeout(function(){ triggerEncounter(n); }, 1500);
+  }
+
+  /* =========================================================
+     なまえ入力
+     ========================================================= */
+  function updateNameModalCopy(){
+    var titleEl = $("nameTitle"), subEl = $("nameSub"), saveBtn = $("nameSave"), kickerEl = $("nameKicker"), cancelBtn = $("nameCancel");
+    if(nameEditMode){
+      kickerEl.textContent = "🏠 案内所の ふくろう";
+      titleEl.textContent = "なまえの へんこう";
+      subEl.textContent = "いまの なまえを かえられるよ。";
+      saveBtn.textContent = "ほぞんする";
+      cancelBtn.hidden = false;
+    } else {
+      kickerEl.textContent = "🏠 案内所の ふくろう";
+      titleEl.textContent = "ぼうけんしゃの なまえは？";
+      subEl.textContent = "「じぶんのまきもの」に のる なまえだよ。あとから いつでも かえられるよ！";
+      saveBtn.textContent = "はじめる！";
+      cancelBtn.hidden = true;
+    }
+  }
+  function openNameModal(edit){
+    nameEditMode = !!edit;
+    nameInput.value = state.name || "";
+    nameErr.hidden = true;
+    updateNameModalCopy();
+    nameOverlay.hidden = false;
+    updateBodyLock();
+    setTimeout(function(){ try{ nameInput.focus(); }catch(e){} }, 70);
+  }
+  function closeNameModal(){
+    nameOverlay.hidden = true;
+    updateBodyLock();
+  }
+  function submitName(){
+    var v = nameInput.value.replace(/^\s+|\s+$/g, "").slice(0, 20);
+    if(!v){
+      nameErr.hidden = false;
+      nameInput.classList.remove("shake");
+      void nameInput.offsetWidth;
+      nameInput.classList.add("shake");
+      try{ nameInput.focus(); }catch(e){}
+      return;
+    }
+    var wasEmpty = !state.name.trim();
+    state.name = v;
+    saveAll();
+    closeNameModal();
+    renderHero(doneCount());
+    renderStats();
+    sfx("clear");
+    if(wasEmpty){ toast("ようこそ、" + v + "！ 島へ ようこそ🗺️"); }
+    else { toast("なまえを「" + v + "」に かえたよ✏️"); }
+    if(activeShrineId) updateModalAuto(activeShrineId);
+    scheduleLayout();
+  }
+
+  /* =========================================================
+     復元ドロワー（全体）
+     ========================================================= */
+  function openRestoreDrawer(){
+    sfx("tap");
+    hideAnimalBubble(true);
+    $("globalRestoreText").value = "";
+    $("globalRestoreTarget").value = "";
+    restoreOverlay.hidden = false;
+    updateBodyLock();
+  }
+  function closeRestoreDrawer(){
+    restoreOverlay.hidden = true;
+    updateBodyLock();
+  }
+  function buildRestoreTargets(){
+    var sel = $("globalRestoreTarget");
+    if(!sel || sel.getAttribute("data-built") === "1") return;
+    var html = '<option value="">— えらぶ —</option>';
+    TESTS.forEach(function(t){
+      html += '<option value="' + t.id + '">' + pad2(t.n) + '. ' + esc(t.short) + '</option>';
+    });
+    html += '<option value="' + BONUS.id + '">おまけ. ' + esc(BONUS.short) + '</option>';
+    sel.innerHTML = html;
+    sel.setAttribute("data-built", "1");
+  }
+
+  /* =========================================================
+     オーバーレイのスクロールロック
+     ========================================================= */
+  function updateBodyLock(){
+    var any = !nameOverlay.hidden || !shrineOverlay.hidden || !scrollOverlay.hidden || !encOverlay.hidden || !fallbackBox.hidden || !restoreOverlay.hidden;
+    document.body.classList.toggle("modal-open", any);
+  }
+
+  /* =========================================================
+     全体リフレッシュ
+     ========================================================= */
+  function refreshAll(opts){
+    opts = opts || {};
+    autoResults = readAllAuto();
+    var n = doneCount();
+    var prev = prevLevel;
+    renderHero(n);
+    renderStats();
+    renderMap();
+    if(activeShrineId) updateModalAuto(activeShrineId);
+    var leveled = false, completed = false;
+    if(prev === null){
+      prevLevel = n;
+    } else if(n > prev){
+      leveled = true;
+      prevLevel = n;
+      if(!opts.silentSound){
+        if(n >= 16 && prev < 16){
+          completed = true;
+          levelUpPopup("レベルアップ！ Lv.16", "じぶんマスター 👑 まきものが かんせい！");
+          sfx("complete");
+          confetti(42);
+        } else {
+          levelUpPopup("レベルアップ！", "Lv." + n + " になった！🎉");
+          sfx("levelup");
+        }
+      }
+      var hopId = opts.hopId || latestClearedId();
+      if(hopId) moveHeroTo(hopId, true);
+      if(!opts.noMilestone) maybeMilestone(n, prev);
+    } else if(n < prev){
+      prevLevel = n;
+    }
+    if(!scrollOverlay.hidden) renderScroll();
+    scheduleLayout();
+    return { leveled: leveled, completed: completed, n: n };
+  }
+  function externalRefresh(){
+    loadAll();
+    sfxEnabled = (state.sfx !== "off");
+    applySfxUI();
+    refreshAll({});
+    if(activeShrineId) syncShrineModal(activeShrineId);
+  }
+  function applySfxUI(){
+    sfxBtn.textContent = sfxEnabled ? "🔊 音 ON" : "🔇 音 OFF";
+    sfxBtn.setAttribute("aria-pressed", sfxEnabled ? "true" : "false");
+  }
+
+  /* =========================================================
+     リセット
+     ========================================================= */
+  function resetQuest(){
+    if(!confirm("島の きろく（なまえ・チェック・メモ・ステータス・どんぐり）を すべて消します。よろしいですか？\n（テスト本体に 保存された けっかは そのまま 残るので、自動取得の チェックは のこります）")) return;
+    state = freshState();
+    state.sfx = sfxEnabled ? "on" : "off";
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    try{ localStorage.removeItem(STATUS_BACKUP_KEY); }catch(e){}
+    saveAll();
+    prevLevel = null;
+    heroTargetId = null;
+    lastHeroKey = "";
+    scrollCelebrated = false;
+    closeShrine();
+    closeScroll();
+    closeEncounter();
+    closeRestoreDrawer();
+    refreshAll({ silentSound: true, noMilestone: true });
+    prevLevel = doneCount();
+    if(!state.name.trim()) openNameModal(false);
+    toast("リセットしました");
+  }
+
+  /* =========================================================
+     イベント結び
+     ========================================================= */
+  function bindEvents(){
+    sfxBtn.addEventListener("click", function(){
+      sfxEnabled = !sfxEnabled;
+      state.sfx = sfxEnabled ? "on" : "off";
+      saveAll();
+      applySfxUI();
+      if(sfxEnabled){ unlockAudio(); sfx("clear"); toast("🔊 おとを ON にしたよ"); }
+      else { toast("🔇 おとを けしたよ"); }
+    });
+    $("editNameBtn").addEventListener("click", function(){ sfx("tap"); openNameModal(true); });
+    $("scrollBtn").addEventListener("click", function(){ openScroll(); });
+    $("itemsLink").addEventListener("click", function(){ sfx("tap"); });
+    $("eventBtn").addEventListener("click", function(){ sfx("tap"); triggerEncounter(null); });
+    $("restoreBtn").addEventListener("click", function(){ openRestoreDrawer(); });
+    $("resetBtn").addEventListener("click", function(){ sfx("tap"); resetQuest(); });
+
+    /* ミニマップ：なめらかに ジャンプ */
+    var areas = document.querySelectorAll(".mini-area");
+    for(var a = 0; a < areas.length; a++){
+      (function(btn){
+        btn.addEventListener("click", function(){
+          sfx("tap");
+          var target = btn.getAttribute("data-target");
+          var elx = target ? $(target) : null;
+          if(!elx) return;
+          try{
+            elx.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+          }catch(e){ elx.scrollIntoView(); }
+        });
+      })(areas[a]);
+    }
+
+    /* なまえ */
+    $("nameSave").addEventListener("click", submitName);
+    $("nameCancel").addEventListener("click", function(){ sfx("tap"); closeNameModal(); });
+    nameInput.addEventListener("keydown", function(ev){
+      if(ev.key === "Enter"){ ev.preventDefault(); submitName(); }
+    });
+    nameInput.addEventListener("input", function(){ if(!nameErr.hidden) nameErr.hidden = true; });
+
+    /* ばしょ モーダル */
+    $("shrineClose").addEventListener("click", function(){ sfx("tap"); closeShrine(); });
+    shrineOverlay.addEventListener("click", function(ev){ if(ev.target === shrineOverlay) closeShrine(); });
+    choiceBtns.forEach(function(b){
+      b.addEventListener("click", function(){
+        if(!activeShrineId) return;
+        choose(activeShrineId, b.getAttribute("data-choice"));
+      });
+    });
+    memoToggle.addEventListener("click", function(){
+      memoOpen = !memoOpen;
+      if(!activeShrineId) return;
+      var t = findShrine(activeShrineId);
+      sfx("tap");
+      syncMemoWrap(t);
+      if(memoOpen){ try{ shrineMemo.scrollIntoView({ block: "nearest" }); }catch(e){} }
+    });
+    btnHaveResult.addEventListener("click", function(){
+      if(!activeShrineId) return;
+      sfx("tap");
+      memoOpen = true;
+      syncMemoWrap(findShrine(activeShrineId));
+      try{ shrineMemo.scrollIntoView({ block: "nearest", behavior: prefersReduced() ? "auto" : "smooth" }); }catch(e){}
+      setTimeout(function(){ try{ shrineMemo.focus(); }catch(e){} }, 180);
+    });
+    btnNoResult.addEventListener("click", function(){
+      if(!activeShrineId) return;
+      sfx("tap");
+      var t = findShrine(activeShrineId);
+      updateAsk(t);
+      askBox.hidden = !askBox.hidden;
+    });
+    askCopy.addEventListener("click", function(){
+      if(!activeShrineId) return;
+      updateAsk(findShrine(activeShrineId));
+      sfx("copy");
+      copyText(askText.textContent, "メッセージを コピーしたよ！ しょこさんへ LINEで おくってね📮");
+    });
+    askLine.addEventListener("click", function(){ sfx("tap"); });
+    sosCopy.addEventListener("click", function(){
+      if(!activeShrineId) return;
+      updateSos(findShrine(activeShrineId));
+      sfx("copy");
+      copyText(sosText.textContent, "SOSメッセージを コピーしたよ！ しょこさんへ LINEで おくってね📮");
+    });
+    sosLine.addEventListener("click", function(){ sfx("tap"); });
+    shrineGo.addEventListener("click", function(){ sfx("tap"); });
+
+    typeGrid.addEventListener("click", function(ev){
+      var el = ev.target;
+      var tbtn = null;
+      while(el && el !== typeGrid){
+        if(el.getAttribute && el.getAttribute("data-type")){ tbtn = el; break; }
+        el = el.parentNode;
+      }
+      if(!tbtn) return;
+      pickType(tbtn.getAttribute("data-type"));
+    });
+
+    shrineMemo.addEventListener("input", function(){
+      if(!activeShrineId) return;
+      var t = findShrine(activeShrineId);
+      var v = shrineMemo.value;
+      state.memo[t.id] = v;
+      var becameDone = false;
+      if(v.replace(/\s/g, "") !== ""){
+        if(t.bonus){
+          if(state.questStatus[t.id] !== "done"){ state.questStatus[t.id] = "done"; becameDone = true; }
+        } else if(!isCleared(t)){
+          state.state[t.id] = true;
+          state.questStatus[t.id] = "done";
+          becameDone = true;
+          if(t.id === "check"){
+            var kk = keyFromLabel(v);
+            if(kk) state.typeCheck = kk;
+          }
+        } else if(t.id === "check"){
+          var kk2 = keyFromLabel(v);
+          if(kk2) state.typeCheck = kk2;
+        }
+      }
+      saveAll();
+      if(becameDone){
+        var res = refreshAll({ hopId: t.id });
+        if(!res.leveled) toast("✅ きろくしたよ！");
+      } else {
+        renderMap();
+        scheduleLayout();
+      }
+      if(t.id === "check") renderTypeBtns();
+    });
+
+    shrineRestoreToggle.addEventListener("click", function(){
+      sfx("tap");
+      shrineRestoreBox.hidden = !shrineRestoreBox.hidden;
+      if(!shrineRestoreBox.hidden){ try{ shrineRestoreText.focus(); }catch(e){} }
+    });
+    shrineRestoreGo.addEventListener("click", function(){
+      sfx("tap");
+      var res = applyRestore(shrineRestoreText.value, activeShrineId);
+      if(res && res.ok){
+        shrineRestoreText.value = "";
+        shrineRestoreBox.hidden = true;
+        if(activeShrineId) syncShrineModal(activeShrineId);
+      }
+    });
+
+    /* まきもの */
+    $("scrollCloseX").addEventListener("click", function(){ sfx("tap"); closeScroll(); });
+    scrollOverlay.addEventListener("click", function(ev){ if(ev.target === scrollOverlay) closeScroll(); });
+    scrollPaper.addEventListener("click", function(ev){
+      var elx = ev.target;
+      var act = null;
+      while(elx && elx !== scrollPaper){
+        if(elx.getAttribute && elx.getAttribute("data-action")){ act = elx; break; }
+        elx = elx.parentNode;
+      }
+      if(!act) return;
+      var ac = act.getAttribute("data-action");
+      if(ac === "copy"){
+        sfx("copy");
+        copyText(buildScrollText(), "まきものを コピーしたよ！ しょこさんへ LINEで おくってね📜");
+      } else if(ac === "line"){
+        sfx("tap");
+        var lineEl = scrollPaper.querySelector("#scrollLine");
+        if(lineEl) lineEl.href = LINE_SHARE + encodeURIComponent(buildScrollText());
+      } else if(ac === "restore"){
+        openRestoreDrawer();
+      } else if(ac === "close"){
+        sfx("tap");
+        closeScroll();
+      }
+    });
+
+    /* 復元ドロワー */
+    $("restoreClose").addEventListener("click", function(){ sfx("tap"); closeRestoreDrawer(); });
+    $("restoreClose2").addEventListener("click", function(){ sfx("tap"); closeRestoreDrawer(); });
+    restoreOverlay.addEventListener("click", function(ev){ if(ev.target === restoreOverlay) closeRestoreDrawer(); });
+    $("globalRestoreGo").addEventListener("click", function(){
+      sfx("tap");
+      var res = applyRestore($("globalRestoreText").value, $("globalRestoreTarget").value);
+      if(res && res.ok){
+        $("globalRestoreText").value = "";
+        $("globalRestoreTarget").value = "";
+        closeRestoreDrawer();
+      }
+    });
+
+    /* あるあるイベント */
+    encInsightBtn.addEventListener("click", function(){
+      sfx("tap");
+      encInsight.hidden = !encInsight.hidden;
+      encInsightBtn.textContent = encInsight.hidden ? "📖 あるある解説を読む" : "📖 あるある解説をとじる";
+    });
+    encOk.addEventListener("click", function(){ sfx("tap"); closeEncounter(); });
+    encOverlay.addEventListener("click", function(ev){ if(ev.target === encOverlay) closeEncounter(); });
+
+    /* あるく どうぶつ */
+    strollers.forEach(function(btn){
+      btn.addEventListener("click", function(){ onAnimalClick(btn); });
+    });
+    mapArea.addEventListener("pointerdown", function(ev){
+      if(animalBubble.hidden) return;
+      var t = ev.target;
+      var inBubble = animalBubble.contains(t);
+      var inAnimal = !!(t.closest && t.closest(".stroller"));
+      if(!inBubble && !inAnimal) hideAnimalBubble(true);
+    });
+
+    $("fallbackClose").addEventListener("click", function(){ fallbackBox.hidden = true; updateBodyLock(); });
+    fallbackBox.addEventListener("click", function(ev){ if(ev.target === fallbackBox){ fallbackBox.hidden = true; updateBodyLock(); } });
+
+    document.addEventListener("keydown", function(ev){
+      if(ev.key !== "Escape") return;
+      if(!fallbackBox.hidden){ fallbackBox.hidden = true; updateBodyLock(); return; }
+      if(!encOverlay.hidden){ closeEncounter(); return; }
+      if(!nameOverlay.hidden){ if(nameEditMode) closeNameModal(); return; }
+      if(!restoreOverlay.hidden){ closeRestoreDrawer(); return; }
+      if(!shrineOverlay.hidden){ closeShrine(); return; }
+      if(!scrollOverlay.hidden){ closeScroll(); return; }
+    });
+
+    document.addEventListener("pointerdown", unlockAudio, { passive:true });
+    document.addEventListener("keydown", unlockAudio, { passive:true });
+
+    var resizeTimer = null;
+    window.addEventListener("resize", function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(scheduleLayout, 140);
+    });
+    window.addEventListener("orientationchange", function(){ setTimeout(scheduleLayout, 250); });
+    var sampleImg = $("sampleImg");
+    if(sampleImg){
+      sampleImg.addEventListener("load", function(){ scheduleLayout(); });
+      sampleImg.addEventListener("error", function(){ scheduleLayout(); });
+    }
+  }
+
+  function init(){
+    loadAll();
+    if(state.sfx === "on") sfxEnabled = true;
+    else if(state.sfx === "off") sfxEnabled = false;
+    applySfxUI();
+    buildRestoreTargets();
+    buildMap();
+    bindEvents();
+    prevLevel = null;
+    refreshAll({ silentSound: true, noMilestone: true });
+    prevLevel = doneCount();
+    heroTargetId = latestClearedId() || TESTS[0].id;
+    scheduleLayout();
+    setTimeout(scheduleLayout, 120);
+    setTimeout(scheduleLayout, 400);
+    window.addEventListener("load", function(){ setTimeout(scheduleLayout, 60); });
+
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState === "visible") externalRefresh();
+    });
+    window.addEventListener("focus", externalRefresh);
+    window.addEventListener("pageshow", function(){ externalRefresh(); });
+    window.addEventListener("storage", function(ev){
+      if(ev && ev.key !== null && ev.key !== STORE_KEY && ev.key !== SFX_KEY && ev.key !== STATUS_BACKUP_KEY && !isAutoKey(ev.key)) return;
+      externalRefresh();
+    });
+
+    if(!state.name.trim()){ openNameModal(false); }
+  }
+
+  /* 動作確認用（画面には影響しない） */
+  window.__questDebug = {
+    parse: function(id, rawText){
+      var map = {
+        bigfive: parseBigfive, egogram: parseEgogram, attachment: parseAttachment,
+        disc: parseDisc, tki: parseTki, decision: parseDecision, coping: parseCoping,
+        vak: parseVak, resilience: parseResilience, selfesteem: parseSelfEsteem,
+        eq: parseEq, motivation: parseMotivation
+      };
+      if(id === "check") return checkStats();
+      if(!map[id]) return null;
+      try{ return map[id](rawText); }catch(e){ return { error: String(e) }; }
+    },
+    stats: computeStats,
+    scrollText: buildScrollText,
+    encodeQuest: function(obj){ return "SHOKO_QUEST:" + b64EncodeUtf8(JSON.stringify(obj)); },
+    decodeQuest: function(str){ var m = String(str).match(/SHOKO_QUEST[:：]\s*([A-Za-z0-9+/=_\-\s]+)/); return m ? JSON.parse(b64DecodeUtf8(m[1])) : null; },
+    restore: function(raw, targetId){ return applyRestore(raw, targetId || null); },
+    statusOf: function(id){ var t = findShrine(id); return t ? statusOf(t) : null; },
+    openShrine: function(id){ moveHeroTo(id, true); openShrine(id); },
+    openEvent: function(){ triggerEncounter(null); },
+    openScroll: function(){ openScroll(); },
+    refresh: function(){ refreshAll({ silentSound: true }); },
+    doneCount: function(){ return doneCount(); }
+  };
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
