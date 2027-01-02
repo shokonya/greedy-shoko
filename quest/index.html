@@ -573,6 +573,28 @@
     .uw-tabs{grid-template-columns:repeat(4, minmax(0,1fr));}
   }
 
+  /* ---------- 📦 世界のうらない コード（SHOKO_WORLD: コピー＆復元） ---------- */
+  .uw-code-box{
+    margin:0 0 10px; padding:8px 8px 8px; border-radius:14px; min-width:0;
+    background:linear-gradient(180deg,#fffdf2,#fff6d9); border:2px solid #e3bf5f;
+    box-shadow:0 2px 0 rgba(170,130,40,.18);
+  }
+  .uw-code-copy{width:100%; min-width:0; min-height:44px; margin:0; font-size:12.5px; line-height:1.3; white-space:normal; overflow-wrap:anywhere;}
+  .uw-code-restore{display:flex; align-items:stretch; gap:5px; margin:6px 0 0; min-width:0;}
+  .uw-code-input{
+    flex:1 1 auto; width:auto; min-width:0; height:38px; padding:0 8px;
+    border:1.5px solid #c9a64e; border-radius:10px; background:#fff; color:#4a3a14;
+    font-family:inherit; font-size:11.5px; line-height:1.2;
+  }
+  .uw-code-input:focus{outline:none; border-color:#a8832c; box-shadow:0 0 0 3px rgba(200,160,60,.22);}
+  .uw-code-input::placeholder{color:#9a8a5c; font-size:10.5px;}
+  .uw-code-apply{flex:0 0 auto; min-width:0; min-height:38px; margin:0; padding:4px 9px; font-size:11.5px; border-radius:10px; white-space:nowrap;}
+  .uw-code-note{margin:5px 0 0; font-size:10px; font-weight:800; color:#7a6420; line-height:1.5; text-align:left; overflow-wrap:anywhere;}
+  @media (max-width:359px){
+    .uw-code-restore{flex-direction:column;}
+    .uw-code-apply{width:100%;}
+  }
+
   .uw-panel[hidden], .uw-world[hidden]{display:none !important;}
   .uw-world{min-width:0;}
   .uw-form{
@@ -1607,6 +1629,15 @@
       <button type="button" class="uw-tab" data-uw-tab="jp" role="tab" aria-selected="false" aria-pressed="false"><span class="uw-tab-e" aria-hidden="true">🇯🇵</span><span class="uw-tab-t">日本・アジア</span><span class="uw-tab-n" data-uw-n="jp">8種</span></button>
       <button type="button" class="uw-tab" data-uw-tab="west" role="tab" aria-selected="false" aria-pressed="false"><span class="uw-tab-e" aria-hidden="true">🌍</span><span class="uw-tab-t">欧米・古代</span><span class="uw-tab-n" data-uw-n="west">7種</span></button>
       <button type="button" class="uw-tab" data-uw-tab="america" role="tab" aria-selected="false" aria-pressed="false"><span class="uw-tab-e" aria-hidden="true">🌺</span><span class="uw-tab-t">中南米・海と森</span><span class="uw-tab-n" data-uw-n="america">5種</span></button>
+    </div>
+    <!-- ▼ 📦 世界のうらない コード（SHOKO_WORLD:）コピー＆復元（端末の中だけ・送信ゼロ） -->
+    <div class="uw-code-box" id="uwCodeBox">
+      <button type="button" class="btn gold uw-code-copy" id="uwWorldCodeCopy" aria-label="世界のうらない20種の結果をコードでコピー">📦 世界のうらないをコードでコピー</button>
+      <div class="uw-code-restore">
+        <input type="text" class="uw-code-input" id="uwWorldCodeInput" placeholder="📥 SHOKO_WORLD:… を貼り付けて復元" aria-label="世界のうらないのコードを貼り付ける欄" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <button type="button" class="btn teal uw-code-apply" id="uwWorldCodeApply" aria-label="世界のうらないのコードから復元">📥 コードから復元</button>
+      </div>
+      <p class="uw-code-note">🔒 コードは この端末の中で 作って 貼るだけ（送信なし）。しょこさんへ送るときは この1本を コピペするだけ！</p>
     </div>
     <div id="uranaiList" class="uw-panel" data-uw-panel="classic"></div>
     <!-- ▼ 🌏 世界のうらない 20種（ぜんぶ このスマホの中で計算・送信ゼロ） -->
@@ -4815,6 +4846,167 @@
       el.addEventListener("change", function(){ if(id === "uwY" || id === "uwM") uwSyncDayOptions(); uwOnFormInput(); });
       if(id === "uwY") el.addEventListener("input", function(){ uwOnFormInput(); });
     });
+    var wcCopy = document.getElementById("uwWorldCodeCopy");
+    if(wcCopy) wcCopy.addEventListener("click", function(){ uwCopyWorldCode(); });
+    var wcApply = document.getElementById("uwWorldCodeApply");
+    if(wcApply) wcApply.addEventListener("click", function(){ uwApplyWorldCodeFromInput(); });
+    var wcInput = document.getElementById("uwWorldCodeInput");
+    if(wcInput){
+      wcInput.addEventListener("keydown", function(ev){
+        if(ev.key !== "Enter") return;
+        ev.preventDefault();
+        if(ev.isComposing) return;
+        uwApplyWorldCodeFromInput();
+      });
+    }
+  }
+
+  /* =========================================================
+     📦 世界のうらない コード（SHOKO_WORLD:）
+     ・生まれた日・時刻・性別と 20種の 要約を 1本の コードに
+     ・端末の中だけで 作って 貼るだけ（送信ゼロ・外部なし）
+     ========================================================= */
+  function uwWorldB64Encode(obj){
+    var b64 = b64EncodeUtf8(JSON.stringify(obj));
+    return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function uwWorldSummary(r){
+    if(!r) return "";
+    return String(r.main || r.sub || "");
+  }
+  function uwWorldDateStr(){
+    return uwState.y + "-" + uwPad2(uwState.m) + "-" + uwPad2(uwState.d);
+  }
+  function uwBuildWorldCode(){
+    /* 生年月日が 入っていれば、まだ 計算していない 占いも 含めて 20種 ぜんぶ 計算して 出力する */
+    if(!uwHasBirth()) return "";
+    var b = uwBirthObj();
+    var res = uwResults || uwComputeAll(b);
+    var payload = { v:1, d: uwWorldDateStr() };
+    var nm = "";
+    try{ nm = String(state.name || "").replace(/^\s+|\s+$/g, ""); }catch(e){ nm = ""; }
+    if(nm) payload.n = nm;
+    if(b.hh !== "" && b.hh !== null && b.hh !== undefined && isFinite(Number(b.hh))) payload.t = uwPad2(Number(b.hh)) + ":00";
+    if(b.gender === "f" || b.gender === "m") payload.g = b.gender;
+    var r = {};
+    for(var i = 0; i < UW_ITEMS.length; i++){
+      var it = UW_ITEMS[i];
+      var one = res[it.id];
+      if(!one){ try{ one = it.calc(b); }catch(e){ one = null; } }
+      r[it.id] = uwWorldSummary(one);
+    }
+    payload.r = r;
+    return "SHOKO_WORLD:" + uwWorldB64Encode(payload);
+  }
+  function uwWorldDecode(raw){
+    var txt = String(raw || "").replace(/\s+/g, "");
+    if(!txt) return { ok:false, err:"empty" };
+    var m = txt.match(/SHOKO_WORLD[:：]([A-Za-z0-9+/=_\-]+)/);
+    if(!m) return { ok:false, err:"prefix" };
+    var json = null;
+    try{ json = JSON.parse(b64DecodeUtf8(m[1])); }catch(e){ return { ok:false, err:"decode" }; }
+    if(!json || typeof json !== "object" || Object.prototype.toString.call(json) === "[object Array]") return { ok:false, err:"decode" };
+    var dm = String(json.d || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if(!dm) return { ok:false, err:"date" };
+    var y = parseInt(dm[1], 10), mo = parseInt(dm[2], 10), dd = parseInt(dm[3], 10);
+    if(!uwValidDate(y, mo, dd)) return { ok:false, err:"date" };
+    var hh = "";
+    if(typeof json.t === "string" && json.t !== ""){
+      var tm = json.t.match(/^(\d{1,2})(?::(\d{1,2}))?$/);
+      if(tm){ var hv = parseInt(tm[1], 10); if(hv >= 0 && hv <= 23) hh = String(hv); }
+    }
+    var g = (json.g === "f" || json.g === "m") ? json.g : "";
+    var rr = (json.r && typeof json.r === "object" && Object.prototype.toString.call(json.r) !== "[object Array]") ? json.r : {};
+    return { ok:true, y:y, m:mo, d:dd, hh:hh, gender:g, name:(typeof json.n === "string" ? json.n : ""), r:rr };
+  }
+  function uwApplyWorldCode(raw, opts){
+    opts = opts || {};
+    var dec = uwWorldDecode(raw);
+    if(!dec.ok){
+      if(!opts.silent){
+        sfx("unknown");
+        if(dec.err === "empty") toast("はじめに SHOKO_WORLD:… のコードを 貼り付けてね");
+        else if(dec.err === "prefix") toast("「SHOKO_WORLD:…」のコードを 貼り付けてね");
+        else if(dec.err === "date") toast("コードの 生年月日が よめなかった…。もういちど コピペして みてね");
+        else toast("コードを よみこめなかった…。もういちど コピペして みてね");
+      }
+      return { ok:false, err:dec.err };
+    }
+    uwState.y = dec.y; uwState.m = dec.m; uwState.d = dec.d;
+    uwState.hh = dec.hh; uwState.gender = dec.gender;
+    uwRecompute();
+    uwState.seen = { jp:true, west:true, america:true };
+    uwSyncFormFromState();
+    uwShowErr("");
+    var rCount = 0, matched = 0, mismatched = [];
+    for(var i = 0; i < UW_ITEMS.length; i++){
+      var id = UW_ITEMS[i].id;
+      var exp = dec.r[id];
+      if(typeof exp !== "string") continue;
+      rCount++;
+      if(exp === uwWorldSummary(uwResults[id])) matched++;
+      else mismatched.push(id);
+    }
+    if(uwState.tab === "classic") uwState.tab = "jp";
+    uwSave();
+    uwSetTab(uwState.tab, true);
+    if(!opts.silent){
+      sfx("clear");
+      toast("📥 コードから 復元したよ！世界のうらない " + uwWorldTotal() + " / " + uwWorldTotal() + "（" + uwDateLabel(uwBirthObj()) + "）");
+    }
+    return { ok:true, y:dec.y, m:dec.m, d:dec.d, hh:dec.hh, gender:dec.gender, name:dec.name,
+      total: UW_ITEMS.length, rCount: rCount, matched: matched, mismatched: mismatched };
+  }
+  function uwFlashCodeBtn(btn, text){
+    if(!btn) return;
+    if(!btn.getAttribute("data-uw-label")) btn.setAttribute("data-uw-label", btn.textContent);
+    btn.textContent = text;
+    clearTimeout(btn._uwCodeTimer);
+    btn._uwCodeTimer = setTimeout(function(){
+      var lb = btn.getAttribute("data-uw-label");
+      if(lb) btn.textContent = lb;
+    }, 2600);
+  }
+  function uwCopyWorldCode(){
+    if(!uwHasBirth()){
+      var rr = uwReadForm(false);
+      if(!rr.ok || !uwHasBirth()){
+        sfx("unknown");
+        toast("🎂 先に「日本・アジア」などのタブで 生年月日を いれてね");
+        if(uwState.tab === "classic") uwSetTab("jp");
+        return { ok:false, err:"nodate" };
+      }
+    }
+    var code = uwBuildWorldCode();
+    if(!code){ sfx("unknown"); toast("コードを つくれなかった…。ごめんね"); return { ok:false, err:"build" }; }
+    var btn = document.getElementById("uwWorldCodeCopy");
+    function done(ok){
+      if(ok){
+        sfx("copy");
+        uwFlashCodeBtn(btn, "✅ コピーしました！");
+        toast("📦 世界のうらない 20種を コードで コピーしたよ！しょこさんへ そのまま 送ってOK");
+      } else {
+        uwFlashCodeBtn(btn, "📋 下の欄を 長押しでコピー");
+        showFallback(code);
+        toast("下の文章を 長押しで コピーしてね");
+      }
+      return ok;
+    }
+    try{
+      if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        navigator.clipboard.writeText(code).then(function(){ done(true); }, function(){ done(legacyCopy(code)); });
+      } else {
+        done(legacyCopy(code));
+      }
+    }catch(e){ done(legacyCopy(code)); }
+    return { ok:true, code:code };
+  }
+  function uwApplyWorldCodeFromInput(){
+    var inp = document.getElementById("uwWorldCodeInput");
+    var raw = inp ? inp.value : "";
+    var res = uwApplyWorldCode(raw);
+    if(res && res.ok && inp) inp.value = "";
+    return res;
   }
 
   /* __UW_WORLD_END__ */
@@ -8828,7 +9020,11 @@
     worldSetTab: function(t){ uwSetTab(t); return uwState.tab; },
     worldClear: function(){ uwClear(); },
     worldCopy: function(id){ uwCopyById(id); return true; },
-    worldItems: function(){ return UW_ITEMS.map(function(x){ return { id:x.id, reg:x.reg, name:x.name, emoji:x.emoji }; }); }
+    worldItems: function(){ return UW_ITEMS.map(function(x){ return { id:x.id, reg:x.reg, name:x.name, emoji:x.emoji }; }); },
+    worldCode: function(){ return uwBuildWorldCode(); },
+    worldCopyCode: function(){ return uwCopyWorldCode(); },
+    worldDecodeCode: function(raw){ return uwWorldDecode(raw); },
+    worldApplyCode: function(raw){ return uwApplyWorldCode(raw, { silent:true }); }
   };
 
   if(document.readyState === "loading"){
