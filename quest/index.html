@@ -875,6 +875,32 @@
   .omk-oneline{margin-top:7px; background:linear-gradient(180deg,#f3ecff,#e8dcff); border:2px solid #b49ae6; border-radius:14px; padding:8px 10px; font-size:12px; font-weight:800; color:#432f7a; line-height:1.6;}
   .omk-oneline b{display:block; font-size:10px; font-weight:900; color:#6b52b3; letter-spacing:.05em; margin-bottom:1px;}
   .omk-almanac{margin:8px 0 0; font-size:10px; font-weight:700; color:var(--ink-soft); line-height:1.6; background:#f7f0e2; border-radius:10px; padding:5px 8px;}
+  .omk-depth{margin-top:8px; padding:8px 9px 8px; border-radius:14px; background:linear-gradient(180deg,#fff8e8,#f3ecff); border:2px solid #c9a9e8;}
+  .omk-depth-head{display:flex; align-items:center; justify-content:space-between; gap:6px;}
+  .omk-depth-title{font-size:12px; font-weight:900; color:#5b3ea6; line-height:1.45;}
+  .omk-depth-title b{font-size:15px; color:#7a3a1e;}
+  .omk-depth-pct{font-size:10.5px; font-weight:900; color:#8c5a2a;}
+  .omk-depth-heart{flex:0 0 auto; font-size:16px; line-height:1;}
+  .omk-depth-bar{display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px; margin-top:5px;}
+  .omk-depth-pip{height:9px; border-radius:999px; background:#e8dcc6; border:1px solid #d4c3a4;}
+  .omk-depth-pip.on{background:linear-gradient(90deg,#ffd66b,#ff9fc2 55%,#b9a6f0); border-color:#b98ad0;}
+  .omk-depth-chips{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;}
+  .omk-depth-chip{font-size:9.5px; font-weight:800; border-radius:999px; padding:1px 7px; line-height:1.55; max-width:100%; overflow-wrap:anywhere; border:1px solid transparent;}
+  .omk-depth-chip.on{background:#fff; color:#4c2f86; border-color:#b79ae0;}
+  .omk-depth-chip.off{background:#f3ede2; color:#a39482; border-color:#e0d4c0;}
+  .omk-depth-hint{margin:5px 0 0; font-size:10px; font-weight:800; color:#7a5a2a; line-height:1.5; overflow-wrap:anywhere;}
+  .omk-depth-hint.full{color:#4b7a3a;}
+  .omk-deep{margin-top:9px; display:flex; flex-direction:column; gap:6px;}
+  .omk-deep-title{margin:0; font-size:11px; font-weight:900; color:#5b3ea6; line-height:1.4;}
+  .omk-deep-title small{font-size:9.5px; font-weight:800; color:#8a76b0;}
+  .omk-layer{background:#fff; border:1.5px solid #d6c5f0; border-radius:12px; padding:6px 8px;}
+  .omk-layer-head{display:flex; align-items:center; gap:5px; margin-bottom:2px;}
+  .omk-layer-emoji{font-size:13px; line-height:1;}
+  .omk-layer-name{font-size:10.5px; font-weight:900; color:#4c2f86; letter-spacing:.02em;}
+  .omk-layer-kw{margin:0 0 2px; font-size:11px; font-weight:900; color:#7a3a1e; line-height:1.5; overflow-wrap:anywhere;}
+  .omk-layer-line{margin:0; font-size:11px; font-weight:700; color:var(--ink); line-height:1.6; overflow-wrap:anywhere;}
+  .omk-layer-sub + .omk-layer-sub{margin-top:5px; padding-top:5px; border-top:1px dashed #e2d5f5;}
+  .omk-deep-note{margin:0; font-size:9px; font-weight:700; color:var(--ink-faint); line-height:1.5;}
   .omk-actions{margin-top:9px;}
   .omk-actions .btn{width:100%;}
   .omk-note{margin:6px 0 0; font-size:9.5px; font-weight:700; color:var(--ink-faint); line-height:1.55;}
@@ -2613,6 +2639,7 @@
     if(res){ res.innerHTML = honzonResultHtml(zodiac); res.hidden = false; res.setAttribute("data-zodiac", zodiac); }
     refreshUranaiUI();
     renderSeichi();
+    renderOmikuji();
   }
   function syncUranaiInputs(){
     if(!uranaiList) return;
@@ -2694,6 +2721,7 @@
         saveUranaiLocal();
         sfx(d.done ? "clear" : "tap");
         refreshUranaiUI();
+        renderOmikuji();
         toast(d.done ? "🔮「" + uranaiName(id) + "」を 記録したよ！" : "⬜ チェックを はずしたよ");
         return;
       }
@@ -2728,6 +2756,7 @@
           hzD.done = true;
           saveUranaiLocal();
           refreshUranaiUI();
+          renderOmikuji();
         }
         sfx("copy");
         toast("📝 メモに いれたよ！");
@@ -2744,6 +2773,7 @@
       if(d.memo.replace(/\s/g, "") !== "") d.done = true;
       saveUranaiLocal();
       refreshUranaiUI();
+      renderOmikuji();
     });
     refreshUranaiUI();
   }
@@ -2870,6 +2900,290 @@
     if(!k) return null;
     return { num:num, name:k.name, kw:k.kw, one:k.one, effYear:eff, birthYear:birth.y, early:birth.early };
   }
+  /* =========================================================
+     ✨ おみくじ 濃さアップ（解放レイヤー）
+     ※ メモに 実際に 書かれている 言葉だけを 拾って ひとことに する
+     ========================================================= */
+  var OMK_KAN_GOGYO = { "甲":"木", "乙":"木", "丙":"火", "丁":"火", "戊":"土", "己":"土", "庚":"金", "辛":"金", "壬":"水", "癸":"水" };
+  var OMK_GOGYO = {
+    "木":{ emoji:"🌳", kw:"すくすく 伸びる", advice:"新しいことを ひとつ 芽吹かせてみて" },
+    "火":{ emoji:"🔥", kw:"あたたかく 照らす", advice:"好きなことに 明るく 火を ともしてみて" },
+    "土":{ emoji:"⛰️", kw:"どっしり 育てる", advice:"いつもの ことを ていねいに 積み上げてみて" },
+    "金":{ emoji:"✨", kw:"きりっと 整える", advice:"身のまわりを ひとつ 整えてみて" },
+    "水":{ emoji:"💧", kw:"やわらかく 流れる", advice:"流れに まかせて ひと休みしてみて" }
+  };
+  var OMK_SHUKUYO = ["角","亢","氐","房","心","尾","箕","斗","女","虚","危","室","壁","奎","婁","胃","昴","畢","觜","参","井","鬼","柳","星","張","翼","軫"];
+  var OMK_SHUKUYO_GROUPS = [
+    { name:"東方青龍", from:0, to:6, img:"はじまりの風", line:"東の青龍の宿。新しいことを 始めるのに 向いた 気配" },
+    { name:"北方玄武", from:7, to:12, img:"じっくり 育てる風", line:"北の玄武の宿。じっくり 整えて 力を 蓄えるのに 向いた 気配" },
+    { name:"西方白虎", from:13, to:19, img:"きりっと 形にする風", line:"西の白虎の宿。決めたことを きりっと 形にするのに 向いた 気配" },
+    { name:"南方朱雀", from:20, to:26, img:"あたたかく 照らす風", line:"南の朱雀の宿。人と あたたかく つながるのに 向いた 気配" }
+  ];
+  var OMK_ROKUYO_TIP = {
+    "大安":"大安の おだやかな流れに 乗って",
+    "赤口":"赤口の日は 言葉と 火の元を やさしく 気にかけて",
+    "先勝":"先勝の 午前中に ひと手間 かけて",
+    "友引":"友引の ご縁の日に 人との やりとりを 楽しんで",
+    "先負":"先負の ゆったり ペースで 焦らず",
+    "仏滅":"仏滅の 静かな日に 心と まわりを 整えて"
+  };
+  function omkClip(s, n){
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    return s.length > n ? s.slice(0, n) + "…" : s;
+  }
+  function omkHas(id){
+    if(id === "honzon") return uranaiDone("honzon") || !!selectedHonzon();
+    return uranaiDone(id);
+  }
+  function omkZenNum(s){
+    return String(s || "").replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+  }
+  function omkFindKan(memo){
+    var m = memo.match(/(日干|日主|日柱)[^甲乙丙丁戊己庚辛壬癸]{0,8}([甲乙丙丁戊己庚辛壬癸])/);
+    if(m) return { kan:m[2], how:"日干" };
+    for(var i = 0; i < memo.length; i++){
+      var ch = memo.charAt(i);
+      if("甲乙丙丁戊己庚辛壬癸".indexOf(ch) !== -1) return { kan:ch, how:"十干" };
+    }
+    return null;
+  }
+  function omkFindBalance(memo){
+    var out = [], seen = {}, re = /(木|火|土|金|水)\s*[:：]?\s*([0-9０-９]+)/g, m;
+    while((m = re.exec(memo))){
+      if(!seen[m[1]]){ seen[m[1]] = 1; out.push({ el:m[1], n:parseInt(omkZenNum(m[2]), 10) }); }
+    }
+    return out.length >= 2 ? out : [];
+  }
+  function omkBalanceText(bal){
+    return bal.map(function(x){ return x.el + x.n; }).join("・");
+  }
+  function omkGogyoRel(me, today){
+    if(!me || !today) return "other";
+    if(me === today) return "same";
+    var sheng = { "木":"火", "火":"土", "土":"金", "金":"水", "水":"木" };
+    var ke = { "木":"土", "土":"水", "水":"火", "火":"金", "金":"木" };
+    if(sheng[today] === me) return "todayHelpsMe";
+    if(sheng[me] === today) return "meHelpsToday";
+    if(ke[today] === me || ke[me] === today) return "slightlyOff";
+    return "other";
+  }
+  function omkGogyoAdvice(meEl, todayEl, todayName){
+    var g = OMK_GOGYO[meEl];
+    var rel = omkGogyoRel(meEl, todayEl);
+    if(rel === "same") return "今日の 日干支「" + todayName + "」も「" + todayEl + "」の気。同じ「" + meEl + "」どうしで 響き合う日。「" + g.kw + "」を いつもより すこし 意識して、" + g.advice + "。";
+    if(rel === "todayHelpsMe") return "今日の 日干支「" + todayName + "」は「" + todayEl + "」の気。今日の「" + todayEl + "」が あなたの「" + meEl + "」を そっと 応援してくれそう。" + g.advice + "。";
+    if(rel === "meHelpsToday") return "今日の 日干支「" + todayName + "」は「" + todayEl + "」の気。あなたの「" + meEl + "」が 今日の「" + todayEl + "」を 後押ししてくれそう。" + g.advice + "。";
+    return "今日の 日干支「" + todayName + "」は「" + todayEl + "」の気。あなたの「" + meEl + "」とは テンポが すこし違う日だから、ゆっくり 呼吸を 整えて から 動いてみて。";
+  }
+  function omkTenchusatsuOfDay(gzIndex){
+    var start = Math.floor(gzIndex / 10) * 10;
+    var a = SHI.charAt((start + 10) % 12), b = SHI.charAt((start + 11) % 12);
+    return (SHI.indexOf(a) < SHI.indexOf(b)) ? (a + b) : (b + a);
+  }
+  function omkShukuyoLayer(r){
+    if(!omkHas("shukuyo")) return null;
+    var memo = uranaiGet("shukuyo").memo.replace(/\s+/g, " ").trim();
+    var tip = OMK_ROKUYO_TIP[r.rokuyo] || "";
+    if(!memo) return { id:"shukuyo", emoji:"🌙", label:"宿曜占星術", kw:"記録あり", line:"チェックは 入っているよ。本命宿（例: 女宿）や 相性を メモに 書くと、もっと 濃くなるよ。", copy:"記録あり（メモを 書くと もっと濃くなるよ）" };
+    var hit = null;
+    for(var i = 0; i < OMK_SHUKUYO.length; i++){
+      if(memo.indexOf(OMK_SHUKUYO[i] + "宿") !== -1){ hit = { name:OMK_SHUKUYO[i] + "宿", idx:i }; break; }
+    }
+    if(hit){
+      var grp = null;
+      for(var g = 0; g < OMK_SHUKUYO_GROUPS.length; g++){
+        if(hit.idx >= OMK_SHUKUYO_GROUPS[g].from && hit.idx <= OMK_SHUKUYO_GROUPS[g].to){ grp = OMK_SHUKUYO_GROUPS[g]; break; }
+      }
+      var line = grp.line + "。今日は " + tip + "、無理なく 自分の ペースで 進めてみて。";
+      var kw = "本命宿「" + hit.name + "」（" + grp.name + "）";
+      return { id:"shukuyo", emoji:"🌙", label:"宿曜占星術", kw:kw, line:line, copy:kw + "：" + line };
+    }
+    var sum = omkClip(memo, 60);
+    var line2 = "メモに 残した「" + sum + "」を 今日の ヒントに。今日は " + tip + "、ひと息つく 時間も 大切にしてみて。";
+    return { id:"shukuyo", emoji:"🌙", label:"宿曜占星術", kw:"記録メモ（宿名は 未記入）", line:line2, copy:line2 };
+  }
+  function omkShichuLayer(r){
+    if(!omkHas("shichu")) return null;
+    var memo = uranaiGet("shichu").memo.replace(/\s+/g, " ").trim();
+    if(!memo) return { id:"shichu", emoji:"🌳", label:"四柱推命", kw:"記録あり", line:"チェックは 入っているよ。日干（例: 丙）や 五行バランスを メモに 書くと、もっと 濃くなるよ。", copy:"記録あり（メモを 書くと もっと濃くなるよ）" };
+    var kan = omkFindKan(memo);
+    var bal = omkFindBalance(memo);
+    var todayKan = r.ganzhi.kan, todayEl = OMK_KAN_GOGYO[todayKan];
+    var kw = [], line = "";
+    if(kan){
+      var el = OMK_KAN_GOGYO[kan.kan];
+      kw.push("日干「" + kan.kan + "」（" + el + "）");
+      if(bal.length) kw.push("五行 " + omkBalanceText(bal));
+      line = "日干「" + kan.kan + "」の「" + el + "」の気。" + omkGogyoAdvice(el, todayEl, r.ganzhi.name);
+      if(bal.length){
+        var top = bal.slice().sort(function(a, b){ return b.n - a.n; })[0];
+        line += "メモの 五行バランスでは「" + top.el + "」が いちばん 多め（" + top.n + "）。";
+      }
+    } else if(bal.length){
+      var top2 = bal.slice().sort(function(a, b){ return b.n - a.n; })[0];
+      kw.push("五行 " + omkBalanceText(bal));
+      line = "メモの 五行バランスでは「" + top2.el + "」（" + top2.n + "）が いちばん 多め。今日の 日干支「" + r.ganzhi.name + "」は「" + todayEl + "」の気。" + OMK_GOGYO[top2.el].advice + "。";
+    } else {
+      kw.push("記録メモ");
+      line = "メモの「" + omkClip(memo, 60) + "」を 今日の ヒントに。今日の 日干支「" + r.ganzhi.name + "」は「" + todayEl + "」の気。メモの 言葉を 心に おいて 過ごしてみて。";
+    }
+    var kws = kw.join(" ／ ");
+    return { id:"shichu", emoji:"🌳", label:"四柱推命", kw:kws, line:line, copy:kws + "：" + line };
+  }
+  function omkSanmeiLayer(r){
+    if(!omkHas("sanmei")) return null;
+    var memo = uranaiGet("sanmei").memo.replace(/\s+/g, " ").trim();
+    if(!memo) return { id:"sanmei", emoji:"⛰️", label:"算命学", kw:"記録あり", line:"チェックは 入っているよ。日干や 天中殺（例: 辰巳天中殺）を メモに 書くと、もっと 濃くなるよ。", copy:"記録あり（メモを 書くと もっと濃くなるよ）" };
+    var kan = omkFindKan(memo);
+    var tchu = null;
+    var mm = memo.match(/([子丑寅卯辰巳午未申酉戌亥]{2})\s*天中殺/);
+    if(!mm) mm = memo.match(/天中殺[^子丑寅卯辰巳午未申酉戌亥]{0,6}([子丑寅卯辰巳午未申酉戌亥]{2})/);
+    if(mm && mm[1].charAt(0) !== mm[1].charAt(1)) tchu = mm[1];
+    var kw = [], line = "";
+    if(kan) kw.push("日干「" + kan.kan + "」（" + OMK_KAN_GOGYO[kan.kan] + "）");
+    if(tchu) kw.push(tchu + "天中殺");
+    if(!kw.length) kw.push("記録メモ");
+    var todayTchu = omkTenchusatsuOfDay(r.ganzhi.index);
+    var elNote = "";
+    if(kan){
+      var el = OMK_KAN_GOGYO[kan.kan];
+      elNote = "日干「" + kan.kan + "」の「" + el + "」の気も 意識して、" + OMK_GOGYO[el].advice + "。";
+    }
+    if(tchu && tchu === todayTchu){
+      line = "今日の 日干支「" + r.ganzhi.name + "」は「" + tchu + "」が 空亡になる 旬の日。メモの「" + tchu + "天中殺」と 同じ めぐり合わせ。押し込みすぎず、静かに 整える 過ごし方を 選んでみて。" + elNote;
+    } else if(tchu){
+      line = "メモの「" + tchu + "天中殺」は、力を ためて 静かに 整えるのが 合うとされる めぐり。今日の 日干支「" + r.ganzhi.name + "」は「" + todayTchu + "」が 空亡の 旬（メモの 天中殺とは 別の 旬）。ふだん通り、自分の ペースで 大丈夫。" + elNote;
+    } else if(kan){
+      line = omkGogyoAdvice(OMK_KAN_GOGYO[kan.kan], OMK_KAN_GOGYO[r.ganzhi.kan], r.ganzhi.name);
+    } else {
+      line = "メモの「" + omkClip(memo, 60) + "」を 今日の お守りに。ひとつずつ ていねいに 進めてみて。";
+    }
+    var kws = kw.join(" ／ ");
+    return { id:"sanmei", emoji:"⛰️", label:"算命学", kw:kws, line:line, copy:kws + "：" + line };
+  }
+  function omkGodsealLayer(r){
+    if(!omkHas("godseal")) return null;
+    var memo = uranaiGet("godseal").memo.replace(/\s+/g, " ").trim();
+    if(!memo) return { id:"godseal", emoji:"🌀", label:"GODSEAL", kw:"記録あり", line:"チェックは 入っているよ。MARIA／FACE の 番号や キーワードを メモに 書くと、もっと 濃くなるよ。", copy:"記録あり（メモを 書くと もっと濃くなるよ）" };
+    var pairs = [], re = /(太陽|地球|月|水星|金星|火星|木星|土星|天王星|海王星|冥王星|キロン|ドラゴン)[^0-9０-９]{0,4}([0-9０-９]+)/g, m;
+    while((m = re.exec(memo))) pairs.push(m[1] + " " + omkZenNum(m[2]) + "番");
+    var kw, line;
+    if(pairs.length){
+      kw = pairs.slice(0, 4).join("・") + (pairs.length > 4 ? " ほか" : "");
+      line = "メモに 残した「" + pairs.slice(0, 2).join("・") + "」を 今日の 実験ヒントに。気になる 番号を ひとつ 選んで、『いつもと ちょっと違う やり方』を ひとつだけ 試してみて。";
+    } else {
+      kw = "記録メモ";
+      line = "メモの「" + omkClip(memo, 60) + "」を 今日の 実験ヒントに。気になった ひとつの 言葉を お守りに、小さな 実験を ひとつ 試してみて。";
+    }
+    return { id:"godseal", emoji:"🌀", label:"GODSEAL", kw:kw, line:line, copy:kw + "：" + line };
+  }
+  function omkHonzonSeimeiLayer(r){
+    var hasHz = omkHas("honzon"), hasNm = omkHas("seimei");
+    if(!hasHz && !hasNm) return null;
+    var subs = [], kwTop = [];
+    if(hasHz){
+      var hzd = uranaiGet("honzon");
+      var hzSel = selectedHonzon();
+      var hzMemo = hzd.memo.replace(/\s+/g, " ").trim();
+      if(hzSel){
+        var hzFull = hzSel.zodiac + "年・" + hzSel.buddha;
+        var temples = [];
+        for(var i = 0; i < SEICHI.length; i++){
+          var s = SEICHI[i];
+          if(s.type === "temple" && s.honzon && s.honzon.indexOf(hzSel.buddha) !== -1) temples.push(s);
+        }
+        var tLine = temples.length ? ("ゆかりの お寺：" + temples.slice(0, 2).map(function(x){ return x.name; }).join("・") + (temples.length > 2 ? " ほか" + (temples.length - 2) + "か所" : "") + "。") : "";
+        var z = HONZON[hzSel.zodiac];
+        var hLine = "守り本尊「" + hzSel.buddha + "」。" + (z ? z.note : "") + "今日は ご真言「" + hzSel.mantra + "」を 心の 中で 唱えても いいかも。";
+        var hkw = hzFull + (hzMemo ? " ／ メモ「" + omkClip(hzMemo, 40) + "」" : "");
+        kwTop.push(hzFull);
+        subs.push({ emoji:"🐲", label:"十二支守り本尊", kw:hkw, line:hLine + tLine, copy:hLine + tLine });
+      } else {
+        var onlyMemo = hzMemo ? hzMemo : "守り本尊は 未選択";
+        var l0 = "メモの「" + omkClip(onlyMemo, 60) + "」を 今日の お守りに。";
+        subs.push({ emoji:"🐲", label:"十二支守り本尊", kw:"メモ", line:l0, copy:l0 });
+        kwTop.push("守り本尊");
+      }
+    }
+    if(hasNm){
+      var nmMemo = uranaiGet("seimei").memo.replace(/\s+/g, " ").trim();
+      var l1, kw1;
+      if(nmMemo){
+        kw1 = "メモ「" + omkClip(nmMemo, 40) + "」";
+        l1 = "姓名判断の メモ「" + omkClip(nmMemo, 60) + "」を 今日の ヒントに。自分の 名前を 声に 出して 呼んでみると、しっくりくる ことが あるかも。";
+      } else {
+        kw1 = "記録あり";
+        l1 = "チェックは 入っているよ。五格や 総格の メモを 残すと、もっと 濃くなるよ。";
+      }
+      subs.push({ emoji:"✍️", label:"姓名判断", kw:kw1, line:l1, copy:kw1 + "：" + l1 });
+      kwTop.push("姓名判断");
+    }
+    return { id:"honzon_seimei", emoji:"🐲", label:"十二支守り本尊・姓名判断", kw:kwTop.join(" ／ "), line:subs[0].line, copy:subs.map(function(s){ return s.emoji + " " + s.label + "：" + s.copy; }).join(" / "), subs:subs };
+  }
+  function buildOmikujiDepth(r, ti){
+    var typeOk = !!(ti && ti.key && OMK_TYPE_LINES[ti.key]);
+    var lShuku = omkShukuyoLayer(r);
+    var lShichu = omkShichuLayer(r);
+    var lSanmei = omkSanmeiLayer(r);
+    var lGod = omkGodsealLayer(r);
+    var lHz = omkHonzonSeimeiLayer(r);
+    var layers = [
+      { id:"base", emoji:"📅", name:"基本の暦", unlocked:true },
+      { id:"type", emoji:"🧠", name:"心理テスト", unlocked:typeOk },
+      { id:"shukuyo", emoji:"🌙", name:"宿曜占星術", unlocked:!!lShuku },
+      { id:"shichu", emoji:"🌳", name:"四柱推命", unlocked:!!lShichu },
+      { id:"sanmei", emoji:"⛰️", name:"算命学", unlocked:!!lSanmei },
+      { id:"godseal", emoji:"🌀", name:"GODSEAL", unlocked:!!lGod },
+      { id:"honzon_seimei", emoji:"🐲", name:"守り本尊・姓名判断", unlocked:!!lHz }
+    ];
+    var lv = 0, locked = [], deep = [];
+    layers.forEach(function(l){ if(l.unlocked) lv++; else locked.push(l.name); });
+    [lShuku, lShichu, lSanmei, lGod, lHz].forEach(function(l){ if(l) deep.push(l); });
+    return { lv:lv, total:layers.length, pct:Math.round(lv / layers.length * 100), layers:layers, locked:locked, deep:deep };
+  }
+  function omkDepthHtml(r){
+    var d = r && r.depth;
+    if(!d) return "";
+    var heart = d.lv >= 7 ? "👑" : (d.lv >= 5 ? "💗" : (d.lv >= 3 ? "💛" : "🤍"));
+    var h = '<div class="omk-depth" data-depth-lv="' + d.lv + '" data-depth-pct="' + d.pct + '">';
+    h += '<div class="omk-depth-head"><span class="omk-depth-title">✨ 濃さ Lv.<b>' + d.lv + '</b> / ' + d.total + ' <span class="omk-depth-pct">（' + d.pct + '%）</span></span><span class="omk-depth-heart" aria-hidden="true">' + heart + '</span></div>';
+    h += '<div class="omk-depth-bar" role="progressbar" aria-label="おみくじの濃さ" aria-valuemin="1" aria-valuemax="' + d.total + '" aria-valuenow="' + d.lv + '">';
+    for(var i = 0; i < d.total; i++) h += '<span class="omk-depth-pip' + (i < d.lv ? " on" : "") + '" aria-hidden="true"></span>';
+    h += '</div>';
+    h += '<div class="omk-depth-chips" aria-label="解放レイヤー">';
+    d.layers.forEach(function(l){
+      h += '<span class="omk-depth-chip ' + (l.unlocked ? "on" : "off") + '" data-omk-chip="' + l.id + '" data-unlocked="' + (l.unlocked ? "1" : "0") + '">' + (l.unlocked ? l.emoji : "🔒") + ' ' + esc(l.name) + '</span>';
+    });
+    h += '</div>';
+    if(d.locked.length){
+      h += '<p class="omk-depth-hint">🔓 未解放：' + esc(d.locked.join("・")) + '（やると もっと濃くなるよ！）</p>';
+    } else {
+      h += '<p class="omk-depth-hint full">✨ 全7層 解放ずみ！ いちばん濃い おみくじだよ。</p>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function omkDeepHtml(r){
+    var d = r && r.depth;
+    if(!d || !d.deep || !d.deep.length) return "";
+    var h = '<div class="omk-deep" data-deep-count="' + d.deep.length + '">';
+    h += '<p class="omk-deep-title">🔮 占いメモから 今日の ひとこと <small>解放 ' + d.deep.length + '層</small></p>';
+    d.deep.forEach(function(l){
+      h += '<div class="omk-layer" data-omk-layer="' + l.id + '">';
+      h += '<div class="omk-layer-head"><span class="omk-layer-emoji" aria-hidden="true">' + l.emoji + '</span><span class="omk-layer-name">' + esc(l.label) + '</span></div>';
+      if(l.subs && l.subs.length){
+        l.subs.forEach(function(s){
+          h += '<div class="omk-layer-sub"><p class="omk-layer-kw">' + s.emoji + ' ' + esc(s.kw) + '</p><p class="omk-layer-line">' + esc(s.line) + '</p></div>';
+        });
+      } else {
+        h += '<p class="omk-layer-kw">' + esc(l.kw) + '</p><p class="omk-layer-line">' + esc(l.line) + '</p>';
+      }
+      h += '</div>';
+    });
+    h += '<p class="omk-deep-note">※ メモに 書いてある 言葉だけを ヒントにした ひとことだよ。</p>';
+    h += '</div>';
+    return h;
+  }
   function buildOmikuji(y, m, d, nowObj){
     var now = nowObj || { h:12, mi:0 };
     var gz = ganzhiOf(y, m, d);
@@ -2919,13 +3233,15 @@
     if(sk.current) almanacParts.push("二十四節気 " + sk.current.name + (sk.next ? "→" + sk.next.name : ""));
     if(kyu) almanacParts.push("本命星 " + kyu.name);
     if(hz) almanacParts.push("守り本尊 " + hz.buddha);
-    return {
+    var result = {
       y:y, m:m, d:d, dow:dow, dowName:DOW_NAME[dow], dowFull:DOW_NAME[dow] + "曜日",
       ganzhi:gz, kyureki:ky, rokuyo:rokuyo, rokuyoMean:rokuyo ? ROKUYO_MEAN[rokuyo] : "", sekki:sk, sekkiText:sekkiText,
       rank:rank, fortune:fortune, color:color, action:action,
       shiLine:SHI_LINE[gz.shi] || "", typeLine:typeLine, hasType:hasType, typeInfo:ti, kyusei:kyu, honzon:hz,
       almanac:almanacParts.join("・")
     };
+    result.depth = buildOmikujiDepth(result, ti);
+    return result;
   }
   function omkRow(lab, val){
     return '<div class="omk-row"><span class="omk-lab">' + lab + '</span><span class="omk-val">' + val + '</span></div>';
@@ -2959,6 +3275,7 @@
     h += '<div class="omk-rank' + (r.rank.low ? " rank-low" : "") + '">' + r.rank.key + '</div>';
     h += '<div class="omk-top-r"><span class="omk-type-tag">' + esc(tagTxt) + '</span><p class="omk-fortune">' + r.rank.emoji + ' ' + esc(r.fortune) + '</p></div>';
     h += '</div>';
+    h += omkDepthHtml(r);
     h += '<div class="omk-rows">';
     h += omkRow("カラー", '<span class="omk-color-dot" style="background:' + r.color.hex + '"></span><b>' + esc(r.color.name) + '</b>');
     h += omkRow("開運", esc(r.action));
@@ -2969,6 +3286,7 @@
     if(r.honzon) h += omkRow("守り本尊", esc(r.honzon.buddha + "（" + r.honzon.zodiac + "年）"));
     h += '</div>';
     h += '<div class="omk-oneline"><b>' + (r.hasType ? "あなたタイプ専用の ひとこと" : "今日の ひとこと") + '</b>' + esc(r.typeLine) + '</div>';
+    h += omkDeepHtml(r);
     box.innerHTML = h;
     var al = document.getElementById("omkAlmanac");
     if(al) al.textContent = "📜 根拠の暦：" + r.almanac;
@@ -2979,6 +3297,7 @@
     lines.push("🎴 今日のおみくじ（" + r.y + "/" + r.m + "/" + r.d + " " + r.dowFull + "）");
     lines.push("運勢：" + r.rank.emoji + " " + r.rank.key);
     if(r.typeInfo.tag) lines.push("👤 " + r.typeInfo.tag);
+    if(r.depth) lines.push("✨ 濃さ Lv." + r.depth.lv + " / " + r.depth.total + "（" + r.depth.pct + "%）");
     lines.push("");
     lines.push("💬 " + r.fortune);
     lines.push("🍀 ラッキーカラー：" + r.color.name);
@@ -2986,6 +3305,18 @@
     lines.push("💌 ひとこと：" + r.typeLine);
     if(r.kyusei) lines.push("⭐ 本命星：" + r.kyusei.name);
     if(r.honzon) lines.push("🐲 守り本尊：" + r.honzon.buddha + "（" + r.honzon.zodiac + "年）");
+    if(r.depth && r.depth.deep && r.depth.deep.length){
+      lines.push("");
+      lines.push("🔮 解放レイヤーの 今日のひとこと（濃さ " + r.depth.lv + "/" + r.depth.total + "）");
+      r.depth.deep.forEach(function(l){
+        if(l.subs && l.subs.length){
+          l.subs.forEach(function(s){ lines.push("・" + s.emoji + " " + s.label + "：" + s.copy); });
+        } else {
+          lines.push("・" + l.emoji + " " + l.label + "：" + l.copy);
+        }
+      });
+      if(r.depth.locked.length) lines.push("🔓 未解放（やると もっと濃くなるよ！）：" + r.depth.locked.join("・"));
+    }
     lines.push("");
     lines.push("📜 暦：" + r.almanac);
     lines.push("（じぶんさがしの島 🏝️）");
@@ -5497,6 +5828,7 @@
     uranai: function(){ var o = {}; URANAI.forEach(function(u){ o[u.id] = uranaiGet(u.id); }); return { count: uranaiCount(), items: o }; },
     uranaiCode: buildUranaiCode,
     applyUranaiCode: applyUranaiCode,
+    omikujiCopy: omikujiCopyText,
     zone: function(){ return activeZone; },
     switchZone: switchZone
   };
