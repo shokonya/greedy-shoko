@@ -97,6 +97,55 @@
   .zone-tab.active#tabShinri{background:linear-gradient(180deg,#e7f8d8,#c8ecc0); border-color:#67a862; color:#2f6a35; box-shadow:0 3px 0 #67a862;}
   .zone-tab.active#tabUranai{background:linear-gradient(180deg,#f1e6ff,#dcc8ff); border-color:#8f6fd0; color:#4c2f86; box-shadow:0 3px 0 #8f6fd0;}
   .zone-tab.active#tabSei{background:linear-gradient(180deg,#ffe9e2,#ffcfc0); border-color:#c8553d; color:#8c2a1a; box-shadow:0 3px 0 #c8553d;}
+  /* ---------- 👑 コンプ王冠・🆕 新着バッジ ---------- */
+  .zone-tab{position:relative; padding-top:12px;}
+  .zone-tab-badge{
+    position:absolute; top:-12px; right:-4px; z-index:3;
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:22px; height:22px; padding:0 4px; border-radius:999px;
+    font-size:12.5px; line-height:1; font-weight:900; letter-spacing:0;
+    background:linear-gradient(180deg,#fff9d6,#ffe07a); border:2px solid #fffaf0;
+    box-shadow:0 2px 0 rgba(169,124,80,.55), 0 0 0 1.5px #e2b03f, 0 0 10px rgba(255,214,107,.85);
+    pointer-events:none;
+  }
+  .zone-tab-badge[hidden]{display:none;}
+  .zone-tab-badge[data-kind="new"]{
+    background:linear-gradient(180deg,#ffe4ec,#ff9db6);
+    box-shadow:0 2px 0 rgba(169,124,80,.5), 0 0 0 1.5px #e55a7d, 0 0 9px rgba(255,157,182,.8);
+    font-size:10.5px; animation:newBadgePulse 1.5s ease-in-out infinite;
+  }
+  .zone-tab-badge[data-kind="crown"]{animation:crownBadgeShine 2.2s ease-in-out infinite;}
+  @keyframes crownBadgeShine{
+    0%,100%{transform:scale(1) rotate(-6deg); box-shadow:0 2px 0 rgba(169,124,80,.55), 0 0 0 1.5px #e2b03f, 0 0 8px rgba(255,214,107,.7);}
+    50%{transform:scale(1.14) rotate(6deg); box-shadow:0 2px 0 rgba(169,124,80,.55), 0 0 0 1.5px #e2b03f, 0 0 16px rgba(255,214,107,1);}
+  }
+  @keyframes newBadgePulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.13);}
+  }
+  .crown-mark{display:inline-block; line-height:1; vertical-align:-1px;}
+  .crown-mark.k-crown{animation:crownMarkShine 1.8s ease-in-out infinite;}
+  .crown-mark.k-new{animation:newBadgePulse 1.3s ease-in-out infinite;}
+  .crown-mark.mark-in{font-size:13px; margin-left:2px;}
+  @keyframes crownMarkShine{
+    0%,100%{transform:scale(1) rotate(-8deg);}
+    50%{transform:scale(1.22) rotate(8deg); filter:drop-shadow(0 0 5px rgba(255,196,40,.95));}
+  }
+  .crown-badge{
+    display:inline-flex; align-items:center; gap:3px; vertical-align:middle;
+    font-size:10.5px; font-weight:900; line-height:1.3; border-radius:999px; padding:2px 8px;
+    white-space:nowrap; max-width:100%;
+  }
+  .crown-badge[hidden]{display:none;}
+  .crown-badge.k-crown{
+    color:#7a4d00; background:linear-gradient(180deg,#fff8d2,#ffe07a); border:1.5px solid #e2b03f;
+    box-shadow:0 0 0 2px rgba(255,224,122,.35), 0 0 10px rgba(255,214,107,.8);
+  }
+  .crown-badge.k-new{color:#8c1f3a; background:linear-gradient(180deg,#ffe4ec,#ffb3c4); border:1.5px solid #ef7f9b; animation:newBadgePulse 1.5s ease-in-out infinite;}
+  .crown-badge.k-near{color:#8a6410; background:#fff4d6; border:1.5px solid #e8c77a;}
+  .crown-badge.k-none{color:#6b5a44; background:#fffdf6; border:1.5px solid #d9c7a8;}
+  .crown-badge.mini{font-size:9.5px; padding:1px 6px;}
+  .scroll-badges{display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin:8px 0 0;}
   .zone-jump-wrap{margin:8px 0 4px; text-align:center;}
   .zone-jump{width:100%;}
 
@@ -484,6 +533,58 @@
   .ura-zone-note{margin:10px 0 0; text-align:center; font-size:10.5px; font-weight:800; color:#5a4d6f; line-height:1.6;}
   .uranai-foot-note{margin:8px 0 2px; text-align:center; font-size:11px; font-weight:800; color:#6d5a8f; line-height:1.6;}
   textarea.memo-input{resize:vertical; line-height:1.5; font-family:inherit;}
+
+  /* ---------- 💞 ふたりの相性チェック（完全スマホ内・保存ゼロ） ---------- */
+  .aishou-card{border-color:#f0a5b8 !important; background:linear-gradient(180deg,#fffdfd,#fff2f6 55%,#fffaf0) !important;}
+  .aishou-card.done{border-color:#e07898 !important; box-shadow:0 0 0 3px rgba(240,165,184,.25), 0 2px 0 rgba(200,120,150,.22) !important;}
+  .aishou-privacy{
+    margin:8px 0 0; padding:7px 9px; border-radius:12px; text-align:left;
+    background:#eafaf3; border:1.5px solid #9dd9bd; color:#1f6b4d;
+    font-size:10.5px; font-weight:800; line-height:1.55; overflow-wrap:anywhere;
+  }
+  .aishou-person{
+    margin:9px 0 0; padding:9px 8px 10px; border-radius:14px; text-align:left;
+    background:#fff; border:1.5px solid #f3c3d0; min-width:0;
+  }
+  .aishou-ptitle{margin:0 0 5px; font-size:12.5px; font-weight:900; color:#a63a5a; line-height:1.35;}
+  .as-name{width:100%; min-height:36px; font-size:12px; padding:5px 8px;}
+  .as-sub,.as-or{margin:7px 0 3px; font-size:10px; font-weight:800; color:#8a6675; line-height:1.4;}
+  .as-date-row{display:grid; grid-template-columns:1.25fr 0.9fr 0.9fr; gap:5px; min-width:0;}
+  .as-manual-row{display:grid; grid-template-columns:1.25fr 0.9fr; gap:5px; min-width:0;}
+  .as-sel{
+    width:100%; min-width:0; height:36px; padding:0 4px; border-radius:10px;
+    border:1.5px solid #e3a7b7; background:#fff; color:#5a3040;
+    font-family:inherit; font-size:12px; font-weight:700;
+  }
+  input.as-year{
+    width:100%; min-width:0; height:36px; padding:0 6px; border-radius:10px;
+    border:1.5px solid #e3a7b7; background:#fff; color:#5a3040;
+    font-family:inherit; font-size:12px; font-weight:700;
+  }
+  input.as-year:focus,.as-sel:focus,.as-name:focus{outline:none; border-color:#e07898; box-shadow:0 0 0 3px rgba(224,120,152,.18);}
+  .aishou-btns{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:10px 0 0;}
+  .aishou-btns .btn{width:100%; min-width:0; margin:0; font-size:12px; padding:8px 4px; white-space:normal; line-height:1.3;}
+  .aishou-err{margin:8px 0 0; padding:6px 8px; border-radius:10px; background:#fff0f0; border:1.5px solid #f0b0b0; color:#8c2a2a; font-size:11px; font-weight:800; text-align:left; line-height:1.5;}
+  .aishou-err[hidden]{display:none;}
+  .aishou-result{margin:10px 0 0; min-width:0;}
+  .aishou-result[hidden]{display:none;}
+  .as-res-head{margin:0 0 6px; text-align:center; font-size:13px; font-weight:900; color:#a63a5a; line-height:1.45; overflow-wrap:anywhere;}
+  .as-res-pair{display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:0 0 8px;}
+  .as-res-person{background:#fff; border:1.5px solid #f0c5d2; border-radius:11px; padding:6px 7px; text-align:left; min-width:0;}
+  .as-res-person b{display:block; font-size:11.5px; font-weight:900; color:#a63a5a; overflow-wrap:anywhere;}
+  .as-res-person span{display:block; font-size:10px; font-weight:700; color:#5a4a52; line-height:1.55; overflow-wrap:anywhere;}
+  .as-res-person small{font-size:9px; color:#8a7480;}
+  .as-res-block{background:#fff; border:1.5px solid #f0c5d2; border-radius:12px; padding:7px 8px; margin:0 0 7px; text-align:left; min-width:0;}
+  .as-res-block h5{margin:0 0 4px; font-size:11.5px; font-weight:900; color:#7a3a52; line-height:1.45; display:flex; flex-wrap:wrap; align-items:center; gap:4px;}
+  .as-chip{display:inline-block; font-size:10.5px; font-weight:900; color:#7a2d48; background:linear-gradient(180deg,#ffe6ee,#ffc4d5); border:1.5px solid #ec8ea8; border-radius:999px; padding:1px 8px; white-space:nowrap;}
+  .as-res-line{margin:0 0 3px; font-size:11px; font-weight:800; color:#4a3a42; line-height:1.55; overflow-wrap:anywhere;}
+  .as-res-text{margin:0; font-size:11px; font-weight:700; color:#4a3a42; line-height:1.65; overflow-wrap:anywhere;}
+  .as-res-note{margin:6px 0 0; font-size:10px; font-weight:700; color:#8a7480; line-height:1.55; text-align:left;}
+  .aishou-proc-note{margin:8px 0 0; font-size:10px; font-weight:700; color:#8a6d7a; line-height:1.55; text-align:left;}
+  @media (max-width:359px){
+    .as-date-row{grid-template-columns:1.2fr 0.9fr 0.9fr; gap:4px;}
+    .as-res-pair{grid-template-columns:1fr;}
+  }
 
   /* ---------- 十二支守り本尊 ミニツール ---------- */
   .hz-years{margin-bottom:4px;}
@@ -1016,9 +1117,9 @@
 
   <!-- ============ エリア切替タブ（🧠 しんりの島 / 🔮 うらないの館） ============ -->
   <nav class="zone-tabs" aria-label="エリアの きりかえ">
-    <button type="button" class="zone-tab active" id="tabShinri" data-zone="shinri" aria-pressed="true">🧠 しんりの島<span class="zone-tab-sub">16診断＋展望タワー</span></button>
-    <button type="button" class="zone-tab" id="tabUranai" data-zone="uranai" aria-pressed="false">🔮 うらないの館<span class="zone-tab-sub">東洋・星・ことばの占い</span></button>
-    <button type="button" class="zone-tab" id="tabSei" data-zone="seichi" aria-pressed="false">⛩️ 聖地おまいり<span class="zone-tab-sub">ご朱印20か所</span></button>
+    <button type="button" class="zone-tab active" id="tabShinri" data-zone="shinri" aria-pressed="true">🧠 しんりの島<span class="zone-tab-sub">16診断＋展望タワー</span><span class="zone-tab-badge" id="tabShinriBadge" aria-hidden="true" hidden></span></button>
+    <button type="button" class="zone-tab" id="tabUranai" data-zone="uranai" aria-pressed="false">🔮 うらないの館<span class="zone-tab-sub">東洋・星・ことばの占い</span><span class="zone-tab-badge" id="tabUranaiBadge" aria-hidden="true" hidden></span></button>
+    <button type="button" class="zone-tab" id="tabSei" data-zone="seichi" aria-pressed="false">⛩️ 聖地おまいり<span class="zone-tab-sub">ご朱印20か所</span><span class="zone-tab-badge" id="tabSeiBadge" aria-hidden="true" hidden></span></button>
   </nav>
 
   <div id="shinriZone">
@@ -1057,6 +1158,7 @@
           <span class="lv-chip" id="heroLv">Lv.0/16</span>
           <span class="title-chip" id="heroTitle">たびだちの村人</span>
           <span class="tower-chip" id="towerChip" hidden>🗼 展望タワー 登頂ずみ！</span>
+          <span class="crown-badge" id="shinriCrown" hidden></span>
         </div>
         <div class="xp-wrap">
           <div class="xp-head">
@@ -1135,7 +1237,7 @@
       <button type="button" class="mini-area" data-target="uranaiZone" data-zone-jump="uranai">
         <span class="mini-ico" aria-hidden="true">🔮</span>
         <span class="mini-name">うらないの館</span>
-        <span class="mini-count" id="miniCountUra">0 / 6</span>
+        <span class="mini-count" id="miniCountUra">0 / 7</span>
       </button>
     </div>
     <p class="minimap-note">タップすると その ばしょへ ジャンプ！</p>
@@ -1232,7 +1334,7 @@
       <h2 id="uranaiTitle">🔮 うらないの館</h2>
       <p class="uranai-sub">🧠 しんりの島（心理テスト16診断＋展望タワー）とは べつの エリア。16診断の レベル（○/16）には 入らないよ。</p>
       <div class="uranai-count-row">
-        <span class="region-count ura-count" id="uraCount">🔮 うらない 0 / 6</span>
+        <span class="region-count ura-count" id="uraCount">🔮 うらない 0 / 7</span>
         <button type="button" class="btn paper sm" id="backToShinri">🧠 しんりの島へ もどる</button>
       </div>
       <details class="ura-code-box" id="uraCodeBox">
@@ -1244,10 +1346,10 @@
           <button type="button" class="btn paper sm" id="uraCodeCopy">🔗 自分の占いコードをコピー</button>
         </div>
       </details>
-      <p class="uranai-note">※ ここは 誰でも使える 一般公開版。生まれた日や けっかは この スマホ（ブラウザ）の 中だけに 保存され、どこにも 送信されません。</p>
+      <p class="uranai-note">※ ここは 誰でも使える 一般公開版。生まれた日や けっかは この スマホ（ブラウザ）の 中だけに 保存され、どこにも 送信されません（💞 ふたりの相性チェックの入力は 保存すらされません）。</p>
     </div>
     <div id="uranaiList"></div>
-    <p class="uranai-foot-note">📸 占いの結果は、メモに残すか スクショして「しょこさん」へLINEで送ってもOK！</p>
+    <p class="uranai-foot-note">📸 上の 占いの結果は、メモに残すか スクショして「しょこさん」へLINEで送ってもOK！（💞 ふたりの相性チェックの入力・結果は 送らず、どこにも保存もしません）</p>
   </section>
 
   <!-- ============ ⛩️ 聖地おまいり＆ご朱印帳（べつエリア） ============ -->
@@ -1464,6 +1566,7 @@
   var BGM_MODE_KEY = "greedy_shoko_quest_bgm_mode_v1";
   var SEICHI_KEY = "greedy_shoko_quest_gojoin_v1";
   var OMK_BIRTH_KEY = "greedy_shoko_quest_omikuji_birth_v1";
+  var SEEN_KEY = "greedy_shoko_quest_seen_ids_v1";
 
   /* =========================================================
      島の ばしょマスタ（16本 + おまけ）
@@ -1621,7 +1724,13 @@
       need:"✏️ 名前（漢字）が必要", time:"🕐 生年月日は不要",
       url:"https://wich.co.jp/name/", btn:"なまえ図鑑で調べる（無料）", alts:[],
       memoLabel:"結果メモ（五格・総格 など）",
-      placeholder:"例: 総格 〇〇（大吉）／ 人格 〇〇 ／ 三才配置 〇→〇→〇" }
+      placeholder:"例: 総格 〇〇（大吉）／ 人格 〇〇 ／ 三才配置 〇→〇→〇" },
+    /* 7つ目：完全スマホ内・送信ゼロ・保存ゼロのミニツール（入力は一切保存しない） */
+    { id:"aishou", emoji:"💞", name:"ふたりの相性チェック", site:"このページの 完全スマホ内ミニツール（送信ゼロ）",
+      desc:"生年月日（または 本命宿＋干支）から、宿曜27宿・十二支・日干五行の相性を やさしくチェック。入力は どこにも保存・送信されません。",
+      need:"📅 生年月日 または 本命宿＋干支", time:"🔒 保存・送信なし",
+      url:"", btn:"", alts:[], custom:"aishou",
+      memoLabel:"", placeholder:"" }
   ];
 
   /* 十二支守り本尊（梵字は Siddham の 種子。真言は 代表的な いち表記） */
@@ -1998,6 +2107,7 @@
             var d = j[item.id];
             if(d && typeof d === "object"){
               var mm = (typeof d.memo === "string") ? d.memo.slice(0, 1500) : "";
+              if(item.id === "aishou") mm = ""; /* ふたりの相性チェックは 入力内容を 一切保存しない */
               var ss = { done: !!d.done, memo: mm };
               if(item.id === "honzon" && typeof d.zodiac === "string" && HONZON[d.zodiac]) ss.zodiac = d.zodiac;
               u[item.id] = ss;
@@ -2009,7 +2119,16 @@
     return u;
   }
   function saveUranaiLocal(){
-    try{ localStorage.setItem(URANAI_KEY, JSON.stringify(state.uranai || {})); }catch(e){}
+    try{
+      var out = {};
+      URANAI.forEach(function(u){
+        var d = state.uranai && state.uranai[u.id];
+        if(!d || typeof d !== "object") return;
+        if(u.id === "aishou"){ out[u.id] = { done: !!d.done, memo: "" }; return; } /* 相手の情報は 絶対に保存しない */
+        out[u.id] = d;
+      });
+      localStorage.setItem(URANAI_KEY, JSON.stringify(out));
+    }catch(e){}
   }
 
   function loadAll(){
@@ -2066,6 +2185,19 @@
           }
         }
       }catch(e){}
+    }
+    /* 👑/🆕 用：見たことのある項目ID（初回は 全IDを 既知にする。以前の きろくが ある人だけ、新追加の aishou を 未見として扱う） */
+    seenIds = loadSeenIds();
+    if(!seenIds){
+      seenIds = baselineSeenIds(hasPriorQuestData());
+      saveSeenIds();
+    } else {
+      var curIds0 = currentAreaIds();
+      if(!seenIds.counts) seenIds.counts = {};
+      ["tests","uranai","seichi"].forEach(function(k){
+        if(!seenIds[k]){ seenIds[k] = curIds0[k].slice(); }
+        if(typeof seenIds.counts[k] !== "number"){ seenIds.counts[k] = seenIds[k].length; }
+      });
     }
   }
 
@@ -2588,6 +2720,567 @@
     URANAI.forEach(function(u){ if(uranaiDone(u.id)) n++; });
     return n;
   }
+
+  /* =========================================================
+     💞 ふたりの相性チェック（完全スマホ内・送信ゼロ・保存ゼロ）
+     ・入力した なまえ・生年月日は localStorage にも コードにも 一切保存しない
+     ・保存するのは「みた」フラグ（done:true）だけ
+     ・日干支は 既存の基準（2000-01-01＝戊午）から計算
+     ・本命宿は 旧暦→二十七宿表（2025-12〜2029-02 は国立天文台データ、それ以外は簡易旧暦換算）
+     ========================================================= */
+  var AISH_SHU = [
+    { name:"角", yomi:"かく" },{ name:"亢", yomi:"こう" },{ name:"氐", yomi:"てい" },{ name:"房", yomi:"ぼう" },
+    { name:"心", yomi:"しん" },{ name:"尾", yomi:"び" },{ name:"箕", yomi:"き" },{ name:"斗", yomi:"と" },
+    { name:"女", yomi:"じょ" },{ name:"虚", yomi:"きょ" },{ name:"危", yomi:"き" },{ name:"室", yomi:"しつ" },
+    { name:"壁", yomi:"へき" },{ name:"奎", yomi:"けい" },{ name:"婁", yomi:"ろう" },{ name:"胃", yomi:"い" },
+    { name:"昴", yomi:"ぼう" },{ name:"畢", yomi:"ひつ" },{ name:"觜", yomi:"し" },{ name:"参", yomi:"しん" },
+    { name:"井", yomi:"せい" },{ name:"鬼", yomi:"き" },{ name:"柳", yomi:"りゅう" },{ name:"星", yomi:"せい" },
+    { name:"張", yomi:"ちょう" },{ name:"翼", yomi:"よく" },{ name:"軫", yomi:"しん" }
+  ];
+  /* 旧暦の月ごとの 1日の宿（角=0〜軫=26）。国立天文台「二十七宿」の配当どおり */
+  var AISH_MONTH_START = [11,13,15,17,19,21,24,0,2,4,7,9];
+  var AISH_SUB = ["栄","衰","安","危","成","壊","友","親"]; /* d%9 = 1..8 */
+  var AISH_GROUP_OF = { 1:"栄親", 2:"友衰", 3:"安壊", 4:"危成", 5:"危成", 6:"安壊", 7:"友衰", 8:"栄親" };
+  var AISH_GROUP_TEXT = {
+    "命": { title:"命（めい）", sub:"同じ本命宿どうし", text:"感じ方や ペースが 似ていて、一緒にいて「落ち着く」と 思えるご縁。鏡のように 映し合う関係だよ。" },
+    "業胎": { title:"業胎（ごうたい）", sub:"前世・来世の ご縁", text:"「業」と「胎」で 結ばれる、深いご縁。出会いに 意味を感じたり、人生の 節目で 交わりやすい 二人だよ。" },
+    "栄親": { title:"栄親（えいしん）", sub:"引き立て合う ご縁", text:"応援し合い、引き立て合う 関係。一緒にいると お互いの いい面が 育ちやすいよ。" },
+    "友衰": { title:"友衰（ゆうすい）", sub:"友だちのような ご縁", text:"気楽で 楽しさのある 関係。そのぶん すれ違いも 起きやすいから、こまめな 気持ちの共有が 仲よしのコツ。" },
+    "安壊": { title:"安壊（あんかい）", sub:"影響の 大きい ご縁", text:"居心地のよさと 刺激の 両方をくれる、とても 影響の 大きい 関係。相手の ペースを 思いやると ぐっと 安定するよ。" },
+    "危成": { title:"危成（きせい）", sub:"成長を もたらす ご縁", text:"ワクワクや ドキドキを くれる 関係。お互いに 成長できる ご縁だから、感謝を 言葉にすると 長続きするよ。" }
+  };
+  var AISH_GOGYO = ["木","火","土","金","水"];
+  var AISH_KAN_GOGYO = { "甲":"木", "乙":"木", "丙":"火", "丁":"火", "戊":"土", "己":"土", "庚":"金", "辛":"金", "壬":"水", "癸":"水" };
+  /* 簡易旧暦用（1900〜2100年。香港天文台の公暦・旧暦対応表ベースの定番テーブル） */
+  var AISH_LUNAR_INFO = [
+    0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+    0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+    0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+    0x06566,0x0d4a0,0x0ea50,0x16a95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+    0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+    0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+    0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+    0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+    0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+    0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+    0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+    0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+    0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+    0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+    0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+    0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+    0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+    0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+    0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+    0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+    0x0d520
+  ];
+  function aishLeapMonth(y){ return AISH_LUNAR_INFO[y - 1900] & 0xf; }
+  function aishLeapDays(y){ if(aishLeapMonth(y)){ return (AISH_LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29; } return 0; }
+  function aishMonthDays(y, m){ return (AISH_LUNAR_INFO[y - 1900] & (0x10000 >> m)) ? 30 : 29; }
+  function aishLYearDays(y){
+    var info = AISH_LUNAR_INFO[y - 1900];
+    if(info === undefined) return 0;
+    var sum = 348;
+    for(var i = 0x8000; i > 0x8; i >>= 1){ sum += (info & i) ? 1 : 0; }
+    return sum + aishLeapDays(y);
+  }
+  function aishSolarToLunar(y, m, d){
+    if(y < 1900 || y > 2100) return null;
+    var offset = dayNum(y, m, d) - dayNum(1900, 1, 31);
+    if(offset < 0) return null;
+    var i, temp = 0;
+    for(i = 1900; i < 2101 && offset > 0; i++){
+      temp = aishLYearDays(i);
+      offset -= temp;
+    }
+    if(offset < 0){ offset += temp; i--; }
+    if(i > 2100) return null;
+    var ly = i;
+    var leap = aishLeapMonth(ly), isLeap = false;
+    for(i = 1; i < 13 && offset > 0; i++){
+      if(leap > 0 && i === (leap + 1) && isLeap === false){ --i; isLeap = true; temp = aishLeapDays(ly); }
+      else { temp = aishMonthDays(ly, i); }
+      if(isLeap === true && i === (leap + 1)) isLeap = false;
+      offset -= temp;
+    }
+    if(offset === 0 && leap > 0 && i === leap + 1){
+      if(isLeap){ isLeap = false; } else { isLeap = true; --i; }
+    }
+    if(offset < 0){ offset += temp; --i; }
+    return { year:ly, month:i, day:offset + 1, isLeap:isLeap };
+  }
+  function aishBirthInfo(y, m, d){
+    if(!(y >= 1900 && y <= 2100) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return null;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    if(dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    var gz = ganzhiOf(y, m, d);
+    var eto = ETOS[((y - 4) % 12 + 12) % 12];
+    var kyu = kyurekiOf(y, m, d);
+    var kyuSrc = "国立天文台データ";
+    if(!kyu){
+      var l = aishSolarToLunar(y, m, d);
+      if(l){ kyu = { month:l.month, day:l.day, isLeap:l.isLeap }; kyuSrc = "簡易旧暦換算"; }
+    }
+    var shuku = null;
+    if(kyu && kyu.month >= 1 && kyu.month <= 12 && kyu.day >= 1 && kyu.day <= 30){
+      shuku = (AISH_MONTH_START[kyu.month - 1] + kyu.day - 1) % 27;
+    }
+    return { y:y, m:m, d:d, gz:gz, gogyo: AISH_KAN_GOGYO[gz.kan] || "", eto:eto, shuku:shuku, kyu:kyu, kyuSrc:kyuSrc };
+  }
+  /* 宿曜27宿の関係（三九の秘法）：距離 d =（相手−自分）mod 27
+     0=命、9=業、18=胎。残り d%9 は 1荣 2衰 3安 4危 5成 6壊 7友 8親。
+     1/8=荣親、2/7=友衰、3/6=安壊、4/5=危成 の6関係にまとめる。
+     距離：1〜8=近、10〜17=中、19〜26=遠（10刻みの三九） */
+  function aishSukuyoInfo(iSelf, iOther){
+    var d = ((iOther - iSelf) % 27 + 27) % 27;
+    var dirName, group;
+    if(d === 0){ dirName = "命"; group = "命"; }
+    else if(d === 9){ dirName = "業"; group = "業胎"; }
+    else if(d === 18){ dirName = "胎"; group = "業胎"; }
+    else { dirName = AISH_SUB[(d % 9) - 1]; group = AISH_GROUP_OF[d % 9]; }
+    var dist = "";
+    if(d >= 1 && d <= 8) dist = "近距離";
+    else if(d >= 10 && d <= 17) dist = "中距離";
+    else if(d >= 19 && d <= 26) dist = "遠距離";
+    return { d:d, dir:dirName, group:group, dist:dist };
+  }
+  function aishEtoInfo(a, b){
+    var ia = ETOS.indexOf(a), ib = ETOS.indexOf(b);
+    if(ia < 0 || ib < 0) return { type:"フラット", text:"" };
+    if(ia === ib) return { type:"同じ十二支", text:"同じ十二支どうし。価値観や テンポが 似ていて、気づけば 意気投合しやすい 相性。似すぎる分、たまには ちがう意見も おもしろがってみてね。" };
+    var ROKUGO = { "子丑":1, "寅亥":1, "卯戌":1, "辰酉":1, "巳申":1, "午未":1 };
+    var TAICHU = { "子午":1, "丑未":1, "寅申":1, "卯酉":1, "辰戌":1, "巳亥":1 };
+    var k1 = a + b, k2 = b + a;
+    if(ROKUGO[k1] || ROKUGO[k2]) return { type:"支合", text:"十二支の「支合（六合）」は、寄り添いやすい ご縁。自然と 助け合えて、安心感のある 関係になりやすいよ。" };
+    var SANGOU = [["申","子","辰"],["寅","午","戌"],["巳","酉","丑"],["亥","卯","未"]];
+    for(var g = 0; g < SANGOU.length; g++){
+      if(SANGOU[g].indexOf(a) !== -1 && SANGOU[g].indexOf(b) !== -1){
+        return { type:"三合", text:"十二支の「三合（さんごう）」は、同じ目標に 向かって 力を合わせやすい 仲間のご縁。一緒に 何かをすると はずみが つきやすいよ。" };
+      }
+    }
+    if(TAICHU[k1] || TAICHU[k2]) return { type:"対沖", text:"十二支の「対沖（たいちゅう）」は、反対の 性質を 持つ 刺激的な 組み合わせ。見方が ちがうからこそ 学びが 多く、うまく いけば 名コンビに なれるよ。お互いの ペースを 大事にすると ◎" };
+    return { type:"フラット", text:"十二支では 特別な 組み合わせに あたらないけど、それは「ふつう」ではなく「自由に 育てられる」ということ。付き合い方しだいで いくらでも よくなるよ。" };
+  }
+  function aishGogyoInfo(ga, gb){
+    var ia = AISH_GOGYO.indexOf(ga), ib = AISH_GOGYO.indexOf(gb);
+    if(ia < 0 || ib < 0) return null;
+    var rel = (ib - ia + 5) % 5;
+    if(rel === 0) return { type:"比和", text:"おなじ 五行（" + ga + "）どうし。価値観や 得意分野が 近く、自然に わかり合える 関係だよ。" };
+    if(rel === 1 || rel === 4) return { type:"相生", text:"五行の「相生（そうせい）」は、自然に 力が わきあがる 組み合わせ。一緒に いるだけで、いい刺激や 支えが 生まれやすいよ。" };
+    return { type:"相克", text:"五行の「相克（そうこく）」は、気質が ちがうからこそ 刺激し合える 組み合わせ。相手の やり方を 認めてみると、思いがけない 学びが もらえるよ。" };
+  }
+  function aishouCardHtml(u){
+    var d = uranaiGet(u.id);
+    var on = uranaiDone(u.id);
+    var h = "";
+    h += '<article class="ura-card aishou-card' + (on ? " done" : "") + '" data-ura-card="' + u.id + '">';
+    h += '<div class="ura-head">';
+    h += '<span class="ura-emoji" aria-hidden="true">' + u.emoji + '</span>';
+    h += '<div class="ura-titles"><h3 class="ura-name">' + esc(u.name) + '</h3><p class="ura-site">' + esc(u.site) + '</p></div>';
+    h += '<button type="button" class="ura-check" data-ura-check="' + u.id + '" aria-pressed="' + (d.done ? "true" : "false") + '" aria-label="' + esc(u.name) + 'を みた（やった）">' + (d.done ? "✅ みた" : "⬜ みた") + '</button>';
+    h += '</div>';
+    h += '<p class="ura-desc">' + esc(u.desc) + '</p>';
+    h += '<div class="ura-tags"><span class="ura-tag need">' + esc(u.need) + '</span><span class="ura-tag time">' + esc(u.time) + '</span></div>';
+    h += '<p class="aishou-privacy">🔒 ※ 入力した内容はこの画面の中だけで計算し、どこにも保存・送信されません。誰にも見られず安心して遊べるよ。</p>';
+    [1, 2].forEach(function(n){
+      var who = (n === 1) ? "あなた" : "お相手";
+      h += '<div class="aishou-person" data-aishou-person="' + n + '">';
+      h += '<h4 class="aishou-ptitle">' + (n === 1 ? "💗 あなた" : "💞 お相手") + '</h4>';
+      h += '<label class="memo-label" for="asName' + n + '">なまえ（任意・保存されません）</label>';
+      h += '<input id="asName' + n + '" type="text" class="memo-input as-name" data-as-name="' + n + '" maxlength="20" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="' + (n === 1 ? "例: しょこ" : "例: お相手のなまえ") + '">';
+      h += '<p class="as-sub">📅 生年月日（わかれば・西暦）</p>';
+      h += '<div class="as-date-row">';
+      h += '<input id="asY' + n + '" class="memo-input as-year" data-as-y="' + n + '" type="number" inputmode="numeric" min="1900" max="2100" autocomplete="off" placeholder="年（例: 1990）" aria-label="' + who + 'の生まれ年（西暦）">';
+      h += '<select id="asM' + n + '" class="as-sel" data-as-m="' + n + '" autocomplete="off" aria-label="' + who + 'の生まれ月"><option value="">月</option>';
+      for(var mi = 1; mi <= 12; mi++){ h += '<option value="' + mi + '">' + mi + '月</option>'; }
+      h += '</select>';
+      h += '<select id="asD' + n + '" class="as-sel" data-as-d="' + n + '" autocomplete="off" aria-label="' + who + 'の生まれ日"><option value="">日</option>';
+      for(var di = 1; di <= 31; di++){ h += '<option value="' + di + '">' + di + '日</option>'; }
+      h += '</select></div>';
+      h += '<p class="as-or">または 本命宿・干支を えらぶ（生年月日が空のとき）</p>';
+      h += '<div class="as-manual-row">';
+      h += '<select id="asShuku' + n + '" class="as-sel" data-as-shuku="' + n + '" autocomplete="off" aria-label="' + who + 'の本命宿"><option value="">本命宿をえらぶ</option>';
+      for(var si = 0; si < AISH_SHU.length; si++){ h += '<option value="' + si + '">' + AISH_SHU[si].name + '宿（' + AISH_SHU[si].yomi + '）</option>'; }
+      h += '</select>';
+      h += '<select id="asEto' + n + '" class="as-sel" data-as-eto="' + n + '" autocomplete="off" aria-label="' + who + 'の干支（十二支）"><option value="">干支（十二支）</option>';
+      for(var ei = 0; ei < ETOS.length; ei++){ h += '<option value="' + ETOS[ei] + '">' + ETOS[ei] + '（' + SHI_ANIMAL[ei] + '）</option>'; }
+      h += '</select></div></div>';
+    });
+    h += '<div class="aishou-btns">';
+    h += '<button type="button" class="btn gold aishou-go" id="aishouCalc">💞 相性を 計算する</button>';
+    h += '<button type="button" class="btn paper aishou-clear" id="aishouClear">🧹 入力を 消す</button>';
+    h += '</div>';
+    h += '<p class="aishou-err" id="aishouErr" role="alert" hidden></p>';
+    h += '<div class="aishou-result" id="aishouResult" aria-live="polite" hidden></div>';
+    h += '<p class="aishou-proc-note">※ 本命宿の自動計算は 旧暦の 簡易換算（1900〜2100年）だよ。1日ずれることがあるので、そのときは 本命宿を プルダウンで 直接えらんでね。計算結果は 画面を 閉じると 消えます。</p>';
+    h += '</article>';
+    return h;
+  }
+  function aishPersonInput(n){
+    var nameEl = document.getElementById("asName" + n);
+    var yEl = document.getElementById("asY" + n);
+    var mEl = document.getElementById("asM" + n);
+    var dEl = document.getElementById("asD" + n);
+    var shEl = document.getElementById("asShuku" + n);
+    var etEl = document.getElementById("asEto" + n);
+    var name = nameEl ? nameEl.value.replace(/^\s+|\s+$/g, "").slice(0, 20) : "";
+    var ys = yEl ? String(yEl.value).replace(/[^0-9]/g, "") : "";
+    var y = (ys.length === 4) ? parseInt(ys, 10) : NaN;
+    var m = (mEl && mEl.value) ? parseInt(mEl.value, 10) : NaN;
+    var d = (dEl && dEl.value) ? parseInt(dEl.value, 10) : NaN;
+    var sh = (shEl && shEl.value !== "") ? parseInt(shEl.value, 10) : -1;
+    var et = (etEl && etEl.value) ? etEl.value : "";
+    return { name:name, y:y, m:m, d:d, yRaw:ys, shuku:sh, eto:et };
+  }
+  function aishResolvePerson(inp){
+    var hasAnyDate = (inp.yRaw !== "") || !isNaN(inp.m) || !isNaN(inp.d);
+    var dateComplete = (inp.yRaw.length === 4) && !isNaN(inp.y) && !isNaN(inp.m) && !isNaN(inp.d);
+    var res = { name:inp.name, shuku:-1, eto:"", gogyo:"", gz:null, kyu:null, kyuSrc:"", mode:"" };
+    if(dateComplete){
+      var bi = aishBirthInfo(inp.y, inp.m, inp.d);
+      if(!bi) return { error:"date" };
+      res.eto = bi.eto; res.gogyo = bi.gogyo; res.gz = bi.gz; res.kyu = bi.kyu; res.kyuSrc = bi.kyuSrc;
+      res.shuku = (bi.shuku !== null) ? bi.shuku : -1;
+      res.mode = "date";
+      if(res.shuku < 0 && inp.shuku >= 0) res.shuku = inp.shuku;
+      if(res.shuku < 0) return { error:"shuku-range" };
+      return res;
+    }
+    if(hasAnyDate) return { error:"date-incomplete" };
+    if(inp.shuku >= 0 && inp.eto){ res.shuku = inp.shuku; res.eto = inp.eto; res.gogyo = ""; res.mode = "manual"; return res; }
+    return { error:"empty" };
+  }
+  function aishProfileLine(P){
+    var bits = [];
+    if(P.shuku >= 0) bits.push("本命宿 " + AISH_SHU[P.shuku].name + "宿");
+    if(P.eto) bits.push("十二支 " + P.eto);
+    if(P.gz) bits.push("日干 " + P.gz.kan + "（" + P.gogyo + "）");
+    else bits.push("日干 —");
+    var line = bits.join(" ／ ");
+    if(P.kyu && P.kyuSrc === "簡易旧暦換算"){ line += "<br><small>旧暦 " + P.kyu.month + "月" + P.kyu.day + "日（簡易換算）</small>"; }
+    else if(P.kyu){ line += "<br><small>旧暦 " + P.kyu.month + "月" + P.kyu.day + "日</small>"; }
+    return line;
+  }
+  function aishouCalculate(){
+    var errEl = document.getElementById("aishouErr");
+    var resEl = document.getElementById("aishouResult");
+    if(!errEl || !resEl) return { ok:false };
+    var A = aishResolvePerson(aishPersonInput(1));
+    var B = aishResolvePerson(aishPersonInput(2));
+    function errText(x, who){
+      if(!x || !x.error) return "";
+      if(x.error === "date-incomplete") return who + "の 生年月日は 年・月・日 ぜんぶ入れるか、空にしてください（または 本命宿と干支を えらんでね）。";
+      if(x.error === "date") return who + "の 生年月日に 正しい日付を 入れてください（西暦1900〜2100年）。";
+      if(x.error === "shuku-range") return who + "の 生年月日は 旧暦の自動計算の 範囲外です。本命宿を プルダウンで えらんでください。";
+      return who + "の 生年月日（または 本命宿と干支）を 入れてください。";
+    }
+    var em = errText(A, "あなた") || errText(B, "お相手");
+    if(em){
+      errEl.textContent = "⚠️ " + em;
+      errEl.hidden = false;
+      resEl.hidden = true;
+      resEl.innerHTML = "";
+      sfx("unknown");
+      return { ok:false };
+    }
+    errEl.hidden = true; errEl.textContent = "";
+    var su1 = aishSukuyoInfo(A.shuku, B.shuku);
+    var su2 = aishSukuyoInfo(B.shuku, A.shuku);
+    var et = aishEtoInfo(A.eto, B.eto);
+    var gg = (A.gogyo && B.gogyo) ? aishGogyoInfo(A.gogyo, B.gogyo) : null;
+    var who1 = A.name ? esc(A.name) : "あなた";
+    var who2 = B.name ? esc(B.name) : "お相手";
+    var gInfo = AISH_GROUP_TEXT[su1.group] || null;
+    var h = "";
+    h += '<div class="as-res-head">💞 ' + who1 + ' × ' + who2 + ' の 相性</div>';
+    h += '<div class="as-res-pair">';
+    h += '<div class="as-res-person"><b>💗 ' + who1 + '</b><span>' + aishProfileLine(A) + '</span></div>';
+    h += '<div class="as-res-person"><b>💞 ' + who2 + '</b><span>' + aishProfileLine(B) + '</span></div>';
+    h += '</div>';
+    h += '<div class="as-res-block">';
+    h += '<h5>🌙 ① 宿曜占星術の相性 <span class="as-chip">' + esc(su1.group) + '</span></h5>';
+    h += '<p class="as-res-line">' + who1 + 'から見て <b>' + su1.dir + (su1.dist ? "（" + su1.dist + "）" : "") + '</b> ／ ' + who2 + 'から見て <b>' + su2.dir + (su2.dist ? "（" + su2.dist + "）" : "") + '</b></p>';
+    if(gInfo){ h += '<p class="as-res-text"><b>' + esc(gInfo.title) + '</b>（' + esc(gInfo.sub) + '）：' + esc(gInfo.text) + '</p>'; }
+    h += '</div>';
+    h += '<div class="as-res-block">';
+    h += '<h5>🐉 ② 十二支の相性 <span class="as-chip">' + esc(et.type) + '</span></h5>';
+    h += '<p class="as-res-line">' + who1 + '：<b>' + esc(A.eto) + '</b> ／ ' + who2 + '：<b>' + esc(B.eto) + '</b></p>';
+    h += '<p class="as-res-text">' + esc(et.text) + '</p>';
+    h += '</div>';
+    h += '<div class="as-res-block">';
+    if(gg){
+      h += '<h5>🌿 ③ 日干（五行）の相性 <span class="as-chip">' + esc(gg.type) + '</span></h5>';
+      h += '<p class="as-res-line">' + who1 + '：<b>' + esc(A.gogyo) + '</b> ／ ' + who2 + '：<b>' + esc(B.gogyo) + '</b></p>';
+      h += '<p class="as-res-text">' + esc(gg.text) + '</p>';
+    } else {
+      h += '<h5>🌿 ③ 日干（五行）の相性</h5>';
+      h += '<p class="as-res-text">生年月日（西暦・月・日）を 入れると、日干（五行）の相性も 出るよ。</p>';
+    }
+    h += '</div>';
+    h += '<p class="as-res-note">※ 相性は 決めつけではなく、おたがいを 知る ヒント。どんな組み合わせも、二人で 育てていくものだよ。※ 近距離・中距離・遠距離の 分け方は 流派で 少しちがいます。</p>';
+    resEl.innerHTML = h;
+    resEl.hidden = false;
+    /* 7/7 コンプ用：「みた」フラグだけ保存（入力した なまえ・生年月日は 保存しない） */
+    var d = uranaiEnsure("aishou");
+    d.memo = "";
+    if(!d.done){
+      d.done = true;
+      saveUranaiLocal();
+      refreshUranaiUI();
+      renderOmikuji();
+    }
+    sfx("clear");
+    toast("💞 相性を 計算したよ！");
+    return { ok:true, sukuyo:su1, eto:et, gogyo:gg };
+  }
+  function aishouClear(showToast){
+    [1, 2].forEach(function(n){
+      ["asName", "asY", "asM", "asD", "asShuku", "asEto"].forEach(function(pre){
+        var el = document.getElementById(pre + n);
+        if(el){ el.value = ""; }
+      });
+    });
+    var errEl = document.getElementById("aishouErr");
+    if(errEl){ errEl.hidden = true; errEl.textContent = ""; }
+    var resEl = document.getElementById("aishouResult");
+    if(resEl){ resEl.hidden = true; resEl.innerHTML = ""; }
+    if(showToast !== false){ sfx("tap"); toast("🧹 入力を 消したよ（どこにも保存していないよ）"); }
+  }
+
+  /* =========================================================
+     👑 コンプ王冠 ＆ 🆕 新着バッジ（しんりの島／うらないの館／聖地おまいり）
+     ・localStorage「greedy_shoko_quest_seen_ids_v1」に 各エリアの 項目ID と 前回の総数 を保存
+     ・初回訪問（きろく無し）は 今の全IDを 既知として記録（最初から🆕にしない）
+     ・以前の きろくが ある人の初回だけは、新しく追加された項目（aishou）を 未見として扱う
+     ・新IDのうち 未完了が あれば 🆕、ぜんぶ とどいたら 👑 に 自動で 切り替わる
+     ========================================================= */
+  var seenIds = null;
+  var lastBadgeInfo = null;
+  var V4_NEW_IDS = { tests:[], uranai:["aishou"], seichi:[] };
+  function currentAreaIds(){
+    var tests = [];
+    TESTS.forEach(function(t){ tests.push(t.id); });
+    tests.push(BONUS.id);
+    var ur = [];
+    URANAI.forEach(function(u){ ur.push(u.id); });
+    var se = [];
+    SEICHI.forEach(function(s){ se.push(s.id); });
+    return { tests:tests, uranai:ur, seichi:se };
+  }
+  function hasPriorQuestData(){
+    if(state.name) return true;
+    if(state.state && Object.keys(state.state).length) return true;
+    if(state.memo && Object.keys(state.memo).length) return true;
+    if(state.questStatus && Object.keys(state.questStatus).length) return true;
+    if(state.questEvents && Object.keys(state.questEvents).length) return true;
+    if(state.uranai && Object.keys(state.uranai).length) return true;
+    if(gojoin && Object.keys(gojoin).length) return true;
+    return false;
+  }
+  function loadSeenIds(){
+    try{
+      var raw = lsGet(SEEN_KEY);
+      if(!raw) return null;
+      var j = JSON.parse(raw);
+      if(!j || typeof j !== "object" || Object.prototype.toString.call(j) === "[object Array]") return null;
+      var out = { tests:null, uranai:null, seichi:null, counts:{} };
+      ["tests","uranai","seichi"].forEach(function(k){
+        if(Object.prototype.toString.call(j[k]) === "[object Array]"){
+          out[k] = j[k].filter(function(x){ return typeof x === "string"; });
+        }
+      });
+      if(j.lastKnownCounts && typeof j.lastKnownCounts === "object"){
+        ["tests","uranai","seichi"].forEach(function(k){
+          var v = Number(j.lastKnownCounts[k]);
+          if(isFinite(v) && v >= 0) out.counts[k] = Math.floor(v);
+        });
+      }
+      if(!out.tests && !out.uranai && !out.seichi && typeof out.counts.tests !== "number" && typeof out.counts.uranai !== "number" && typeof out.counts.seichi !== "number") return null;
+      return out;
+    }catch(e){ return null; }
+  }
+  function baselineSeenIds(existing){
+    var cur = currentAreaIds();
+    var out = { tests:null, uranai:null, seichi:null, counts:{} };
+    ["tests","uranai","seichi"].forEach(function(k){
+      var ids = cur[k].slice();
+      if(existing && V4_NEW_IDS[k] && V4_NEW_IDS[k].length){
+        ids = ids.filter(function(id){ return V4_NEW_IDS[k].indexOf(id) === -1; });
+      }
+      out[k] = ids;
+      out.counts[k] = ids.length;
+    });
+    return out;
+  }
+  function saveSeenIds(){
+    if(!seenIds) return;
+    try{
+      localStorage.setItem(SEEN_KEY, JSON.stringify({
+        v:1,
+        tests: seenIds.tests || [],
+        uranai: seenIds.uranai || [],
+        seichi: seenIds.seichi || [],
+        lastKnownCounts: {
+          tests: (seenIds.counts && typeof seenIds.counts.tests === "number") ? seenIds.counts.tests : 0,
+          uranai: (seenIds.counts && typeof seenIds.counts.uranai === "number") ? seenIds.counts.uranai : 0,
+          seichi: (seenIds.counts && typeof seenIds.counts.seichi === "number") ? seenIds.counts.seichi : 0
+        }
+      }));
+    }catch(e){}
+  }
+  function isAreaItemDone(area, id){
+    if(area === "tests"){
+      if(id === BONUS.id) return sakRecorded();
+      var t = findShrine(id);
+      return !!(t && isCleared(t));
+    }
+    if(area === "uranai") return uranaiDone(id);
+    if(area === "seichi") return !!gojoin[id];
+    return false;
+  }
+  function computeAreaKind(area, done, total){
+    var curIds = currentAreaIds()[area] || [];
+    var saved = (seenIds && Object.prototype.toString.call(seenIds[area]) === "[object Array]") ? seenIds[area] : null;
+    var savedCount = (seenIds && seenIds.counts && typeof seenIds.counts[area] === "number") ? seenIds.counts[area] : null;
+    var newIds = [];
+    if(saved){
+      curIds.forEach(function(id){ if(saved.indexOf(id) === -1) newIds.push(id); });
+    }
+    var hasNewUnfinished = false;
+    if(newIds.length){
+      newIds.forEach(function(id){ if(!isAreaItemDone(area, id)) hasNewUnfinished = true; });
+    } else if(savedCount !== null && total > savedCount && done < total){
+      hasNewUnfinished = true;
+    }
+    if(hasNewUnfinished) return "new";
+    if(total > 0 && done >= total) return "crown";
+    return "none";
+  }
+  function creditSeen(){
+    if(!seenIds) return false;
+    var curIds = currentAreaIds();
+    var changed = false;
+    ["tests","uranai","seichi"].forEach(function(k){
+      if(Object.prototype.toString.call(seenIds[k]) !== "[object Array]") seenIds[k] = [];
+      if(!seenIds.counts) seenIds.counts = {};
+      var arr = seenIds[k];
+      curIds[k].forEach(function(id){
+        if(arr.indexOf(id) === -1 && isAreaItemDone(k, id)){ arr.push(id); changed = true; }
+      });
+      var anyUnseen = false;
+      curIds[k].forEach(function(id){ if(arr.indexOf(id) === -1) anyUnseen = true; });
+      if(!anyUnseen && seenIds.counts[k] !== curIds[k].length){ seenIds.counts[k] = curIds[k].length; changed = true; }
+    });
+    if(changed) saveSeenIds();
+    return changed;
+  }
+  function areaBadgeInfo(){
+    var curIds = currentAreaIds();
+    var dT = 0;
+    TESTS.forEach(function(t){ if(isCleared(t)) dT++; });
+    var sak = sakRecorded();
+    var testsDone = dT + (sak ? 1 : 0);
+    var info = {
+      shinri: { area:"tests", done:testsDone, total:curIds.tests.length, diagDone:dT, diagTotal:TESTS.length, sakDone:sak },
+      uranai: { area:"uranai", done:uranaiCount(), total:curIds.uranai.length },
+      seichi: { area:"seichi", done:gojoinCount(), total:curIds.seichi.length }
+    };
+    ["shinri","uranai","seichi"].forEach(function(k){
+      var a = info[k];
+      var kind = computeAreaKind(a.area, a.done, a.total);
+      if(k === "shinri" && kind === "none" && a.diagDone >= a.diagTotal && !a.sakDone) kind = "near";
+      a.kind = kind;
+    });
+    return info;
+  }
+  function badgeMarkHtml(kind, cls){
+    if(kind !== "crown" && kind !== "new" && kind !== "near") return "";
+    var emo = (kind === "new") ? "🆕" : "👑";
+    return '<span class="crown-mark k-' + kind + (cls ? " " + cls : "") + '" aria-hidden="true">' + emo + '</span>';
+  }
+  function badgeAriaText(a){
+    if(a.kind === "crown") return "コンプリート 👑";
+    if(a.kind === "new") return "新しい項目があります 🆕";
+    if(a.kind === "near") return "あと展望タワーだけ 👑";
+    return a.done + " / " + a.total;
+  }
+  function scrollBadgeChip(label, a){
+    if(a.kind === "crown") return '<span class="crown-badge mini k-crown">' + label + ' 👑 コンプ</span>';
+    if(a.kind === "new") return '<span class="crown-badge mini k-new">' + label + ' 🆕 あたらしい</span>';
+    if(a.kind === "near") return '<span class="crown-badge mini k-near">' + label + ' 👑 あと展望タワー</span>';
+    return '<span class="crown-badge mini k-none">' + label + ' ' + a.done + '/' + a.total + '</span>';
+  }
+  function badgeTextPlain(a){
+    if(a.kind === "crown") return "👑 コンプリート！";
+    if(a.kind === "new") return "🆕 あたらしい項目あり";
+    if(a.kind === "near") return "👑 あと展望タワーだけ";
+    return a.done + " / " + a.total;
+  }
+  function renderBadges(){
+    creditSeen();
+    var info = areaBadgeInfo();
+    lastBadgeInfo = info;
+    var tabMap = { shinri: tabShinri, uranai: tabUranai, seichi: tabSei };
+    var badgeMap = { shinri: tabShinriBadge, uranai: tabUranaiBadge, seichi: tabSeiBadge };
+    var baseAria = {
+      shinri: "🧠 しんりの島 16診断＋展望タワー",
+      uranai: "🔮 うらないの館 東洋・星・ことばの占い",
+      seichi: "⛩️ 聖地おまいり ご朱印" + SEICHI.length + "か所"
+    };
+    ["shinri","uranai","seichi"].forEach(function(z){
+      var tab = tabMap[z], b = badgeMap[z], a = info[z];
+      if(tab){
+        tab.setAttribute("data-crown", a.kind);
+        var aria = baseAria[z];
+        if(a.kind === "crown") aria += "（コンプリート）";
+        else if(a.kind === "new") aria += "（新しい項目あり）";
+        else if(a.kind === "near") aria += "（あと展望タワーだけ）";
+        tab.setAttribute("aria-label", aria);
+      }
+      if(b){
+        if(a.kind === "crown" || a.kind === "new" || a.kind === "near"){
+          b.hidden = false;
+          b.setAttribute("data-kind", (a.kind === "near") ? "crown" : a.kind);
+          b.textContent = (a.kind === "new") ? "🆕" : "👑";
+          b.title = badgeAriaText(a);
+        } else {
+          b.hidden = true;
+          b.removeAttribute("data-kind");
+          b.textContent = "";
+        }
+      }
+    });
+    if(shinriCrown){
+      var s = info.shinri;
+      shinriCrown.hidden = (s.kind === "none");
+      if(s.kind === "crown"){
+        shinriCrown.className = "crown-badge k-crown";
+        shinriCrown.innerHTML = '<span class="crown-mark k-crown" aria-hidden="true">👑</span> しんりの島 コンプ！';
+      } else if(s.kind === "near"){
+        shinriCrown.className = "crown-badge k-near";
+        shinriCrown.innerHTML = '👑 あと 展望タワーだけ';
+      } else if(s.kind === "new"){
+        shinriCrown.className = "crown-badge k-new";
+        shinriCrown.innerHTML = '🆕 あたらしい項目が ふえたよ';
+      } else {
+        shinriCrown.innerHTML = "";
+      }
+    }
+    if(uraCount){
+      var u = info.uranai;
+      uraCount.innerHTML = '🔮 うらない ' + u.done + ' / ' + u.total + (badgeMarkHtml(u.kind, "mark-in") ? (" " + badgeMarkHtml(u.kind, "mark-in")) : "");
+    }
+    if(miniCountUra){
+      var um = info.uranai;
+      miniCountUra.textContent = um.done + " / " + um.total + (um.kind === "crown" ? " 👑" : (um.kind === "new" ? " 🆕" : ""));
+    }
+    if(seiCount){
+      var sj = info.seichi;
+      seiCount.innerHTML = '⛩️ ご朱印 ' + sj.done + ' / ' + sj.total + (badgeMarkHtml(sj.kind, "mark-in") ? (" " + badgeMarkHtml(sj.kind, "mark-in")) : "");
+    }
+    return info;
+  }
   function honzonToolHtml(){
     var d = uranaiGet("honzon");
     var h = "";
@@ -2652,24 +3345,24 @@
     if(hd.zodiac && res && res.getAttribute("data-zodiac") !== hd.zodiac){ selectHonzon(hd.zodiac); }
   }
   function refreshUranaiUI(){
-    var n = uranaiCount();
-    if(uraCount) uraCount.textContent = "🔮 うらない " + n + " / " + URANAI.length;
-    if(miniCountUra) miniCountUra.textContent = n + " / " + URANAI.length;
-    if(!uranaiList) return;
-    URANAI.forEach(function(u){
-      var card = uranaiList.querySelector('.ura-card[data-ura-card="' + u.id + '"]');
-      if(!card) return;
-      var on = uranaiDone(u.id);
-      card.classList.toggle("done", on);
-      var d = uranaiGet(u.id);
-      var cb = card.querySelector(".ura-check");
-      if(cb){
-        cb.setAttribute("aria-pressed", d.done ? "true" : "false");
-        cb.textContent = d.done ? "✅ みた" : "⬜ みた";
-      }
-    });
+    if(uranaiList){
+      URANAI.forEach(function(u){
+        var card = uranaiList.querySelector('.ura-card[data-ura-card="' + u.id + '"]');
+        if(!card) return;
+        var on = uranaiDone(u.id);
+        card.classList.toggle("done", on);
+        var d = uranaiGet(u.id);
+        var cb = card.querySelector(".ura-check");
+        if(cb){
+          cb.setAttribute("aria-pressed", d.done ? "true" : "false");
+          cb.textContent = d.done ? "✅ みた" : "⬜ みた";
+        }
+      });
+    }
+    renderBadges(); /* カウント表示（うらない X / 7 ＋ 👑/🆕）も ここで更新 */
   }
   function uranaiCardHtml(u){
+    if(u.id === "aishou") return aishouCardHtml(u);
     var d = uranaiGet(u.id);
     var on = uranaiDone(u.id);
     var h = "";
@@ -2709,11 +3402,13 @@
       var el = ev.target;
       var hit = null;
       while(el && el !== uranaiList){
-        if(el.getAttribute && (el.getAttribute("data-ura-check") || el.getAttribute("data-hz") || el.id === "honzonYearBtn" || el.id === "hzMemoBtn")){ hit = el; break; }
+        if(el.getAttribute && (el.getAttribute("data-ura-check") || el.getAttribute("data-hz") || el.id === "honzonYearBtn" || el.id === "hzMemoBtn" || el.id === "aishouCalc" || el.id === "aishouClear")){ hit = el; break; }
         el = el.parentNode;
       }
       if(!hit) return;
       if(hit.getAttribute("data-hz")){ sfx("tap"); selectHonzon(hit.getAttribute("data-hz")); return; }
+      if(hit.id === "aishouCalc"){ aishouCalculate(); return; }
+      if(hit.id === "aishouClear"){ aishouClear(true); return; }
       if(hit.getAttribute("data-ura-check")){
         var id = hit.getAttribute("data-ura-check");
         var d = uranaiEnsure(id);
@@ -2797,6 +3492,7 @@
       var um = hasMemo ? s.memo.replace(/^\s+|\s+$/g, "").slice(0, 1000) : prev.memo;
       var dn = hasDone ? (s.done === true || s.done === "true") : prev.done;
       if(um !== "") dn = true;
+      if(u.id === "aishou") um = ""; /* ふたりの相性チェックは フラグのみ（入力内容は コードにも入れない） */
       var entry = { done: !!dn, memo: um };
       if(u.id === "honzon"){
         if(hasZodiac) entry.zodiac = s.zodiac;
@@ -2847,7 +3543,7 @@
     var urCount = 0;
     URANAI.forEach(function(u){
       var d = uranaiGet(u.id);
-      var mm = d.memo.replace(/^\s+|\s+$/g, "");
+      var mm = (u.id === "aishou") ? "" : d.memo.replace(/^\s+|\s+$/g, "");
       if(d.done || mm !== "" || (u.id === "honzon" && d.zodiac)){
         ur[u.id] = { done: !!d.done, memo: mm.slice(0, 1000) };
         if(u.id === "honzon" && d.zodiac) ur[u.id].zodiac = d.zodiac;
@@ -3398,9 +4094,6 @@
       html += seichiCardHtml(SEICHI[i]);
     }
     list.innerHTML = html;
-    var cnt = gojoinCount();
-    var ce = document.getElementById("seiCount");
-    if(ce) ce.textContent = "⛩️ ご朱印 " + cnt + " / " + SEICHI.length;
     var fw = document.getElementById("seiFilters");
     if(fw){
       var bs = fw.querySelectorAll(".sei-filter");
@@ -3410,6 +4103,7 @@
         bs[k].setAttribute("aria-pressed", on ? "true" : "false");
       }
     }
+    renderBadges();
   }
   function playSeichiSound(type){
     if(!sfxEnabled) return;
@@ -3973,6 +4667,7 @@
   var miniCountUra = $("miniCountUra"), uraCount = $("uraCount");
   var shinriZone = $("shinriZone"), uranaiZone = $("uranaiZone"), tabShinri = $("tabShinri"), tabUranai = $("tabUranai");
   var seichiZone = $("seichiZone"), tabSei = $("tabSei"), seichiList = $("seichiList"), seiFilters = $("seiFilters"), seiCount = $("seiCount");
+  var shinriCrown = $("shinriCrown"), tabShinriBadge = $("tabShinriBadge"), tabUranaiBadge = $("tabUranaiBadge"), tabSeiBadge = $("tabSeiBadge");
   var volTracks = $("volTracks"), volTrackNow = $("volTrackNow"), nyBadge = $("nyBadge"), towerChip = $("towerChip"), unlockSub = $("unlockSub");
   var omkResult = $("omkResult"), omkDate = $("omkDate"), omkAlmanac = $("omkAlmanac"), omkKyusei = $("omkKyusei"), omkBirthYear = $("omkBirthYear"), omkEarly = $("omkEarly");
   var uranaiList = $("uranaiList"), sakMemoInput = $("sakMemoInput"), sakStatus = $("sakStatus"), sakPreview = $("sakPreview"), sakSaveNote = $("sakSaveNote"), sakDoneBtn = $("sakDoneBtn");
@@ -4785,7 +5480,7 @@
     var urCount = 0;
     URANAI.forEach(function(u){
       var d = uranaiGet(u.id);
-      var mm = d.memo.replace(/^\s+|\s+$/g, "");
+      var mm = (u.id === "aishou") ? "" : d.memo.replace(/^\s+|\s+$/g, "");
       if(d.done || mm !== "" || (u.id === "honzon" && d.zodiac)){
         ur[u.id] = { done: !!d.done, memo: mm.slice(0, 1000) };
         if(u.id === "honzon" && d.zodiac) ur[u.id].zodiac = d.zodiac;
@@ -4805,6 +5500,9 @@
     lines.push("【" + nm + "の じぶんのまきもの】");
     lines.push("Lv." + n + "/16　" + titleOf(n));
     if(n >= 16) lines.push("👑 全16診断 コンプリート！じぶんマスター！");
+    creditSeen();
+    var bi = areaBadgeInfo();
+    lines.push("🧠 しんりの島: " + badgeTextPlain(bi.shinri) + "　🔮 うらないの館: " + badgeTextPlain(bi.uranai) + "　⛩️ 聖地おまいり: " + badgeTextPlain(bi.seichi));
     lines.push("");
     lines.push("▼ 島プロフィール");
     computeStats().forEach(function(s){
@@ -4836,7 +5534,7 @@
     });
     if(uLines.length){
       lines.push("");
-      lines.push("▼ 🔮 うらないの館（16診断の カウント外） 🔮 " + uranaiCount() + " / " + URANAI.length);
+      lines.push("▼ 🔮 うらないの館（16診断の カウント外） 🔮 " + uranaiCount() + " / " + URANAI.length + (bi.uranai.kind === "crown" ? " 👑" : (bi.uranai.kind === "new" ? " 🆕" : "")));
       uLines.forEach(function(l){ lines.push(l); });
     }
     lines.push("");
@@ -4855,6 +5553,13 @@
     html += '<p class="scroll-lv"><span class="lv-chip">Lv.' + n + '/16</span> <span class="title-chip">' + esc(titleOf(n)) + '</span>' + (getAcorns() > 0 ? ' <span class="scroll-acorn">🌰 どんぐり ' + getAcorns() + 'こ</span>' : '') + '</p>';
     if(complete) html += '<div class="scroll-complete">👑 ぜんぶの ばしょを めぐった！ じぶんマスター たんじょう！</div>';
     else html += '<div class="scroll-progress">あと ' + (16 - n) + ' この ばしょで まきものが かんせい！</div>';
+    html += '</div>';
+    creditSeen();
+    var bi = areaBadgeInfo();
+    html += '<div class="scroll-badges" aria-label="エリアの コンプ・新着">';
+    html += scrollBadgeChip("🧠 しんりの島", bi.shinri);
+    html += scrollBadgeChip("🔮 うらないの館", bi.uranai);
+    html += scrollBadgeChip("⛩️ 聖地おまいり", bi.seichi);
     html += '</div>';
 
     html += '<div class="scroll-stats">';
@@ -4883,7 +5588,7 @@
     var uOn = [];
     URANAI.forEach(function(u){ if(uranaiDone(u.id)) uOn.push(u); });
     if(uOn.length){
-      html += '<h3 class="scroll-h">🔮 うらないの館（16診断のカウント外・' + uranaiCount() + ' / ' + URANAI.length + '）</h3>';
+      html += '<h3 class="scroll-h">🔮 うらないの館（16診断のカウント外・' + uranaiCount() + ' / ' + URANAI.length + '）' + (bi.uranai.kind === "crown" ? ' 👑' : (bi.uranai.kind === "new" ? ' 🆕' : '')) + '</h3>';
       html += '<ul class="scroll-list">';
       uOn.forEach(function(u){
         var d = uranaiGet(u.id);
@@ -5277,6 +5982,7 @@
     renderSak();
     renderSeichi();
     renderOmikuji();
+    renderBadges();
     if(activeShrineId) updateModalAuto(activeShrineId);
     var leveled = false, completed = false;
     if(prev === null){
@@ -5329,6 +6035,8 @@
     state.sfx = sfxEnabled ? "on" : "off";
     try{ localStorage.removeItem(STORE_KEY); }catch(e){}
     try{ localStorage.removeItem(STATUS_BACKUP_KEY); }catch(e){}
+    seenIds = baselineSeenIds(false); /* リセット後は 今の全IDを 既知に戻す（🆕 を出さない） */
+    saveSeenIds();
     saveAll();
     prevLevel = null;
     heroTargetId = null;
@@ -5768,7 +6476,7 @@
     window.addEventListener("focus", externalRefresh);
     window.addEventListener("pageshow", function(){ externalRefresh(); });
     window.addEventListener("storage", function(ev){
-      if(ev && ev.key !== null && ev.key !== STORE_KEY && ev.key !== SFX_KEY && ev.key !== BGM_KEY && ev.key !== BGM_VOL_KEY && ev.key !== URANAI_KEY && ev.key !== STATUS_BACKUP_KEY && ev.key !== BGM_MODE_KEY && ev.key !== SEICHI_KEY && ev.key !== OMK_BIRTH_KEY && !isAutoKey(ev.key)) return;
+      if(ev && ev.key !== null && ev.key !== STORE_KEY && ev.key !== SFX_KEY && ev.key !== BGM_KEY && ev.key !== BGM_VOL_KEY && ev.key !== URANAI_KEY && ev.key !== STATUS_BACKUP_KEY && ev.key !== BGM_MODE_KEY && ev.key !== SEICHI_KEY && ev.key !== OMK_BIRTH_KEY && ev.key !== SEEN_KEY && !isAutoKey(ev.key)) return;
       externalRefresh();
     });
 
@@ -5830,7 +6538,15 @@
     applyUranaiCode: applyUranaiCode,
     omikujiCopy: omikujiCopyText,
     zone: function(){ return activeZone; },
-    switchZone: switchZone
+    switchZone: switchZone,
+    badges: function(){ return areaBadgeInfo(); },
+    seen: function(){ return seenIds; },
+    aishouCalc: aishouCalculate,
+    aishouClear: aishouClear,
+    aishouBirth: function(y, m, d){ return aishBirthInfo(y, m, d); },
+    aishouSukuyo: aishSukuyoInfo,
+    aishouEto: aishEtoInfo,
+    aishouGogyo: aishGogyoInfo
   };
 
   if(document.readyState === "loading"){
