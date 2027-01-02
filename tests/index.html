@@ -215,6 +215,12 @@
     font-family:inherit;font-size:16px;
   }
   .ext-note{margin:5px 0 0;font-size:11.5px;line-height:1.6;color:#8a6238;background:#fff6e8;border-radius:10px;padding:6px 9px;}
+  textarea.memo-input{height:auto;min-height:64px;padding:9px 12px;line-height:1.5;resize:vertical;}
+  .sak-status-line{margin:8px 0 0;padding:7px 10px;border-radius:12px;background:#fff;border:1.5px dashed var(--line);font-size:12px;font-weight:700;line-height:1.6;color:var(--ink-soft);overflow-wrap:anywhere;white-space:pre-wrap;}
+  .sak-status-line.on{background:#f1fbf5;border-color:#a9e0c3;color:#21624b;border-style:solid;}
+  .sak-status-badge{display:inline-block;margin-right:5px;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;background:#f0ecf8;color:#7a6a96;}
+  .sak-status-line.on .sak-status-badge{background:#d7f3e4;color:#1d6649;}
+  .sak-status-line .sak-prev{display:block;margin-top:4px;font-weight:600;color:#3d6656;white-space:pre-wrap;}
 
   .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;}
   .meta{font-size:12px;color:var(--ink-faint);font-weight:600;}
@@ -375,9 +381,11 @@
         <a class="go-btn" href="https://sakinorva.net/functions?lang=ja" target="_blank" rel="noopener" aria-label="サキノルバ認知機能検査をうける（新しいタブで開く）">うける →</a>
       </div>
 
+      <p class="sak-status-line" id="sakStatusLine" aria-live="polite"><span class="sak-status-badge">まだ記録なし</span>サキノルバの結果メモを入れると、ここに表示されます。</p>
+
       <div class="memo-row">
-        <label class="memo-label" for="memo-sakinorva">結果メモ（任意・書かなくてもOK）</label>
-        <input id="memo-sakinorva" class="memo-input" type="text" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="例: Ne 27.4 / Ni 24.0 … グラント ESTJ">
+        <label class="memo-label" for="memo-sakinorva">結果メモ（任意・書かなくてもOK／自由入力・自動保存）</label>
+        <textarea id="memo-sakinorva" class="memo-input" rows="2" maxlength="1000" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例: Ne 27.4 / Ni 24.0 … グラント ESTJ"></textarea>
       </div>
 
       <p class="shot-note">📸 手入力しなくても、結果画面のこの表（見本はダミー数値です）のスクショを、そのまましょこさんへLINEで送るだけでOK！</p>
@@ -1108,11 +1116,32 @@
     filterBtns.done.textContent = "完了済み (" + done + ")";
   }
 
+  function renderSakinoUI(){
+    var line = document.getElementById("sakStatusLine");
+    var ta = document.getElementById("memo-sakinorva");
+    var sm = sakinorvaMemo();
+    var on = sm.replace(/\s/g, "") !== "";
+    if(ta && document.activeElement !== ta){ ta.value = sm; }
+    if(!line) return;
+    if(on){
+      line.classList.add("on");
+      line.innerHTML = '<span class="sak-status-badge">記録済み ✅</span>おまけ：サキノルバ認知機能検査<span class="sak-prev"></span>';
+      var prev = line.querySelector(".sak-prev");
+      if(prev) prev.textContent = sm;
+    } else {
+      line.classList.remove("on");
+      line.innerHTML = '<span class="sak-status-badge">まだ記録なし</span>サキノルバの結果メモを入れると、ここに表示されます。';
+    }
+  }
+
   function refreshAll(){
+    loadState();
+    if(document.activeElement !== nameInput){ nameInput.value = state.name; }
     autoResults = readAllAuto();
     TESTS.forEach(renderCard);
     renderProgress();
     renderVisibility();
+    renderSakinoUI();
   }
 
   function toggleTest(t){
@@ -1282,10 +1311,12 @@
       sakMemoInput.addEventListener("input", function(){
         state.memo[SAKINORVA_MEMO_KEY] = sakMemoInput.value;
         saveStateSoon();
+        renderSakinoUI();
       });
       sakMemoInput.addEventListener("change", function(){
         state.memo[SAKINORVA_MEMO_KEY] = sakMemoInput.value;
         saveState();
+        renderSakinoUI();
       });
     }
 
