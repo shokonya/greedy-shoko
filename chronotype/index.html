@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fdf6ee">
+<meta name="format-detection" content="telephone=no">
+<title>🕰️ クロノタイプ（体内時計）診断（全20問）</title>
+<style>
+
+:root{
+  color-scheme: light;
+  --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-display: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Yu Gothic", "YuGothic", "Hiragino Sans", -apple-system, sans-serif;
+  --bg:#fdf6ec; --bg-2:#f8e9d8; --card:#fffdf8; --card-soft:#fcf4e6;
+  --ink:#3b3036; --ink-soft:#65535a; --ink-faint:#857078;
+  --accent:#96583a; --accent-line:#e2b48f;
+  --line:rgba(142,106,84,.32); --line-soft:rgba(142,106,84,.15); --line-strong:rgba(142,106,84,.56);
+  --shadow:4px 5px 0 rgba(142,106,84,.10), 0 12px 24px rgba(142,106,84,.10);
+  --tape:rgba(255,210,140,.80); --tape-2:rgba(166,214,196,.70);
+  --btn-bg1:#96583a; --btn-bg2:#b4714c; --btn-ink:#fff9ef;
+  --sel-bg:#59413f; --sel-ink:#fff8ee;
+  --toast-bg:#3b3036; --toast-ink:#fff8ee;
+  --c-l:#9a5a08; --c-l-line:#f0b95a; --c-l-soft:#fdeccf;
+  --c-b:#1c6c54; --c-b-line:#74c9ae; --c-b-soft:#d9f0e6;
+  --c-w:#54429c; --c-w-line:#b3a0e8; --c-w-soft:#ebe6fa;
+  --c-d:#1f6a8a; --c-d-line:#69bfe0; --c-d-soft:#dceef8;
+}
+*,*::before,*::after{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0; min-height:100vh;
+  font-family:var(--font-body); font-size:16px; line-height:1.7; color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 8% 2%, rgba(255,198,140,.26), transparent 44%),
+    radial-gradient(circle at 94% 6%, rgba(176,222,204,.24), transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(200,186,246,.18), transparent 52%),
+    radial-gradient(rgba(170,130,100,.16) 1.2px, transparent 1.3px),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background-size:auto,auto,auto,22px 22px,auto;
+  background-attachment:fixed;
+  padding-bottom:calc(44px + env(safe-area-inset-bottom));
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button,input,textarea{font:inherit;color:inherit;}
+button{cursor:pointer;}
+small{font-size:.72em;}
+.wrap{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:0 14px;}
+.screen[hidden]{display:none !important;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+p{margin:0 0 .55em;}
+p:last-child{margin-bottom:0;}
+
+/* ================= ホーム ================= */
+.hero{text-align:center;padding:calc(10px + env(safe-area-inset-top)) 6px 2px;}
+.hero-art{display:block;width:min(280px,80vw);height:auto;margin:0 auto 2px;}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(24px,6.8vw,33px);line-height:1.32;letter-spacing:.05em;margin:2px 0 4px;}
+.hero-sub{font-size:14px;color:var(--ink-soft);letter-spacing:.03em;margin:0 0 10px;line-height:1.7;text-wrap:balance;}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--accent);border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;background:var(--card-soft);line-height:1.5;max-width:100%;}
+.topnav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;}
+.nav-pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--accent);text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;line-height:1.5;box-shadow:0 2px 0 rgba(142,106,84,.18);}
+.nav-pill:active{transform:translateY(1px);}
+
+.panel{background:var(--card);border:2px solid var(--line);border-radius:26px 22px 28px 20px / 22px 28px 20px 26px;padding:18px 16px 16px;box-shadow:var(--shadow);margin-top:14px;}
+.panel-title{font-family:var(--font-display);font-size:18px;font-weight:800;letter-spacing:.04em;line-height:1.45;margin:0 0 2px;}
+.panel-sub{font-size:13px;color:var(--ink-soft);margin:0 0 12px;line-height:1.65;}
+
+.people-list{display:flex;flex-direction:column;gap:10px;}
+.person-card{appearance:none;-webkit-appearance:none;width:100%;min-height:68px;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card-soft);border:1.5px solid var(--line);border-radius:18px 16px 20px 16px / 16px 20px 16px 18px;padding:9px 12px;color:var(--ink);transition:transform .08s, border-color .2s;touch-action:manipulation;}
+.person-card:active{transform:scale(.985);}
+.person-mini{flex:0 0 auto;width:54px;height:52px;border-radius:14px;background:var(--card);border:1.5px solid var(--line-soft);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.person-mini svg{width:50px;height:44px;display:block;}
+.person-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.person-name{font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:.03em;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.person-meta{font-size:12.5px;color:var(--ink-soft);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.person-arrow{flex:0 0 auto;font-family:var(--font-display);font-size:24px;line-height:1;color:var(--accent);opacity:.85;}
+
+.field-label{display:block;font-size:13.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;}
+.name-input{display:block;width:100%;min-height:52px;padding:12px 14px;font-size:17px;color:var(--ink);background:var(--card-soft);border:1.5px solid var(--line);border-radius:14px;appearance:none;-webkit-appearance:none;}
+.name-input::placeholder{color:var(--ink-faint);opacity:1;}
+.name-input:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+.field-hint{font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin:8px 0 14px;}
+
+.btn-primary{display:block;width:100%;min-height:52px;border:none;border-radius:16px;padding:12px 16px;font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:.04em;color:var(--btn-ink);background:linear-gradient(135deg,var(--btn-bg1),var(--btn-bg2));box-shadow:0 5px 0 rgba(110,70,40,.28), 0 8px 16px rgba(120,80,50,.18);touch-action:manipulation;}
+.btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(110,70,40,.28);}
+.btn-secondary{display:block;width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:14px;padding:9px 14px;font-size:14px;font-weight:800;color:var(--ink);background:var(--card-soft);touch-action:manipulation;}
+.start-meta{font-size:12px;color:var(--ink-faint);text-align:center;margin:10px 0 0;}
+
+.same-panel{border-color:var(--accent);}
+.same-msg{font-size:14.5px;font-weight:700;margin:0 0 10px;line-height:1.65;overflow-wrap:anywhere;}
+.same-actions{display:flex;flex-direction:column;gap:8px;}
+.linkish{appearance:none;-webkit-appearance:none;border:none;background:none;color:var(--accent);font-size:13px;font-weight:800;text-decoration:underline;padding:8px 10px;min-height:40px;}
+
+.about-panel summary{cursor:pointer;font-family:var(--font-display);font-size:15.5px;font-weight:800;letter-spacing:.03em;color:var(--accent);list-style:none;padding:4px 0 4px 20px;min-height:40px;position:relative;line-height:1.55;}
+.about-panel summary::-webkit-details-marker{display:none;}
+.about-panel summary::before{content:"▸";position:absolute;left:2px;top:6px;display:inline-block;transition:transform .15s;}
+.about-panel[open] summary::before{transform:rotate(90deg);}
+.about-body{font-size:13.5px;line-height:1.85;color:var(--ink-soft);padding-top:6px;}
+.about-body strong{color:var(--ink);}
+.about-scales{list-style:none;padding:0;margin:8px 0 10px;display:flex;flex-direction:column;gap:6px;}
+.about-scales li{display:flex;align-items:baseline;gap:8px;background:var(--card-soft);border:1px solid var(--line-soft);border-left:5px solid var(--fc,var(--accent));border-radius:10px;padding:5px 9px;line-height:1.55;}
+.about-scales b{color:var(--fc,var(--ink));font-size:13px;white-space:nowrap;}
+.about-scales span{font-size:12.5px;}
+.about-note{font-size:12.5px;background:var(--card-soft);border:1px dashed var(--line);border-radius:12px;padding:8px 10px;margin-top:8px;}
+
+.footer-note{text-align:center;font-size:11.5px;color:var(--ink-faint);line-height:1.7;margin:14px 4px 0;}
+.footer-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;}
+
+/* ================= 質問 ================= */
+.qbar{position:sticky;top:0;z-index:20;background:rgba(253,246,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:calc(8px + env(safe-area-inset-top)) 2px 8px;border-bottom:1px solid var(--line-soft);}
+.qbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.q-person{font-size:12.5px;font-weight:800;color:var(--ink-soft);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;text-align:center;}
+.q-count{font-size:13px;font-weight:800;color:var(--accent);white-space:nowrap;}
+.ghost-btn{appearance:none;-webkit-appearance:none;min-height:40px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card-soft);color:var(--ink-soft);font-size:12.5px;font-weight:800;white-space:nowrap;touch-action:manipulation;}
+.ghost-btn:disabled{opacity:.35;}
+.qprog{height:9px;margin-top:8px;border-radius:999px;background:var(--line-soft);overflow:hidden;}
+.qprog span{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#e0a35c,#b4714c 55%,#8f6bc4);transition:width .25s ease;}
+.quiz-note{font-size:12px;color:var(--ink-soft);line-height:1.7;margin:10px 4px 0;}
+.qcard{margin-top:10px;background:var(--card);border:2px solid var(--line);border-radius:24px 20px 26px 20px / 20px 26px 20px 24px;padding:16px 14px 14px;box-shadow:var(--shadow);}
+.qnum{font-family:var(--font-display);font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.08em;margin:0 0 4px;}
+.qtext{font-family:var(--font-display);font-size:18px;font-weight:800;line-height:1.6;letter-spacing:.02em;margin:0 0 14px;text-wrap:balance;overflow-wrap:anywhere;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:8px;width:100%;min-height:50px;padding:8px 11px;border-radius:16px;border:1.5px solid var(--line);background:var(--card-soft);color:var(--ink);text-align:left;font-size:14px;font-weight:700;line-height:1.35;transition:transform .08s, background .18s, border-color .18s, color .18s;touch-action:manipulation;}
+.opt:active{transform:scale(.985);}
+.opt-num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--accent);background:var(--card);border:1.5px solid var(--line);}
+.opt-label{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
+.opt-marks{flex:0 0 auto;display:flex;gap:3px;}
+.opt-marks .pip{width:6px;height:14px;border-radius:4px;background:var(--line);transition:background .18s;}
+.opt[data-v="1"] .pip:nth-child(-n+1),
+.opt[data-v="2"] .pip:nth-child(-n+2),
+.opt[data-v="3"] .pip:nth-child(-n+3),
+.opt[data-v="4"] .pip:nth-child(-n+4),
+.opt[data-v="5"] .pip:nth-child(-n+5){background:var(--accent);}
+.opt.selected{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-ink);box-shadow:0 6px 16px rgba(0,0,0,.18);}
+.opt.selected .opt-num{background:var(--sel-ink);color:var(--sel-bg);border-color:var(--sel-ink);}
+.opt.selected .pip{background:var(--sel-ink);}
+.qfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;}
+
+/* ================= 結果 ================= */
+.res-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 0 6px;}
+.res-top-name{font-size:13px;font-weight:800;color:var(--ink-soft);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.result-card{background:var(--card);border:2px solid var(--line);border-radius:26px 22px 28px 20px / 22px 28px 20px 26px;padding:16px 14px 16px;box-shadow:var(--shadow);}
+.res-name{font-family:var(--font-display);font-size:clamp(20px,5.4vw,25px);font-weight:800;letter-spacing:.03em;line-height:1.4;text-align:center;margin:0 0 2px;overflow-wrap:anywhere;}
+.res-sub{font-size:12.5px;color:var(--ink-soft);text-align:center;margin:0 0 12px;}
+
+.hero-res{position:relative;text-align:center;background:var(--fcs,var(--card-soft));border:2px solid var(--fcl,var(--accent-line));border-radius:20px 18px 22px 18px / 18px 22px 18px 20px;padding:18px 12px 14px;margin:4px 0 14px;overflow:hidden;}
+.hero-res::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%, rgba(255,255,255,.55), transparent 62%);pointer-events:none;}
+.tape{position:absolute;top:-9px;width:64px;height:20px;border-radius:3px;opacity:.9;box-shadow:0 1px 2px rgba(0,0,0,.08);}
+.tape-l{left:14px;background:var(--tape);transform:rotate(-6deg);}
+.tape-r{right:14px;background:var(--tape-2);transform:rotate(5deg);}
+.hr-kicker{position:relative;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--fc,var(--accent));margin:0 0 2px;}
+.hr-main{position:relative;font-family:var(--font-display);font-size:clamp(24px,7vw,32px);font-weight:800;line-height:1.3;letter-spacing:.04em;color:var(--fc,var(--ink));margin:0;overflow-wrap:anywhere;}
+.hr-sub{position:relative;font-size:13.5px;font-weight:800;color:var(--ink-soft);margin:2px 0 0;}
+.hr-catch{position:relative;font-size:14.5px;font-weight:800;line-height:1.65;margin:8px 4px 0;overflow-wrap:anywhere;}
+.hr-badges{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 0;}
+.hr-badge{display:inline-flex;align-items:center;gap:5px;max-width:100%;background:var(--card);border:1.5px solid var(--fcl,var(--line));border-radius:999px;padding:3px 10px;font-size:12px;line-height:1.5;flex-wrap:wrap;justify-content:center;}
+.hr-badge i{font-style:normal;font-size:10px;font-weight:800;color:var(--ink-soft);}
+.hr-badge span{font-weight:800;color:var(--fc,var(--ink));}
+.hr-badge b{color:var(--fc,var(--accent));}
+.hr-pair{position:relative;font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin:9px 2px 0;}
+
+.sec-h{font-family:var(--font-display);font-size:16px;font-weight:800;letter-spacing:.03em;line-height:1.5;margin:0 0 8px;}
+.chart-card,.type-card,.axis-card,.ttable-card{background:var(--card-soft);border:1.5px solid var(--line-soft);border-radius:18px 16px 20px 16px / 16px 20px 16px 18px;padding:13px 12px 12px;margin:0 0 12px;}
+.chart-note{font-size:12px;color:var(--ink-soft);line-height:1.7;margin:8px 0 0;}
+.bars{display:flex;flex-direction:column;gap:10px;}
+.bar-row{--fc:var(--accent);--fcl:var(--accent-line);--fcs:var(--card-soft);}
+.bar-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.bar-name{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.45;min-width:0;overflow-wrap:anywhere;}
+.bar-name small{font-weight:700;color:var(--ink-soft);margin-left:4px;}
+.bar-val{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;}
+.bar-val b{font-family:var(--font-display);font-size:16px;color:var(--fc);}
+.bar-val em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink-soft);background:var(--card);border:1px solid var(--line-soft);border-radius:999px;padding:0 6px;}
+.bar-track{height:12px;border-radius:999px;background:var(--card);border:1px solid var(--line-soft);overflow:hidden;margin-top:4px;}
+.bar-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--fcl),var(--fc));transform-origin:left center;animation:barGrow .55s cubic-bezier(.2,.8,.3,1) both;}
+@keyframes barGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+.type-card{background:var(--card);border:2px solid var(--line);}
+.tc-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.tc-emoji{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;background:var(--fcs);border:1.5px solid var(--fcl);}
+.tc-kick{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink-soft);margin:0;line-height:1.4;}
+.tc-name{font-family:var(--font-display);font-size:19px;font-weight:800;line-height:1.4;margin:0;color:var(--fc,var(--ink));overflow-wrap:anywhere;}
+.tc-name small{display:block;font-size:12px;font-weight:800;color:var(--ink-soft);letter-spacing:0;}
+.tc-about{font-size:13.5px;line-height:1.85;color:var(--ink);margin:0 0 8px;}
+.tc-band{font-size:13px;line-height:1.8;color:var(--ink);background:var(--card-soft);border:1.5px dashed var(--line);border-radius:14px;padding:8px 10px;margin:0 0 10px;}
+.mini-grid{display:flex;flex-direction:column;gap:8px;margin:0 0 10px;}
+.info-card{background:var(--card-soft);border:1.5px solid var(--line-soft);border-left:5px solid var(--fc,var(--accent));border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.8;}
+.info-card b{display:block;font-size:12px;color:var(--fc,var(--accent));letter-spacing:.03em;margin-bottom:1px;}
+.list-card{background:var(--card-soft);border:1.5px solid var(--line-soft);border-radius:12px;padding:8px 10px 8px 12px;margin:0 0 8px;}
+.list-card b{display:block;font-size:12px;color:var(--accent);letter-spacing:.03em;margin-bottom:2px;}
+.list-card ul{margin:0;padding-left:1.15em;}
+.list-card li{font-size:13px;line-height:1.75;margin:0 0 1px;}
+.care-note{font-size:12.5px;line-height:1.8;color:var(--ink-soft);background:#fff7e8;border:1.5px solid var(--line-soft);border-radius:12px;padding:8px 10px;margin:8px 0 8px;}
+.step-card{font-size:13px;font-weight:700;line-height:1.75;background:var(--card-soft);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin:0;}
+.step-card b{display:block;font-size:11px;color:var(--accent);letter-spacing:.05em;margin-bottom:1px;}
+
+.ttable{display:flex;flex-direction:column;gap:6px;}
+.tt-row{display:flex;flex-direction:column;gap:1px;background:var(--card);border:1.5px solid var(--line-soft);border-radius:12px;padding:6px 10px;}
+.tt-k{font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.03em;}
+.tt-v{font-size:13px;font-weight:700;line-height:1.65;}
+.tt-note{font-size:12px;color:var(--ink-soft);line-height:1.7;margin:8px 0 0;}
+
+.sub-card{border-style:dashed;}
+.sub-tip{font-size:13px;line-height:1.75;margin:0;}
+
+.axis-card{background:var(--card);}
+.ac-head{display:flex;align-items:center;gap:9px;}
+.ac-emoji{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;background:var(--fcs);border:1.5px solid var(--fcl);}
+.ac-titles{flex:1 1 auto;min-width:0;}
+.ac-name{font-family:var(--font-display);font-size:15.5px;font-weight:800;line-height:1.4;margin:0;color:var(--fc);overflow-wrap:anywhere;}
+.ac-name small{font-weight:800;color:var(--ink-soft);display:block;font-size:11.5px;letter-spacing:0;}
+.ac-score{display:flex;align-items:baseline;gap:6px;margin:0;line-height:1.4;}
+.ac-score b{font-family:var(--font-display);font-size:16px;color:var(--fc);}
+.ac-score em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink-soft);background:var(--card-soft);border:1px solid var(--line-soft);border-radius:999px;padding:0 6px;}
+.ac-track{height:10px;border-radius:999px;background:var(--card-soft);border:1px solid var(--line-soft);overflow:hidden;margin:7px 0 7px;}
+.ac-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--fcl),var(--fc));transform-origin:left center;animation:barGrow .55s cubic-bezier(.2,.8,.3,1) both;}
+.ac-text{font-size:13px;line-height:1.8;color:var(--ink);margin:0 0 6px;}
+.ac-tips{margin:0;padding-left:1.15em;}
+.ac-tips li{font-size:12.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 1px;}
+.phr-box{margin-top:8px;background:var(--fcs,var(--card-soft));border:1.5px dashed var(--fcl,var(--line));border-radius:14px;padding:8px 10px;}
+.phr-title{font-size:12px;font-weight:800;color:var(--fc,var(--accent));letter-spacing:.03em;margin:0 0 4px;}
+.phr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;}
+.phr-list li{font-size:13px;font-weight:700;line-height:1.65;background:var(--card);border:1px solid var(--line-soft);border-radius:10px;padding:5px 9px;overflow-wrap:anywhere;}
+
+.disclaimer{font-size:11.5px;line-height:1.75;color:var(--ink-faint);margin:12px 2px 0;}
+.copy-area{margin-top:12px;}
+.btn-copy{appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:52px;border:none;border-radius:16px;padding:12px 14px;font-family:var(--font-display);font-size:16.5px;font-weight:800;letter-spacing:.03em;color:var(--sel-ink);background:var(--sel-bg);box-shadow:0 5px 0 rgba(60,40,35,.3), 0 8px 16px rgba(0,0,0,.14);touch-action:manipulation;}
+.btn-copy:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(60,40,35,.3);}
+.manual-copy{margin-top:10px;}
+.manual-copy p{font-size:12.5px;color:var(--ink-soft);text-align:center;margin:2px 0 6px;}
+.manual-copy textarea{display:block;width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;font-size:13px;line-height:1.65;color:var(--ink);background:var(--card-soft);resize:vertical;}
+.res-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;}
+.res-links .ghost-btn{text-decoration:none;display:inline-flex;align-items:center;}
+
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);max-width:calc(100vw - 28px);background:var(--toast-bg);color:var(--toast-ink);font-size:13px;font-weight:700;line-height:1.55;padding:10px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;z-index:60;text-align:center;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+@media (max-width:359px){
+  .wrap{padding:0 11px;}
+  .qtext{font-size:16.5px;}
+  .opt{font-size:13px;padding:8px 9px;gap:6px;}
+  .hr-main{font-size:23px;}
+  .hero-pill{font-size:11.5px;padding:3px 10px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+  html{scroll-behavior:auto;}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============================== ホーム ============================== -->
+  <section id="screen-home" class="screen" aria-label="ホーム">
+    <header class="hero">
+      <svg class="hero-art" viewBox="0 0 297 150" aria-hidden="true" focusable="false"><g transform="rotate(-8 45 78)"><rect x="15" y="30" width="60" height="94" rx="16" style="fill:var(--c-l-soft);stroke:var(--c-l-line);stroke-width:2.4"/><rect x="29" y="22" width="32" height="12" rx="3" style="fill:var(--tape)"/><text x="45" y="92" text-anchor="middle" font-size="33">🦁</text></g><g transform="rotate(-3 114 78)"><rect x="84" y="30" width="60" height="94" rx="16" style="fill:var(--c-b-soft);stroke:var(--c-b-line);stroke-width:2.4"/><rect x="98" y="22" width="32" height="12" rx="3" style="fill:var(--tape)"/><text x="114" y="92" text-anchor="middle" font-size="33">🐻</text></g><g transform="rotate(3 183 78)"><rect x="153" y="30" width="60" height="94" rx="16" style="fill:var(--c-w-soft);stroke:var(--c-w-line);stroke-width:2.4"/><rect x="167" y="22" width="32" height="12" rx="3" style="fill:var(--tape)"/><text x="183" y="92" text-anchor="middle" font-size="33">🐺</text></g><g transform="rotate(8 252 78)"><rect x="222" y="30" width="60" height="94" rx="16" style="fill:var(--c-d-soft);stroke:var(--c-d-line);stroke-width:2.4"/><rect x="236" y="22" width="32" height="12" rx="3" style="fill:var(--tape)"/><text x="252" y="92" text-anchor="middle" font-size="33">🐬</text></g></svg>
+      <h1>クロノタイプ（体内時計）診断</h1>
+      <p class="hero-sub">🦁🐻🐺🐬 4つの動物タイプで知る、わたしの体内時計</p>
+      <span class="hero-pill">4つのクロノタイプ ・ 全20問 ・ ベストタイム表つき</span>
+      <nav class="topnav" aria-label="ほかのページ">
+        <a class="nav-pill" href="../tests/">🧠 テスト一覧へ</a>
+        <a class="nav-pill" href="../quest/">🏝️ じぶんさがしの島へ</a>
+      </nav>
+    </header>
+
+    <section id="peopleSection" class="panel" hidden aria-labelledby="peopleTitle">
+      <h2 class="panel-title" id="peopleTitle">これまでのクロノタイプ</h2>
+      <p class="panel-sub">タップすると結果を開きます。途中のものは続きから答えられます。</p>
+      <div id="peopleList" class="people-list"></div>
+    </section>
+
+    <form id="startForm" class="panel start-panel" autocomplete="off" novalidate>
+      <h2 class="panel-title">だれのクロノタイプを調べる？</h2>
+      <label class="field-label" for="nameInput">名前（ニックネームでOK）</label>
+      <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="例：しょこ" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="field-hint">家族や友だちの名前も入れれば、結果を分けて保存できます。</p>
+      <button type="submit" class="btn-primary" id="startBtn">この名前で診断をはじめる</button>
+      <p class="start-meta">全20問 ・ 約3分 ・ 1問ごとに自動保存</p>
+    </form>
+
+    <div id="samePanel" class="panel same-panel" hidden>
+      <p class="same-msg" id="sameMsg"></p>
+      <div class="same-actions">
+        <button type="button" class="btn-primary" id="samePrimary">結果を見る</button>
+        <button type="button" class="btn-secondary" id="sameRestart">もう一度はじめる（回答をクリア）</button>
+      </div>
+      <div style="text-align:center;margin-top:6px;">
+        <button type="button" class="linkish" id="sameCancel">キャンセル</button>
+      </div>
+    </div>
+
+    <details class="panel about-panel">
+      <summary>クロノタイプって？ 4つのタイプと診断の中身</summary>
+      <div class="about-body">
+<p><strong>クロノタイプ（体内時計のタイプ）</strong>は、朝型・夜型など「1日のうちで調子が上がる時間帯」のクセを4つのタイプで眺めるものです。睡眠の研究では、ライオン・クマ・オオカミ・イルカの動物にたとえて呼ぶことがあります。</p>
+<ul class="about-scales">
+  <li style="--fc:var(--c-l)"><b>🦁 ライオン型</b><span>早朝ロケット派。朝いちばんがゴールデンタイム</span></li>
+  <li style="--fc:var(--c-b)"><b>🐻 クマ型</b><span>太陽リズム派。昼〜午後にぐんぐん調子が上がる</span></li>
+  <li style="--fc:var(--c-w)"><b>🐺 オオカミ型</b><span>夜ふかしひらめき派。夜の静けさでエンジン全開</span></li>
+  <li style="--fc:var(--c-d)"><b>🐬 イルカ型</b><span>繊細ショートスリープ・警戒センサー派。眠りが浅く敏感</span></li>
+</ul>
+<p>4つのタイプそれぞれ5問・全20問の<strong>オリジナルの質問</strong>です。1問ごとに「1（まったく当てはまらない）〜5（とても当てはまる）」の5段階で答えると、タイプごとに5〜25点になり、0〜100%に換算します。いちばん高いタイプが<strong>あなたのクロノタイプ</strong>、次が<strong>サブタイプ</strong>です。結果には「ベストタイム表」（集中・ひらめき・回復・寝る準備の目安）ものります。</p>
+<p><strong>正直な注記：</strong>体内時計は生まれつきだけでなく、仕事やシフト、季節、年齢、体調でもゆるやかに変わります。この診断は研究の尺度そのものではなく、<strong>いまの自分に合うリズムを見つけるヒント</strong>として楽しんでください。眠れない日が続くときなどは、ひとりで抱えずお医者さんや信頼できる人に相談してね。</p>
+<p class="about-note">※ 医学的な診断ではありません。むりに型に合わせず、「今日の自分はどう？」を大切に。</p>
+      </div>
+    </details>
+
+    <p class="footer-note">クロノタイプ（体内時計）診断（全20問） ／ GREEDY SHOKO<br>このページの回答・結果・名前は、このスマホ（ブラウザ）の中だけに保存されます。どこにも送信されません。</p>
+    <div class="footer-links">
+      <a class="nav-pill" href="../tests/">🧠 自己理解テスト一覧</a>
+      <a class="nav-pill" href="../quest/">🏝️ じぶんさがしの島</a>
+    </div>
+  </section>
+
+  <!-- ============================== 質問 ============================== -->
+  <section id="screen-quiz" class="screen" aria-label="質問" hidden>
+    <div class="quiz-narrow">
+      <div class="qbar">
+        <div class="qbar-row">
+          <button type="button" class="ghost-btn" id="quizHome">← ホーム</button>
+          <span class="q-person" id="qPerson"></span>
+          <span class="q-count" id="qCount" aria-live="polite">1 / 20</span>
+        </div>
+        <div class="qprog" aria-hidden="true"><span id="qprogFill"></span></div>
+      </div>
+      <p class="quiz-note">ふだんの自分にどれくらい当てはまるかで答えてください。早起きがえらい、夜型がだめ…ということはありません。「ふだんはどう？」で気楽にどうぞ。タップすると次の質問へ進みます。</p>
+      <div class="qcard">
+        <p class="qnum" id="qNum">Q.1</p>
+        <p class="qtext" id="qText"></p>
+        <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
+        <div class="qfoot">
+          <button type="button" class="ghost-btn" id="prevBtn">← ひとつ前へ</button>
+          <button type="button" class="linkish" id="toResultBtn" hidden>結果へ戻る</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 結果 ============================== -->
+  <section id="screen-result" class="screen" aria-label="結果" hidden>
+    <div class="res-topbar">
+      <button type="button" class="ghost-btn" id="resHome">← ホーム</button>
+      <span class="res-top-name" id="resTopName"></span>
+    </div>
+    <article class="result-card" id="resultCard">
+      <h2 class="res-name" id="resName"></h2>
+      <p class="res-sub" id="resSub"></p>
+
+      <section class="hero-res" id="heroRes" aria-label="メインの結果">
+        <div class="tape tape-l" aria-hidden="true"></div>
+        <div class="tape tape-r" aria-hidden="true"></div>
+        <p class="hr-kicker" id="hrKicker"></p>
+        <p class="hr-main" id="hrMain"></p>
+        <p class="hr-sub" id="hrSub"></p>
+        <p class="hr-catch" id="hrCatch"></p>
+        <div class="hr-badges" id="hrBadges"></div>
+        <p class="hr-pair" id="hrPair"></p>
+      </section>
+
+      <section class="chart-card" aria-labelledby="chartTitle">
+        <h3 class="sec-h" id="chartTitle">📊 4つのクロノタイプ バランス</h3>
+        <div class="bars" id="bars"></div>
+        <p class="chart-note" id="chartNote"></p>
+      </section>
+
+      <section class="type-card" id="mainCard" aria-labelledby="mainCardTitle"></section>
+      <section class="type-card sub-card" id="subCard" aria-labelledby="subCardTitle"></section>
+      <section class="type-card" id="profileCard" aria-labelledby="profileCardTitle" hidden></section>
+      <section class="ttable-card" id="ttableCard" hidden></section>
+
+      <section id="axisSection" aria-labelledby="axisTitle">
+        <h3 class="sec-h" id="axisTitle">4つのタイプをひとつずつ</h3>
+        <div id="axisList"></div>
+      </section>
+
+      <p class="disclaimer">※ この診断は、クロノタイプ（体内時計の朝型・夜型などの傾向）の考え方を参考に、このページ用に書き下ろした全20問（4タイプ×5問、1〜5の5段階）の自己チェックです。研究で使われる尺度そのものではなく、医学的な診断でもありません。体内時計は、暮らしやシフト、季節、体調によってもゆるやかに変わります。眠りの悩みが続くときは、ひとりで抱えずお医者さんに相談してね。</p>
+
+      <div class="copy-area">
+        <button type="button" class="btn-copy" id="copyBtn">📋 結果をコピー（LINE用）</button>
+        <div class="manual-copy" id="manualCopy" hidden>
+          <p>下の文章を長押しして「コピー」してね</p>
+          <textarea id="manualText" readonly rows="10" aria-label="コピー用の文章"></textarea>
+        </div>
+      </div>
+
+      <div class="res-links">
+        <button type="button" class="ghost-btn" id="homeLink2">← ホームにもどる</button>
+        <button type="button" class="ghost-btn" id="editLink">✏️ 回答をやり直す</button>
+        <a class="ghost-btn" href="../tests/">🧠 テスト一覧</a>
+        <a class="ghost-btn" href="../quest/">🏝️ じぶんさがしの島</a>
+      </div>
+    </article>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+(function(){
+  "use strict";
+  var CFG = {"id": "chronotype", "mode": "profiles", "latestTitle": "クロノタイプ（体内時計）診断（全20問）", "resultNoun": "クロノタイプ", "headEmoji": "🕰️", "topKicker": "あなたのクロノタイプ", "topLabel": "クロノタイプ", "secondLabel": "サブタイプ", "mainField": "クロノタイプ", "subField": "サブタイプ", "bands": ["控えめ", "ふつう", "かなり高め"], "order": ["L", "B", "W", "D"], "types": {"L": {"jp": "ライオン型", "sub": "（早朝ロケット派）", "emoji": "🦁", "cvar": "c-l", "catch": "朝日にのって、ぐんぐん進む早朝ロケット", "about": "早起きが得意で、午前中にぐんぐん集中できるタイプ。夕方以降はエネルギーがおだやかになって、早めに休む生活が心地いい。", "bandText": ["早朝型は少し控えめで、午前中もゆっくりめかもしれません。朝日をあびる時間を少しずつ増やすと、朝の調子が育っていきます。", "午前中がわりと得意なタイプ。朝のうちに大事なことを置いておくと、気持ちよく回ります。", "しっかり早朝型。午前中に集中のピークが来るので、大事なことは朝のうちに置くと輝きます。"], "strengths": ["朝の時間を有効に使える", "午前中に大事なことを終えられる", "生活リズムが整いやすい"], "quirks": ["夕方の付き合いや夜の予定は、少し疲れやすい", "朝いちばんに静かな時間がないと、調子をくずしやすい"], "focus": "午前6〜10時ごろ（午前中がゴールデンタイム）", "idea": "午前9〜11時ごろ", "recover": "午後は軽めの作業＋短い休憩。夕方にゆっくり", "sleep": "21〜22時ごろ（遅くても22時半まで）", "tips": ["大事な仕事や決断は午前中に", "夕方以降の予定は、次の日の朝をゆるめに", "朝日をあびると、体内時計がさらに整う"], "care": "早めに眠くなるのを「眠いだけ」と我慢しすぎないで。早く休むことは、あなたのエネルギーを守る作戦です。", "step": "今夜はいつもより15分だけ早く布団に入ってみる"}, "B": {"jp": "クマ型", "sub": "（太陽リズム派）", "emoji": "🐻", "cvar": "c-b", "catch": "太陽とともに、ゆるやかに波にのる", "about": "日の出とともに起き、日の入りとともに休む、いちばん多くの人に近いリズムタイプ。昼すぎから午後にかけて調子が上がる「太陽リズム派」。", "bandText": ["太陽のリズムは控えめで、自分のペースがはっきりしているのかも。朝の光を少しずつ取り入れると、昼間の調子が上がりやすくなります。", "ほどよい太陽リズムタイプ。昼すぎから午後にかけて、調子の波に乗っていけます。", "しっかり太陽リズム派。朝日をあびて、昼〜午後に大事なことを置くと、力が出ます。"], "strengths": ["生活リズムが安定していて付き合いやすい", "昼間の集中力が高い", "短い昼寝で立て直しやすい"], "quirks": ["昼食後に眠くなりやすい", "夜ふかしすると翌朝にひびきやすい"], "focus": "午前10時〜午後2時ごろ（お昼すぎがピーク）", "idea": "午後1〜4時ごろ", "recover": "夕方にひと息・軽い運動やおやつタイム", "sleep": "22〜23時ごろ", "tips": ["午後の眠気には、10分の目を閉じる休憩や軽いストレッチ", "休日も平日と1時間以内の差におさえる", "大事な用事は午後に置くと進みやすい"], "care": "日の光と一緒にゆるやかに動くのが得意。夜ふかししすぎた日は、次の朝に日光をあびると戻りやすいです。", "step": "朝いちばんにカーテンを開けて、日光をあびてみる"}, "W": {"jp": "オオカミ型", "sub": "（夜ふかしひらめき派）", "emoji": "🐺", "cvar": "c-w", "catch": "夜の静けさの中で、ひらめきがはじける", "about": "夜になってからエンジンがかかる、夜型タイプ。まわりが静かになる時間に、集中やひらめきのピークがやってくる。", "bandText": ["夜型は控えめで、昼夜のバランスがとりやすいタイプかも。夜に何かをするとしたら、寝る時刻の1時間前には切り上げを。", "夜の時間にも調子がのってくるタイプ。大事なことは夜に置きすぎず、午後から段階的にのせていくと良いです。", "しっかり夜型。夜の静かな時間がゴールデンタイムなので、大事なことは夜に置くと進みます。"], "strengths": ["夜の静かな時間に集中できる", "夜のひとり時間でいいアイデアが浮かぶ", "自分のペースを持てる"], "quirks": ["朝はなかなか頭が回らない", "夜ふかしが続くと寝不足がたまりやすい"], "focus": "午後4時〜夜10時ごろ（夜がゴールデンタイム）", "idea": "夜8時〜深夜0時ごろ", "recover": "午前中はゆっくり。お昼までにウォームアップ", "sleep": "深夜0時半〜1時半ごろ（起きる時間から逆算）", "tips": ["大事な仕事や考えごとは午後〜夜に", "朝いちばんは、無理に集中せずゆるい作業から", "寝る時刻は「起きる時間から逆算」で決める"], "care": "夜型は悪いことじゃなくて、リズムのちがいだけ。朝がつらい日は無理せず、夜の時間を大切にしつつ、起きる時刻だけそろえると崩れにくいです。", "step": "今日の夜、いちばん集中できる時間に大事なことをひとつ置いてみる"}, "D": {"jp": "イルカ型", "sub": "（繊細ショートスリープ・警戒センサー派）", "emoji": "🐬", "cvar": "c-d", "catch": "小さな変化に気づく、繊細なセンサー持ち", "about": "眠りが浅めで、まわりの音や気配に敏感なタイプ。緊張や考えごとがあると眠りにつきにくいけれど、その分、細やかな気づかいと集中力の持ち主です。", "bandText": ["眠りのセンサーはほどよく落ち着いているタイプ。夜ふかしを少し減らすと、さらに眠りが深くなりやすいです。", "繊細なセンサーを少し持っているタイプ。寝る前の静かな時間を大切にすると、眠りの質が上がります。", "しっかり繊細ショートスリープタイプ。寝る前の環境づくりと、昼間の短い休みで、心地よく整えていこう。"], "strengths": ["細かな変化や人の気配に気づける", "ひとつのことに丁寧に取り組める", "まわりを安心させる気づかいができる"], "quirks": ["眠りが浅く、疲れが残りやすい", "寝る前に考えごとをぐるぐるしやすい"], "focus": "午前10時〜午後2時ごろ（眠りの質がいい日は午前も◎）", "idea": "静かな午前中〜昼すぎ", "recover": "短い昼寝（15〜20分）と、静かなひとり時間", "sleep": "21時半〜22時半ごろ（寝る前30分は画面オフ）", "tips": ["寝る前30分は、静かな音楽や読書などゆるい時間に", "昼間の短い昼寝（15〜20分）で補う", "カフェインは午後早めまで、夜はぬるい飲み物に"], "care": "眠れない夜が続くと心配になるよね。ひとりで抱え込まず、つらい日が続くときはお医者さんや信頼できる人に話してみて。あなたの繊細さは、ちゃんと休ませてあげると力になります。", "step": "寝る30分前に、画面をオフにして、あたたかい飲み物をひと口"}}, "items": [["朝、目覚ましが鳴る前に自然と目が覚める", "L"], ["朝日をあびると、やる気が出る", "B"], ["夜になってから、エンジンがかかる", "W"], ["眠りが浅く、夜中や早朝に目が覚めやすい", "D"], ["朝いちばんの時間が、いちばん調子がいい", "L"], ["お昼すぎ〜午後が、いちばん調子がいい", "B"], ["夜遅くに、いいアイデアや考えごとが浮かびやすい", "W"], ["寝る前に、気になったことをつい考えてしまう", "D"], ["用事があるときは、午前中の早い時間に片づけたい", "L"], ["夜ふかしはするけど、朝もふつうに起きられる", "B"], ["朝はなかなか頭が回らない", "W"], ["音や光、気配など、ちょっとした変化に気づきやすい", "D"], ["休日も、そんなに遅くまで寝ていない", "L"], ["休日は、平日より少し長く寝るほうだ", "B"], ["休日に早起きするのは、ちょっとつらい", "W"], ["朝、起きても疲れが残っていることがある", "D"], ["夕方にはもう「今日はおしまい」という気持ちになる", "L"], ["昼食のあとに、ちょっと眠くなることが多い", "B"], ["静かな夜の時間が、いちばん落ち着く", "W"], ["布団に入っても、眠りにつくまで少し時間がかかる", "D"]], "chartNote": "4つのタイプは、それぞれ5問（5〜25点）を0〜100%に換算。いちばん高いタイプがあなたのクロノタイプ、次がサブタイプです。", "timeNote": "体内時計は、仕事やシフト、季節、体調でもゆるやかに変わります。「今日の自分はどう？」をいちばんに、むりなく合わせていこうね。", "disclaimerShort": "クロノタイプの考え方を参考にした自己理解のためのチェックで、医学的な診断ではありません。体内時計は暮らしや体調でも変わります。", "namePlaceholder": "例：しょこ"};
+  var ITEMS = CFG.items;
+  var ORDER = CFG.order;
+  var TYPES = CFG.types;
+  var PROFILES = CFG.profiles || null;
+  var N = ITEMS.length;
+  var OPTIONS = [
+    { v:1, label:"まったく当てはまらない" },
+    { v:2, label:"あまり当てはまらない" },
+    { v:3, label:"どちらともいえない" },
+    { v:4, label:"やや当てはまる" },
+    { v:5, label:"とても当てはまる" }
+  ];
+  var PREFIX = CFG.id + "_v1_";
+  var K_PERSON = PREFIX + "person_";
+  var K_ANS = PREFIX + "ans_";
+  var K_STEP = PREFIX + "step_";
+  var K_RESULT = PREFIX + "result_";
+  var K_CURRENT = PREFIX + "current";
+  var K_LATEST = PREFIX + "latest";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function ansKey(pid, idx0){ return K_ANS + pid + "_" + (idx0 + 1); }
+  function stepKey(pid){ return K_STEP + pid; }
+  function resultKey(pid){ return K_RESULT + pid; }
+  function personKey(pid){ return K_PERSON + pid; }
+
+  var memStore = {};
+  function safeGet(key){
+    try{ var v = localStorage.getItem(key); if(v !== null){ return v; } }catch(e){}
+    return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+  }
+  function safeSet(key, val){
+    val = String(val);
+    try{ localStorage.setItem(key, val); return; }catch(e){}
+    memStore[key] = val;
+  }
+  function safeRemove(key){
+    try{ localStorage.removeItem(key); }catch(e){}
+    delete memStore[key];
+  }
+  function parseJSON(s){ if(!s) return null; try{ return JSON.parse(s); }catch(e){ return null; } }
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function todayStr(){ var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function slashDate(iso){ return iso ? String(iso).replace(/-/g, "/") : ""; }
+  function jpDate(iso){ var p = String(iso || "").split("-"); if(p.length === 3){ return (+p[0]) + "年" + (+p[1]) + "月" + (+p[2]) + "日"; } return iso || ""; }
+  function newPid(){ return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  /* ============ 受検者 ============ */
+  function getPerson(pid){ var p = parseJSON(safeGet(personKey(pid))); if(p && p.id && p.name){ return p; } return null; }
+  function listPeople(){
+    var out = [], seen = {};
+    function addKey(k){
+      if(!k || k.indexOf(K_PERSON) !== 0){ return; }
+      var p = parseJSON(safeGet(k));
+      if(p && p.id && p.name && !seen[p.id]){ seen[p.id] = true; out.push(p); }
+    }
+    try{ for(var i = 0; i < localStorage.length; i++){ addKey(localStorage.key(i)); } }catch(e){}
+    for(var mk in memStore){ if(Object.prototype.hasOwnProperty.call(memStore, mk)){ addKey(mk); } }
+    out.sort(function(a, b){ return (b.created || 0) - (a.created || 0); });
+    return out;
+  }
+  function findPersonByName(name){
+    var people = listPeople();
+    for(var i = 0; i < people.length; i++){ if(people[i].name === name){ return people[i]; } }
+    return null;
+  }
+
+  /* ============ 回答 ============ */
+  function getAnswers(pid){ var arr = []; for(var i = 0; i < N; i++){ arr.push(safeGet(ansKey(pid, i))); } return arr; }
+  function isAnswered(pid, idx){ return safeGet(ansKey(pid, idx)) !== null; }
+  function answeredCount(pid){ var c = 0; for(var i = 0; i < N; i++){ if(isAnswered(pid, i)){ c++; } } return c; }
+  function allAnswered(pid){ return answeredCount(pid) === N; }
+  function firstUnanswered(pid){ for(var i = 0; i < N; i++){ if(!isAnswered(pid, i)){ return i; } } return -1; }
+  function parseResult(pid){ var r = parseJSON(safeGet(resultKey(pid))); if(r && r.scores && typeof r.scores === "object"){ return r; } return null; }
+
+  /* ============ 採点（各タイプ5問 / 5〜25点 / 0〜100%換算） ============ */
+  function bandsOf(k){ return (CFG.bandsByKey && CFG.bandsByKey[k]) ? CFG.bandsByKey[k] : CFG.bands; }
+  function computeScores(ans){
+    var raw = {};
+    ORDER.forEach(function(k){ raw[k] = 0; });
+    for(var i = 0; i < N; i++){
+      var v = parseInt(ans[i], 10);
+      if(isNaN(v) || v < 1 || v > 5){ v = 3; }
+      raw[ITEMS[i][1]] += v;
+    }
+    var out = {};
+    ORDER.forEach(function(k){
+      var r = raw[k];
+      var pct = Math.round((r - 5) / 20 * 100);
+      var band = pct < 34 ? 0 : (pct < 67 ? 1 : 2);
+      out[k] = { raw: r, pct: pct, band: band, bandLabel: bandsOf(k)[band] };
+    });
+    return out;
+  }
+  function rankKeys(s){
+    return ORDER.slice().sort(function(a, b){
+      var d = s[b].pct - s[a].pct;
+      if(d) return d;
+      return ORDER.indexOf(a) - ORDER.indexOf(b);
+    });
+  }
+  function boundaryProfileOf(s){
+    var e = s.E.pct, t = s.T.pct, v = s.V.pct, g = s.G.pct;
+    var thin = Math.max(e, t, v);
+    if(g >= 60 && thin < 65) return "guardian";
+    if(thin >= 55){
+      if(e >= t && e >= v) return "sympathy";
+      if(t >= v) return "helper";
+      return "harmony";
+    }
+    if(g >= 55) return "guardian";
+    return "balance";
+  }
+
+  /* ============ 描画パーツ ============ */
+  function barsHtml(scores){
+    var html = "";
+    ORDER.forEach(function(k){
+      var t = TYPES[k], sc = scores[k];
+      html += '<div class="bar-row" style="--fc:var(--' + t.cvar + '); --fcl:var(--' + t.cvar + '-line); --fcs:var(--' + t.cvar + '-soft)">'
+        + '<div class="bar-head"><span class="bar-name">' + t.emoji + ' ' + esc(t.jp) + '<small>' + esc(t.sub) + '</small></span>'
+        + '<span class="bar-val"><b>' + sc.pct + '%</b><em>' + esc(sc.bandLabel) + '</em></span></div>'
+        + '<div class="bar-track"><span class="bar-fill" style="width:' + sc.pct + '%"></span></div>'
+        + '</div>';
+    });
+    return html;
+  }
+  function listCard(title, arr){
+    if(!arr || !arr.length) return "";
+    return '<div class="list-card"><b>' + esc(title) + '</b><ul>' + arr.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+  }
+  function infoCard(title, text){
+    if(!text) return "";
+    return '<div class="info-card"><b>' + esc(title) + '</b>' + esc(text) + '</div>';
+  }
+  function axisCardHtml(scores, k, withPhrases){
+    var t = TYPES[k], sc = scores[k];
+    var h = '<article class="axis-card" style="--fc:var(--' + t.cvar + '); --fcl:var(--' + t.cvar + '-line); --fcs:var(--' + t.cvar + '-soft)">';
+    h += '<div class="ac-head"><span class="ac-emoji" aria-hidden="true">' + t.emoji + '</span><div class="ac-titles"><h4 class="ac-name">' + esc(t.jp) + '<small>' + esc(t.sub) + '</small></h4><p class="ac-score"><b>' + sc.pct + '%</b><em>' + esc(sc.bandLabel) + '</em></p></div></div>';
+    h += '<div class="ac-track"><span class="ac-fill" style="width:' + sc.pct + '%"></span></div>';
+    h += '<p class="ac-text">' + esc(t.bandText[sc.band]) + '</p>';
+    h += '<ul class="ac-tips">' + t.tips.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
+    if(withPhrases && t.phrases){
+      h += '<div class="phr-box"><p class="phr-title">💬 そのまま言える ひとことフレーズ</p><ul class="phr-list">' + t.phrases.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+    }
+    h += '</article>';
+    return h;
+  }
+
+  /* ============ 結果描画 ============ */
+  function renderResult(res){
+    var s = res.scores;
+    if(CFG.mode === "boundary"){ renderBoundaryResult(res, s); }
+    else { renderProfilesResult(res, s); }
+    $("manualCopy").hidden = true;
+    $("manualText").value = "";
+  }
+
+  function renderProfilesResult(res, s){
+    var rk = rankKeys(s), topK = rk[0], subK = rk[1];
+    var tt = TYPES[topK], st = TYPES[subK];
+    $("resName").textContent = res.name + "の" + CFG.resultNoun;
+    $("resSub").textContent = CFG.latestTitle + " ・ " + jpDate(res.date);
+    $("resTopName").textContent = res.name;
+    var hero = $("heroRes");
+    hero.style.setProperty("--fc", "var(--" + tt.cvar + ")");
+    hero.style.setProperty("--fcl", "var(--" + tt.cvar + "-line)");
+    hero.style.setProperty("--fcs", "var(--" + tt.cvar + "-soft)");
+    $("hrKicker").textContent = CFG.topKicker;
+    $("hrMain").textContent = tt.jp;
+    $("hrSub").textContent = tt.sub;
+    $("hrSub").hidden = !tt.sub;
+    $("hrCatch").textContent = "「" + tt.catch + "」";
+    $("hrBadges").innerHTML =
+      '<span class="hr-badge" style="--fc:var(--' + tt.cvar + '); --fcl:var(--' + tt.cvar + '-line); --fcs:var(--' + tt.cvar + '-soft)"><i>' + esc(CFG.topLabel) + '</i><span>' + esc(tt.jp) + '</span><b>' + s[topK].pct + '%</b></span>'
+      + '<span class="hr-badge" style="--fc:var(--' + st.cvar + '); --fcl:var(--' + st.cvar + '-line); --fcs:var(--' + st.cvar + '-soft)"><i>' + esc(CFG.secondLabel) + '</i><span>' + esc(st.jp) + '</span><b>' + s[subK].pct + '%</b></span>';
+    var combo = CFG.combos ? (CFG.combos[topK + "+" + subK] || CFG.combos[subK + "+" + topK] || "") : "";
+    $("hrPair").textContent = combo ? ("組み合わせ：「" + combo + "」") : ("メインの「" + tt.jp + "」に、サブの「" + st.jp + "」が重なる、あなたらしいスタイル。");
+    $("bars").innerHTML = barsHtml(s);
+    $("chartNote").textContent = CFG.chartNote || "";
+    $("profileCard").hidden = true;
+    $("profileCard").innerHTML = "";
+    $("mainCard").hidden = false;
+    $("subCard").hidden = false;
+
+    var m = '<div class="tc-head" style="--fc:var(--' + tt.cvar + '); --fcl:var(--' + tt.cvar + '-line); --fcs:var(--' + tt.cvar + '-soft)"><span class="tc-emoji" aria-hidden="true">' + tt.emoji + '</span><div><p class="tc-kick">' + esc(CFG.topLabel) + '</p><h3 class="tc-name" id="mainCardTitle">' + esc(tt.jp) + '<small>' + esc(tt.sub) + '</small></h3></div></div>';
+    m += '<p class="tc-about">' + esc(tt.about) + '</p>';
+    m += '<p class="tc-band">' + esc(tt.bandText[s[topK].band]) + '</p>';
+    m += '<div class="mini-grid">';
+    m += infoCard("🎨 創作の燃料", tt.fuel);
+    m += infoCard("⏰ ひらめきの時間帯", tt.timing);
+    m += infoCard("🌿 暮らしの中では", tt.everyday);
+    m += '</div>';
+    m += listCard("💪 強み", tt.strengths);
+    m += listCard("💭 気をつけたいクセ", tt.quirks);
+    m += listCard("🌱 もっと楽しむヒント", tt.tips);
+    m += '<p class="care-note">' + esc(tt.care) + '</p>';
+    m += '<p class="step-card"><b>今日の小さな一歩</b>' + esc(tt.step) + '</p>';
+    $("mainCard").innerHTML = m;
+
+    var sc = '<div class="tc-head" style="--fc:var(--' + st.cvar + '); --fcl:var(--' + st.cvar + '-line); --fcs:var(--' + st.cvar + '-soft)"><span class="tc-emoji" aria-hidden="true">' + st.emoji + '</span><div><p class="tc-kick">' + esc(CFG.secondLabel) + '</p><h3 class="tc-name" id="subCardTitle">' + esc(st.jp) + '<small>' + esc(st.sub) + '</small></h3></div></div>';
+    sc += '<p class="tc-about">「' + esc(st.catch) + '」。' + esc(st.about) + '</p>';
+    sc += '<p class="tc-band">' + esc(st.bandText[s[subK].band]) + '</p>';
+    sc += '<p class="sub-tip"><b>サブのひとこと：</b>' + esc(st.tips[0]) + '</p>';
+    $("subCard").innerHTML = sc;
+
+    if(tt.focus || tt.idea || tt.recover || tt.sleep){
+      var th = '<h3 class="sec-h">🕰️ あなたのベストタイム表</h3><div class="ttable" role="table" aria-label="ベストタイム表">';
+      [["🎯 集中タイム", tt.focus], ["💡 ひらめきタイム", tt.idea], ["☕ 回復タイム", tt.recover], ["🌙 寝る準備の目安", tt.sleep]].forEach(function(r){
+        if(r[1]){ th += '<div class="tt-row"><span class="tt-k">' + r[0] + '</span><span class="tt-v">' + esc(r[1]) + '</span></div>'; }
+      });
+      th += '</div><p class="tt-note">' + esc(CFG.timeNote || "") + '</p>';
+      $("ttableCard").innerHTML = th;
+      $("ttableCard").hidden = false;
+    } else {
+      $("ttableCard").hidden = true;
+      $("ttableCard").innerHTML = "";
+    }
+    $("axisList").innerHTML = ORDER.map(function(k){ return axisCardHtml(s, k, false); }).join("");
+  }
+
+  function renderBoundaryResult(res, s){
+    var pk = boundaryProfileOf(s), pf = PROFILES[pk];
+    var rk = rankKeys(s);
+    $("resName").textContent = res.name + "の境界線タイプ";
+    $("resSub").textContent = CFG.latestTitle + " ・ " + jpDate(res.date);
+    $("resTopName").textContent = res.name;
+    var hero = $("heroRes");
+    hero.style.setProperty("--fc", "var(--" + pf.cvar + ")");
+    hero.style.setProperty("--fcl", "var(--" + pf.cvar + "-line)");
+    hero.style.setProperty("--fcs", "var(--" + pf.cvar + "-soft)");
+    $("hrKicker").textContent = CFG.topKicker;
+    $("hrMain").textContent = pf.jp;
+    $("hrSub").textContent = pf.sub || "";
+    $("hrSub").hidden = !pf.sub;
+    $("hrCatch").textContent = "「" + pf.catch + "」";
+    $("hrBadges").innerHTML =
+      '<span class="hr-badge" style="--fc:var(--' + TYPES[rk[0]].cvar + '); --fcl:var(--' + TYPES[rk[0]].cvar + '-line); --fcs:var(--' + TYPES[rk[0]].cvar + '-soft)"><i>いちばん ひきうけやすい線</i><span>' + esc(TYPES[rk[0]].jp) + '</span><b>' + s[rk[0]].pct + '%</b></span>'
+      + '<span class="hr-badge" style="--fc:var(--c-g); --fcl:var(--c-g-line); --fcs:var(--c-g-soft)"><i>しなやかガード力</i><span>' + esc(TYPES.G.jp) + '</span><b>' + s.G.pct + '%</b></span>';
+    $("hrPair").textContent = "4つの線のバランスから見た、いまのあなたのタイプです。";
+    $("bars").innerHTML = barsHtml(s);
+    $("chartNote").textContent = CFG.chartNote || "";
+    $("mainCard").hidden = true; $("mainCard").innerHTML = "";
+    $("subCard").hidden = true; $("subCard").innerHTML = "";
+    $("ttableCard").hidden = true; $("ttableCard").innerHTML = "";
+    $("profileCard").hidden = false;
+
+    var h = '<div class="tc-head" style="--fc:var(--' + pf.cvar + '); --fcl:var(--' + pf.cvar + '-line); --fcs:var(--' + pf.cvar + '-soft)"><span class="tc-emoji" aria-hidden="true">' + pf.emoji + '</span><div><p class="tc-kick">' + esc(CFG.topKicker) + '</p><h3 class="tc-name" id="profileCardTitle">' + esc(pf.jp) + '<small>' + esc(pf.sub || "") + '</small></h3></div></div>';
+    h += '<p class="tc-about">' + esc(pf.about) + '</p>';
+    h += listCard("💪 あなたのやさしさ・強み", pf.strengths);
+    h += '<p class="care-note"><b>🌿 気をつけたいこと：</b>' + esc(pf.watch) + '</p>';
+    h += listCard("🌱 線をたもつヒント", pf.tips);
+    if(pf.phrases && pf.phrases.length){
+      h += '<div class="phr-box" style="--fc:var(--' + pf.cvar + '); --fcl:var(--' + pf.cvar + '-line); --fcs:var(--' + pf.cvar + '-soft)"><p class="phr-title">💬 そのまま言える ひとことフレーズ</p><ul class="phr-list">' + pf.phrases.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+    }
+    $("profileCard").innerHTML = h;
+    $("axisList").innerHTML = ORDER.map(function(k){ return axisCardHtml(s, k, true); }).join("");
+  }
+
+  /* ============ コピー用テキスト ============ */
+  function buildLineText(res){
+    var s = res.scores, lines = [];
+    lines.push(CFG.headEmoji + " " + CFG.latestTitle);
+    lines.push(res.name + "の" + CFG.resultNoun + " ／ " + slashDate(res.date));
+    lines.push("");
+    if(CFG.mode === "boundary"){
+      var pf = PROFILES[boundaryProfileOf(s)];
+      lines.push(CFG.topKicker + "： " + pf.emoji + " " + pf.jp + (pf.sub || "") + "「" + pf.catch + "」");
+      lines.push("");
+      ORDER.forEach(function(k){
+        var t = TYPES[k], sc = s[k];
+        lines.push("・" + t.emoji + " " + t.jp + "　" + sc.pct + "%（" + sc.bandLabel + "・" + sc.raw + "/25点）");
+      });
+      lines.push("");
+      lines.push("💬 " + pf.about);
+      lines.push("💪 強み： " + pf.strengths.join(" ／ "));
+      lines.push("🌿 気をつけたいこと： " + pf.watch);
+      lines.push("🌱 ヒント： " + pf.tips.join(" ／ "));
+      if(pf.phrases && pf.phrases.length){
+        lines.push("");
+        lines.push("💬 そのまま言える ひとことフレーズ");
+        pf.phrases.forEach(function(x){ lines.push("・" + x); });
+      }
+      lines.push("");
+      lines.push("※ " + CFG.disclaimerShort);
+      return lines.join("\n");
+    }
+    var rk = rankKeys(s), topK = rk[0], subK = rk[1];
+    var tt = TYPES[topK], st = TYPES[subK];
+    lines.push(CFG.topLabel + "： " + tt.emoji + " " + tt.jp + tt.sub + " " + s[topK].pct + "%（" + s[topK].bandLabel + "）");
+    lines.push(CFG.secondLabel + "： " + st.emoji + " " + st.jp + st.sub + " " + s[subK].pct + "%（" + s[subK].bandLabel + "）");
+    var combo = CFG.combos ? (CFG.combos[topK + "+" + subK] || CFG.combos[subK + "+" + topK] || "") : "";
+    if(combo) lines.push("組み合わせ： 「" + combo + "」");
+    lines.push("");
+    ORDER.forEach(function(k){
+      var t = TYPES[k], sc = s[k];
+      lines.push("・" + t.emoji + " " + t.jp + "　" + sc.pct + "%（" + sc.bandLabel + "・" + sc.raw + "/25点）");
+    });
+    lines.push("");
+    lines.push("「" + tt.catch + "」");
+    lines.push("💬 " + tt.about);
+    if(tt.fuel){ lines.push("🎨 創作の燃料： " + tt.fuel); lines.push("⏰ ひらめきの時間帯： " + tt.timing); lines.push("🌿 暮らしの中では： " + tt.everyday); }
+    if(tt.focus){ lines.push("🎯 集中タイム： " + tt.focus); lines.push("💡 ひらめきタイム： " + tt.idea); lines.push("☕ 回復タイム： " + tt.recover); lines.push("🌙 寝る準備の目安： " + tt.sleep); }
+    lines.push("💪 強み： " + tt.strengths.join(" ／ "));
+    lines.push("💭 気をつけたいクセ： " + tt.quirks.join(" ／ "));
+    lines.push("🌱 ヒント： " + tt.tips.join(" ／ "));
+    lines.push("＋ " + st.jp + "のひとこと： " + st.tips[0]);
+    lines.push("✨ 今日の小さな一歩： " + tt.step);
+    lines.push("");
+    lines.push("※ " + CFG.disclaimerShort);
+    return lines.join("\n");
+  }
+
+  function buildLatestText(res){
+    var s = res.scores, lines = [];
+    lines.push("【" + CFG.latestTitle + " 最新結果】");
+    lines.push("名前: " + res.name);
+    lines.push("受検日: " + res.date);
+    if(CFG.mode === "boundary"){
+      var pf = PROFILES[boundaryProfileOf(s)];
+      lines.push("判定タイプ: " + pf.jp);
+      lines.push("キャッチ: " + pf.catch);
+      ORDER.forEach(function(k){
+        var t = TYPES[k], sc = s[k];
+        lines.push(t.jp + ": " + sc.pct + "%・" + sc.bandLabel + "（" + sc.raw + "/25点）");
+      });
+      lines.push("タイプの説明: " + pf.about);
+      lines.push("強み: " + pf.strengths.join(" ／ "));
+      lines.push("気をつけたいこと: " + pf.watch);
+      lines.push("ヒント: " + pf.tips.join(" ／ "));
+      lines.push("ひとことフレーズ: " + pf.phrases.join(" ／ "));
+      lines.push("※ " + CFG.disclaimerShort);
+      return lines.join("\n");
+    }
+    var rk = rankKeys(s), topK = rk[0], subK = rk[1], tt = TYPES[topK], st = TYPES[subK];
+    lines.push(CFG.mainField + ": " + tt.jp + tt.sub);
+    lines.push(CFG.subField + ": " + st.jp + st.sub);
+    ORDER.forEach(function(k){
+      var t = TYPES[k], sc = s[k];
+      lines.push(t.jp + ": " + sc.pct + "%・" + sc.bandLabel + "（" + sc.raw + "/25点）");
+    });
+    if(tt.focus){ lines.push("集中タイム: " + tt.focus); lines.push("ひらめきタイム: " + tt.idea); lines.push("回復タイム: " + tt.recover); lines.push("寝る準備: " + tt.sleep); }
+    if(tt.fuel){ lines.push("創作の燃料: " + tt.fuel); lines.push("ひらめきの時間帯: " + tt.timing); lines.push("暮らしの中では: " + tt.everyday); }
+    lines.push("キャッチ: " + tt.catch);
+    lines.push("強み: " + tt.strengths.join(" ／ "));
+    lines.push("気をつけたいクセ: " + tt.quirks.join(" ／ "));
+    lines.push("ヒント: " + tt.tips.join(" ／ "));
+    lines.push("ひと息メモ: " + tt.care);
+    lines.push("今日の小さな一歩: " + tt.step);
+    lines.push("※ " + CFG.disclaimerShort);
+    return lines.join("\n");
+  }
+
+  /* ============ コピー ============ */
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try{ ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyResult(){
+    if(!state.result){ return; }
+    var text = buildLineText(state.result);
+    var ok = false;
+    try{ ok = legacyCopy(text); }catch(e){ ok = false; }
+    $("manualText").value = text;
+    $("manualCopy").hidden = false;
+    try{ $("manualCopy").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+    if(ok){ showToast("コピーしました！LINEに貼ってね"); }
+    else { showToast("下の文章を長押しして「コピー」してね"); }
+  }
+
+  /* ============ 画面・トースト ============ */
+  var state = { pid: null, qIndex: 0, result: null, samePid: null, advancing: false };
+  var advTimer = null;
+  var toastTimer = null;
+  function showToast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  function showScreen(name){
+    ["home", "quiz", "result"].forEach(function(s){ $("screen-" + s).hidden = (s !== name); });
+  }
+
+  function miniRadarSvg(scores){
+    var cx = 22, cy = 22, rx = 16, ry = 16;
+    var VX = { 0:[cx, cy - ry], 1:[cx + rx, cy], 2:[cx, cy + ry], 3:[cx - rx, cy] };
+    function at(i, f){ var v = VX[i]; return [(cx + (v[0] - cx) * f).toFixed(1), (cy + (v[1] - cy) * f).toFixed(1)].join(","); }
+    var rk = rankKeys(scores);
+    var top = rk[0];
+    var col = "var(--" + TYPES[top].cvar + ")";
+    var pts = ORDER.map(function(k, i){ return at(i, Math.max(0, Math.min(100, scores[k].pct)) / 100); }).join(" ");
+    return '<svg viewBox="0 0 44 44" aria-hidden="true">'
+      + '<polygon points="' + [0,1,2,3].map(function(i){ return at(i, 1); }).join(" ") + '" style="fill:none;stroke:var(--line);stroke-width:1.1;stroke-dasharray:2 2"/>'
+      + '<polygon points="' + pts + '" style="fill:' + col + ';fill-opacity:.22;stroke:' + col + ';stroke-width:1.6;stroke-linejoin:round"/>'
+      + '</svg>';
+  }
+
+  /* ============ ホーム描画 ============ */
+  function renderPeople(){
+    var people = listPeople();
+    var sec = $("peopleSection"), list = $("peopleList");
+    list.innerHTML = "";
+    if(!people.length){ sec.hidden = true; return; }
+    sec.hidden = false;
+    for(var i = 0; i < people.length; i++){
+      (function(p){
+        var count = answeredCount(p.id);
+        var complete = (count === N);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "person-card";
+        var mini = document.createElement("span");
+        mini.className = "person-mini";
+        var info = document.createElement("span");
+        info.className = "person-info";
+        var nm = document.createElement("span");
+        nm.className = "person-name";
+        nm.textContent = p.name;
+        var meta = document.createElement("span");
+        meta.className = "person-meta";
+        if(complete){
+          var res = parseResult(p.id);
+          var scores = (res && res.scores) ? res.scores : computeScores(getAnswers(p.id));
+          mini.innerHTML = miniRadarSvg(scores);
+          var d = res && res.date ? res.date : (p.createdStr || "");
+          var label = "";
+          if(CFG.mode === "boundary"){ label = PROFILES[boundaryProfileOf(scores)].jp; }
+          else { label = TYPES[rankKeys(scores)[0]].jp; }
+          meta.textContent = "受検日 " + slashDate(d) + " ・ " + label;
+          btn.setAttribute("aria-label", p.name + " の結果を開く（" + label + "）");
+        } else {
+          mini.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><polygon points="22,6 37,22 22,38 7,22" style="fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:2 3"/><circle cx="22" cy="22" r="2.2" style="fill:var(--accent)"/></svg>';
+          var cd = p.createdStr ? slashDate(p.createdStr) + " 開始 ・ " : "";
+          meta.textContent = cd + count + " / " + N + "問";
+          btn.setAttribute("aria-label", p.name + " の続きから答える");
+        }
+        info.appendChild(nm); info.appendChild(meta);
+        var arrow = document.createElement("span");
+        arrow.className = "person-arrow"; arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "›";
+        btn.appendChild(mini); btn.appendChild(info); btn.appendChild(arrow);
+        btn.addEventListener("click", function(){ openPerson(p.id); });
+        list.appendChild(btn);
+      })(people[i]);
+    }
+  }
+  function setStartInputDefault(){ var input = $("nameInput"); input.value = ""; input.placeholder = CFG.namePlaceholder || "例：しょこ"; }
+  function hideSamePanel(){ $("samePanel").hidden = true; state.samePid = null; }
+  function showSamePanel(person){
+    state.samePid = person.id;
+    var count = answeredCount(person.id);
+    var complete = (count === N);
+    var msg = $("sameMsg"), primary = $("samePrimary"), restart = $("sameRestart");
+    if(complete){
+      var res = parseResult(person.id);
+      var d = res && res.date ? slashDate(res.date) : "";
+      msg.textContent = "「" + person.name + "」の結果はすでにあります" + (d ? "（" + d + " 受検）" : "") + "。";
+      primary.textContent = "結果を見る";
+      primary.setAttribute("data-act", "view");
+      restart.textContent = "もう一度はじめる（回答をクリア）";
+    } else {
+      msg.textContent = "「" + person.name + "」の回答が途中（" + count + " / " + N + "問）あります。";
+      primary.textContent = "続きから（" + (Math.min(count + 1, N)) + "問目）";
+      primary.setAttribute("data-act", "resume");
+      restart.textContent = "最初からはじめる（回答をクリア）";
+    }
+    $("samePanel").hidden = false;
+    try{ $("samePanel").scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){}
+  }
+  function startFlow(rawName){
+    var name = String(rawName || "").replace(/^\s+|\s+$/g, "");
+    if(!name){ showToast("名前を入れてください"); $("nameInput").focus(); return; }
+    var existing = findPersonByName(name);
+    if(existing){ showSamePanel(existing); return; }
+    var pid = newPid();
+    var person = { id: pid, name: name, created: Date.now(), createdStr: todayStr() };
+    safeSet(personKey(pid), JSON.stringify(person));
+    safeSet(K_CURRENT, pid);
+    safeSet(stepKey(pid), "0");
+    hideSamePanel();
+    renderPeople();
+    state.pid = pid; state.qIndex = 0; state.result = null;
+    $("nameInput").value = "";
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+  function clearAnswers(pid){
+    for(var i = 0; i < N; i++){ safeRemove(ansKey(pid, i)); }
+    safeRemove(stepKey(pid));
+    safeRemove(resultKey(pid));
+    var p = getPerson(pid);
+    var latest = safeGet(K_LATEST) || "";
+    if(p && latest.indexOf("名前: " + p.name + "\n") >= 0){ safeRemove(K_LATEST); }
+  }
+  function openPerson(pid){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    if(allAnswered(pid)){ showResult(pid, false); }
+    else { resumeQuiz(pid); }
+  }
+  function resumeQuiz(pid){
+    state.pid = pid;
+    safeSet(K_CURRENT, pid);
+    var saved = parseInt(safeGet(stepKey(pid)), 10);
+    var un = firstUnanswered(pid);
+    var idx = 0;
+    if(!isNaN(saved) && saved >= 0 && saved <= N - 1){ idx = saved; }
+    else if(un >= 0){ idx = un; }
+    if(un >= 0 && isAnswered(pid, idx)){ idx = un; }
+    state.qIndex = idx;
+    state.result = null;
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ 質問画面 ============ */
+  function renderQuestion(){
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    var person = getPerson(pid);
+    $("qPerson").textContent = person ? person.name : "";
+    $("qCount").textContent = (idx + 1) + " / " + N;
+    $("qprogFill").style.width = Math.round(((idx + 1) / N) * 100) + "%";
+    $("qNum").textContent = "Q." + (idx + 1);
+    $("qText").textContent = ITEMS[idx][0];
+    var cur = safeGet(ansKey(pid, idx));
+    var opts = $("opts");
+    opts.innerHTML = "";
+    for(var i = 0; i < OPTIONS.length; i++){
+      (function(o){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.setAttribute("data-v", String(o.v));
+        b.setAttribute("role", "radio");
+        var sel = (cur === String(o.v));
+        b.setAttribute("aria-checked", sel ? "true" : "false");
+        if(sel){ b.classList.add("selected"); }
+        var num = document.createElement("span");
+        num.className = "opt-num"; num.textContent = String(o.v);
+        var lab = document.createElement("span");
+        lab.className = "opt-label"; lab.textContent = o.label;
+        var marks = document.createElement("span");
+        marks.className = "opt-marks"; marks.setAttribute("aria-hidden", "true");
+        for(var j = 0; j < 5; j++){ var pip = document.createElement("i"); pip.className = "pip"; marks.appendChild(pip); }
+        b.appendChild(num); b.appendChild(lab); b.appendChild(marks);
+        b.addEventListener("click", function(){ selectOption(o.v); });
+        opts.appendChild(b);
+      })(OPTIONS[i]);
+    }
+    $("prevBtn").disabled = (idx === 0);
+    var canBack = allAnswered(pid) && !!parseResult(pid);
+    $("toResultBtn").hidden = !canBack;
+  }
+  function markSelected(v){
+    var btns = $("opts").querySelectorAll(".opt");
+    for(var i = 0; i < btns.length; i++){
+      var on = (btns[i].getAttribute("data-v") === String(v));
+      btns[i].classList.toggle("selected", on);
+      btns[i].setAttribute("aria-checked", on ? "true" : "false");
+    }
+  }
+  function selectOption(v){
+    if(state.advancing){ return; }
+    var pid = state.pid;
+    if(!pid){ return; }
+    var idx = state.qIndex;
+    safeSet(ansKey(pid, idx), String(v));
+    markSelected(v);
+    state.advancing = true;
+    clearTimeout(advTimer);
+    advTimer = setTimeout(function(){
+      state.advancing = false;
+      if(idx < N - 1){
+        var next = idx + 1;
+        state.qIndex = next;
+        safeSet(stepKey(pid), String(next));
+        renderQuestion();
+        window.scrollTo(0, 0);
+      } else {
+        safeSet(stepKey(pid), String(N));
+        if(allAnswered(pid)){ finishQuiz(); }
+        else {
+          var un = firstUnanswered(pid);
+          state.qIndex = (un >= 0 ? un : idx);
+          renderQuestion();
+          window.scrollTo(0, 0);
+        }
+      }
+    }, 230);
+  }
+  function prevQuestion(){
+    if(state.advancing){ return; }
+    if(state.qIndex <= 0){ return; }
+    state.qIndex = state.qIndex - 1;
+    safeSet(stepKey(state.pid), String(state.qIndex));
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+  function editAnswers(){
+    if(!state.pid){ return; }
+    state.qIndex = 0;
+    safeSet(stepKey(state.pid), "0");
+    renderQuestion();
+    showScreen("quiz");
+    window.scrollTo(0, 0);
+  }
+  function finishQuiz(){
+    showResult(state.pid, true);
+    showToast(N + "問、おつかれさま！" + CFG.resultNoun + "が出ました");
+  }
+
+  /* ============ 結果画面 ============ */
+  function showResult(pid, isNew){
+    var person = getPerson(pid);
+    if(!person){ return; }
+    var ans = getAnswers(pid);
+    var scores = computeScores(ans);
+    var prev = parseResult(pid);
+    var today = todayStr();
+    var date = (prev && prev.date) ? prev.date : today;
+    if(isNew || !prev){ date = today; }
+    var res = { name: person.name, date: date, savedAt: Date.now(), scores: scores };
+    safeSet(resultKey(pid), JSON.stringify(res));
+    safeSet(K_CURRENT, pid);
+    var latest = buildLatestText(res);
+    if(safeGet(K_LATEST) !== latest){ safeSet(K_LATEST, latest); }
+    state.pid = pid;
+    state.result = res;
+    renderResult(res);
+    showScreen("result");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ ナビゲーション ============ */
+  function goHome(){
+    hideSamePanel();
+    renderPeople();
+    setStartInputDefault();
+    state.result = null;
+    showScreen("home");
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ イベント ============ */
+  $("startForm").addEventListener("submit", function(e){ e.preventDefault(); startFlow($("nameInput").value); });
+  $("nameInput").addEventListener("input", function(){ if(!$("samePanel").hidden){ hideSamePanel(); } });
+  $("samePrimary").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    var act = this.getAttribute("data-act");
+    hideSamePanel();
+    if(act === "view"){ openPerson(pid); } else { resumeQuiz(pid); }
+  });
+  $("sameRestart").addEventListener("click", function(){
+    var pid = state.samePid;
+    if(!pid){ return; }
+    clearAnswers(pid);
+    hideSamePanel();
+    resumeQuiz(pid);
+    showToast("最初からはじめます");
+  });
+  $("sameCancel").addEventListener("click", hideSamePanel);
+  $("quizHome").addEventListener("click", goHome);
+  $("prevBtn").addEventListener("click", prevQuestion);
+  $("toResultBtn").addEventListener("click", function(){ if(state.pid && allAnswered(state.pid)){ showResult(state.pid, false); } });
+  $("resHome").addEventListener("click", goHome);
+  $("homeLink2").addEventListener("click", goHome);
+  $("editLink").addEventListener("click", editAnswers);
+  $("copyBtn").addEventListener("click", copyResult);
+  window.addEventListener("keydown", function(e){
+    if($("screen-quiz").hidden){ return; }
+    if(e.metaKey || e.ctrlKey || e.altKey){ return; }
+    var t = e.target;
+    if(t && t.tagName && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")){ return; }
+    var k = e.key;
+    if(k >= "1" && k <= "5"){ e.preventDefault(); selectOption(parseInt(k, 10)); }
+    else if(k === "ArrowLeft"){ e.preventDefault(); prevQuestion(); }
+  });
+
+  /* テスト用フック（画面には影響しない） */
+  window.__diagDebug = {
+    id: CFG.id, count: N, mode: CFG.mode,
+    compute: computeScores,
+    latestOf: function(res){ return buildLatestText(res); },
+    lineOf: function(res){ return buildLineText(res); },
+    scoreOfPid: function(pid){ return computeScores(getAnswers(pid)); },
+    items: ITEMS
+  };
+
+  renderPeople();
+  setStartInputDefault();
+  showScreen("home");
+})();
+
+</script>
+</body>
+</html>

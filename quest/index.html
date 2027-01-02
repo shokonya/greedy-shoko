@@ -384,6 +384,20 @@
   .node-btn.st-unknown .node-state{color:#b06c1c;}
   .node-btn.st-todo .node-badge{background:#ffd0da; border-color:#fffaf0;}
   .node-btn.st-todo .node-state{color:var(--ink-faint);}
+  .node-btn.has-new .node-medal{
+    border-color:#e0557a;
+    box-shadow:inset 0 -3px 0 rgba(169,124,80,.22), 0 4px 0 rgba(169,124,80,.4), 0 0 0 3px rgba(255,157,182,.55), 0 0 12px rgba(255,157,182,.9);
+  }
+  .node-newflag{
+    position:absolute; top:-16px; left:-14px; z-index:2;
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:1px 4px; border-radius:999px; line-height:1.2;
+    font-size:10px; font-weight:900; letter-spacing:0;
+    background:linear-gradient(180deg,#ffe4ec,#ff9db6); border:2px solid #fffaf0;
+    box-shadow:0 2px 3px rgba(90,70,40,.35), 0 0 8px rgba(255,157,182,.8);
+    animation:newBadgePulse 1.5s ease-in-out infinite; pointer-events:none;
+  }
+  .node-newflag[hidden]{display:none;}
   @keyframes pulseQ{
     0%,100%{transform:scale(1); box-shadow:0 0 0 0 rgba(255,168,72,.65), 0 2px 3px rgba(90,70,40,.35);}
     50%{transform:scale(1.18); box-shadow:0 0 0 6px rgba(255,168,72,0), 0 2px 3px rgba(90,70,40,.35);}
@@ -777,6 +791,7 @@
   .scroll-list li{display:flex; align-items:flex-start; gap:6px; padding:5px 7px; border-radius:10px; background:#fffdf680; border:1px solid #ead9b6;}
   .scroll-list li.off{opacity:.62;}
   .scroll-list .tick{flex:0 0 auto; font-size:12px; line-height:1.5;}
+  .scroll-new{display:inline-block; margin-left:4px; font-size:9px; font-weight:900; color:#9a2b4b; background:#ffe4ec; border:1px solid #f0a7ba; border-radius:999px; padding:0 5px; vertical-align:1px; white-space:nowrap;}
   .sli{min-width:0; display:flex; flex-direction:column;}
   .sli b{font-size:11.5px; font-weight:800; color:#5a3c1a; line-height:1.4;}
   .sli span{font-size:11px; color:#6b5640; line-height:1.5; overflow-wrap:anywhere;}
@@ -1002,6 +1017,12 @@
   .omk-layer-line{margin:0; font-size:11px; font-weight:700; color:var(--ink); line-height:1.6; overflow-wrap:anywhere;}
   .omk-layer-sub + .omk-layer-sub{margin-top:5px; padding-top:5px; border-top:1px dashed #e2d5f5;}
   .omk-deep-note{margin:0; font-size:9px; font-weight:700; color:var(--ink-faint); line-height:1.5;}
+  .omk-diagx{margin-top:9px; padding:8px 9px 7px; border-radius:13px; background:linear-gradient(180deg,#fff9ec,#fff3d9); border:1.5px solid #e8cf9e;}
+  .omk-diagx-title{margin:0 0 5px; font-size:10.5px; font-weight:900; color:#7a5a1c; letter-spacing:.02em;}
+  .omk-diagx-row{display:flex; flex-direction:column; gap:1px; padding:4px 0;}
+  .omk-diagx-row + .omk-diagx-row{border-top:1px dashed #e8d3a8;}
+  .omk-diagx-k{font-size:10.5px; font-weight:900; color:#8a5a18; line-height:1.5; overflow-wrap:anywhere;}
+  .omk-diagx-l{font-size:11px; font-weight:700; color:var(--ink); line-height:1.6; overflow-wrap:anywhere;}
   .omk-actions{margin-top:9px;}
   .omk-actions .btn{width:100%;}
   .omk-note{margin:6px 0 0; font-size:9.5px; font-weight:700; color:var(--ink-faint); line-height:1.55;}
@@ -1248,7 +1269,7 @@
 
   <!-- ============ エリア切替タブ（🧠 しんりの島 / 🔮 うらないの館） ============ -->
   <nav class="zone-tabs" aria-label="エリアの きりかえ">
-    <button type="button" class="zone-tab active" id="tabShinri" data-zone="shinri" aria-pressed="true">🧠 しんりの島<span class="zone-tab-sub">16診断＋展望タワー</span><span class="zone-tab-badge" id="tabShinriBadge" aria-hidden="true" hidden></span></button>
+    <button type="button" class="zone-tab active" id="tabShinri" data-zone="shinri" aria-pressed="true">🧠 しんりの島<span class="zone-tab-sub">19診断＋展望タワー</span><span class="zone-tab-badge" id="tabShinriBadge" aria-hidden="true" hidden></span></button>
     <button type="button" class="zone-tab" id="tabUranai" data-zone="uranai" aria-pressed="false">🔮 うらないの館<span class="zone-tab-sub">東洋・星・ことばの占い</span><span class="zone-tab-badge" id="tabUranaiBadge" aria-hidden="true" hidden></span></button>
     <button type="button" class="zone-tab" id="tabSei" data-zone="seichi" aria-pressed="false">⛩️ 聖地おまいり<span class="zone-tab-sub">ご朱印20か所</span><span class="zone-tab-badge" id="tabSeiBadge" aria-hidden="true" hidden></span></button>
   </nav>
@@ -1286,7 +1307,7 @@
       </div>
       <div class="hero-id">
         <div class="hero-lv-row">
-          <span class="lv-chip" id="heroLv">Lv.0/16</span>
+          <span class="lv-chip" id="heroLv">Lv.0/19</span>
           <span class="title-chip" id="heroTitle">たびだちの村人</span>
           <span class="tower-chip" id="towerChip" hidden>🗼 展望タワー 登頂ずみ！</span>
           <span class="crown-badge" id="shinriCrown" hidden></span>
@@ -1294,16 +1315,16 @@
         <div class="xp-wrap">
           <div class="xp-head">
             <span class="xp-label">💚 しあわせ度</span>
-            <span class="xp-text" id="xpText">0 / 16</span>
+            <span class="xp-text" id="xpText">0 / 19</span>
           </div>
-          <div class="xp-bar" id="xpBar" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-label="しあわせ度（たんけんした ばしょの数）">
+          <div class="xp-bar" id="xpBar" role="progressbar" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" aria-label="しあわせ度（たんけんした ばしょの数）">
             <div class="xp-fill" id="xpFill"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="unlock-banner" id="unlockBanner" hidden>👑 16/16 コンプリート！ じぶんのまきものが ひらいたよ！<span class="unlock-sub" id="unlockSub" hidden>＋ 🗼 展望タワーものぼったよ！✨</span></div>
+    <div class="unlock-banner" id="unlockBanner" hidden>👑 19/19 コンプリート！ じぶんのまきものが ひらいたよ！<span class="unlock-sub" id="unlockSub" hidden>＋ 🗼 展望タワーものぼったよ！✨</span></div>
 
     <div class="stats" id="statsGrid"></div>
 
@@ -1311,7 +1332,7 @@
       <button type="button" class="btn gold" id="scrollBtn">📜 じぶんのまきもの</button>
       <a class="btn paper" id="itemsLink" href="../tests/">🎒 もちもの（一覧）</a>
     </div>
-    <p class="quick-sub">🎒 <b>もちもの（一覧）</b>を ひらくと、全16診断の チェックリストが ひらきます（この島の すすみ具合も 自動で 同期されるよ）。</p>
+    <p class="quick-sub">🎒 <b>もちもの（一覧）</b>を ひらくと、全19診断の チェックリストが ひらきます（この島の すすみ具合も 自動で 同期されるよ）。</p>
 
     <div class="hero-foot">
       <button type="button" class="btn mini gold" id="eventBtn">🎲 ひとやすみイベント</button>
@@ -1358,7 +1379,7 @@
       <button type="button" class="mini-area" data-target="reg2">
         <span class="mini-ico" aria-hidden="true">🏘️</span>
         <span class="mini-name">こころの森の街</span>
-        <span class="mini-count" id="miniCount2">0 / 11</span>
+        <span class="mini-count" id="miniCount2">0 / 14</span>
       </button>
       <button type="button" class="mini-area" data-target="reg3">
         <span class="mini-ico" aria-hidden="true">🗼</span>
@@ -1420,7 +1441,7 @@
     <section class="card region region-2" id="reg2" aria-labelledby="reg2Title">
       <div class="region-head">
         <h2 id="reg2Title">🏘️ こころの森の街</h2>
-        <span class="region-count" id="count2">0 / 11</span>
+        <span class="region-count" id="count2">0 / 14</span>
       </div>
       <p class="region-lead">もっと深く じぶんを しりたい人へ。街を あるいて おみせを たずねよう。</p>
       <div class="region-map" id="map2"></div>
@@ -1431,7 +1452,7 @@
         <h2 id="reg3Title">🗼 展望タワー</h2>
         <span class="region-count" id="countBonus">おまけ（カウント外）</span>
       </div>
-      <p class="region-lead">おまけ・サキノルバ認知機能検査（全96問・無料）。16本の カウントには 入らない 展望タワーだよ。</p>
+      <p class="region-lead">おまけ・サキノルバ認知機能検査（全96問・無料）。19本の カウントには 入らない 展望タワーだよ。</p>
       <div class="region-map" id="map3"></div>
       <div class="sak-memo" id="sakMemoBox">
         <div class="sak-memo-head">
@@ -1463,7 +1484,7 @@
     <div class="uranai-hd">
       <p class="uranai-kicker">🔮 東洋・星・ことばの占い</p>
       <h2 id="uranaiTitle">🔮 うらないの館</h2>
-      <p class="uranai-sub">🧠 しんりの島（心理テスト16診断＋展望タワー）とは べつの エリア。16診断の レベル（○/16）には 入らないよ。</p>
+      <p class="uranai-sub">🧠 しんりの島（心理テスト19診断＋展望タワー）とは べつの エリア。19診断の レベル（○/19）には 入らないよ。</p>
       <div class="uranai-count-row">
         <span class="region-count ura-count" id="uraCount">🔮 うらない 0 / 7</span>
         <button type="button" class="btn paper sm" id="backToShinri">🧠 しんりの島へ もどる</button>
@@ -1488,7 +1509,7 @@
     <div class="sei-hd">
       <p class="sei-kicker">⛩️ 全国の 神社・お寺・御嶽を たずねる</p>
       <h2 class="sei-title" id="seichiTitle">⛩️ 聖地おまいり＆ご朱印帳</h2>
-      <p class="sei-sub">お寺は お寺らしく「一礼・お線香・合掌」。神社は「二礼・二拍手・一礼」。御嶽は 静かに 手を合わせて 祈る 場所。お参りすると 日付入りの ご朱印が たまります（16診断の Lv. には 入らないよ）。</p>
+      <p class="sei-sub">お寺は お寺らしく「一礼・お線香・合掌」。神社は「二礼・二拍手・一礼」。御嶽は 静かに 手を合わせて 祈る 場所。お参りすると 日付入りの ご朱印が たまります（19診断の Lv. には 入らないよ）。</p>
       <div class="sei-count-row">
         <span class="sei-count" id="seiCount">⛩️ ご朱印 0 / 20</span>
         <button type="button" class="btn paper sm" id="backToShinri2">🧠 しんりの島へ もどる</button>
@@ -1727,7 +1748,7 @@
   var SEEN_KEY = "greedy_shoko_quest_seen_ids_v1";
 
   /* =========================================================
-     島の ばしょマスタ（16本 + おまけ）
+     島の ばしょマスタ（19本 + おまけ）
      ========================================================= */
   var TESTS = [
     { id:"check", n:1, region:1, kind:"ひろば", emoji:"🌙✨", short:"はすすはすぴ診断",
@@ -1826,7 +1847,25 @@
       desc:"何にワクワクして動くタイプ？",
       meta:"全24問・約3分",
       url:"https://shokonya.github.io/greedy-shoko/motivation/",
-      placeholder:"結果をメモ（例: メインの燃料）" }
+      placeholder:"結果をメモ（例: メインの燃料）" },
+    { id:"creativity", n:17, region:2, kind:"おみせ", emoji:"🎨", short:"創造性スタイル", isNew:true,
+      title:"創造性スタイル診断（全20問）",
+      desc:"4つの創作スタイルで知る、ひらめきの泉",
+      meta:"全20問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/creativity/",
+      placeholder:"結果をメモ（例: ひらめき発見型）" },
+    { id:"chronotype", n:18, region:2, kind:"おみせ", emoji:"🕰️", short:"クロノタイプ", isNew:true,
+      title:"クロノタイプ（体内時計）診断（全20問）",
+      desc:"朝型？夜型？あなたの体内時計タイプとベストタイム",
+      meta:"全20問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/chronotype/",
+      placeholder:"結果をメモ（例: オオカミ型）" },
+    { id:"boundary", n:19, region:2, kind:"おみせ", emoji:"🛡️", short:"境界線タイプ", isNew:true,
+      title:"境界線（バウンダリー）診断（全20問）",
+      desc:"人とのちょうどいい線を見つける4つの境界線",
+      meta:"全20問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/boundary/",
+      placeholder:"結果をメモ（例: 空気よみ・共鳴型）" }
   ];
 
   var BONUS = {
@@ -2233,7 +2272,8 @@
   var AUTO_KEY_PREFIXES = [
     "hsshsp_hse_check30_", "bf5_v1_", "sc.", "enn:v1:", "ego_v1_", "attach_v1_",
     "disc_v1_", "tki_v1_", "decision_v1_", "coping_v1_", "vak_v1_", "resilience_v1_",
-    "self_esteem_v1_", "eq_v1_", "motivation_v1_"
+    "self_esteem_v1_", "eq_v1_", "motivation_v1_",
+    "creativity_v1_", "chronotype_v1_", "boundary_v1_"
   ];
 
   var OFFS = [4, 14, 2, 16, 6, 12, 2, 14, 8, 16, 4];
@@ -2697,6 +2737,39 @@
     return { summary: summary, detail: cleanDetail(lines) };
   }
 
+  function parseCreativity(t){
+    var lines = linesOf(t);
+    var mainRaw = fieldOf(lines, "メインスタイル");
+    var subRaw = fieldOf(lines, "サブスタイル");
+    var main = mainRaw.split("（")[0].trim();
+    var sub = subRaw.split("（")[0].trim();
+    var summary = main ? ("メイン: " + main + (sub ? "｜サブ: " + sub : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseChronotype(t){
+    var lines = linesOf(t);
+    var raw = fieldOf(lines, "クロノタイプ");
+    var name = raw.split("（")[0].trim();
+    var focus = fieldOf(lines, "集中タイム");
+    var summary = name ? (name + (focus ? "｜集中: " + focus : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseBoundary(t){
+    var lines = linesOf(t);
+    var type = fieldOf(lines, "判定タイプ");
+    var e = stripBand(fieldOf(lines, "感情の境界線"));
+    var tm = stripBand(fieldOf(lines, "時間・体力の境界線"));
+    var v = stripBand(fieldOf(lines, "考え・価値観の境界線"));
+    var g = stripBand(fieldOf(lines, "しなやかガード力"));
+    var summary = type ? (type + "｜感情 " + e + "・時間 " + tm + "・考え " + v + "・ガード " + g) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
   var AUTO_READERS = {
     check: readCheck,
     bigfive: function(){ return fromText("bf5_v1_latest", parseBigfive); },
@@ -2712,7 +2785,10 @@
     resilience: function(){ return fromText("resilience_v1_latest", parseResilience); },
     selfesteem: function(){ return fromText("self_esteem_v1_latest", parseSelfEsteem); },
     eq: function(){ return fromText("eq_v1_latest", parseEq); },
-    motivation: function(){ return fromText("motivation_v1_latest", parseMotivation); }
+    motivation: function(){ return fromText("motivation_v1_latest", parseMotivation); },
+    creativity: function(){ return fromText("creativity_v1_latest", parseCreativity); },
+    chronotype: function(){ return fromText("chronotype_v1_latest", parseChronotype); },
+    boundary: function(){ return fromText("boundary_v1_latest", parseBoundary); }
   };
 
   var autoResults = {};
@@ -3215,7 +3291,7 @@
      ========================================================= */
   var seenIds = null;
   var lastBadgeInfo = null;
-  var V4_NEW_IDS = { tests:[], uranai:["aishou"], seichi:[] };
+  var V4_NEW_IDS = { tests:["creativity","chronotype","boundary"], uranai:["aishou"], seichi:[] };
   function currentAreaIds(){
     var tests = [];
     TESTS.forEach(function(t){ tests.push(t.id); });
@@ -3286,6 +3362,10 @@
         }
       }));
     }catch(e){}
+  }
+  function isTestNew(id){
+    if(!seenIds || Object.prototype.toString.call(seenIds.tests) !== "[object Array]") return false;
+    return seenIds.tests.indexOf(id) === -1;
   }
   function isAreaItemDone(area, id){
     if(area === "tests"){
@@ -3382,7 +3462,7 @@
     var tabMap = { shinri: tabShinri, uranai: tabUranai, seichi: tabSei };
     var badgeMap = { shinri: tabShinriBadge, uranai: tabUranaiBadge, seichi: tabSeiBadge };
     var baseAria = {
-      shinri: "🧠 しんりの島 16診断＋展望タワー",
+      shinri: "🧠 しんりの島 19診断＋展望タワー",
       uranai: "🔮 うらないの館 東洋・星・ことばの占い",
       seichi: "⛩️ 聖地おまいり ご朱印" + SEICHI.length + "か所"
     };
@@ -4038,6 +4118,109 @@
     h += '</div>';
     return h;
   }
+  /* 🧠 しんりの島の 新診断（創造性・クロノタイプ・境界線）が 解放されていたら おみくじに ひとこと */
+  var OMK_DIAGX = {
+    creativity: {
+      label: "創造性スタイル", emoji: "🎨", pick: ["ひらめき発見型", "実験ラボ型", "世界観編集型", "仕上げ職人型"],
+      lines: {
+        "ひらめき発見型": [
+          "今日は ふとした すきま時間に ひらめきが おりてきそう。メモを そばに。",
+          "ぼんやり 5分を 予定に 入れてみて。思わぬ いい発想が 顔を出すかも。",
+          "「これと これ、くっつけたら？」の 発想が 今日の ラッキーキーワード。"
+        ],
+        "実験ラボ型": [
+          "今日は「まず 5分だけ 試してみる」が 吉。手を動かすと 道が ひらけるよ。",
+          "うまくいかないことも 今日は データの ひとつ。気楽に 試してみて。",
+          "気になっていた道具や 材料に ふれてみると、いい流れに。"
+        ],
+        "世界観編集型": [
+          "今日は 好きなものを 3つ つなげてみると、ひとつの 世界に まとまりそう。",
+          "感じたことを ひとことでいいので 言葉に してみて。伝わる 近道かも。",
+          "「だれに 伝えたいか」を 思い浮かべると、まとめが スムーズに。"
+        ],
+        "仕上げ職人型": [
+          "今日は「ここまでで 完成」と 区切ると、気持ちよく 仕上がりそう。",
+          "最後の ひと手間が 光る日。でも 時間を 決めて 一区切りに。",
+          "できあがりを 見返して ひとつだけ 直すと、ぐっと 引き締まりそう。"
+        ]
+      }
+    },
+    chronotype: {
+      label: "クロノタイプ", emoji: "🕰️", pick: ["ライオン型", "クマ型", "オオカミ型", "イルカ型"],
+      lines: {
+        "ライオン型": [
+          "朝が ゴールデンタイムの日。大事なことは 午前中に 置くと 進みそう。",
+          "午前中に 集中の ピーク。夕方は ゆるめに、早めの お休みを。",
+          "朝日を あびると さらに 調子が 整いそうな日。"
+        ],
+        "クマ型": [
+          "昼すぎ〜午後が のってくる日。大事なことは お昼すぎに 置くと 進みそう。",
+          "朝日を あびて、午後に 本番。昼食後は 少し ひと息を。",
+          "太陽のリズムに のると 気持ちよく 回りそうな日。"
+        ],
+        "オオカミ型": [
+          "夜の 静かな時間が ゴールデンタイム。大事なことは 夜に 置くと 進みそう。",
+          "朝は ゆっくり ウォームアップ。夕方から エンジンが かかりそう。",
+          "夜の ひとり時間で いい ひらめきが 出やすい日。無理のない 時刻に おやすみを。"
+        ],
+        "イルカ型": [
+          "今日は 短い ひと休みを こまめに。寝る前は 静かな 時間を。",
+          "敏感な センサーが 働く日。静かな 場所で ひと息 つくと 整いそう。",
+          "夜は 画面を オフにして、ぬるい 飲み物を。ゆっくり 休もう。"
+        ]
+      }
+    },
+    boundary: {
+      label: "境界線タイプ", emoji: "🛡️", pick: ["空気よみ・共鳴型", "頼まれ上手・がんばり屋型", "合わせ上手・聞き上手型", "しなやかガーディアン型", "いい感じバランス型"],
+      lines: {
+        "空気よみ・共鳴型": [
+          "今日の ひとこと：「その空気、私が なんとかしなくても 大丈夫だよ」",
+          "今日は 自分の気分を 先に たずねてみて。それが いちばんの 守り。",
+          "人と会ったら、ひと息 長く 息を 吐いて 自分に もどろう。"
+        ],
+        "頼まれ上手・がんばり屋型": [
+          "今日の ひとこと：「手伝えるのは ここまでだよ」",
+          "頼まれごとは 一度 持ち帰って OK。自分の 休む時間を 先に 予約しよう。",
+          "今日の ひとこと：「今日は もう おしまい。また 明日にするね」"
+        ],
+        "合わせ上手・聞き上手型": [
+          "今日の ひとこと：「なるほど、私は こう思うよ」",
+          "意見を 聞かれたら「ちょっと 考えさせて」で 大丈夫。",
+          "今日の ひとこと：「私は こっちの方が 好きかな」"
+        ],
+        "しなやかガーディアン型": [
+          "今日の ひとこと：「今日は ここまでに するね。ありがとう！」",
+          "しなやかさは そのまま 才能。今日も 自分にも やさしく 線を引こう。",
+          "ひとり時間を 楽しみに 予定に 入れておくと いい日。"
+        ],
+        "いい感じバランス型": [
+          "今日の ひとこと：「ちょっと 休んでから 返事するね」",
+          "しんどいな と思ったら、その日のうちに 休む 時間を 確保。",
+          "今日の ひとこと：「私の 時間も ちょっと 大事に していい？」"
+        ]
+      }
+    }
+  };
+  function omkDiagxLine(kind, r){
+    var def = OMK_DIAGX[kind];
+    var a = autoResults[kind];
+    if(!def || !a || !a.summary) return null;
+    var typeName = "";
+    for(var i = 0; i < def.pick.length; i++){ if(a.summary.indexOf(def.pick[i]) !== -1){ typeName = def.pick[i]; break; } }
+    if(!typeName || !def.lines[typeName]) return null;
+    var arr = def.lines[typeName];
+    var rnd = mulberry32(hashStr(r.y + "-" + r.m + "-" + r.d + "|diagx|" + kind + "|" + typeName));
+    var line = arr[Math.floor(rnd() * arr.length)];
+    return { kind: kind, emoji: def.emoji, label: def.label, typeName: typeName, line: line };
+  }
+  function buildOmkDiagx(r){
+    var out = [];
+    ["creativity", "chronotype", "boundary"].forEach(function(kind){
+      var x = omkDiagxLine(kind, r);
+      if(x) out.push(x);
+    });
+    return out;
+  }
   function buildOmikuji(y, m, d, nowObj){
     var now = nowObj || { h:12, mi:0 };
     var gz = ganzhiOf(y, m, d);
@@ -4095,6 +4278,7 @@
       almanac:almanacParts.join("・")
     };
     result.depth = buildOmikujiDepth(result, ti);
+    result.diagx = buildOmkDiagx(result);
     return result;
   }
   function omkRow(lab, val){
@@ -4141,6 +4325,14 @@
     h += '</div>';
     h += '<div class="omk-oneline"><b>' + (r.hasType ? "あなたタイプ専用の ひとこと" : "今日の ひとこと") + '</b>' + esc(r.typeLine) + '</div>';
     h += omkDeepHtml(r);
+    if(r.diagx && r.diagx.length){
+      h += '<div class="omk-diagx" data-diagx-count="' + r.diagx.length + '">';
+      h += '<p class="omk-diagx-title">🧠 しんりの島の 診断から 今日の ひとこと</p>';
+      r.diagx.forEach(function(x){
+        h += '<div class="omk-diagx-row" data-diagx="' + x.kind + '"><span class="omk-diagx-k">' + x.emoji + ' ' + esc(x.label) + '（' + esc(x.typeName) + '）</span><span class="omk-diagx-l">' + esc(x.line) + '</span></div>';
+      });
+      h += '</div>';
+    }
     box.innerHTML = h;
     var al = document.getElementById("omkAlmanac");
     if(al) al.textContent = "📜 根拠の暦：" + r.almanac;
@@ -4170,6 +4362,11 @@
         }
       });
       if(r.depth.locked.length) lines.push("🔓 未解放（やると もっと濃くなるよ！）：" + r.depth.locked.join("・"));
+    }
+    if(r.diagx && r.diagx.length){
+      lines.push("");
+      lines.push("🧠 しんりの島の 診断から 今日のひとこと");
+      r.diagx.forEach(function(x){ lines.push("・" + x.emoji + " " + x.label + "（" + x.typeName + "）： " + x.line); });
     }
     lines.push("");
     lines.push("📜 暦：" + r.almanac);
@@ -4760,7 +4957,8 @@
     return null;
   }
   function titleOf(n){
-    if(n >= 16) return "じぶんマスター👑";
+    if(n >= 19) return "じぶんマスター👑";
+    if(n >= 16) return "じぶんマスター見習い🌟";
     if(n >= 10) return "もうすぐ勇者";
     if(n >= 5) return "探究の旅人";
     if(n >= 1) return "みならい冒険者";
@@ -5307,14 +5505,14 @@
   function renderHero(n){
     var nm = state.name.trim() || "ぼうけんしゃ";
     profileTitle.textContent = nm + "さんの 島プロフィール";
-    heroLv.textContent = "Lv." + n + "/16";
+    heroLv.textContent = "Lv." + n + "/19";
     heroTitle.textContent = titleOf(n);
-    var pct = Math.round((n / 16) * 100);
+    var pct = Math.round((n / 19) * 100);
     xpFill.style.width = pct + "%";
     xpBar.setAttribute("aria-valuenow", String(n));
-    xpBar.setAttribute("aria-valuetext", n + " / 16");
-    xpText.textContent = n + " / 16（" + pct + "%）";
-    var complete = n >= 16;
+    xpBar.setAttribute("aria-valuetext", n + " / 19");
+    xpText.textContent = n + " / 19（" + pct + "%）";
+    var complete = n >= 19;
     var sakDone = sakRecorded();
     unlockBanner.hidden = !complete;
     heroWin.classList.toggle("complete", complete);
@@ -5353,7 +5551,7 @@
     btn.type = "button";
     btn.className = "node-btn";
     btn.setAttribute("data-id", t.id);
-    btn.innerHTML = '<span class="node-medal"><span class="node-emoji" aria-hidden="true">' + t.emoji + '</span><span class="node-badge" aria-hidden="true"></span></span>'
+    btn.innerHTML = '<span class="node-medal"><span class="node-emoji" aria-hidden="true">' + t.emoji + '</span><span class="node-badge" aria-hidden="true"></span><span class="node-newflag" aria-hidden="true" hidden>🆕</span></span>'
       + '<span class="node-label"></span><span class="node-state"></span>';
     btn.querySelector(".node-label").textContent = t.short;
     btn.addEventListener("click", function(){ onNodeClick(t.id); });
@@ -5404,6 +5602,12 @@
     if(badge) badge.textContent = st === "done" ? "👑" : st === "unknown" ? "?" : "🚩";
     var stEl = btn.querySelector(".node-state");
     if(stEl) stEl.textContent = st === "done" ? "クリア！" : st === "unknown" ? "おたすけ待ち" : "まだ";
+    var nf = btn.querySelector(".node-newflag");
+    if(nf){
+      var showNew = (st !== "done") && (id !== BONUS.id) && isTestNew(id);
+      nf.hidden = !showNew;
+      btn.classList.toggle("has-new", showNew);
+    }
     var t = findShrine(id);
     if(t){
       btn.setAttribute("aria-label", t.title + "（" + (st === "done" ? "クリアずみ" : st === "unknown" ? "おたすけ待ち" : "まだ") + "）");
@@ -5863,8 +6067,8 @@
     var res = refreshAll({ silentSound: true, noMilestone: true, hopId: hop || undefined });
     var after = doneCount();
     var newly = Math.max(0, after - before);
-    if(after >= 16 && newly > 0){
-      levelUpPopup("レベルアップ！ Lv.16", "じぶんマスター 👑 まきものが かんせい！");
+    if(after >= 19 && newly > 0){
+      levelUpPopup("レベルアップ！ Lv.19", "じぶんマスター 👑 まきものが かんせい！");
       sfx("complete");
       confetti(42);
     } else if(res.leveled){
@@ -5874,7 +6078,7 @@
       sfx("levelup");
     }
     var msg;
-    if(after >= 16 && newly > 0) msg = "復元しました！16/16 コンプリート！👑";
+    if(after >= 19 && newly > 0) msg = "復元しました！19/19 コンプリート！👑";
     else if(newly > 0) msg = "復元しました！" + newly + "この ばしょが クリアに！";
     else msg = "復元しました！";
     toast(msg);
@@ -5908,7 +6112,7 @@
       saveAll();
       var res = refreshAll({ hopId: t.id, silentSound: true, noMilestone: true });
       if(res.leveled){
-        if(doneCount() >= 16){ levelUpPopup("レベルアップ！ Lv.16", "じぶんマスター 👑 まきものが かんせい！"); sfx("complete"); confetti(42); }
+        if(doneCount() >= 19){ levelUpPopup("レベルアップ！ Lv.19", "じぶんマスター 👑 まきものが かんせい！"); sfx("complete"); confetti(42); }
         else { levelUpPopup("レベルアップ！", "Lv." + doneCount() + " になった！🎉"); sfx("levelup"); }
       } else {
         sfx("clear");
@@ -5976,8 +6180,8 @@
     var n = doneCount();
     var lines = [];
     lines.push("【" + nm + "の じぶんのまきもの】");
-    lines.push("Lv." + n + "/16　" + titleOf(n));
-    if(n >= 16) lines.push("👑 全16診断 コンプリート！じぶんマスター！");
+    lines.push("Lv." + n + "/19　" + titleOf(n));
+    if(n >= 19) lines.push("👑 全19診断 コンプリート！じぶんマスター！");
     creditSeen();
     var bi = areaBadgeInfo();
     lines.push("🧠 しんりの島: " + badgeTextPlain(bi.shinri) + "　🔮 うらないの館: " + badgeTextPlain(bi.uranai) + "　⛩️ 聖地おまいり: " + badgeTextPlain(bi.seichi));
@@ -5993,7 +6197,7 @@
       lines.push(t.n + ". " + t.title + ": " + (done ? (summaryForCopy(t) || "クリア！") : "まだ（未挑戦）"));
     });
     lines.push("");
-    lines.push("▼ こころの森の街（こころの11）");
+    lines.push("▼ こころの森の街（こころの14）");
     TESTS.filter(function(t){ return t.region === 2; }).forEach(function(t){
       var done = isCleared(t);
       lines.push(t.n + ". " + t.title + ": " + (done ? (summaryForCopy(t) || "クリア！") : "まだ（未挑戦）"));
@@ -6012,7 +6216,7 @@
     });
     if(uLines.length){
       lines.push("");
-      lines.push("▼ 🔮 うらないの館（16診断の カウント外） 🔮 " + uranaiCount() + " / " + URANAI.length + (bi.uranai.kind === "crown" ? " 👑" : (bi.uranai.kind === "new" ? " 🆕" : "")));
+      lines.push("▼ 🔮 うらないの館（19診断の カウント外） 🔮 " + uranaiCount() + " / " + URANAI.length + (bi.uranai.kind === "crown" ? " 👑" : (bi.uranai.kind === "new" ? " 🆕" : "")));
       uLines.forEach(function(l){ lines.push(l); });
     }
     lines.push("");
@@ -6022,15 +6226,15 @@
   function renderScroll(){
     var nm = state.name.trim() || "ぼうけんしゃ";
     var n = doneCount();
-    var complete = n >= 16;
+    var complete = n >= 19;
     var st = computeStats();
     var html = "";
     html += '<div class="scroll-head">';
     html += '<p class="scroll-kicker">📜 じぶんの まきもの</p>';
     html += '<h2 class="scroll-title" id="scrollTitle">' + esc(nm) + ' の じぶんのまきもの</h2>';
-    html += '<p class="scroll-lv"><span class="lv-chip">Lv.' + n + '/16</span> <span class="title-chip">' + esc(titleOf(n)) + '</span>' + (getAcorns() > 0 ? ' <span class="scroll-acorn">🌰 どんぐり ' + getAcorns() + 'こ</span>' : '') + '</p>';
+    html += '<p class="scroll-lv"><span class="lv-chip">Lv.' + n + '/19</span> <span class="title-chip">' + esc(titleOf(n)) + '</span>' + (getAcorns() > 0 ? ' <span class="scroll-acorn">🌰 どんぐり ' + getAcorns() + 'こ</span>' : '') + '</p>';
     if(complete) html += '<div class="scroll-complete">👑 ぜんぶの ばしょを めぐった！ じぶんマスター たんじょう！</div>';
-    else html += '<div class="scroll-progress">あと ' + (16 - n) + ' この ばしょで まきものが かんせい！</div>';
+    else html += '<div class="scroll-progress">あと ' + (19 - n) + ' この ばしょで まきものが かんせい！</div>';
     html += '</div>';
     creditSeen();
     var bi = areaBadgeInfo();
@@ -6047,12 +6251,12 @@
     html += '</div>';
 
     [1, 2].forEach(function(reg){
-      html += '<h3 class="scroll-h">' + (reg === 1 ? "🌱 はじまりの広場（はじまりの5つ）" : "🏘️ こころの森の街（こころの11）") + '</h3>';
+      html += '<h3 class="scroll-h">' + (reg === 1 ? "🌱 はじまりの広場（はじまりの5つ）" : "🏘️ こころの森の街（こころの14）") + '</h3>';
       html += '<ul class="scroll-list">';
       TESTS.filter(function(t){ return t.region === reg; }).forEach(function(t){
         var done = isCleared(t);
         var sum = done ? (summaryForCopy(t) || "クリア！") : "まだ のこっているよ";
-        html += '<li class="' + (done ? "on" : "off") + '"><span class="tick" aria-hidden="true">' + (done ? "✅" : "⬜") + '</span><div class="sli"><b>' + pad2(t.n) + ' ' + esc(t.emoji) + ' ' + esc(t.short) + '</b><span>' + esc(sum) + '</span></div></li>';
+        html += '<li class="' + (done ? "on" : "off") + '"><span class="tick" aria-hidden="true">' + (done ? "✅" : "⬜") + '</span><div class="sli"><b>' + pad2(t.n) + ' ' + esc(t.emoji) + ' ' + esc(t.short) + ((!done && isTestNew(t.id)) ? ' <span class="scroll-new">🆕 NEW</span>' : '') + '</b><span>' + esc(sum) + '</span></div></li>';
       });
       html += '</ul>';
     });
@@ -6066,7 +6270,7 @@
     var uOn = [];
     URANAI.forEach(function(u){ if(uranaiDone(u.id)) uOn.push(u); });
     if(uOn.length){
-      html += '<h3 class="scroll-h">🔮 うらないの館（16診断のカウント外・' + uranaiCount() + ' / ' + URANAI.length + '）' + (bi.uranai.kind === "crown" ? ' 👑' : (bi.uranai.kind === "new" ? ' 🆕' : '')) + '</h3>';
+      html += '<h3 class="scroll-h">🔮 うらないの館（19診断のカウント外・' + uranaiCount() + ' / ' + URANAI.length + '）' + (bi.uranai.kind === "crown" ? ' 👑' : (bi.uranai.kind === "new" ? ' 🆕' : '')) + '</h3>';
       html += '<ul class="scroll-list">';
       uOn.forEach(function(u){
         var d = uranaiGet(u.id);
@@ -6096,7 +6300,7 @@
     scrollOverlay.hidden = false;
     scrollOverlay.scrollTop = 0;
     updateBodyLock();
-    if(doneCount() >= 16 && !scrollCelebrated){
+    if(doneCount() >= 19 && !scrollCelebrated){
       scrollCelebrated = true;
       confetti(26);
     }
@@ -6469,9 +6673,9 @@
       leveled = true;
       prevLevel = n;
       if(!opts.silentSound){
-        if(n >= 16 && prev < 16){
+        if(n >= 19 && prev < 19){
           completed = true;
-          levelUpPopup("レベルアップ！ Lv.16", "じぶんマスター 👑 まきものが かんせい！");
+          levelUpPopup("レベルアップ！ Lv.19", "じぶんマスター 👑 まきものが かんせい！");
           sfx("complete");
           confetti(42);
         } else {
@@ -6985,7 +7189,8 @@
         bigfive: parseBigfive, egogram: parseEgogram, attachment: parseAttachment,
         disc: parseDisc, tki: parseTki, decision: parseDecision, coping: parseCoping,
         vak: parseVak, resilience: parseResilience, selfesteem: parseSelfEsteem,
-        eq: parseEq, motivation: parseMotivation
+        eq: parseEq, motivation: parseMotivation,
+        creativity: parseCreativity, chronotype: parseChronotype, boundary: parseBoundary
       };
       if(id === "check") return checkStats();
       if(!map[id]) return null;
@@ -7046,6 +7251,7 @@
     switchZone: switchZone,
     badges: function(){ return areaBadgeInfo(); },
     seen: function(){ return seenIds; },
+    isTestNew: function(id){ return isTestNew(id); },
     aishouCalc: aishouCalculate,
     aishouClear: aishouClear,
     aishouBirth: function(y, m, d){ return aishBirthInfo(y, m, d); },

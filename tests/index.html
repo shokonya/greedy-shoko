@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f3ecff">
 <meta name="format-detection" content="telephone=no">
-<title>自己理解テスト 全16診断ポータル</title>
+<title>自己理解テスト 全19診断ポータル</title>
 <style>
   :root{
     color-scheme: light;
@@ -181,6 +181,7 @@
   }
   .badge.ext{background:var(--peach-soft);color:#96602f;border:1px solid #f2d3b4;}
   .badge.done{background:var(--mint-soft);color:#2f7a63;border:1px solid #bfe3d4;}
+  .badge.new{background:#ffe4ec;color:#9a2b4b;border:1px solid #f0a7ba;font-weight:800;}
   .test-desc{margin:0 0 6px;font-size:12.5px;color:var(--ink-soft);line-height:1.55;}
 
   .auto-result{
@@ -265,7 +266,7 @@
   }
   .copyfallback .btn{width:100%;}
 
-  /* ---------- おまけ枠（深掘りしたい人向け・16本のカウント外） ---------- */
+  /* ---------- おまけ枠（深掘りしたい人向け・19本のカウント外） ---------- */
   .extra-section{
     margin:28px 0 6px;padding:14px 12px 16px;
     background:linear-gradient(165deg,#fffdf5 0%,#fff6e1 58%,#fff1f7 100%);
@@ -318,7 +319,7 @@
 
   <header>
     <div class="head-emoji" aria-hidden="true">🧠✨</div>
-    <h1>自己理解テスト 全16診断ポータル</h1>
+    <h1>自己理解テスト 全19診断ポータル</h1>
     <p class="sub">受け終わったものに✅チェック！このスマホに自動保存されます。お友だちにもそのまま送れるリンク一覧です。</p>
   </header>
 
@@ -326,9 +327,9 @@
   <section class="progress-card" id="progressCard" aria-label="あなたの進捗">
     <div class="progress-top">
       <p class="progress-title" id="progressTitle">あなたの進捗</p>
-      <p class="progress-count"><strong id="progressCount">0 / 16 完了</strong><span class="pct" id="progressPct">0%</span></p>
+      <p class="progress-count"><strong id="progressCount">0 / 19 完了</strong><span class="pct" id="progressPct">0%</span></p>
     </div>
-    <div class="bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-valuetext="0 / 16 完了" aria-label="診断の完了数">
+    <div class="bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0" aria-valuetext="0 / 19 完了" aria-label="診断の完了数">
       <div class="bar-fill" id="barFill"></div>
     </div>
     <p class="progress-msg" id="progressMsg">気になるものから1つ、はじめてみよう🌱</p>
@@ -355,20 +356,20 @@
   <!-- ============ 絞り込み ============ -->
   <div class="sticky-filters" id="stickyFilters">
     <div class="filters" role="group" aria-label="絞り込み">
-      <button type="button" class="pill active" data-filter="all" aria-pressed="true">すべて (16)</button>
-      <button type="button" class="pill" data-filter="todo" aria-pressed="false">未完了 (16)</button>
+      <button type="button" class="pill active" data-filter="all" aria-pressed="true">すべて (19)</button>
+      <button type="button" class="pill" data-filter="todo" aria-pressed="false">未完了 (19)</button>
       <button type="button" class="pill" data-filter="done" aria-pressed="false">完了済み (0)</button>
     </div>
   </div>
 
-  <p class="autonote">🔎 <strong>結果は自動でも読み込みます。</strong>このサイト内の15本のテストは、同じスマホ・同じブラウザで受けると、結果を自動で読み取って✅と1行まとめを表示します（テストから戻ってくると自動で更新）。<strong>16Personalitiesだけは外部サイト</strong>なので自動取得はされません——その場合は入力欄にタイプをメモするか、チェックだけでもOK。別のスマホで受けたときも、メモ欄に書いておくとまとめに載ります。うまく拾えないときは、チェックを手でタップしてください。</p>
+  <p class="autonote">🔎 <strong>結果は自動でも読み込みます。</strong>このサイト内の18本のテストは、同じスマホ・同じブラウザで受けると、結果を自動で読み取って✅と1行まとめを表示します（テストから戻ってくると自動で更新）。<strong>16Personalitiesだけは外部サイト</strong>なので自動取得はされません——その場合は入力欄にタイプをメモするか、チェックだけでもOK。別のスマホで受けたときも、メモ欄に書いておくとまとめに載ります。うまく拾えないときは、チェックを手でタップしてください。</p>
 
   <main id="list" aria-label="診断一覧"></main>
 
-  <!-- ============ おまけ枠（16本のカウント外・任意） ============ -->
+  <!-- ============ おまけ枠（19本のカウント外・任意） ============ -->
   <section class="extra-section" id="extraSection" aria-labelledby="extraHeading">
     <h2 class="extra-heading" id="extraHeading"><span class="gdot" aria-hidden="true"></span>おまけ：もっと深掘りしたい人向け</h2>
-    <p class="extra-lead">上の16本とは別枠の、任意のおまけです。進捗（〇 / 16）にも「まだのもの」にも入りません。気が向いたらどうぞ。</p>
+    <p class="extra-lead">上の19本とは別枠の、任意のおまけです。進捗（〇 / 19）にも「まだのもの」にも入りません。気が向いたらどうぞ。</p>
 
     <article class="extra-card" data-id="sakinorva">
       <h3 class="test-title"><span class="emoji" aria-hidden="true">🔬</span><span class="test-title-text">サキノルバ認知機能検査<span class="nobr">（全96問・無料）</span></span> <span class="badge ext">外部サイト</span></h3>
@@ -394,7 +395,7 @@
   </section>
 
   <footer>
-    <p>自己理解テスト 全16診断ポータル</p>
+    <p>自己理解テスト 全19診断ポータル</p>
     <p class="footnote">このページのチェック・メモ・お名前は、このスマホ（ブラウザ）の中だけに保存されます。どこにも送信されません。</p>
   </footer>
 </div>
@@ -415,7 +416,7 @@
 
   var PORTAL_URL = "https://shokonya.github.io/greedy-shoko/tests/";
   var STORE_KEY = "greedy_shoko_tests_portal_v1";
-  /* おまけ枠（サキノルバ）のメモも、同じ保存（state.memo）の中に置く。16本のカウントには入れない */
+  /* おまけ枠（サキノルバ）のメモも、同じ保存（state.memo）の中に置く。19本のカウントには入れない */
   var SAKINORVA_MEMO_KEY = "sakinorva";
 
   /* =========================================================
@@ -519,19 +520,39 @@
       desc:"何にワクワクして動くタイプ？",
       meta:"全24問・約3分",
       url:"https://shokonya.github.io/greedy-shoko/motivation/",
-      placeholder:"結果をメモ（例: メインの燃料）" }
+      placeholder:"結果をメモ（例: メインの燃料）" },
+    { id:"creativity", n:17, group:3, emoji:"🎨", isNew:true,
+      title:"創造性スタイル診断（全20問）",
+      desc:"4つの創作スタイルで知る、ひらめきの泉",
+      meta:"全20問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/creativity/",
+      placeholder:"結果をメモ（例: ひらめき発見型）" },
+    { id:"chronotype", n:18, group:3, emoji:"🕰️", isNew:true,
+      title:"クロノタイプ（体内時計）診断（全20問）",
+      desc:"朝型？夜型？あなたの体内時計タイプとベストタイム",
+      meta:"全20問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/chronotype/",
+      placeholder:"結果をメモ（例: オオカミ型）" },
+    { id:"boundary", n:19, group:3, emoji:"🛡️", isNew:true,
+      title:"境界線（バウンダリー）診断（全20問）",
+      desc:"人とのちょうどいい線を見つける4つの境界線",
+      meta:"全20問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/boundary/",
+      placeholder:"結果をメモ（例: 空気よみ・共鳴型）" }
   ];
 
   var GROUP_TITLES = {
     1: "基本の5診断（まずはここから！）",
-    2: "心理テスト11本（もっと深掘り！）"
+    2: "心理テスト11本（もっと深掘り！）",
+    3: "🆕 新着3診断（創造性・クロノタイプ・境界線）"
   };
 
-  /* 16本のうち自動取得できるのは、このサイト内の15本（16Personalities以外） */
+  /* 19本のうち自動取得できるのは、このサイト内の18本（16Personalities以外） */
   var AUTO_KEY_PREFIXES = [
     "hsshsp_hse_check30_", "bf5_v1_", "sc.", "enn:v1:", "ego_v1_", "attach_v1_",
     "disc_v1_", "tki_v1_", "decision_v1_", "coping_v1_", "vak_v1_", "resilience_v1_",
-    "self_esteem_v1_", "eq_v1_", "motivation_v1_"
+    "self_esteem_v1_", "eq_v1_", "motivation_v1_",
+    "creativity_v1_", "chronotype_v1_", "boundary_v1_"
   ];
 
   /* =========================================================
@@ -824,6 +845,39 @@
     return { summary: summary, detail: cleanDetail(lines) };
   }
 
+  function parseCreativity(t){
+    var lines = linesOf(t);
+    var mainRaw = fieldOf(lines, "メインスタイル");
+    var subRaw = fieldOf(lines, "サブスタイル");
+    var main = mainRaw.split("（")[0].trim();
+    var sub = subRaw.split("（")[0].trim();
+    var summary = main ? ("メイン: " + main + (sub ? "｜サブ: " + sub : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseChronotype(t){
+    var lines = linesOf(t);
+    var raw = fieldOf(lines, "クロノタイプ");
+    var name = raw.split("（")[0].trim();
+    var focus = fieldOf(lines, "集中タイム");
+    var summary = name ? (name + (focus ? "｜集中: " + focus : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseBoundary(t){
+    var lines = linesOf(t);
+    var type = fieldOf(lines, "判定タイプ");
+    var e = stripBand(fieldOf(lines, "感情の境界線"));
+    var tm = stripBand(fieldOf(lines, "時間・体力の境界線"));
+    var v = stripBand(fieldOf(lines, "考え・価値観の境界線"));
+    var g = stripBand(fieldOf(lines, "しなやかガード力"));
+    var summary = type ? (type + "｜感情 " + e + "・時間 " + tm + "・考え " + v + "・ガード " + g) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
   var AUTO_READERS = {
     check: readCheck,
     bigfive: function(){ return fromText("bf5_v1_latest", parseBigfive); },
@@ -839,7 +893,10 @@
     resilience: function(){ return fromText("resilience_v1_latest", parseResilience); },
     selfesteem: function(){ return fromText("self_esteem_v1_latest", parseSelfEsteem); },
     eq: function(){ return fromText("eq_v1_latest", parseEq); },
-    motivation: function(){ return fromText("motivation_v1_latest", parseMotivation); }
+    motivation: function(){ return fromText("motivation_v1_latest", parseMotivation); },
+    creativity: function(){ return fromText("creativity_v1_latest", parseCreativity); },
+    chronotype: function(){ return fromText("chronotype_v1_latest", parseChronotype); },
+    boundary: function(){ return fromText("boundary_v1_latest", parseBoundary); }
   };
 
   var autoResults = {};
@@ -883,12 +940,12 @@
     return (typeof state.memo[SAKINORVA_MEMO_KEY] === "string") ? state.memo[SAKINORVA_MEMO_KEY] : "";
   }
   function progressMessage(n){
-    if(n >= 16) return "全16診断コンプリート！🎉 おつかれさまでした！";
+    if(n >= 19) return "全19診断コンプリート！🎉 おつかれさまでした！";
     if(n === 0) return "気になるものから1つ、はじめてみよう🌱";
     if(n <= 4) return "いい調子！マイペースでいこう☕️";
     if(n <= 9) return "その調子、半分が見えてきたよ✨";
-    if(n <= 12) return "10個超え！すごい🎈";
-    return "あと" + (16 - n) + "個！ラストスパート🌠";
+    if(n <= 14) return "10個超え！すごい🎈";
+    return "あと" + (19 - n) + "個！ラストスパート🌠";
   }
 
   /* =========================================================
@@ -947,6 +1004,12 @@
     if(t.external){
       title.appendChild(document.createTextNode(" "));
       title.appendChild(el("span", "badge ext", "外部サイト"));
+    }
+    var newBadge = null;
+    if(t.isNew){
+      title.appendChild(document.createTextNode(" "));
+      newBadge = el("span", "badge new", "🆕 NEW");
+      title.appendChild(newBadge);
     }
     title.appendChild(document.createTextNode(" "));
     var doneBadge = el("span", "badge done", "完了");
@@ -1018,7 +1081,7 @@
     card.appendChild(body);
 
     cardRefs[t.id] = {
-      card: card, chk: chk, doneBadge: doneBadge,
+      card: card, chk: chk, doneBadge: doneBadge, newBadge: newBadge,
       autoBox: autoBox, autoSummary: autoSummary,
       autoDetails: autoDetails, detailText: detailText,
       memo: memo
@@ -1027,7 +1090,7 @@
   }
 
   function buildList(){
-    [1, 2].forEach(function(g){
+    [1, 2, 3].forEach(function(g){
       var section = el("section", "group");
       section.setAttribute("data-group", String(g));
       var h2 = el("h2", "group-title");
@@ -1058,6 +1121,7 @@
     ref.chk.setAttribute("aria-checked", checked ? "true" : "false");
     ref.chk.setAttribute("aria-label", t.title + (checked ? " を未完了にする" : " を完了にする"));
     ref.doneBadge.hidden = !checked;
+    if(ref.newBadge){ ref.newBadge.hidden = checked; }
 
     var a = autoResults[t.id];
     if(a && a.summary){
@@ -1077,14 +1141,14 @@
 
   function renderProgress(){
     var n = doneCount();
-    var pct = Math.round((n / 16) * 100);
-    progressCount.textContent = n + " / 16 完了";
+    var pct = Math.round((n / 19) * 100);
+    progressCount.textContent = n + " / 19 完了";
     progressPct.textContent = pct + "%";
     barFill.style.width = pct + "%";
     progressBar.setAttribute("aria-valuenow", String(n));
-    progressBar.setAttribute("aria-valuetext", n + " / 16 完了");
+    progressBar.setAttribute("aria-valuetext", n + " / 19 完了");
     progressMsg.textContent = progressMessage(n);
-    progressCard.classList.toggle("complete", n >= 16);
+    progressCard.classList.toggle("complete", n >= 19);
     var nm = state.name.trim();
     progressTitle.textContent = nm ? (nm + "さんの進捗") : "あなたの進捗";
   }
@@ -1101,7 +1165,7 @@
       ref.card.hidden = !show;
       if(show) visibleTotal++;
     });
-    [1, 2].forEach(function(g){
+    [1, 2, 3].forEach(function(g){
       var sec = groupEls[g];
       var any = false;
       var cards = sec.querySelectorAll(".test-card");
@@ -1111,7 +1175,7 @@
       sec.hidden = !any;
     });
     emptyEl.hidden = visibleTotal !== 0;
-    filterBtns.all.textContent = "すべて (16)";
+    filterBtns.all.textContent = "すべて (19)";
     filterBtns.todo.textContent = "未完了 (" + todo + ")";
     filterBtns.done.textContent = "完了済み (" + done + ")";
   }
@@ -1174,7 +1238,7 @@
     TESTS.forEach(function(t){
       lines.push((isChecked(t) ? "✅" : "⬜") + " " + t.n + ". " + t.title);
     });
-    lines.push("（" + doneCount() + " / 16 完了）");
+    lines.push("（" + doneCount() + " / 19 完了）");
     lines.push("▶ " + PORTAL_URL);
     return lines.join("\n");
   }
@@ -1183,11 +1247,11 @@
     var nm = state.name.trim();
     var done = doneCount();
     var lines = [];
-    lines.push("【" + (nm ? nm + "さんの" : "") + "自己理解テスト 全16診断まとめ】");
-    lines.push(done + " / 16 完了" + (done >= 16 ? "　全16診断コンプリート！🎉" : ""));
+    lines.push("【" + (nm ? nm + "さんの" : "") + "自己理解テスト 全19診断まとめ】");
+    lines.push(done + " / 19 完了" + (done >= 19 ? "　全19診断コンプリート！🎉" : ""));
 
     var noResult = [], unfinished = [];
-    [1, 2].forEach(function(g){
+    [1, 2, 3].forEach(function(g){
       var gl = [];
       TESTS.filter(function(t){ return t.group === g; }).forEach(function(t){
         var sum = summaryForCopy(t);
@@ -1201,7 +1265,7 @@
       });
       if(gl.length){
         lines.push("");
-        lines.push(g === 1 ? "▼ 基本の5診断（まずはここから！）" : "▼ 心理テスト11本（もっと深掘り！）");
+        lines.push("▼ " + GROUP_TITLES[g]);
         gl.forEach(function(l){ lines.push(l); });
       }
     });
@@ -1304,7 +1368,7 @@
     });
     nameInput.addEventListener("change", function(){ state.name = nameInput.value; saveState(); });
 
-    /* おまけ枠：サキノルバの結果メモ（任意・16本の完了数には関係しない） */
+    /* おまけ枠：サキノルバの結果メモ（任意・19本の完了数には関係しない） */
     var sakMemoInput = document.getElementById("memo-sakinorva");
     if(sakMemoInput){
       sakMemoInput.value = sakinorvaMemo();
@@ -1392,7 +1456,8 @@
         bigfive: parseBigfive, egogram: parseEgogram, attachment: parseAttachment,
         disc: parseDisc, tki: parseTki, decision: parseDecision, coping: parseCoping,
         vak: parseVak, resilience: parseResilience, selfesteem: parseSelfEsteem,
-        eq: parseEq, motivation: parseMotivation
+        eq: parseEq, motivation: parseMotivation,
+        creativity: parseCreativity, chronotype: parseChronotype, boundary: parseBoundary
       };
       if(!map[id]) return null;
       try{ return map[id](rawText); }catch(e){ return { error: String(e) }; }
