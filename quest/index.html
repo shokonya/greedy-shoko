@@ -548,6 +548,107 @@
   .uranai-foot-note{margin:8px 0 2px; text-align:center; font-size:11px; font-weight:800; color:#6d5a8f; line-height:1.6;}
   textarea.memo-input{resize:vertical; line-height:1.5; font-family:inherit;}
 
+  /* ---------- 🌏 世界のうらない（地域タブ・生年月日フォーム・カード） ---------- */
+  .uw-tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:10px 0 10px; min-width:0;}
+  .uw-tab{
+    font-family:inherit; cursor:pointer; touch-action:manipulation; text-align:left;
+    display:flex; align-items:center; flex-wrap:wrap; gap:3px 4px; min-width:0; min-height:50px;
+    padding:6px 7px; border-radius:14px; border:2px solid #b79ae0; background:#fffdf8; color:#4c2f86;
+    font-size:11.5px; font-weight:900; line-height:1.3;
+    box-shadow:0 2px 0 rgba(140,110,200,.28);
+  }
+  .uw-tab:active{transform:translateY(2px); box-shadow:none;}
+  .uw-tab .uw-tab-e{flex:0 0 auto; font-size:15px; line-height:1;}
+  .uw-tab .uw-tab-t{flex:1 1 auto; min-width:0; overflow-wrap:anywhere;}
+  .uw-tab .uw-tab-n{
+    flex:0 0 auto; font-size:10px; font-weight:900; color:#5b3ea6; background:#f1e6ff;
+    border:1px solid #c9b3ea; border-radius:999px; padding:1px 6px; white-space:nowrap;
+  }
+  .uw-tab .uw-tab-n.uw-new{background:#fff0d6; border-color:#f0c36a; color:#7a5312;}
+  .uw-tab.on{background:linear-gradient(180deg,#f1e6ff,#dcc8ff); border-color:#6b44b8; box-shadow:0 0 0 3px rgba(160,120,230,.22), 0 2px 0 #6b44b8;}
+  .uw-tab[data-uw-tab="jp"]:not(.on){border-color:#e3a9b9; background:#fffafb;}
+  .uw-tab[data-uw-tab="west"]:not(.on){border-color:#a9b9e6; background:#f9fbff;}
+  .uw-tab[data-uw-tab="america"]:not(.on){border-color:#8fcfb0; background:#f8fdfa;}
+  @media (min-width:620px){
+    .uw-tabs{grid-template-columns:repeat(4, minmax(0,1fr));}
+  }
+
+  .uw-panel[hidden], .uw-world[hidden]{display:none !important;}
+  .uw-world{min-width:0;}
+  .uw-form{
+    margin:0 0 8px; padding:10px 9px 10px; border-radius:16px; text-align:left; min-width:0;
+    background:#fff; border:2px solid #c0a8e6;
+  }
+  .uw-form-title{margin:0 0 7px; font-size:12px; font-weight:900; color:#4c2f86; line-height:1.45;}
+  .uw-date-row{display:grid; grid-template-columns:1.3fr .95fr .95fr; gap:5px; min-width:0;}
+  input.uw-year, select.uw-sel{
+    width:100%; min-width:0; height:38px; padding:0 6px; border-radius:10px;
+    border:1.5px solid #b79ae0; background:#fff; color:#3f2d6b;
+    font-family:inherit; font-size:13px; font-weight:800;
+  }
+  select.uw-sel{padding:0 4px;}
+  input.uw-year:focus, select.uw-sel:focus{outline:none; border-color:#8f6fd0; box-shadow:0 0 0 3px rgba(143,111,208,.2);}
+  .uw-opt-row{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; min-width:0;}
+  .uw-opt{display:block; min-width:0;}
+  .uw-opt span{display:block; font-size:10px; font-weight:900; color:#6b5a9a; margin:0 0 2px; line-height:1.3;}
+  .uw-privacy{
+    margin:7px 0 0; padding:6px 8px; border-radius:11px; background:#eafaf3; border:1.5px solid #9dd9bd;
+    color:#1f6b4d; font-size:10.5px; font-weight:800; line-height:1.55;
+  }
+  .uw-err{margin:0 0 8px; padding:6px 8px; border-radius:10px; background:#fff0f0; border:1.5px solid #f0b0b0; color:#8c2a2a; font-size:11px; font-weight:800; text-align:left; line-height:1.5;}
+  .uw-err[hidden]{display:none;}
+  .uw-status-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 8px;}
+  .uw-status{
+    flex:1 1 100%; min-width:0; text-align:left; font-size:11px; font-weight:900; color:#4c2f86;
+    background:#efe4ff; border:1px solid #b79ae0; border-radius:12px; padding:5px 8px; line-height:1.5; overflow-wrap:anywhere;
+  }
+  .uw-status.done{background:#e6f8ee; border-color:#8fcfb0; color:#1f6b4d;}
+  .uw-status-row .btn{flex:1 1 auto; min-width:0; margin:0;}
+  .uw-empty{
+    margin:0 0 10px; padding:14px 10px; border-radius:16px; text-align:center;
+    background:#fff; border:2px dashed #c0a8e6; color:#6d5a8f; font-size:12px; font-weight:800; line-height:1.6;
+  }
+  .uw-cards{min-width:0;}
+  .uw-card{
+    margin:0 0 11px; padding:11px 10px 11px; border-radius:16px; text-align:left; min-width:0;
+    background:linear-gradient(180deg,#ffffff,#f7f5ff); border:2px solid #a9b9e6;
+    box-shadow:0 2px 0 rgba(100,110,180,.16);
+  }
+  .uw-cards[data-reg="jp"] .uw-card{border-color:#e0a8b8; background:linear-gradient(180deg,#ffffff,#fff4f7); box-shadow:0 2px 0 rgba(200,120,150,.16);}
+  .uw-cards[data-reg="west"] .uw-card{border-color:#a9b9e6; background:linear-gradient(180deg,#ffffff,#f3f6ff);}
+  .uw-cards[data-reg="america"] .uw-card{border-color:#8fcfb0; background:linear-gradient(180deg,#ffffff,#effaf3); box-shadow:0 2px 0 rgba(90,160,120,.18);}
+  .uw-card-hd{display:flex; align-items:center; gap:8px; min-width:0;}
+  .uw-card-e{
+    flex:0 0 auto; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:19px; line-height:1; background:radial-gradient(circle at 34% 28%, #fffef6, #efe3ff 68%, #d7c2fb);
+    border:2.5px solid #8f6fd0; box-shadow:0 3px 0 rgba(120,90,190,.32);
+  }
+  .uw-card-tt{flex:1 1 auto; min-width:0;}
+  .uw-card-name{margin:0; font-size:14px; font-weight:900; color:#4c2f86; line-height:1.35; overflow-wrap:anywhere;}
+  .uw-card-kind{margin:1px 0 0; font-size:10px; font-weight:800; color:#7b6a99; line-height:1.4; overflow-wrap:anywhere;}
+  .uw-card-main{margin:8px 0 2px; font-size:17px; font-weight:900; color:#3f2d6b; line-height:1.4; overflow-wrap:anywhere;}
+  .uw-card-sub{margin:0 0 7px; font-size:11.5px; font-weight:800; color:#5b4a86; line-height:1.55; overflow-wrap:anywhere;}
+  .uw-rows{margin:0 0 7px; padding:0; display:grid; gap:3px;}
+  .uw-row{
+    display:grid; grid-template-columns:6.4em 1fr; gap:6px; align-items:start; min-width:0;
+    background:#fff; border:1px solid #e2dcf5; border-radius:9px; padding:4px 6px;
+    font-size:11px; line-height:1.5;
+  }
+  .uw-row dt{font-weight:900; color:#6b5a9a; overflow-wrap:anywhere; min-width:0;}
+  .uw-row dd{margin:0; font-weight:700; color:#3f3355; overflow-wrap:anywhere; min-width:0;}
+  .uw-card-text{margin:0 0 5px; font-size:12px; font-weight:700; color:#4d4166; line-height:1.65; overflow-wrap:anywhere;}
+  .uw-card-more{margin:0 0 7px; font-size:10.5px; font-weight:700; color:#7b6a99; line-height:1.55; overflow-wrap:anywhere;}
+  .uw-card-tags{display:flex; flex-wrap:wrap; gap:5px; margin:0 0 8px;}
+  .uw-copy{width:100%; min-width:0; white-space:normal;}
+  .uw-foot{margin:8px 0 2px; text-align:left; font-size:10.5px; font-weight:700; color:#7b6a99; line-height:1.6;}
+  @media (max-width:359px){
+    .uw-tab{font-size:11px; padding:5px 5px; min-height:48px;}
+    .uw-row{grid-template-columns:1fr; gap:0; font-size:11px;}
+    .uw-row dt{font-size:10px; color:#7b6a99;}
+    .uw-card-main{font-size:16px;}
+    .uw-opt-row{grid-template-columns:1fr;}
+  }
+
   /* ---------- 💞 ふたりの相性チェック（完全スマホ内・保存ゼロ） ---------- */
   .aishou-card{border-color:#f0a5b8 !important; background:linear-gradient(180deg,#fffdfd,#fff2f6 55%,#fffaf0) !important;}
   .aishou-card.done{border-color:#e07898 !important; box-shadow:0 0 0 3px rgba(240,165,184,.25), 0 2px 0 rgba(200,120,150,.22) !important;}
@@ -1270,7 +1371,7 @@
   <!-- ============ エリア切替タブ（🧠 しんりの島 / 🔮 うらないの館） ============ -->
   <nav class="zone-tabs" aria-label="エリアの きりかえ">
     <button type="button" class="zone-tab active" id="tabShinri" data-zone="shinri" aria-pressed="true">🧠 しんりの島<span class="zone-tab-sub">20診断＋展望タワー</span><span class="zone-tab-badge" id="tabShinriBadge" aria-hidden="true" hidden></span></button>
-    <button type="button" class="zone-tab" id="tabUranai" data-zone="uranai" aria-pressed="false">🔮 うらないの館<span class="zone-tab-sub">東洋・星・ことばの占い</span><span class="zone-tab-badge" id="tabUranaiBadge" aria-hidden="true" hidden></span></button>
+    <button type="button" class="zone-tab" id="tabUranai" data-zone="uranai" aria-pressed="false">🔮 うらないの館<span class="zone-tab-sub">東洋・星・世界の占い</span><span class="zone-tab-badge" id="tabUranaiBadge" aria-hidden="true" hidden></span></button>
     <button type="button" class="zone-tab" id="tabSei" data-zone="seichi" aria-pressed="false">⛩️ 聖地おまいり<span class="zone-tab-sub">ご朱印20か所</span><span class="zone-tab-badge" id="tabSeiBadge" aria-hidden="true" hidden></span></button>
   </nav>
 
@@ -1482,9 +1583,9 @@
   <!-- ============ 🔮 うらないの館（心理テストと べつエリア） ============ -->
   <section class="card uranai-zone" id="uranaiZone" aria-labelledby="uranaiTitle" hidden>
     <div class="uranai-hd">
-      <p class="uranai-kicker">🔮 東洋・星・ことばの占い</p>
+      <p class="uranai-kicker">🔮 東洋・星・ことば、そして 世界の うらない</p>
       <h2 id="uranaiTitle">🔮 うらないの館</h2>
-      <p class="uranai-sub">🧠 しんりの島（心理テスト20診断＋展望タワー）とは べつの エリア。20診断の レベル（○/20）には 入らないよ。</p>
+      <p class="uranai-sub">🧠 しんりの島（心理テスト20診断＋展望タワー）とは べつの エリア。20診断の レベル（○/20）には 入らないよ。<br>⭐ いつもの6占い＋相性 に、🇯🇵 日本・アジア（8種）・🌍 欧米・古代（7種）・🌺 中南米・海と森（5種）の 世界のうらない 20種が ふえたよ（ぜんぶ このスマホの中で 計算）。</p>
       <div class="uranai-count-row">
         <span class="region-count ura-count" id="uraCount">🔮 うらない 0 / 7</span>
         <button type="button" class="btn paper sm" id="backToShinri">🧠 しんりの島へ もどる</button>
@@ -1500,7 +1601,38 @@
       </details>
       <p class="uranai-note">※ ここは 誰でも使える 一般公開版。生まれた日や けっかは この スマホ（ブラウザ）の 中だけに 保存され、どこにも 送信されません（💞 ふたりの相性チェックの入力は 保存すらされません）。</p>
     </div>
-    <div id="uranaiList"></div>
+    <!-- ▼ うらないの館：地域タブ（⭐ いつもの6占い＋相性 ／ 🇯🇵 日本・アジア ／ 🌍 欧米・古代 ／ 🌺 中南米・海と森） -->
+    <div class="uw-tabs" id="uwTabs" role="tablist" aria-label="うらないの 地域タブ">
+      <button type="button" class="uw-tab on" data-uw-tab="classic" role="tab" aria-selected="true" aria-pressed="true"><span class="uw-tab-e" aria-hidden="true">⭐</span><span class="uw-tab-t">いつもの6占い＋相性</span><span class="uw-tab-n" data-uw-n="classic">7種</span></button>
+      <button type="button" class="uw-tab" data-uw-tab="jp" role="tab" aria-selected="false" aria-pressed="false"><span class="uw-tab-e" aria-hidden="true">🇯🇵</span><span class="uw-tab-t">日本・アジア</span><span class="uw-tab-n" data-uw-n="jp">8種</span></button>
+      <button type="button" class="uw-tab" data-uw-tab="west" role="tab" aria-selected="false" aria-pressed="false"><span class="uw-tab-e" aria-hidden="true">🌍</span><span class="uw-tab-t">欧米・古代</span><span class="uw-tab-n" data-uw-n="west">7種</span></button>
+      <button type="button" class="uw-tab" data-uw-tab="america" role="tab" aria-selected="false" aria-pressed="false"><span class="uw-tab-e" aria-hidden="true">🌺</span><span class="uw-tab-t">中南米・海と森</span><span class="uw-tab-n" data-uw-n="america">5種</span></button>
+    </div>
+    <div id="uranaiList" class="uw-panel" data-uw-panel="classic"></div>
+    <!-- ▼ 🌏 世界のうらない 20種（ぜんぶ このスマホの中で計算・送信ゼロ） -->
+    <div class="uw-world" id="uwWorld" data-uw-panel="world" hidden>
+      <div class="uw-form" id="uwForm">
+        <p class="uw-form-title">🎂 生まれた日を いちど いれると、世界のうらない 20種 いっきに 計算するよ</p>
+        <div class="uw-date-row">
+          <input id="uwY" class="uw-year" type="number" inputmode="numeric" min="1900" max="2100" autocomplete="off" placeholder="年（例: 1990）" aria-label="生まれ年（西暦）">
+          <select id="uwM" class="uw-sel" aria-label="生まれ月"><option value="">月</option></select>
+          <select id="uwD" class="uw-sel" aria-label="生まれ日"><option value="">日</option></select>
+        </div>
+        <div class="uw-opt-row">
+          <label class="uw-opt" for="uwHh"><span>🕐 出生時刻（任意・インド占星術で使用）</span><select id="uwHh" class="uw-sel"><option value="">わからない</option></select></label>
+          <label class="uw-opt" for="uwGender"><span>🧭 性別（任意・本命卦で使用）</span><select id="uwGender" class="uw-sel"><option value="">こたえない</option><option value="f">女性</option><option value="m">男性</option></select></label>
+        </div>
+        <p class="uw-privacy">🔒 生まれた日・時刻・性別は この スマホ（ブラウザ）の 中だけ（うらない専用の 保存場所）に 入り、どこにも 送信しません。3つの 地域タブで 同じ 生年月日を 使いまわします。</p>
+      </div>
+      <p class="uw-err" id="uwErr" role="alert" hidden></p>
+      <div class="uw-status-row">
+        <span class="uw-status" id="uwStatus">🌏 世界のうらない 0 / 20（生年月日を いれると 20種 いっきに 出るよ）</span>
+        <button type="button" class="btn gold sm" id="uwCalcBtn">🔮 この生年月日で 占う</button>
+        <button type="button" class="btn paper sm" id="uwClearBtn">🧹 生年月日を 消す</button>
+      </div>
+      <div id="uwCards" class="uw-cards"></div>
+      <p class="uw-foot">※ どの 結果も「生まれた日から 読む ひとつの 目安」。伝統的な 占いでは 生まれた 時刻・場所・暮らしまで 見るものも 多いよ。決めつけず、自分を 知る ヒントとして 楽しんでね。</p>
+    </div>
     <p class="uranai-foot-note">📸 上の 占いの結果は、メモに残すか スクショして「しょこさん」へLINEで送ってもOK！（💞 ふたりの相性チェックの入力・結果は 送らず、どこにも保存もしません）</p>
   </section>
 
@@ -3301,6 +3433,1391 @@
     if(resEl){ resEl.hidden = true; resEl.innerHTML = ""; }
     if(showToast !== false){ sfx("tap"); toast("🧹 入力を 消したよ（どこにも保存していないよ）"); }
   }
+
+/* __UW_WORLD_START__ */
+  /* =========================================================
+     🌍 世界のうらない 20種（うらないの館・追加タブ）
+     ・すべて このページの 中（スマホの 中）で 計算。送信ゼロ。
+     ・保存するのは localStorage「greedy_shoko_quest_world_uranai_v1」だけ
+       （生年月日・任意の出生時刻・性別・ひらいた地域）。
+       既存の greedy_shoko_quest_uranai_v1 / seen_ids には 一切 触れない。
+     ・このブロックは 独立していて、既存の 6占い＋相性（URANAI）は そのまま。
+     ========================================================= */
+  var UW_KEY = "greedy_shoko_quest_world_uranai_v1";
+  var UW_REGIONS = [
+    { id:"jp", emoji:"🇯🇵", name:"日本・アジア" },
+    { id:"west", emoji:"🌍", name:"欧米・古代" },
+    { id:"america", emoji:"🌺", name:"中南米・海と森" }
+  ];
+  var UW_TABS = [
+    { id:"classic", emoji:"⭐", name:"いつもの6占い＋相性" },
+    { id:"jp", emoji:"🇯🇵", name:"日本・アジア" },
+    { id:"west", emoji:"🌍", name:"欧米・古代" },
+    { id:"america", emoji:"🌺", name:"中南米・海と森" }
+  ];
+
+  /* ---------- 小さな 日付ユーティリティ ---------- */
+  function uwDayNum(y, m, d){ return Math.floor(Date.UTC(y, m - 1, d) / 86400000); }
+  function uwJDN(y, m, d){ return uwDayNum(y, m, d) + 2440588; }
+  function uwWeekday(y, m, d){ return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); } /* 0=日 */
+  function uwValidDate(y, m, d){
+    if(!(y >= 1900 && y <= 2100) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  function uwPad2(n){ return (n < 10 ? "0" : "") + n; }
+  function uwMod(a, n){ return ((a % n) + n) % n; }
+  function uwIsLeap(y){ return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+  function uwMonthDays(y, m){
+    if(m === 2) return uwIsLeap(y) ? 29 : 28;
+    return (m === 4 || m === 6 || m === 9 || m === 11) ? 30 : 31;
+  }
+  /* うるう日（2/29）を 数えない 通し日数（ドリームスペル用） */
+  function uwNoLeapOrd(y, m, d){
+    var n = uwDayNum(y, m, d), cnt = 0;
+    for(var yy = 1900; yy <= y; yy++){
+      if(!uwIsLeap(yy)) continue;
+      if(yy < y || (yy === y && (m > 2 || (m === 2 && d >= 29)))) cnt++;
+    }
+    return n - cnt;
+  }
+
+  /* =========================================================
+     🇯🇵 日本・アジア の データ
+     ========================================================= */
+
+  /* --- 動物占い（六十干支60タイプ） --- */
+  var UW_DB_COLORS = ["イエロー","グリーン","レッド","オレンジ","ブラウン","ブラック","ゴールド","シルバー","ブルー","パープル"];
+  var UW_DB_COLOR_MEAN = {
+    "イエロー":"明るく注目をあつめる「才能の色」","グリーン":"人を安心させる「癒しと和の色」","レッド":"情熱と行動力の「華やぎの色」",
+    "オレンジ":"親しみやすさ・人気の「太陽の色」","ブラウン":"誠実さ・落ち着きの「信頼の色」","ブラック":"品格と責任の「リーダーの色」",
+    "ゴールド":"自信と輝きの「ゴージャスな色」","シルバー":"知性と洗練の「クールの色」","ブルー":"冷静さと自由の「分析の色」","パープル":"感性と神秘の「アーティストの色」"
+  };
+  /* 12動物（0〜11） */
+  var UW_DB_ANIMALS = [
+    { name:"チーター", yomi:"チーター", theme:"速さと挑戦", text:"思いついたら すぐ動く スピード派。目標に 一直線で、短い時間で 手応えを つかみやすい。途中の 小さな ごほうびを 用意すると ぐんぐん 進めるよ。" },
+    { name:"たぬき", yomi:"たぬき", theme:"経験と調整", text:"経験を 重ねて うまく 立ちまわる 調整役。話を 聞くのが うまく、まわりから 相談される 頼れる人。自分の ペースを 守るほど 力が 出るよ。" },
+    { name:"猿", yomi:"さる", theme:"器用さと工夫", text:"手先が 器用で 工夫が 得意。好奇心おうせいで、要領よく こなす 器用さがある。気を つかうと 抜群に 働く 実力派。" },
+    { name:"子守熊（コアラ）", yomi:"こあら", theme:"計画と楽しさ", text:"計画を 立てて コツコツ 進むのが 好き。マイペースで こだわり屋。安心できる 場所と 好きなことが あると ぐんぐん 伸びるよ。" },
+    { name:"黒ひょう", yomi:"くろひょう", theme:"感性と向上心", text:"感性が 鋭く、向上心が 高い。おしゃれで 美意識があり、理想を 追いかける 努力家。プライドを 大切にすると 輝くよ。" },
+    { name:"虎", yomi:"とら", theme:"責任と公平さ", text:"責任感が 強く、フェアな リーダー気質。面倒見が よく、困っている人を ほっとけない。まかされると 力が 出るタイプ。" },
+    { name:"こじか", yomi:"こじか", theme:"慎重さと信頼", text:"慎重で 純粋、信頼を 大切にする。甘え上手で 愛されるが、芯は しっかり者。安心できる 人に めぐまれると 本領を 発揮するよ。" },
+    { name:"ゾウ", yomi:"ぞう", theme:"集中と継続", text:"集中力と 継続力が じまん。落ち着きがあり、みんなから 頼られる 存在。コツコツ 積み上げるほど 大きな 力に なるよ。" },
+    { name:"狼", yomi:"おおかみ", theme:"独自性と自分のペース", text:"自分の ペースと こだわりを 持つ 一匹狼。人の 目を 気にせず 生きたい 自由人。でも 身内には とても 情が 厚いよ。" },
+    { name:"ひつじ", yomi:"ひつじ", theme:"協調と情報", text:"協調性が あり、情報を 集めるのが うまい。気配りが よく、輪の 中で 力を 発揮する タイプ。みんなの 役に立てると うれしい。" },
+    { name:"ペガサス", yomi:"ぺがさす", theme:"直感と自由", text:"直感が 冴えて、自由を 愛する ロマンチスト。発想力が 豊かで 型に はまらない。夢を 語るほど 元気が 出るよ。" },
+    { name:"ライオン", yomi:"らいおん", theme:"誇りと統率", text:"誇り高く、統率力が ある。責任感と 華が あり、場の 中心に なりやすい。ほめられるほど リーダーらしさが 育つよ。" }
+  ];
+  /* 1〜60番の 組み合わせ: [animalIdx, キャッチフレーズ] */
+  var UW_DB60 = [
+    [0,"持続力抜群のチーター"],[1,"仲間に恵まれるたぬき"],[2,"ごく自然体の猿"],[3,"行動的なコアラ"],[4,"世話焼きの黒ひょう"],
+    [5,"大らかな虎"],[0,"とにかく素早いチーター"],[1,"慎重派のたぬき"],[2,"ゴールだけを見ている猿"],[3,"ゆるフワなお母さんコアラ"],
+    [6,"誰にでもオープンなこじか"],[7,"男女からモテるゾウ"],[8,"どストレートな狼"],[9,"我が道を行くひつじ"],[2,"冷静沈着な猿"],
+    [3,"観察眼に優れたコアラ"],[6,"信念を貫くこじか"],[7,"ガラスの心を持つゾウ"],[8,"思いのままに進む狼"],[9,"落ち着いたひつじ"],
+    [10,"一見大人しいペガサス"],[10,"魅力あふれるペガサス"],[9,"笑わせたがりなひつじ"],[8,"直感が冴える狼"],[8,"親切心あふれる狼"],
+    [9,"堅実なひつじ"],[10,"ゴージャスなペガサス"],[10,"超クールなペガサス"],[9,"キレ者のひつじ"],[8,"芸術家肌の狼"],
+    [7,"頭脳明晰なゾウ"],[6,"真面目なこじか"],[3,"アクティブなコアラ"],[2,"アーティスティックな猿"],[9,"心の広いひつじ"],
+    [8,"バランスのとれた狼"],[7,"集中力の高いゾウ"],[6,"感情表現豊かなこじか"],[3,"マイペースなコアラ"],[2,"周囲を生かす猿"],
+    [1,"穏やかな魅力を持つたぬき"],[0,"リーダー気質のチーター"],[5,"スタミナ尽きない虎"],[4,"決してめげない黒ひょう"],[3,"世渡り上手なコアラ"],
+    [2,"そつなくこなす猿"],[1,"ぬかりのないたぬき"],[0,"堂々たるチーター"],[5,"肝の据わった虎"],[4,"センシティブな黒ひょう"],
+    [11,"自分の世界を持つライオン"],[11,"信頼されるライオン"],[4,"ギャップの激しい黒ひょう"],[5,"ポジティブ思考の虎"],[5,"前進をやめない虎"],
+    [4,"爽やかな黒ひょう"],[11,"感情を隠すライオン"],[11,"完璧主義のライオン"],[4,"自由を愛する黒ひょう"],[5,"情に厚い虎"]
+  ];
+
+  /* --- 花個紋（366日の誕生花・代表花） --- */
+  var UW_HANA = [
+    "フクジュソウ|ロウバイ|マツ|フクジュソウ|ミスミソウ|マンサク|セリ|スミレ|ノースポール|フリージア|ミスミソウ|スイートアリッサム|カトレア|シクラメン|オンシジューム|デンドロビウム|コチョウラン|プリムラ|ユキヤナギ|キンセンカ|ロウバイ|アンスリウム|スノーフレーク|フリージア|プリムラ|アマリリス|プルメリア|ネモフィラ|ラナンキュラス|ムスカリ|クロッカス",
+    "ウメ|スノードロップ|ツバキ|ボケ|オキナグサ|ナノハナ|ワスレナグサ|シャクヤク|ストック|ジンチョウゲ|フリージア|レンギョウ|エーデルワイス|カモミール|デイジー|ゲッケイジュ|スノーフレーク|タンポポ|モクレン|カルミア|スミレ|ムクゲ|ポピー|アマリリス|カランコエ|スノードロップ|オーニソガラム|ゲッケイジュ|ワスレナグサ",
+    "アンズ|ラナンキュラス|モモ|アザレア|クンシラン|デイジー|カンパニュラ|ニゲラ|アセビ|ルピナス|ユキヤナギ|アネモネ|イカリソウ|カモミール|クンシラン|ハナズオウ|ルピナス|ハナミズキ|アザミ|スイートピー|マンサク|レンギョウ|タンポポ|カタクリ|アルストロメリア|ハナニラ|ジギタリス|ヤマブキ|ゴボウ|エニシダ|イチゴ",
+    "サクラ|四つ葉のクローバー|ゼラニウム|カスミソウ|フジ|ナスタチウム|ディモルフォセカ|シバザクラ|ミモザ（アカシア）|パンジー|ヒヤシンス|アンズ|イチゴ|ドウダンツツジ|キンギョソウ|スノーフレーク|アヤメ（アイリス）|アルストロメリア|アザミ|シバザクラ|ニゲラ|エゾギク（アスター）|カンパニュラ|ゼラニウム|ブルーベル|スカビオサ|シャガ|サクラソウ|フジ|カルミア",
+    "エーデルワイス|スズラン|クレマチス|ヤマブキ|アヤメ（アイリス）|クチナシ|モクレン|シャクナゲ|クレマチス|アヤメ（アイリス）|リンゴ|アスチルベ|サンザシ|シャクヤク|ドクダミ|アリウム|フクシア|ペチュニア|サツキ|カタバミ|カスミソウ|フクシア|ジギタリス|ヘリオトロープ|ラナンキュラス|ゼラニウム|マトリカリア|アマリリス|ニゲラ|アマリリス|ルピナス",
+    "アスチルベ|タイム|アジサイ|ニッコウキスゲ|ダリア|ペンステモン|クチナシ|ジャスミン|スイートピー|アカンサス|アガパンサス|ライラック|ジギタリス|グラジオラス|カーネーション|チューベローズ|キバナコスモス|タイム|バラ|ベロニカ|ツキミソウ|スイカズラ|タチアオイ|バーベナ|ヒルガオ|ペンタス|カラー|トルコキキョウ|アガパンサス|クチナシ",
+    "ヒメユリ|キンギョソウ|ハス|ネジバナ|ラベンダー|ヒマワリ|アベリア|ホオズキ|ボダイジュ|ホタルブクロ|ハイビスカス|ノコギリソウ|グラジオラス|ナデシコ|ネムノキ|ポーチュラカ|ヒルガオ|マリーゴールド|トリカブト|トルコキキョウ|ルドベキア|ペチュニア|アリウム|ユリ|インパチェンス|ブーゲンビリア|ゼラニウム|オシロイバナ|サボテン|ニチニチソウ|ルドベキア",
+    "オシロイバナ|キキョウ|マツバボタン|トリトマ|エリカ|ジニア|ザクロ（花）|クレオメ|キョウチクトウ|ハイビスカス|ゼラニウム|クロユリ|サギソウ|センニチコウ|ハス|オミナエシ|ネムノキ|コリウス|カンナ|フリージア|ブルーベリー|クルクマ|ゲッカビジン|ケイトウ|ワレモコウ|ムクゲ|ホウセンカ|キキョウ|サルスベリ|ツキミソウ|リンドウ",
+    "スパティフィラム|チューベローズ|マーガレット|ダチュラ|ケイトウ|ナスタチウム|オレンジ|ゼフィランサス|キク|ダリア|アロエ|アイ|ゼフィランサス|シュウメイギク|ススキ|アカネ|フウセンカズラ|ホウセンカ|サルビア|ヒガンバナ|コルチカム|センニチコウ|ヒガンバナ|ハギ|ペチュニア|ハス|コスモス|フジバカマ|ポーチュラカ|モンステラ",
+    "ハギ|コリウス|カエデ|サルビア|クレオメ|オミナエシ|キンモクセイ|シュウメイギク|ホトトギス|ブバルディア|コリウス|ガーベラ|ネリネ|カトレア|シュウメイギク|シオン|ネリネ|ベゴニア|グロリオサ|リンドウ|アザミ|ススキ|ダチュラ|ウメ|カエデ|イチョウ|ランタナ|パキラ|ゲッカビジン|ペチュニア|カラー",
+    "カリン|ルピナス|カモミール|サフラン|ペンタス|フジバカマ|ユーカリ|ヒイラギ|ランタナ|フヨウ|カラスウリ|レモン|デンドロビウム|コウテイダリア|ヒガンバナ|クリスマスローズ|スターチス|ヒメジョオン|オトギリソウ|カラスウリ|イチョウ|アングレカム|ストレリチア|カトレア|ネリネ|グラジオラス|ハボタン|オンシジューム|ベゴニア|カスミソウ",
+    "ドラセナ|シネラリア|ラベンダー|サザンカ|ナンテン|ユキノシタ|シクラメン|ナンテン|ポインセチア|シャコバサボテン|カランコエ|ハルジオン|クリスマスローズ|マツ|モンステラ|ストレリチア|フリージア|シンビジウム|スノーフレーク|パイナップル|プラタナス|セントポーリア|カトレア|ヤドリギ|バラ|クリスマスローズ|パンジー|ザクロ|ホオズキ|ハボタン|ユズ"
+  ];
+  function uwHanaOf(m, d){
+    var arr = UW_HANA[m - 1].split("|");
+    return arr[d - 1] || "";
+  }
+
+  /* --- 0学（支配星） --- */
+  var UW_ZG_BAND = [
+    { name:"土王星", even:"土星", odd:"天王星" }, { name:"金王星", even:"金星", odd:"小王星" },
+    { name:"火王星", even:"火星", odd:"冥王星" }, { name:"月王星", even:"月星", odd:"魚王星" },
+    { name:"木王星", even:"木星", odd:"海王星" }, { name:"水王星", even:"水星", odd:"氷王星" }
+  ];
+  var UW_ZG_STARS = {
+    "土星":{ yomi:"どせい", type:"常識的で真面目・几帳面、忍耐強さもあるタイプ", text:"土の王・土星は、まじめで しっかり者。決めたことを コツコツ 続けて、まわりの 信頼を 積み上げていくよ。" },
+    "天王星":{ yomi:"てんのうせい", type:"繊細で感受性が強く、研究熱心で持久力もあるタイプ", text:"土の王・天王星は、繊細で 感じる力が 強い 探究者。気になることを とことん 調べる 粘り強さが あるよ。" },
+    "金星":{ yomi:"きんせい", type:"好奇心旺盛で希望に満ち、新規開拓に突き進むタイプ", text:"金の王・金星は、好奇心いっぱいの 開拓者。新しい ことを 見つけると、まっすぐ 突き進んで いけるよ。" },
+    "小王星":{ yomi:"しょうおうせい", type:"平和主義で平等を好み、マイペース", text:"金の王・小王星は、平和を 愛する マイペース派。人の 間を とりもつのが うまく、みんなに 好かれるよ。" },
+    "火星":{ yomi:"かせい", type:"信念やこだわりがあり、理想を追い求める努力家", text:"火の王・火星は、こだわりを もって 理想を 追いかける 努力家。熱くなれる ものに 出会うと ぐんぐん 伸びるよ。" },
+    "冥王星":{ yomi:"めいおうせい", type:"芯が強く責任感があり、大器晩成型", text:"火の王・冥王星は、芯が 強く 責任感がある 大器晩成型。じっくり 時間を かけて 大きな 花を 咲かせるよ。" },
+    "月星":{ yomi:"げっせい", type:"心優しく包容力があり、人情に厚いタイプ", text:"月の王・月星は、やさしくて 包容力たっぷり。人の 気持ちに 寄り添うのが 上手で、とても 人情に 厚いよ。" },
+    "魚王星":{ yomi:"ぎょおうせい", type:"ひたむきで親切、協調性もあるタイプ", text:"月の王・魚王星は、ひたむきで 親切。まわりと 協調しながら、一途に やりとげる 力が あるよ。" },
+    "木星":{ yomi:"もくせい", type:"知恵やアイデアに富み、器用な職人気質", text:"木の王・木星は、知恵と アイデアの 持ち主。手先が 器用で、職人さんのような こだわりと 工夫が 光るよ。" },
+    "海王星":{ yomi:"かいおうせい", type:"思慮深く堅実で、粘り強い努力家", text:"木の王・海王星は、思慮深く 堅実。あわてず コツコツ 続ける 粘り強さで、じわじわ 花を 咲かせるよ。" },
+    "水星":{ yomi:"すいせい", type:"華やかで活発、サービス精神も旺盛なタイプ", text:"水の王・水星は、華やかで 活発。サービス精神が 旺盛で、まわりを 明るく する 存在だよ。" },
+    "氷王星":{ yomi:"ひょうおうせい", type:"社交的で柔軟、笑顔が多くムードメーカー", text:"水の王・氷王星は、社交的で 柔軟。笑顔が 多くて ムードメーカー。どこに いても なじめる 器用さが あるよ。" }
+  };
+  var UW_ZG_ZODIAC = ["小熊座","牡牛座","山猫座","兎座","龍座","蛇座","小馬座","山羊座","ヘラクレス座","鷲座","大犬座","大熊座"];
+
+  /* --- 風水・本命卦 --- */
+  var UW_KUA = {
+    1:{ kanji:"坎", yomi:"かん", group:"東四命", gogyo:"水", color:"黒・ネイビー", dirs:"北",  sei:"南東", ten:"東", en:"南", fuku:"北", text:"坎命は 水のように 柔軟で 探究心が 強い人。困った人を 放っておけない 面倒見のよさも あるよ。" },
+    2:{ kanji:"坤", yomi:"こん", group:"西四命", gogyo:"土", color:"黄・茶", dirs:"南西",  sei:"北東", ten:"西", en:"北西", fuku:"南西", text:"坤命は 大地のように 包容力が ある人。人を まとめるのが うまく、安心感を あたえる 存在だよ。" },
+    3:{ kanji:"震", yomi:"しん", group:"東四命", gogyo:"木", color:"青・緑", dirs:"東",  sei:"南", ten:"北", en:"南東", fuku:"東", text:"震命は 木が ぐんぐん 伸びるように 行動的。新しい ことへの 勢いと 粘り強さを 持ち合わせているよ。" },
+    4:{ kanji:"巽", yomi:"そん", group:"東四命", gogyo:"木", color:"緑", dirs:"南東",  sei:"北", ten:"南", en:"東", fuku:"南東", text:"巽命は 風のように さわやかで 自由。人の 縁を 大切にし、知恵と 工夫で 道を ひらくよ。" },
+    6:{ kanji:"乾", yomi:"けん", group:"西四命", gogyo:"金", color:"白・ゴールド", dirs:"北西",  sei:"西", ten:"北東", en:"南西", fuku:"北西", text:"乾命は 天のように 大きく 志が 高い人。リーダーシップと 責任感が あり、信頼されるよ。" },
+    7:{ kanji:"兌", yomi:"だ", group:"西四命", gogyo:"金", color:"白・シルバー", dirs:"西",  sei:"北西", ten:"南西", en:"北東", fuku:"西", text:"兌命は 喜びと コミュニケーションの星。話が おもしろく、人を 笑顔に する 魅力が あるよ。" },
+    8:{ kanji:"艮", yomi:"ごん", group:"西四命", gogyo:"土", color:"茶・黄", dirs:"北東",  sei:"南西", ten:"北西", en:"西", fuku:"北東", text:"艮命は 山のように どっしり 安定した人。自分の ペースを 大切にし、コツコツ 積み上げる 力が あるよ。" },
+    9:{ kanji:"離", yomi:"り", group:"東四命", gogyo:"火", color:"赤・オレンジ", dirs:"南",  sei:"東", ten:"北", en:"南東", fuku:"南", text:"離命は 火のように 明るく 情熱的。感性が 豊かで、人を ひきつける 輝きを 持っているよ。" }
+  };
+
+  /* --- インド占星術（ナクシャトラ） --- */
+  var UW_NAK = [
+    ["アシュヴィニー","ケートゥ","スピードと 新しい始まり"],["バラニー","金星","忍耐と 生命力"],["クリッティカー","太陽","鋭さと 炎"],
+    ["ロヒニー","月","魅力と 豊かさ"],["ムリガシーラー","火星","好奇心と やさしい探索"],["アールドラー","ラーフ","嵐と 再生"],
+    ["プナルヴァス","木星","回復と 恵み"],["プシャ","土星","養いと 守り"],["アーシュレーシャー","水星","巻きつく 知恵と 深さ"],
+    ["マガー","ケートゥ","祖先と 誇り"],["プールヴァ・パールグニー","金星","喜びと 創造"],["ウッタラ・パールグニー","太陽","誠実な 奉仕"],
+    ["ハスタ","月","手の技と ユーモア"],["チトラー","火星","輝く 美と 工夫"],["スワーティー","ラーフ","独立と 風"],
+    ["ヴィシャーカー","木星","決断と 達成"],["アヌラーダー","土星","友情と 忠誠"],["ジェーシュター","水星","年長の 知恵と 守り"],
+    ["ムーラ","ケートゥ","根と 探究"],["プールヴァ・アシャダー","金星","確信と 勝利"],["ウッタラ・アシャダー","太陽","揺るがぬ 勝利"],
+    ["シュラヴァナ","月","聞く力と 学び"],["ダニシュター","火星","リズムと 富"],["シャタビシャー","ラーフ","癒しと 秘密"],
+    ["プールヴァ・バードラパダー","木星","理想と 情熱"],["ウッタラ・バードラパダー","土星","深い 静けさ"],["レーヴァティー","水星","守りと 旅の終わり"]
+  ];
+  var UW_RASHI = ["牡羊座","牡牛座","双子座","蟹座","獅子座","乙女座","天秤座","蠍座","射手座","山羊座","水瓶座","魚座"];
+
+  /* --- タイの曜日占い --- */
+  var UW_THAI = [
+    { day:"日曜日", thai:"วันอาทิตย์", color:"赤", colorTh:"สีแดง", buddha:"プラ・アーティット（太陽神）", key:"威厳・リーダー・明るさ", text:"太陽の日の 生まれ。まっすぐで 明るく、まわりを 引っぱる 力が あるよ。表に 出て 輝くほど ツキが めぐる。" },
+    { day:"月曜日", thai:"วันจันทร์", color:"黄", colorTh:"สีเหลือง", buddha:"プラ・チャン（月神）", key:"やさしさ・穏やか・母性", text:"月の日の 生まれ。やさしく 包みこむ 力が あるよ。静かな 夜の ように、人を 安心させる 存在。" },
+    { day:"火曜日", thai:"วันอังคาร", color:"桃（ピンク）", colorTh:"สีชมพู", buddha:"プラ・アンカン（火星神）", key:"情熱・勇気・行動", text:"火の日の 生まれ。負けず嫌いで 行動力たっぷり。ここぞという ときに 力を 出す 勇気の 持ち主。" },
+    { day:"水曜日", thai:"วันพุธ", color:"緑", colorTh:"สีเขียว", buddha:"プラ・プット（水星神）", key:"話し上手・知恵・好学", text:"水の日の 生まれ。話し上手で 学び好き。知恵と ユーモアで、場を なごませる 人だよ。" },
+    { day:"木曜日", thai:"วันพฤหัสบดี", color:"橙", colorTh:"สีส้ม", buddha:"プラ・プルハット（木星神）", key:"落ち着き・思慮・教師", text:"木の日の 生まれ。落ち着いていて 思慮深い。教えること・学ぶことが 得意で、信頼されるよ。" },
+    { day:"金曜日", thai:"วันศุกร์", color:"青", colorTh:"สีฟ้า", buddha:"プラ・スク（金星神）", key:"愛嬌・芸術・人気", text:"金の日の 生まれ。愛嬌があって 人気者。美しいもの・楽しいことが 大好きで、芸術の センスも あるよ。" },
+    { day:"土曜日", thai:"วันเสาร์", color:"紫", colorTh:"สีม่วง", buddha:"プラ・サオ（土星神）", key:"忍耐・堅実・責任", text:"土の日の 生まれ。忍耐強く 堅実。コツコツ 積み上げる 人で、いざという ときの 頼もしさが 光るよ。" }
+  ];
+
+  /* --- チベット占星術（メワ） --- */
+  var UW_MEWA = [
+    { n:1, color:"白", elem:"鉄（金）", dir:"北", key:"明晰さ", text:"1白は 冴えた 頭と まっすぐな 心。物事を クリアに 見つめる 力が あるよ。" },
+    { n:2, color:"黒", elem:"水", dir:"南西", key:"深み・試練", text:"2黒は 深い 水の ように 思慮深い。若いころの 試練を こえて、味わい深く なっていくよ。" },
+    { n:3, color:"青", elem:"水", dir:"東", key:"流れ", text:"3青は 流れる 水の ように しなやか。変化に うまく のって 進む 力が あるよ。" },
+    { n:4, color:"緑", elem:"木", dir:"南東", key:"成長", text:"4緑は 育つ 木の ように 伸びやか。育てる・学ぶことが 得意で、じっくり 花を 咲かせるよ。" },
+    { n:5, color:"黄", elem:"土", dir:"中央", key:"均衡", text:"5黄は 真ん中の 土の ように バランス感覚の 人。みんなを まとめ、安定を もたらすよ。" },
+    { n:6, color:"白", elem:"鉄（金）", dir:"北西", key:"精密さ", text:"6白は 細やかで 正確。細かい ところに 気づく 力があり、ものづくりや 仕事で 信頼されるよ。" },
+    { n:7, color:"赤", elem:"火", dir:"西", key:"勢い", text:"7赤は 燃える 火の ように エネルギッシュ。勢いで 道を ひらく 力が あるよ。" },
+    { n:8, color:"白", elem:"鉄（金）", dir:"北東", key:"安定", text:"8白は 落ち着きと 安定の 星。頼りがいが あり、まわりを 安心させる 存在だよ。" },
+    { n:9, color:"赤（マルーン）", elem:"火", dir:"南", key:"輝き", text:"9赤は 南の 太陽の ように 輝く 星。目立ち 注目される 華が あるよ。" }
+  ];
+
+  /* --- バリ暦（ウク） --- */
+  var UW_WUKU = [
+    ["Sinta","スィンタ","バタラ・ヤマディパティ","勢いがあり 芯が強い。情に あつく、面倒見が よい"],
+    ["Landep","ランデップ","バタラ・マハデワ","頭の回転が 鋭く 賢い。機転が きき、勇敢"],
+    ["Wukir","ウキール","バタラ・マハヤクティ","知性と 創造力に 富む。穏やかで 礼儀正しい"],
+    ["Kurantil","クランティル","バタラ・ランソゥル","忍耐強く 平和を 好む。ときに 迷いやすい"],
+    ["Tolu","トル","バタラ・バユ","気前が よく 人なつっこい。ほめられると 伸びる"],
+    ["Gumbreg","グンブレッグ","バタラ・チャクラ","生命力が 強く リーダー気質。プライドに 注意"],
+    ["Wariga","ワリガ","バタラ・ウスマラ","直感が 鋭く スピリチュアル。星や 季節に 敏感"],
+    ["Warigadean","ワリガディアン","バタラ・マハレシ","柔軟で 適応力が ある。気分に ムラが出やすい"],
+    ["Julungwangi","ジュルンワンギ","バタラ・サンブ","明るく 行動的。人との 出会いを 大切にする"],
+    ["Sungsang","スンサン","バタラ・ダナ","正直で 慎重。忍耐強く コツコツ 進む"],
+    ["Dungulan","ドゥングラン","バタラ・カマジャヤ","意志が 強く 誇り高い。目標に 向かって まっすぐ"],
+    ["Kuningan","クニンガン","バタラ・インドラ","賢明で 落ち着きが ある。まわりから 信頼される"],
+    ["Langkir","ランキール","バタラ・カラ","頑固で 意志が 強い。一度 決めたら 曲げない"],
+    ["Medangsia","メダンシア","バタラ・ブラフマ","情熱的で 活動的。エネルギッシュに 動く"],
+    ["Pujut","プジュット","バタラ・グリトナ","繊細で 思いやりが ある。人の 気持ちに 寄り添う"],
+    ["Pahang","パハン","バタラ・タントラ","几帳面で 清潔好き。きちんと することが 得意"],
+    ["Krulut","クルルトゥ","バタラ・ウィシュヌ","話し上手で 人気者。場を 明るく する"],
+    ["Merakih","ムラキー","バタラ・スレンガナ","正直で 誠実。忍耐強く 信頼を 築く"],
+    ["Tambir","タンビール","バタラ・シワ","落ち着きと 威厳が ある。責任感が 強い"],
+    ["Medangkungan","メダンクンガン","バタラ・バスキ","面倒見が よく 頼もしい。家族を 大切にする"],
+    ["Matal","マタル","バタラ・サクリ","純粋で 素直。まっすぐな 心の 持ち主"],
+    ["Uye","ウイェ","バタラ・クウェラ","やさしく 穏やか。人に 好かれ、豊かさを 招く"],
+    ["Menail","ムナイル","バタラ・チトラゴトラ","活発で 行動力が ある。好奇心が 旺盛"],
+    ["Prangbakat","プランバカット","バタラ・ビスマ","勇敢で 負けず嫌い。競い合うと 伸びる"],
+    ["Bala","バラ","バタリ・ドゥルガ","意志が 強く リーダーシップが ある。押しが 強い"],
+    ["Ugu","ウグ","バタラ・シンガジャルマ","幸運と 富に 恵まれやすい。明るく 前向き"],
+    ["Wayang","ワヤン","バタリ・スリ","芸術的で 感受性が 豊か。美しいものに 心が 動く"],
+    ["Kulawu","クラウ","バタラ・サダナ","自立心が 強く しっかり者。自分の 道を 歩む"],
+    ["Dukut","ドゥクット","バタラ・バルナ","正直で 誠実、人望が あつい。海のように 広い 心"],
+    ["Watugunung","ワトゥグヌン","バタラ・アンタボガ","賢明で 落ち着き、信仰心が 厚い。人生の 先輩"]
+  ];
+  var UW_SAPTA = ["Redite（日曜）","Soma（月曜）","Anggara（火曜）","Buda（水曜）","Wraspati（木曜）","Sukra（金曜）","Saniscara（土曜）"];
+
+  /* =========================================================
+     🌍 欧米・古代 の データ
+     ========================================================= */
+
+  /* --- 西洋占星術（太陽星座） --- */
+  var UW_WEST = [
+    { name:"牡羊座", en:"Aries", from:[3,21], to:[4,19], elem:"火", qual:"活動宮", ruler:"火星", key:"はじめる力", text:"牡羊座は 春の はじまりの 星座。思いついたら すぐ 走り出す 行動力と、まっすぐな 情熱が 魅力だよ。" },
+    { name:"牡牛座", en:"Taurus", from:[4,20], to:[5,20], elem:"地", qual:"不動宮", ruler:"金星", key:"じっくり味わう", text:"牡牛座は 大地の 恵みを 味わう 星座。マイペースに コツコツ 積み上げ、心地よさを 大切にするよ。" },
+    { name:"双子座", en:"Gemini", from:[5,21], to:[6,20], elem:"風", qual:"柔軟宮", ruler:"水星", key:"知的好奇心", text:"双子座は ことばと 情報の 星座。好奇心おうせいで、話すのもうまく、いくつものことに 器用に 手が 出るよ。" },
+    { name:"蟹座", en:"Cancer", from:[6,21], to:[7,22], elem:"水", qual:"活動宮", ruler:"月", key:"守る・育む", text:"蟹座は 家族と 居場所を 大切にする 星座。やさしく 面倒見が よく、身内を 守る 力が 強いよ。" },
+    { name:"獅子座", en:"Leo", from:[7,23], to:[8,22], elem:"火", qual:"不動宮", ruler:"太陽", key:"表現する", text:"獅子座は 太陽の 星座。表現力と 華が あり、ほめられるほど 輝く。面倒見の いい リーダー気質だよ。" },
+    { name:"乙女座", en:"Virgo", from:[8,23], to:[9,22], elem:"地", qual:"柔軟宮", ruler:"水星", key:"整える・たしかめる", text:"乙女座は 細やかで 誠実な 星座。気づく力が 高く、物事を きちんと 整えるのが 得意だよ。" },
+    { name:"天秤座", en:"Libra", from:[9,23], to:[10,22], elem:"風", qual:"活動宮", ruler:"金星", key:"調和をとる", text:"天秤座は 調和と バランスの 星座。センスが よく、人と人の あいだを とりもつ のが うまいよ。" },
+    { name:"蠍座", en:"Scorpio", from:[10,23], to:[11,21], elem:"水", qual:"不動宮", ruler:"冥王星（火星）", key:"深く見つめる", text:"蠍座は 深い 感情と 洞察力の 星座。一度 決めたら とことん つきつめる、情の 厚い人だよ。" },
+    { name:"射手座", en:"Sagittarius", from:[11,22], to:[12,21], elem:"火", qual:"柔軟宮", ruler:"木星", key:"旅と探求", text:"射手座は 旅と 探求の 星座。自由を 愛し、遠くの 世界に 心が はねる 楽天家だよ。" },
+    { name:"山羊座", en:"Capricorn", from:[12,22], to:[1,19], elem:"地", qual:"活動宮", ruler:"土星", key:"積み上げる", text:"山羊座は 目標に 向かって 積み上げる 星座。責任感が 強く、じっくり 努力して 夢を かなえるよ。" },
+    { name:"水瓶座", en:"Aquarius", from:[1,20], to:[2,18], elem:"風", qual:"不動宮", ruler:"天王星（土星）", key:"自由と独創", text:"水瓶座は 自由と 独創の 星座。人と ちがう 発想を 楽しみ、みんなで 新しいことを 考えるのが 好きだよ。" },
+    { name:"魚座", en:"Pisces", from:[2,19], to:[3,20], elem:"水", qual:"柔軟宮", ruler:"海王星（木星）", key:"感じる・溶け合う", text:"魚座は 想像力と 共感の 星座。感受性が 豊かで、人の 気持ちに すっと なじめる やさしい人だよ。" }
+  ];
+
+  /* --- 数秘術（ライフパスナンバー） --- */
+  var UW_NUM = {
+    1:{ name:"リーダー", text:"自分の 力で 道を ひらく 先駆者。自立心と ひらめきが 強み。人に 合わせすぎない ほど 輝くよ。" },
+    2:{ name:"調和", text:"寄り添う力と 協調性の 人。感受性が 豊かで、人と人の あいだを つなぐ のが 得意だよ。" },
+    3:{ name:"創造", text:"表現する 喜びを 知っている 人。明るく 社交的で、アイデアと ユーモアで 場を 明るく するよ。" },
+    4:{ name:"土台", text:"コツコツ 誠実に 積み上げる 人。堅実さと 忍耐強さで、まわりから 信頼されるよ。" },
+    5:{ name:"自由", text:"変化と 冒険を 楽しむ 人。好奇心が 旺盛で、行動力と 順応力が あるよ。" },
+    6:{ name:"愛", text:"責任感と 面倒見の いい 人。家族や 身近な人を 大切にし、愛情深く 包みこむよ。" },
+    7:{ name:"探求", text:"深く 考える 探究者。独自の 道を 歩むのが 好きで、直感と 分析力が 光るよ。" },
+    8:{ name:"力", text:"達成力と 収穫の 人。リーダーシップが あり、大きな ことを 成しとげる 力が あるよ。" },
+    9:{ name:"完成", text:"寛大で 全体を 見渡す 人。奉仕の 心と 包容力があり、多くの人に 慕われるよ。" },
+    11:{ name:"直感のマスターナンバー", text:"ひらめきと 感受性が 人一倍 強い 人。人の 心を 感じとり、インスピレーションで 道を ひらくよ。" },
+    22:{ name:"建設のマスターナンバー", text:"大きな 夢を じっくり 形に する 力の 持ち主。現実的で、大きな 仕事を 成しとげるよ。" },
+    33:{ name:"愛と癒しのマスターナンバー", text:"深い 愛情で 人を 包みこむ 人。癒しと 奉仕の 力が 強く、まわりを 明るく するよ。" }
+  };
+
+  /* --- ケルト樹木占い（13か月＋冬至の境） --- */
+  var UW_CELTIC = [
+    { name:"シラカバ", en:"Birch", ogham:"ᚁ（Beith・B）", from:[12,24], to:[1,20], key:"新しい始まり・浄化", text:"白い 幹の シラカバは はじまりの 木。まっさらな 気持ちで 歩き出し、古い ものを 手放すのが うまいよ。" },
+    { name:"ナナカマド", en:"Rowan", ogham:"ᚂ（Luis・L）", from:[1,21], to:[2,17], key:"保護・直感", text:"赤い 実を つける ナナカマドは 魔よけの 木。直感が 鋭く、大事な 人を 守りたい 気持ちが 強いよ。" },
+    { name:"トネリコ", en:"Ash", ogham:"ᚅ（Nuin・N）", from:[2,18], to:[3,17], key:"世界樹・つながり", text:"北欧神話の 世界樹とも いわれる トネリコ。天と地を つなぐ ように、人と人を つなぐ 力が あるよ。" },
+    { name:"ハンノキ", en:"Alder", ogham:"ᚃ（Fearn・F）", from:[3,18], to:[4,14], key:"橋渡し・勇気", text:"水辺に 強く 根をはる ハンノキは 橋渡しの 木。不安定な 場でも しっかり 立っていられる 勇気の 持ち主。" },
+    { name:"ヤナギ", en:"Willow", ogham:"ᚄ（Saille・S）", from:[4,15], to:[5,12], key:"月と水・感受性", text:"水辺に しなやかに ゆれる ヤナギは 月の 木。感受性が 豊かで、直感と 想像力で 人を 癒すよ。" },
+    { name:"サンザシ", en:"Hawthorn", ogham:"ᚆ（Huath・H）", from:[5,13], to:[6,9], key:"試練と変容", text:"白い 花と 棘を あわせ持つ サンザシは 妖精の 木。光と影の 両方を 知る、奥行きの ある 人だよ。" },
+    { name:"オーク", en:"Oak", ogham:"ᚇ（Duir・D）", from:[6,10], to:[7,7], key:"強さと守り", text:"ケルトで もっとも 神聖な 木とされる オークは 王の 木。どっしりと 安定し、みんなを 守る 力が あるよ。" },
+    { name:"ヒイラギ", en:"Holly", ogham:"ᚈ（Tinne・T）", from:[7,8], to:[8,4], key:"戦士・正義", text:"常緑の 棘の 葉を もつ ヒイラギは 戦士の 木。正義感が 強く、困難に 負けない 意志を 持っているよ。" },
+    { name:"ハシバミ", en:"Hazel", ogham:"ᚉ（Coll・C）", from:[8,5], to:[9,1], key:"知恵と詩", text:"知恵の 木と いわれる ハシバミ。学ぶことが 好きで、詩や 音樂、表現の 才能に 恵まれるよ。" },
+    { name:"ブドウ", en:"Vine", ogham:"ᚋ（Muin・M）", from:[9,2], to:[9,29], key:"収穫と喜び", text:"たわわな 実をつける ブドウは 収穫の 木。楽しむ 心を 知り、努力を 実りに かえるのが うまいよ。" },
+    { name:"ツタ", en:"Ivy", ogham:"ᚌ（Gort・G）", from:[9,30], to:[10,27], key:"粘り強さ・螺旋", text:"壁を のぼり 絡みつく ツタは 粘り強さの 木。あきらめずに 続ける 力と、人を ひきつける 魅力が あるよ。" },
+    { name:"アシ（葦）", en:"Reed", ogham:"ᚍ（Ngetal・Ng）", from:[10,28], to:[11,24], key:"調和と音樂", text:"笛に なる アシは 音樂と 調和の 木。場を おさめ、音を たてずに 人を まとめる 力が あるよ。" },
+    { name:"ニワトコ", en:"Elder", ogham:"ᚏ（Ruis・R）", from:[11,25], to:[12,23], key:"終わりと再生", text:"異界への 入口と いわれる ニワトコは 年寄りの 木。終わりと 始まりを 見とどけ、深い 知恵を もつ 人だよ。" }
+  ];
+
+  /* --- 北欧・誕生ルーン（エルダー・フサルク24） --- */
+  var UW_RUNE = [
+    { ch:"ᚠ", name:"フェオ（フェフ）", en:"Fehu", from:[6,29], to:[7,13], key:"家畜・富・豊かさの循環", text:"富と 豊かさの ルーン。始めたことを 育てて まわりに 分けあうと、もっともっと 大きく なるよ。" },
+    { ch:"ᚢ", name:"ウル（ウルズ）", en:"Uruz", from:[7,14], to:[7,28], key:"野牛・原初の生命力", text:"野生の 牛の ルーン。どこか 荒々しい 生命力と、最後まで やりぬく 忍耐力を 持っているよ。" },
+    { ch:"ᚦ", name:"ソーン（スリサズ）", en:"Thurisaz", from:[7,29], to:[8,12], key:"棘・巨人・防御", text:"棘と 巨人の ルーン。慎重さと 守りの 力。ここぞと いう ときに ふみこむ 勇気も くれるよ。" },
+    { ch:"ᚨ", name:"アンスール（アンスズ）", en:"Ansuz", from:[8,13], to:[8,28], key:"言葉・叡智・伝達", text:"言葉と 知恵の ルーン（神オーディン）。話すこと・伝えることが 得意で、学びを 大切にするよ。" },
+    { ch:"ᚱ", name:"ラド（ライド）", en:"Raidho", from:[8,29], to:[9,12], key:"旅・車輪・前進", text:"旅と 車輪の ルーン。動くことで 運が ひらける タイプ。計画を たてて 進むのが 上手だよ。" },
+    { ch:"ᚲ", name:"ケン（ケナズ）", en:"Kenaz", from:[9,13], to:[9,27], key:"松明・炎・ひらめき", text:"松明の ルーン。知恵と ひらめきの 光で、まわりを 照らす。情熱を もって 何かを 始めると いいよ。" },
+    { ch:"ᚷ", name:"ギューフ（ゲボ）", en:"Gebo", from:[9,28], to:[10,12], key:"贈り物・愛・才能", text:"贈り物の ルーン。愛情と 才能に 恵まれ、人との つながりを 大切にするよ。ギブ＆テイクの バランスが 開運の カギ。" },
+    { ch:"ᚹ", name:"ウィン（ウンジョ）", en:"Wunjo", from:[10,13], to:[10,27], key:"喜び・調和・成就", text:"喜びの ルーン。どんな ことにも 楽しみを 見つけ、人を 明るく する 力が あるよ。" },
+    { ch:"ᚺ", name:"ハガル（ハガラズ）", en:"Hagalaz", from:[10,28], to:[11,12], key:"雹・試練・変容", text:"雹の ルーン。思いがけない 変化を 力に かえて 生まれ変わる 力を 持っているよ。" },
+    { ch:"ᚾ", name:"ニイド（ナウシズ）", en:"Nauthiz", from:[11,13], to:[11,27], key:"必要・忍耐", text:"必要と 忍耐の ルーン。足りない ものを 知ることで、本当に 大切な ものが 見えてくるよ。" },
+    { ch:"ᛁ", name:"イス（イサイサ）", en:"Isa", from:[11,28], to:[12,12], key:"氷・静止・内省", text:"氷の ルーン。立ち止まって 自分を 見つめる 力。静かな 時間が 次の 一歩を 用意するよ。" },
+    { ch:"ᛃ", name:"ヤラ（ジェラ）", en:"Jera", from:[12,13], to:[12,27], key:"収穫・実りの周期", text:"収穫の ルーン。時間を かけて 努力を 実りに かえる 力が あるよ。あせらず 待つのも 才能。" },
+    { ch:"ᛇ", name:"イェオー（エイワズ）", en:"Eihwaz", from:[12,28], to:[1,12], key:"イチイの木・死と再生", text:"イチイの 木の ルーン。強い 意志と 守りの 力。古い ものを 断ち切って 新しく 生まれ変わるよ。" },
+    { ch:"ᛈ", name:"ペオース（ペルスロ）", en:"Perthro", from:[1,13], to:[1,27], key:"秘密・運命・偶然", text:"秘密と 偶然の ルーン。隠れた 才能や 思いがけない チャンスを つかむのが うまいよ。" },
+    { ch:"ᛉ", name:"エオロー（アルギズ）", en:"Algiz", from:[1,28], to:[2,12], key:"大鹿・守護・仲間", text:"大鹿の 角の ルーン。守られて いる 感覚と、仲間を 大切にする 心。ピンチの ときに 力を くれるよ。" },
+    { ch:"ᛊ", name:"シゲル（ソウィロ）", en:"Sowilo", from:[2,13], to:[2,26], key:"太陽・勝利・生命力", text:"太陽の ルーン。元気と 勝利の 力。明るさで 道を 照らし、目標を つかみに いけるよ。" },
+    { ch:"ᛏ", name:"ティール（ティワズ）", en:"Tiwaz", from:[2,27], to:[3,13], key:"戦いの神・正義・勇気", text:"戦いの神 ティールの ルーン。正義感と 勇気の 持ち主で、信じた 道を ぶれずに 進めるよ。" },
+    { ch:"ᛒ", name:"ベオーク（ベルカナ）", en:"Berkano", from:[3,14], to:[3,30], key:"白樺・誕生・育成", text:"白樺の ルーン。新しい ものの 誕生と 育みの 力。母のような やさしさで 人を 支えるよ。" },
+    { ch:"ᛖ", name:"エオー（エワズ）", en:"Ehwaz", from:[3,31], to:[4,13], key:"馬・信頼・前進", text:"馬の ルーン。二人三脚の 信頼と、ぐんぐん 前へ 進む 力を くれるよ。" },
+    { ch:"ᛗ", name:"マン（マナズ）", en:"Mannaz", from:[4,14], to:[4,28], key:"人間・自己・仲間", text:"人間の ルーン。自分の 力と 仲間の 力を あわせて 生きる。協力すると 何倍も 力が 出るよ。" },
+    { ch:"ᛚ", name:"ラーグ（ラグズ）", en:"Laguz", from:[4,29], to:[5,13], key:"水・流れ・直感", text:"水の ルーン。流れに 身を まかせる 直感と 柔軟さ。感情を 大切にすると ことが うまく 流れるよ。" },
+    { ch:"ᛜ", name:"イング（イングワズ）", en:"Ingwaz", from:[5,14], to:[5,28], key:"種子・内なる成熟", text:"種の ルーン。次の 段階へ 向かって じっくり 熟す。準備が ととのったら 大きく 飛躍するよ。" },
+    { ch:"ᛟ", name:"オセル（オダラ）", en:"Othala", from:[5,29], to:[6,13], key:"故郷・受け継ぐもの", text:"故郷と 家の ルーン。大事な もの・受け継いだ ものを 守る 力が 強いよ。" },
+    { ch:"ᛞ", name:"ダエグ（ダガズ）", en:"Dagaz", from:[6,14], to:[6,28], key:"夜明け・突破・転換", text:"夜明けの ルーン。暗い 夜が 明けるように、ステップアップの 瞬間を つかむ 力が あるよ。" }
+  ];
+
+  /* --- エジプト神占い（12の神・デカン暦をもとにした現代の再構成） --- */
+  var UW_EGYPT = [
+    { name:"ナイル", en:"Nile", role:"原初の力と生命の源", animal:"ワニ", key:"実直・忍耐・知恵", periods:[[1,1,1,7],[6,19,6,28],[9,1,9,7],[11,18,11,26]], text:"ナイル川の 生まれは 大地に 恵みを もたらす 人。気長で 実直、人の やくに 立つことを 喜ぶ 慈しみ深い タイプだよ。" },
+    { name:"アモン・ラー", en:"Amun-Ra", role:"太陽の創造神・王", animal:"雄羊", key:"リーダー・意志", periods:[[1,8,1,21],[2,1,2,11]], text:"太陽神の 生まれは リーダー気質。意志が 強く、まっすぐに 進む 力が あるよ。" },
+    { name:"ムト", en:"Mut", role:"母なる女神・守護者", animal:"ハゲワシ", key:"守り・包容", periods:[[1,22,1,31],[9,8,9,22]], text:"母なる女神の 生まれは 面倒見が よく 包容力たっぷり。みんなの お母さん的存在だよ。" },
+    { name:"ゲブ", en:"Geb", role:"大地の神・均衡の守護者", animal:"ガチョウ", key:"共感・堅実", periods:[[2,12,2,29],[8,20,8,31]], text:"大地の神の 生まれは 自然体で 共感力が 高い。人の 気持ちを 敏感に 受けとめる 人だよ。" },
+    { name:"オシリス", en:"Osiris", role:"再生と創造の神", animal:"雄牛", key:"決意・寛大", periods:[[3,1,3,10],[11,27,12,18]], text:"再生の神の 生まれは 強さと やさしさの 両方を 持つ 人。決めたことは やりとげ、寛大な 心もあるよ。" },
+    { name:"イシス", en:"Isis", role:"魔法・愛・母性の女神", animal:"トビ", key:"世話好き・器用", periods:[[3,11,3,31],[10,18,10,29],[12,19,12,31]], text:"魔法の女神の 生まれは 器用で 世話好き。まわりを 守り、才覚で ピンチを 切りぬける 力が あるよ。" },
+    { name:"トト", en:"Thoth", role:"知恵・文字・知識の神", animal:"トキ", key:"知的・計画", periods:[[4,1,4,19],[11,8,11,17]], text:"知恵の神の 生まれは 頭が よくて 計画的。学ぶこと・書くことが 得意で、アイデアを 形に するよ。" },
+    { name:"ホルス", en:"Horus", role:"天空と光と勝利の神", animal:"ハヤブサ", key:"正義・行動", periods:[[4,20,5,7],[8,12,8,19]], text:"天空の神の 生まれは 正義感が 強く 行動的。まっすぐな 目で 物事を 見つめ、堂々と 進むよ。" },
+    { name:"アヌビス", en:"Anubis", role:"導き手と秘密の守護者", animal:"ジャッカル", key:"洞察・誠実", periods:[[5,8,5,27],[6,29,7,13]], text:"導きの神の 生まれは 人の 心を 見ぬく 洞察力の 持ち主。静かで 誠実、頼まれると いやと いえない 人だよ。" },
+    { name:"セト", en:"Seth", role:"力・嵐・変革の神", animal:"セト獣", key:"情熱・変革", periods:[[5,28,6,18],[9,28,10,2]], text:"嵐の神の 生まれは 情熱的で エネルギッシュ。現状に 満足せず、新しい ものに 変えていく 力を 持っているよ。" },
+    { name:"バステト", en:"Bastet", role:"喜び・家庭・美の女神", animal:"ネコ", key:"明るい・人情", periods:[[7,14,7,28],[9,23,9,27],[10,3,10,17]], text:"猫の女神の 生まれは 明るく 楽しいことが 大好き。家庭を 大切にし、まわりを 笑顔に する 人気者だよ。" },
+    { name:"セクメト", en:"Sekhmet", role:"力・保護・正義の炎の女神", animal:"雌ライオン", key:"勇気・癒し", periods:[[7,29,8,11],[10,30,11,7]], text:"雌ライオンの 女神の 生まれは 勇気と 癒しの 力の 持ち主。守るためなら 強くなれ、ことも やさしく 寄り添えるよ。" }
+  ];
+
+  /* --- ギリシャ・オリュンポス12神（マニリウス『アストロノミカ』の守護神対応） --- */
+  var UW_GREEK = [
+    { sign:"牡羊座", god:"アテナ（ミネルヴァ）", roman:"ミネルヴァ", domain:"知恵・戦略・工芸", text:"牡羊座に 寄りそうのは 知恵の女神 アテナ。まっすぐな 勇気に 賢さを そえて、勝利へ みちびくよ。" },
+    { sign:"牡牛座", god:"アフロディテ（ヴィーナス）", roman:"ヴィーナス", domain:"愛・美・豊かさ", text:"牡牛座に 寄りそうのは 美の女神 アフロディテ。五感で 味わう 豊かさと、人を ひきつける 愛嬌を くれるよ。" },
+    { sign:"双子座", god:"アポロン（ポイボス）", roman:"ポイボス", domain:"光・芸術・予言", text:"双子座に 寄りそうのは アポロン。ことばと 音楽の 神で、知ること・伝える喜びを くれるよ。" },
+    { sign:"蟹座", god:"ヘルメス（メルクリウス）", roman:"メルクリウス", domain:"伝令・機知・商い", text:"蟹座に 寄りそうのは 伝令の神 ヘルメス。機転と 話術で 人との 橋を かけて くれるよ。" },
+    { sign:"獅子座", god:"ゼウス（ユピテル）", roman:"ユピテル", domain:"王・正義・雷", text:"獅子座に 寄りそうのは 神々の王 ゼウス。堂々とした 風格と、正しいことを 貫く 強さを くれるよ。" },
+    { sign:"乙女座", god:"デメテル（ケレス）", roman:"ケレス", domain:"実り・母・大地", text:"乙女座に 寄りそうのは 大地の女神 デメテル。育てること・実らせることの 喜びを 教えて くれるよ。" },
+    { sign:"天秤座", god:"ヘパイストス（ウルカヌス）", roman:"ウルカヌス", domain:"技・炎・ものづくり", text:"天秤座に 寄りそうのは 鍛冶の神 ヘパイストス。手を 動かす 職人気質と、丁寧に つくる 心を くれるよ。" },
+    { sign:"蠍座", god:"アレス（マルス）", roman:"マルス", domain:"戦い・情熱・勇気", text:"蠍座に 寄りそうのは 戦いの神 アレス。まっすぐな 情熱と、決めたら 引かない 力強さを くれるよ。" },
+    { sign:"射手座", god:"アルテミス（ディアナ）", roman:"ディアナ", domain:"狩り・月・野性", text:"射手座に 寄りそうのは 月と 狩りの女神 アルテミス。自由を 愛し、弓のように まっすぐ ねらう 力を くれるよ。" },
+    { sign:"山羊座", god:"ヘスティア（ヴェスタ）", roman:"ヴェスタ", domain:"炉・家・守り", text:"山羊座に 寄りそうのは 炉の女神 ヘスティア。家と 心の よりどころを 守り、あたたかく 見届けるよ。" },
+    { sign:"水瓶座", god:"ヘラ（ユノ）", roman:"ユノ", domain:"結婚・誓い・天空", text:"水瓶座に 寄りそうのは 神々の 后 ヘラ。約束を 大切にし、誇りと しなやかさで 歩むよ。" },
+    { sign:"魚座", god:"ポセイドン（ネプトゥヌス）", roman:"ネプトゥヌス", domain:"海・地震・揺らぎ", text:"魚座に 寄りそうのは 海の神 ポセイドン。深い 感情と 大きな うねりの 力を くれるよ。" }
+  ];
+
+  /* --- アラビア数秘（アブジャド風） --- */
+  var UW_ABJAD = [
+    { v:1, ch:"ا", name:"アリフ", elem:"火", key:"始まり・独立・誠実" },
+    { v:2, ch:"ب", name:"バー", elem:"風", key:"開く・恵み・場" },
+    { v:3, ch:"ج", name:"ジーム", elem:"水", key:"美・寛大・愛" },
+    { v:4, ch:"د", name:"ダール", elem:"土", key:"門・入口・頼もしさ" },
+    { v:5, ch:"ه", name:"ハー", elem:"火", key:"息吹・静けさ・証" },
+    { v:6, ch:"و", name:"ワーウ", elem:"風", key:"つながり・約束・和" },
+    { v:7, ch:"ز", name:"ザーイ", elem:"水", key:"飾り・輝き・装い" },
+    { v:8, ch:"ح", name:"ハー（ح）", elem:"土", key:"生命・境界・守り" },
+    { v:9, ch:"ط", name:"ター（ط）", elem:"火", key:"力・純粋・高み" },
+    { v:10, ch:"ي", name:"ヤー", elem:"風", key:"手・交信・知恵" },
+    { v:20, ch:"ك", name:"カーフ", elem:"水", key:"足る・必要・充足" },
+    { v:30, ch:"ل", name:"ラーム", elem:"土", key:"親愛・やさしさ・包む" },
+    { v:40, ch:"م", name:"ミーム", elem:"火", key:"深まり・源・水" },
+    { v:50, ch:"ن", name:"ヌーン", elem:"風", key:"魚・知恵・実り" },
+    { v:60, ch:"س", name:"スィーン", elem:"水", key:"支え・安らぎ・進む" },
+    { v:70, ch:"ع", name:"アイン", elem:"土", key:"目・洞察・泉" },
+    { v:80, ch:"ف", name:"ファー", elem:"火", key:"口・言葉・幸福" },
+    { v:90, ch:"ص", name:"サード", elem:"風", key:"真実・祈り・誠" },
+    { v:100, ch:"ق", name:"カーフ（ق）", elem:"水", key:"山・強さ・約束" },
+    { v:200, ch:"ر", name:"ラー", elem:"土", key:"旅・流れ・慈しみ" },
+    { v:300, ch:"ش", name:"シーン", elem:"火", key:"光・拡がり・喜び" },
+    { v:400, ch:"ت", name:"ター（ت）", elem:"風", key:"完了・始まり・繰り返し" },
+    { v:500, ch:"ث", name:"サー", elem:"水", key:"報い・実り・変わらぬ" },
+    { v:600, ch:"خ", name:"ハー（خ）", elem:"土", key:"深み・隠れた知恵・選ぶ" },
+    { v:700, ch:"ذ", name:"ザール", elem:"火", key:"小さきもの・記憶・守る" },
+    { v:800, ch:"ض", name:"ダード", elem:"風", key:"力・大地・担う" },
+    { v:900, ch:"ظ", name:"ザー（ظ）", elem:"水", key:"影・内なる光・守る" },
+    { v:1000, ch:"غ", name:"ガイン", elem:"土", key:"富・泉・自足" }
+  ];
+  var UW_ABJAD_DIGIT = ["","ا","ب","ج","د","ه","و","ز","ح","ط"]; /* 1〜9の 数字に 対応する 文字 */
+
+  /* =========================================================
+     🌺 中南米・海と森 の データ
+     ========================================================= */
+
+  /* --- マヤ暦（ドリームスペル） --- */
+  var UW_MAYA_SEALS = [
+    { name:"赤い竜", key:"誕生・育む・存在", text:"はじまりと 母性の 紋章。育てる力、新しい ことを 生み出す 力があるよ。" },
+    { name:"白い風", key:"霊・伝える・呼吸", text:"風と ことばの 紋章。伝える力、自由に 発想する 力があるよ。" },
+    { name:"青い夜", key:"豊かさ・夢見る・直観", text:"夢と 直感の 紋章。内側の 声を 信じることで、豊かさを 引きよせるよ。" },
+    { name:"黄色い種", key:"開花・狙いを定める・気づき", text:"種と 開花の 紋章。目標を 定めて 育てるのが 上手。目覚めの 力があるよ。" },
+    { name:"赤い蛇", key:"生命力・生き抜く・本能", text:"生命力の 紋章。体の 感覚に 正直で、情熱と 粘り強さがあるよ。" },
+    { name:"白い世界の橋渡し", key:"死・等しくする・機会", text:"橋渡しの 紋章。手放すことが うまく、人と人を つなぐ 役目を もつよ。" },
+    { name:"青い手", key:"達成・知る・癒し", text:"手の 紋章。知る力と 癒しの 力。てきぱき こなし、達成感を 大切にするよ。" },
+    { name:"黄色い星", key:"美・芸術・調和", text:"星の 紋章。美しい ものに 敏感で、芸術や 表現に 才能が あるよ。" },
+    { name:"赤い月", key:"浄化・流れ・感情", text:"月と 水の 紋章。感情を 大切にし、浄化する 力が あるよ。" },
+    { name:"白い犬", key:"心・愛・忠誠", text:"犬の 紋章。愛と 忠誠の 象徴。家族や 仲間を 何より 大切にするよ。" },
+    { name:"青い猿", key:"遊び・魔法・機知", text:"猿の 紋章。遊び心と 機転が きく 人。ユーモアで 場を 明るく するよ。" },
+    { name:"黄色い人", key:"影響・自由意志・知恵", text:"人の 紋章。知恵と 自由な 意志を もつ 人。まわりに いい 影響を あたえるよ。" },
+    { name:"赤い空歩く人", key:"空間・目覚め・探求", text:"空を 歩く 人の 紋章。探求心と 目覚めの 力。いつも 新しい 景色を 見に いくよ。" },
+    { name:"白い魔法使い", key:"永遠・受け容れる・魔法", text:"魔法使いの 紋章。受け容れる 力と、人を 魅了する 魅力が あるよ。" },
+    { name:"青い鷲", key:"洞察・視野・精神", text:"鷲の 紋章。高い ところから 全体を 見わたす 洞察力が あるよ。" },
+    { name:"黄色い戦士", key:"知性・挑戦・大胆", text:"戦士の 紋章。知性と 大胆さで 挑戦する 勇気の 持ち主。" },
+    { name:"赤い地球", key:"共時・導き・舵取り", text:"地球の 紋章。ちょうどいい タイミングで ものごとが 出会う、共時性の 力が あるよ。" },
+    { name:"白い鏡", key:"映す・真実・秩序", text:"鏡の 紋章。真実を 映し、物事を ととのえる 力が あるよ。" },
+    { name:"青い嵐", key:"変容・エネルギー・再生", text:"嵐の 紋章。エネルギーを まとめて、大きく 生まれ変わる 力が あるよ。" },
+    { name:"黄色い太陽", key:"宇宙・火・命", text:"太陽の 紋章。あたたかさと 生命力の 源。包みこむ 大きな 愛を もつよ。" }
+  ];
+  var UW_MAYA_TONES = ["", "磁気（引きつける・目的）","月（安定させる・挑戦）","電気（結びつける・奉仕）","自己存在（測る・形）","倍音（指揮する・輝き）","律動（釣り合わせる・平等）","共振（奮い立たせる・調律）","銀河（型どる・調和）","太陽（実現する・意図）","惑星（生み出す・完成）","スペクトル（解き放つ・解放）","水晶（広く行き渡らせる・協力）","宇宙（超える・今ここ）"];
+
+  /* --- アステカ暦（トナルポワリ） 20の日名 --- */
+  var UW_AZTEC = [
+    { n:"Cipactli", jp:"ワニ", god:"トナカテクトリ", dir:"東", key:"始まり・豊かさ", text:"はじまりの 日。恵みと 豊かさに つながる 力があるよ。" },
+    { n:"Ehēcatl", jp:"風", god:"ケツァルコアトル", dir:"北", key:"風・息吹", text:"風の 日。息吹と ことばの 力。自由な 発想を 運んでくるよ。" },
+    { n:"Calli", jp:"家", god:"テペヨロトル", dir:"西", key:"家・休息", text:"家の 日。心と 体の よりどころ。休息を 大事にするよ。" },
+    { n:"Cuetzpalin", jp:"トカゲ", god:"ウェウェコヨトル", dir:"南", key:"変化・機転", text:"トカゲの 日。すばやい 機転と 変化への 対応力が あるよ。" },
+    { n:"Cōātl", jp:"ヘビ", god:"チャルチウトリクエ", dir:"東", key:"生命力・直感", text:"ヘビの 日。生命力と 直感の 象徴。しなやかに 進むよ。" },
+    { n:"Miquiztli", jp:"死", god:"テスカトリポカ", dir:"北", key:"終わりと再生", text:"終わりの 日。手放すことで 新しい ものが 生まれるよ。" },
+    { n:"Mazātl", jp:"シカ", god:"トラロック", dir:"西", key:"雨・優しさ", text:"シカの 日。雨の 神の 日で、やさしさと 恵みを もたらすよ。" },
+    { n:"Tōchtli", jp:"ウサギ", god:"マヤウェル", dir:"南", key:"豊穣・お酒", text:"ウサギの 日。豊かさと 楽しみの 象徴。心おどる ことが 起きやすいよ。" },
+    { n:"Ātl", jp:"水", god:"シウテクツィウトリ", dir:"東", key:"水・清め", text:"水の 日。清めと 流れの 日。気持ちを リセットするのに よい日だよ。" },
+    { n:"Itzcuīntli", jp:"イヌ", god:"ミクトランテクツィウトリ", dir:"北", key:"導き・忠誠", text:"犬の 日。導きと 忠誠の 象徴。信頼できる 相棒を もてるよ。" },
+    { n:"Ozomahtli", jp:"サル", god:"ショチピリ", dir:"西", key:"芸術・遊び", text:"サルの 日。遊びと 芸術の 日。楽しみながら 才能を のばすよ。" },
+    { n:"Malīnalli", jp:"草", god:"パテカトル", dir:"南", key:"粘り・再生", text:"草の 日。倒れても また 起き上がる 粘り強さの 日だよ。" },
+    { n:"Ācatl", jp:"葦", god:"トナティウ", dir:"東", key:"名誉・高い志", text:"葦の 日。高い 志と 名誉の 日。目標を 高く かかげるよ。" },
+    { n:"Ocēlōtl", jp:"ジャガー", god:"トラソルテオトル", dir:"北", key:"勇気・力", text:"ジャガーの 日。勇気と 力の 日。大胆に 一歩 ふみ出せるよ。" },
+    { n:"Cuāuhtli", jp:"ワシ", god:"シペ・トテック", dir:"西", key:"戦士・再生", text:"ワシの 日。戦士の 心と 再生の 力。遠くを 見わたして 進むよ。" },
+    { n:"Cōzcacuāuhtli", jp:"ハゲワシ", god:"イツパパロトル", dir:"南", key:"潔さ・祖先", text:"ハゲワシの 日。潔さと 祖先の 知恵の 日。まっすぐな 心を 大切に。" },
+    { n:"Ōlīn", jp:"動き（地震）", god:"ショロトル", dir:"東", key:"転機・変化", text:"動きの 日。変化の 訪れを 告げる 日。変化を 歓迎すると 道が ひらけるよ。" },
+    { n:"Tecpatl", jp:"フリント（石の刃）", god:"チャルチウトトリン", dir:"北", key:"刃・決断", text:"石の 刃の 日。決断と 切りひらく 力の 日だよ。" },
+    { n:"Quiyahuitl", jp:"雨", god:"チャンティコ", dir:"西", key:"嵐・激情", text:"雨の 日。嵐と 恵みの 両方を もたらす 日。感情の エネルギーを 活かすよ。" },
+    { n:"Xōchitl", jp:"花", god:"ショチケツァル", dir:"南", key:"花・愛・美", text:"花の 日。愛と 美の 日。心うつくしい ことが 起きやすいよ。" }
+  ];
+
+  /* --- ネイティブアメリカン・トーテムアニマル（薬の輪） --- */
+  var UW_NATIVE = [
+    { name:"ガチョウ（雪の雁）", en:"Goose", from:[12,22], to:[1,19], moon:"再生の月", elem:"風", plant:"シラカバ", stone:"水晶", clan:"カメの一族", color:"白・銀", text:"年末年始の 生まれは 計画的で 粘り強い 人。落ち着いて ゴールへ 向かう 力が あるよ。" },
+    { name:"カワウソ", en:"Otter", from:[1,20], to:[2,18], moon:"休息と浄めの月", elem:"風", plant:"ポプラ", stone:"銀", clan:"チョウの一族", color:"銀", text:"カワウソの 生まれは 遊び心と 好奇心の 持ち主。明るく 人なつっこく、自由な 発想が 光るよ。" },
+    { name:"オオカミ", en:"Wolf", from:[2,19], to:[3,20], moon:"大いなる風の月", elem:"風と水", plant:"オオバコ", stone:"ターコイズ", clan:"カエルの一族", color:"青・緑", text:"オオカミの 生まれは 情に あつく 直感が 鋭い。仲間を 大切にし、まっすぐな 愛を 向けるよ。" },
+    { name:"タカ（ハヤブサ）", en:"Falcon", from:[3,21], to:[4,19], moon:"芽吹きの月", elem:"火", plant:"タンポポ", stone:"ファイアオパール", clan:"雷鳥の一族", color:"黄・緑", text:"タカの 生まれは リーダー気質で 決断が はやい。高い ところから 見わたし、みんなを みちびくよ。" },
+    { name:"ビーバー", en:"Beaver", from:[4,20], to:[5,20], moon:"カエルが戻る月", elem:"火と風", plant:"ブルーカマス", stone:"クリソコラ", clan:"カメの一族", color:"青・黄", text:"ビーバーの 生まれは 計画的で 実行力が ある。コツコツ 仕上げる 職人気質だよ。" },
+    { name:"シカ", en:"Deer", from:[5,21], to:[6,20], moon:"トウモロコシまきの月", elem:"地と火", plant:"ノコギリソウ", stone:"モスアゲート", clan:"チョウの一族", color:"黄・青", text:"シカの 生まれは 気配り上手で 社交的。人を 笑顔に するのが 得意だよ。" },
+    { name:"キツツキ", en:"Woodpecker", from:[6,21], to:[7,22], moon:"強い太陽の月", elem:"水", plant:"ワイルドローズ", stone:"カーネリアン", clan:"カエルの一族", color:"ピンク", text:"キツツキの 生まれは 情熱的で 思いやりが 深い。細やかな 気づきで 人を 支えるよ。" },
+    { name:"サケ", en:"Salmon", from:[7,23], to:[8,22], moon:"実りのベリーの月", elem:"水と火", plant:"ラズベリー", stone:"ガーネット", clan:"雷鳥の一族", color:"赤", text:"サケの 生まれは 情熱的で 目標に まっすぐ。決めた ことを やりとげる 意志が 強いよ。" },
+    { name:"クマ", en:"Bear", from:[8,23], to:[9,22], moon:"収穫の月", elem:"水と地", plant:"スミレ", stone:"アメジスト", clan:"カメの一族", color:"茶・紫", text:"クマの 生まれは 実直で 頼もしい。分析力があり、困った ときに 力を かしてくれるよ。" },
+    { name:"ワタリガラス", en:"Raven", from:[9,23], to:[10,23], moon:"鳥が渡る月", elem:"地と風", plant:"モウズイカ", stone:"ジャスパー", clan:"チョウの一族", color:"青・茶", text:"ワタリガラスの 生まれは 頭が よくて 社交的。バランス感覚があり、人との 縁を うまく つむぐよ。" },
+    { name:"ヘビ", en:"Snake", from:[10,24], to:[11,21], moon:"凍てつく月", elem:"地と水", plant:"アザミ", stone:"マラカイト", clan:"カエルの一族", color:"紫・橙", text:"ヘビの 生まれは 神秘的で 直感力が 強い。変化に 柔軟で、物事の 奥を 見ぬくよ。" },
+    { name:"フクロウ", en:"Owl", from:[11,22], to:[12,21], moon:"長き雪の月", elem:"地と火", plant:"トウヒ", stone:"黒曜石", clan:"雷鳥の一族", color:"金・黒", text:"フクロウの 生まれは 知恵と 洞察の 人。自由を 愛し、新しい 知識を 追いかけるよ。" }
+  ];
+
+  /* --- ハワイ（アウマクア風ガイド・月ごと12の自然の霊） --- */
+  var UW_HAWAII = [
+    { name:"ホヌ", jp:"Honu・ウミガメ", key:"ゆっくり、自分のペース", text:"ホヌは 長生きの 象徴。あわてず マイペースに 進むと、海のように 広い 心で 道が ひらけるよ。" },
+    { name:"プエオ", jp:"Pueo・コミミズク", key:"見えないものを見通す", text:"夜明けと ともに 飛ぶ プエオ。静かな 夜に 灯る 知恵が、見えない ものを 見せて くれるよ。" },
+    { name:"マノ", jp:"Manō・サメ", key:"力と守り", text:"海の 守り手 マノ。進むべき 道を 迷わない 力と、大切な ものを 守る 強さを くれるよ。" },
+    { name:"コホラ", jp:"Koholā・クジラ", key:"大きな夢を歌う", text:"遠くまで 旅する コホラ。大きな 夢を 歌うように 描き、遠くへ 踏み出す 勇気を くれるよ。" },
+    { name:"ナイア", jp:"Naiʻa・イルカ", key:"遊び心と仲間", text:"イルカの ように 賢く なかよし。喜びを 分かち合う ほど、いい 流れが 生まれるよ。" },
+    { name:"ヘエ", jp:"Heʻe・タコ", key:"しなやかに道を探す", text:"いくつもの 手で 器用に 道を さぐる ヘエ。臨機応変に かわしながら 進むのが 得意だよ。" },
+    { name:"イーワ", jp:"ʻIwa・グンカンドリ", key:"自由に高く舞う", text:"海の 風に のって 飛ぶ イーワ。自由で 高い 視点を もち、遠くを 見わたして 進むよ。" },
+    { name:"ネネ", jp:"Nēnē・ハワイガン", key:"故郷と家族を大切に", text:"山へ 帰る ネネ。故郷と 家族を 大切にし、一歩ずつ しっかり 歩むよ。" },
+    { name:"ヒヒマヌ", jp:"Hīhīmanu・エイ", key:"流れに身をまかせる", text:"大きな 翼で 海を 泳ぐ エイ。力まず 流れに のる ことで、広い 世界へ つながるよ。" },
+    { name:"イオ", jp:"ʻIo・ハワイアン・ホーク", key:"遠くを見る目", text:"空を 見わたす イオ。遠くを 見る 目と、正しい ことを 見極める 心を くれるよ。" },
+    { name:"オペアペア", jp:"ʻŌpeʻapeʻa・コウモリ", key:"夕暮れに飛ぶ小さな翼", text:"ハワイだけに すむ 小さな コウモリ。夕暮れに 飛び立ち、自分だけの 道を 見つける 力が あるよ。" },
+    { name:"アウクウ", jp:"ʻAukuʻu・ゴイサギ", key:"夜の水辺を見守る", text:"夜の 水辺に 立つ アウクウ。静かに 見守り、ちょうどいい ときに 動く 賢さを くれるよ。" }
+  ];
+
+  /* --- 西アフリカ・イファ（ヨルバの知恵風ガイド・16の主オドゥ） --- */
+    var UW_IFA = [
+    { name:"Ogbe（オグベ）", theme:"光・はじまり・柱", yoruba:"Ìwà lẹwà", jp:"品性こそ 美。", msg:"見た目より、その人の 行いや 心が いちばんの 美しさ。まっすぐな 心で いると 光が さすよ。" },
+    { name:"Oyeku（オイェク）", theme:"夜・移ろい・深さ", yoruba:"Bí a ò kú, ìṣe ò tán", jp:"命あるかぎり、成すことは 尽きない。", msg:"まだ 終わらない。生きている かぎり 新しい ことは 始められるよ。" },
+    { name:"Iwori（イウォリ）", theme:"内面・見えないもの", yoruba:"Adìẹ máa rí làágùn ìyẹ́ kò jẹ́ ká mọ̀", jp:"表に見えるものが すべてではない。", msg:"見える ところだけが 真実では ないよ。奥を見て あげて。" },
+    { name:"Odi（オディ）", theme:"結ぶ・守る・形", yoruba:"Igi kan kì í dá igbó ṣe", jp:"一本の木では 森にならない。", msg:"一人では できないことも、仲間となら できる。つながりを 大切に。" },
+    { name:"Irosun（イロスン）", theme:"祖先・記憶・受け継ぎ", yoruba:"Òwú tí ìyá bá gbọ̀n ni ọmọ yóò ran", jp:"母がふくらませた綿を 娘が紡ぐ。", msg:"あなたの したことは、だれかが 受け継いで いるよ。次の 人へ 手わたそう。" },
+    { name:"Owonrin（オウォンリン）", theme:"移り変わり・風", yoruba:"Díẹ̀ díẹ̀ nimú ẹlẹ́dẹ̀ẹ́ fi ń wọgbà", jp:"ブタの鼻も 少しずつ 庭に 入ってくる。", msg:"小さな ことから 少しずつ。ちいさな 変化を あなどらないで。" },
+    { name:"Obara（オバラ）", theme:"豊かさ・喜び・栄光", yoruba:"Ẹni òjò pa, tí àrá kò pa, kó máa dúpẹ́", jp:"雨に打たれても 雷に打たれなかったら 感謝。", msg:"大変な ことが あっても、まだ いい ところが ある。感謝の 気持ちを わすれずに。" },
+    { name:"Okanran（オカンラン）", theme:"火・火花・はじまり", yoruba:"Àtẹ́lẹwọ́ ẹni kì í tan ni'jẹ", jp:"自分の手のひらは 自分を 欺かない。", msg:"自分の 努力は 自分を うらぎらないよ。自分の 手で つくっていこう。" },
+    { name:"Ogunda（オグンダ）", theme:"鉄・刃・道を開く", yoruba:"Tó bá kù díẹ̀ kí ọmọ olóore jìn sí kòtò, mànàmáná á ṣiṣẹ́ ìmọ́lẹ̀ fún un", jp:"善き人には、闇の 中でも 稲妻が 道を 照らす。", msg:"やさしく したことは むだに ならない。困った ときは 助けが 入るよ。" },
+    { name:"Osa（オサ）", theme:"波・流れ・変化", yoruba:"A kò lè tìtorí pé omi pá ẹnìkan lórí, kí a má mu omi mọ́", jp:"水が 喉に つかえたからと いって、水を 飲むのを やめはしない。", msg:"失敗が あった からって、全部を やめる ことは ない。もういちど 試して みて。" },
+    { name:"Ika（イカ）", theme:"曲がり道・知恵", yoruba:"À ń pe gbẹ́nàgbẹ́nà ẹyẹ àkókó ń yọjú", jp:"彫り手を 呼んだら キツツキが 顔を 出した。", msg:"思い上がりは 禁物。自分を 大きく 見すぎず、目の前の ことを 丁寧に。" },
+    { name:"Oturupon（オトゥルポン）", theme:"癒し・耐える・礎", yoruba:"Bí a bá ro dídùn ifọ́n á ó yọ̀ra déegun", jp:"気持ちよさに 任せて 掻けば 骨まで 掻いてしまう。", msg:"楽な 方ばかり 選ぶと あとで 困る。ほどほどを わきまえて。" },
+    { name:"Otura（オトゥラ）", theme:"軽やかさ・祝福", yoruba:"Ẹní bá da omi síwájú, á tẹ ilẹ̀ tútù", jp:"水を まいた 先は 湿った 土を 踏める。", msg:"まいた 種は かならず 芽生える。今日の ちいさな 行いが 明日の 涼しい 木かげに。" },
+    { name:"Irete（イレテ）", theme:"忍耐・支え", yoruba:"Ìgbín ò lè sáré bí ajá; ìyẹn ò ní kó máà de ibi tó ń lọ", jp:"カタツムリは 犬ほど 速くないが、行く先には 着く。", msg:"ゆっくりでも いい。自分の ペースで 進めば ちゃんと たどり着くよ。" },
+    { name:"Ose（オセ）", theme:"恵み・甘さ・母性", yoruba:"Ẹni tí kò tíì kúrò láyé, kò lè mọ irú ẹni tí òun yó dà", jp:"生きている かぎり、人は 何に なるか わからない。", msg:"これから どう なるかは わからない。だから 希望を 持っていいよ。" },
+    { name:"Ofun（オフン）", theme:"白・清め・終わりと始まり", yoruba:"Nínú òfíì, nínú ọ̀láà ni ọmọ páńdọ̀rọ̀ ń dàgbà", jp:"ソーセージの木の 実は、揺さぶられながら 熟す。", msg:"揺さぶられる 時期は、実る ための 時期。あきらめなければ 実るよ。" }
+  ];
+
+  /* =========================================================
+     🌍 世界のうらない：計算パーツ
+     ========================================================= */
+  function uwR(main, sub, rows, text, more){
+    return { main: main || "", sub: sub || "", rows: rows || [], text: text || "", more: more || "" };
+  }
+  function uwYM(m, d){ return m + "/" + d; }
+  function uwInRanges(m, d, ranges){
+    var i, r, v = m * 100 + d;
+    for(i = 0; i < ranges.length; i++){
+      r = ranges[i];
+      var a = r[0] * 100 + r[1], b = r[2] * 100 + r[3];
+      if(a <= b){ if(v >= a && v <= b) return true; }
+      else { if(v >= a || v <= b) return true; }
+    }
+    return false;
+  }
+  function uwRangesText(ranges){
+    var out = [];
+    for(var i = 0; i < ranges.length; i++){ out.push(uwYM(ranges[i][0], ranges[i][1]) + "〜" + uwYM(ranges[i][2], ranges[i][3])); }
+    return out.join(" ・ ");
+  }
+
+  /* --- 1. 動物占い --- */
+  function uwCalcAnimal(b){
+    var gi = ganzhiIndex(b.y, b.m, b.d);
+    var n = gi + 1;
+    var gzName = KAN.charAt(gi % 10) + SHI.charAt(gi % 12);
+    var gzYomi = KAN_YOMI[gi % 10] + "・" + SHI_ANIMAL[gi % 12];
+    var color = UW_DB_COLORS[(n - 1) % 10];
+    var entry = UW_DB60[n - 1];
+    var an = UW_DB_ANIMALS[entry[0]];
+    var phrase = entry[1];
+    var main = n + "番 " + color + "の" + an.name;
+    var sub = gzName + "（六十干支 " + n + "番）・ キャッチフレーズ『" + phrase + "』";
+    var rows = [
+      ["日柱（干支）", gzName + "（" + gzYomi + "）"],
+      ["キャラ番号", n + "番 ／ 60"],
+      ["動物", an.name + "（" + an.theme + "）"],
+      ["カラー", color + "：" + UW_DB_COLOR_MEAN[color]],
+      ["キャッチフレーズ", phrase]
+    ];
+    var text = an.text + " カラーは " + color + "（" + UW_DB_COLOR_MEAN[color] + "）で、あなたの 魅力に 色どりを そえて いるよ。";
+    var more = "※ 動物占いは 生まれた日の 干支（六十干支＝日柱）を 12の 動物と 10の 色に あてはめた 日本の 個性心理学。日付が 替わる時刻は 23時説・0時説が あるけれど、ここでは 0時で 数えています。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 2. 花個紋 --- */
+  function uwCalcHana(b){
+    var f = uwHanaOf(b.m, b.d);
+    var main = f;
+    var sub = b.m + "月" + b.d + "日の 誕生花（代表） ・ 『" + f + "紋』";
+    var rows = [
+      ["誕生日", b.m + "月" + b.d + "日"],
+      ["誕生花", f],
+      ["花個紋ふうの 紋", "『" + f + "紋』"],
+      ["季節", ({12:"冬",1:"冬",2:"冬",3:"春",4:"春",5:"春",6:"梅雨〜初夏",7:"夏",8:"夏",9:"秋",10:"秋",11:"秋"})[b.m] || ""]
+    ];
+    var text = "「" + f + "」は " + b.m + "月" + b.d + "日 うまれの 人を 象徴する 誕生花。花言葉は ひとつに 決まっている ものではなく、贈る人・育てる人に よって 少しずつ ちがって 見えるよ。";
+    var more = "※ 花個紋（はなこもん）は 誕生花に 紋を あてる 日本の 文化。ここでは 365日（うるう年は366日）の 誕生花ガイドから 代表の 花を ひとつ えらんで 表示する ミニ表示だよ（花言葉は 付けていません）。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 3. 0学 --- */
+  function uwCalcZerogaku(b){
+    var unmei = uwMod(3 + uwDayNum(b.y, b.m, b.d) - uwDayNum(1985, 9, 24) - 1, 60) + 1;
+    var band = Math.floor((unmei - 1) / 10);
+    var even = (b.y % 2 === 0);
+    var starName = even ? UW_ZG_BAND[band].even : UW_ZG_BAND[band].odd;
+    var zero = UW_ZG_BAND[band].name;
+    var st = UW_ZG_STARS[starName];
+    var zIdx = uwMod(b.y - 4, 12);
+    var zName = UW_ZG_ZODIAC[zIdx];
+    var main = starName + "（" + st.yomi + "）";
+    var sub = "0星 " + zero + " ・ 運命数 " + unmei + " ・ " + (even ? "偶数年生まれ（陽）" : "奇数年生まれ（陰）");
+    var rows = [
+      ["運命数", unmei + "（" + zero + "の帯）"],
+      ["0星", zero],
+      ["支配星", starName + "（" + st.yomi + "）"],
+      ["生まれ年", b.y + "年（" + (even ? "偶数＝陽" : "奇数＝陰") + "）"],
+      ["0学星座", zName + "（" + SHI.charAt(zIdx) + "年）"]
+    ];
+    var text = st.text + "（" + st.type + "）";
+    var more = "※ 0学の 運命数は 『生まれ年×生まれ月の 交差数＋生まれた日』（60を こえたら 60を 引く）。ここでは 公開されている 計算例（1985年9月24日＝3、1985年9月21日＝60）を 基準に、同じ 60日周期で 求めています。1〜2月生まれの 年の 区切りは 流派で あつかいが 分かれる ことが あります。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 4. 風水・本命卦 --- */
+  function uwKuaNum(y, m, d, gender){
+    var yy = y;
+    if(m < 2 || (m === 2 && d < 4)) yy = y - 1;
+    var r = yy % 9; if(r === 0) r = 9;
+    var k;
+    if(gender === "m"){ k = 11 - r; if(k > 9) k -= 9; if(k === 5) k = 2; }
+    else { k = r + 4; if(k > 9) k -= 9; if(k === 5) k = 8; }
+    return { k: k, year: yy };
+  }
+  function uwKuaLine(k){ var q = UW_KUA[k]; return k + " " + q.kanji + "命（" + q.yomi + "）・" + q.group; }
+  function uwKuaDirs(k){ var q = UW_KUA[k]; return "生気 " + q.sei + " ／ 天医 " + q.ten + " ／ 延年 " + q.en + " ／ 伏位 " + q.fuku; }
+  function uwCalcFengshui(b){
+    var g = b.gender === "m" ? "m" : (b.gender === "f" ? "f" : "");
+    if(!g){
+      var kf = uwKuaNum(b.y, b.m, b.d, "f"), km = uwKuaNum(b.y, b.m, b.d, "m");
+      var qf = UW_KUA[kf.k], qm = UW_KUA[km.k];
+      var main = "女性：" + kf.k + " " + qf.kanji + "命（" + qf.yomi + "） ／ 男性：" + km.k + " " + qm.kanji + "命（" + qm.yomi + "）";
+      var sub = "性別を えらぶと ひとつに 決まるよ（いまは 両方 表示）";
+      var rows = [
+        ["生まれ年（立春）", kf.year + "年"],
+        ["女性の本命卦", uwKuaLine(kf.k)],
+        ["女性の吉方 4つ", uwKuaDirs(kf.k)],
+        ["女性のカラー", qf.gogyo + " ・ " + qf.color],
+        ["男性の本命卦", uwKuaLine(km.k)],
+        ["男性の吉方 4つ", uwKuaDirs(km.k)],
+        ["男性のカラー", qm.gogyo + " ・ " + qm.color]
+      ];
+      var text = "本命卦は 生まれた年と 性別で 決まる 風水の 基本。吉方は " + "「生気・天医・延年・伏位」の 4つ。";
+      var more = "※ 八宅風水の 本命卦。生まれ年は 立春（2月4日ごろ）で 切りかえ、それより 前の 生まれは 前年で 計算しています。余りが 5に なったときは 男性は 坤、女性は 艮（女性の5を 坤とする 流派も あります）。";
+      return uwR(main, sub, rows, text, more);
+    }
+    var kres = uwKuaNum(b.y, b.m, b.d, g);
+    var k = kres.k, q = UW_KUA[k];
+    var main = k + " " + q.kanji + "命（" + q.yomi + "）";
+    var sub = q.group + " ・ " + q.gogyo + "の 気 ・ " + (g === "f" ? "女性" : "男性") + " ・ 立春で " + kres.year + "年";
+    var rows = [
+      ["本命卦", uwKuaLine(k)],
+      ["グループ", q.group + "（吉方は " + (q.group === "東四命" ? "北・南・東・南東" : "北東・西・北西・南西") + "）"],
+      ["吉方 4つ", uwKuaDirs(k)],
+      ["五行・ラッキーカラー", q.gogyo + " ・ " + q.color],
+      ["ラッキーナンバー", String(k)],
+      ["生まれ年（立春）", kres.year + "年"]
+    ];
+    var text = q.text;
+    var more = "※ 八宅風水の 本命卦。生まれ年は 立春（2月4日ごろ）で 切りかえ、それより 前の 生まれは 前年で 計算。余りが 5に なったときは 男性は 坤、女性は 艮 に します（女性の5を 坤とする 流派も あります）。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 5. インド占星術（ナクシャトラ） --- */
+  function uwMoonLon(jd){
+    var T = (jd - 2451545.0) / 36525.0;
+    var Lp = 218.3164477 + 481267.88123421 * T - 0.0015786 * T * T;
+    var D = 297.8501921 + 445267.1114034 * T - 0.0018819 * T * T;
+    var M = 357.5291092 + 35999.0502909 * T - 0.0001536 * T * T;
+    var Mp = 134.9633964 + 477198.8675055 * T + 0.0087414 * T * T;
+    var F = 93.2720950 + 483202.0175233 * T - 0.0036539 * T * T;
+    var terms = [
+      [6288774,0,0,1,0],[1274027,2,0,-1,0],[658314,2,0,0,0],[213618,0,0,2,0],
+      [-185116,0,1,0,0],[-114332,0,0,0,2],[58793,2,0,-2,0],[57066,2,-1,-1,0],
+      [53322,2,0,1,0],[45758,2,-1,0,0],[-40923,0,1,-1,0],[-34720,1,0,0,0],
+      [-30383,0,1,1,0],[15327,2,0,0,-2],[-12528,0,0,1,2],[10980,0,0,1,-2],
+      [10675,4,0,-1,0],[10034,0,0,3,0],[8548,4,0,-2,0],[-7888,2,1,-1,0],
+      [-6766,2,1,0,0],[-5163,1,0,-1,0],[4987,1,1,0,0],[4036,2,-1,1,0],
+      [3994,2,0,2,0],[3861,4,0,0,0],[3665,2,0,-3,0],[-2689,0,1,-2,0],
+      [-2602,2,0,-1,2],[-2390,2,-1,-2,0],[-2348,1,0,1,0],[2236,2,-2,0,0]
+    ];
+    var RAD = Math.PI / 180, s = 0, i, t;
+    for(i = 0; i < terms.length; i++){
+      t = terms[i];
+      s += t[0] * Math.sin((t[1] * D + t[2] * M + t[3] * Mp + t[4] * F) * RAD);
+    }
+    return uwMod(Lp + s / 1000000, 360);
+  }
+  function uwCalcIndian(b){
+    var hasH = (b.hh !== "" && b.hh !== null && b.hh !== undefined && isFinite(Number(b.hh)));
+    var hour = hasH ? Number(b.hh) : 12;
+    var jd = uwDayNum(b.y, b.m, b.d) + 2440587.5 + (hour - 9) / 24;
+    var lon = uwMoonLon(jd);
+    var ayan = 23.8571 + 0.013969 * (b.y - 2000);
+    var sid = uwMod(lon - ayan, 360);
+    var nakSpan = 360 / 27, padaSpan = nakSpan / 4;
+    var ni = Math.floor(sid / nakSpan);
+    if(ni > 26) ni = 26;
+    var pada = Math.floor((sid - ni * nakSpan) / padaSpan) + 1;
+    if(pada > 4) pada = 4;
+    var rashi = Math.floor(sid / 30) % 12;
+    var nk = UW_NAK[ni];
+    var main = nk[0] + "（第" + (ni + 1) + "宿・パダ" + pada + "）";
+    var sub = "月の星座（ラシ）：" + UW_RASHI[rashi] + " ・ 主治星：" + nk[1];
+    var rows = [
+      ["ナクシャトラ", nk[0] + "（" + (ni + 1) + " / 27）"],
+      ["パダ", pada + " / 4"],
+      ["月の黄経（恒星）", sid.toFixed(2) + "°"],
+      ["月の星座", UW_RASHI[rashi]],
+      ["主治星", nk[1]],
+      ["計算時刻", hasH ? (uwPad2(hour) + ":00（日本時間）") : "12:00（正午・時刻未入力の 目安）"]
+    ];
+    var text = "「" + nk[0] + "」は " + nk[2] + " の 宿。月が 生まれた瞬間に いた 宿が、心の クセや 感情の 流れを 表すと いわれているよ。";
+    var more = "※ インド占星術（ヴェーダ占星術）は 月の 位置で 宿を 決めます。月は 1日に 約13° 動くので、出生時刻が わかると ぐっと 正確に。ここでは ラヒリの アヤナムサで 恒星の 位置に 直し、簡易な 月の 位置計算（誤差 0.1〜0.3° ほど）で 出しています。宿の 境い目に 近い日は 1つ ずれる ことが あります。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 6. タイの曜日占い --- */
+  function uwCalcThai(b){
+    var dow = uwWeekday(b.y, b.m, b.d);
+    var t = UW_THAI[dow];
+    var main = t.day + " ・ " + t.color;
+    var sub = "守護仏：" + t.buddha;
+    var rows = [
+      ["曜日", t.day + "（" + t.thai + "）"],
+      ["曜日の色", t.color + "（" + t.colorTh + "）"],
+      ["守護仏", t.buddha],
+      ["キーワード", t.key]
+    ];
+    var more = "※ タイでは 「生まれた 曜日の 色」が その人の シンボルカラー（月曜＝黄、火曜＝桃、水曜＝緑、木曜＝橙、金曜＝青、土曜＝紫、日曜＝赤）。水曜は 昼と夜で 守護仏が 分かれる 流れも あります。";
+    return uwR(main, sub, rows, t.text, more);
+  }
+
+  /* --- 7. チベット占星術（メワ） --- */
+  function uwCalcTibet(b){
+    var mw = 1 + uwMod(1999 - b.y, 9);
+    var dt = UW_MEWA[mw - 1];
+    var curYear = (new Date()).getFullYear();
+    var curMw = 1 + uwMod(1999 - curYear, 9);
+    var main = mw + " " + dt.color + "（メワ " + mw + "）";
+    var sub = "エレメント：" + dt.elem + " ・ 方位：" + dt.dir + " ・ " + dt.key;
+    var rows = [
+      ["生まれ年のメワ", dt.n + " " + dt.color + "（" + dt.elem + "・" + dt.dir + "）"],
+      ["色・元素・方位", dt.color + " ／ " + dt.elem + " ／ " + dt.dir],
+      ["キーワード", dt.key],
+      ["今年（" + curYear + "年）のメワ", curMw + " " + UW_MEWA[curMw - 1].color]
+    ];
+    var text = dt.text;
+    var more = "※ メワは 毎年 1つずつ 減って 1〜9を 回ります（1990・1999・2008・2017・2026年が 1白）。チベットの 年は ロサル（2〜3月）に 替わるので、1〜2月生まれは 前年で 見るのが しきたり。ここでは 西暦年で 計算する 簡易版です。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 8. バリ暦（ウク） --- */
+  function uwCalcBali(b){
+    var day = uwMod(uwJDN(b.y, b.m, b.d) - 2440976, 210);
+    var wi = Math.floor(day / 7);
+    var w = UW_WUKU[wi];
+    var dow = day % 7;
+    var main = "ウク・" + w[1] + "（" + w[0] + "）";
+    var sub = "パウコン暦 210日周期の " + (wi + 1) + "番目のウク ・ " + UW_SAPTA[dow];
+    var rows = [
+      ["ウク", w[1] + "（" + w[0] + "）"],
+      ["守護神", w[2]],
+      ["ウクの 性質", w[3]],
+      ["曜日（サプタワラ）", UW_SAPTA[dow]],
+      ["210日中", (day + 1) + " 日目 ／ 210"]
+    ];
+    var text = "ウク・" + w[1] + " の 生まれは " + w[3] + "。";
+    var more = "※ バリの パウコン暦は 210日で 一巡する 暦で、7日ごとに 30の ウク（Wuku）が めぐります。基準日は 2020年7月5日（ウク・シンタの 日曜日）。ウクの 性質は 伝承によって 言い回しが さまざまなので、よく 紹介される 傾向を 短く まとめました。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 9. 西洋占星術（太陽星座） --- */
+  function uwSunSign(m, d){
+    var v = m * 100 + d, i, s;
+    for(i = 0; i < UW_WEST.length; i++){
+      s = UW_WEST[i];
+      var a = s.from[0] * 100 + s.from[1], z = s.to[0] * 100 + s.to[1];
+      if(a <= z){ if(v >= a && v <= z) return s; }
+      else { if(v >= a || v <= z) return s; }
+    }
+    return UW_WEST[0];
+  }
+  function uwCalcWestern(b){
+    var s = uwSunSign(b.m, b.d);
+    var elemMean = { "火":"情熱・行動", "地":"現実・安定", "風":"知性・交流", "水":"感情・共感" };
+    var qualMean = { "活動宮":"はじめる", "不動宮":"つづける", "柔軟宮":"かえる" };
+    var main = s.name + "（" + s.en + "）";
+    var sub = s.elem + "の サイン ・ " + s.qual + " ・ 守護星 " + s.ruler;
+    var rows = [
+      ["太陽星座", s.name + "（" + s.en + "）"],
+      ["エレメント", s.elem + "（" + elemMean[s.elem] + "）"],
+      ["クオリティ", s.qual + "（" + qualMean[s.qual] + "）"],
+      ["守護星", s.ruler],
+      ["キーワード", s.key]
+    ];
+    var more = "※ これは 太陽星座（生まれた日の 太陽の位置）。月星座・上昇星座（アセンダント）は 出生時刻と 出生地が 必要なので、ここでは 出しません。境い目の日は 生まれた 年によって 1日 ずれる ことが あります。";
+    return uwR(main, sub, rows, s.text, more);
+  }
+
+  /* --- 10. 数秘術 --- */
+  function uwDigitSum(n){ var s = 0; while(n > 0){ s += n % 10; n = Math.floor(n / 10); } return s; }
+  function uwCalcNumerology(b){
+    var str = String(b.y) + uwPad2(b.m) + uwPad2(b.d);
+    var sum = 0, i;
+    for(i = 0; i < str.length; i++) sum += Number(str.charAt(i));
+    var steps = [String(sum)];
+    var n = sum;
+    while(n > 9 && n !== 11 && n !== 22 && n !== 33){
+      n = uwDigitSum(n);
+      steps.push(String(n));
+    }
+    var d = UW_NUM[n];
+    var main = "ライフパスナンバー " + n + "（" + d.name + "）";
+    var sub = "生年月日の 数字を 足して 1けたに 還元";
+    var rows = [
+      ["生年月日", b.y + "年" + b.m + "月" + b.d + "日"],
+      ["数字の合計", String(sum)],
+      ["還元", steps.join(" → ")],
+      ["ライフパスナンバー", n + "（" + d.name + "）"]
+    ];
+    var more = "※ 生年月日の 8けたの 数字を ぜんぶ 足して、1けたに なるまで 足します。11・22・33 は 『マスターナンバー』として そのまま 残す 流派も あります（ここは その方式）。";
+    return uwR(main, sub, rows, d.text, more);
+  }
+
+  /* --- 11. ケルト樹木占い --- */
+  function uwPickRange(list, m, d){
+    for(var i = 0; i < list.length; i++){
+      if(uwInRanges(m, d, [[list[i].from[0], list[i].from[1], list[i].to[0], list[i].to[1]]])) return list[i];
+    }
+    return list[0];
+  }
+  function uwCalcCeltic(b){
+    var t = uwPickRange(UW_CELTIC, b.m, b.d);
+    var main = t.name + "（" + t.en + "）";
+    var sub = "オガム文字 " + t.ogham + " ・ " + uwYM(t.from[0], t.from[1]) + "〜" + uwYM(t.to[0], t.to[1]);
+    var rows = [
+      ["守護の木", t.name + "（" + t.en + "）"],
+      ["オガム文字", t.ogham],
+      ["誕生日の 期間", uwYM(t.from[0], t.from[1]) + "〜" + uwYM(t.to[0], t.to[1])],
+      ["キーワード", t.key]
+    ];
+    var more = "※ ケルト樹木占いは 1948年 ロバート・グレイヴス『白い女神』で 広まった 近代の 再構成。日付の 区切りは 流派で 1日ほど ちがいます（ここは 12月24日 はじまりの 13か月版。12月23日は 境い目の日として ニワトコの月に 入れています）。";
+    return uwR(main, sub, rows, t.text, more);
+  }
+
+  /* --- 12. 北欧・誕生ルーン --- */
+  function uwCalcRune(b){
+    var r = uwPickRange(UW_RUNE, b.m, b.d);
+    var main = r.ch + " " + r.name;
+    var sub = r.en + " ・ " + uwYM(r.from[0], r.from[1]) + "〜" + uwYM(r.to[0], r.to[1]);
+    var rows = [
+      ["ルーン文字", r.ch + "（" + r.name + "）"],
+      ["英語名", r.en],
+      ["対応する 期間", uwYM(r.from[0], r.from[1]) + "〜" + uwYM(r.to[0], r.to[1])],
+      ["キーワード", r.key]
+    ];
+    var more = "※ 誕生ルーンは 1年を 24の 半月に 分けて 24の ルーン（エルダー・フサルク）を あてはめる 現代の 北欧占い。ルーン文字そのものは 本来 文字。日付の 区切りは 流派で 少し ちがいます。";
+    return uwR(main, sub, rows, r.text, more);
+  }
+
+  /* --- 13. エジプト神占い --- */
+  function uwCalcEgypt(b){
+    var hit = null, i;
+    for(i = 0; i < UW_EGYPT.length; i++){
+      if(uwInRanges(b.m, b.d, UW_EGYPT[i].periods)){ hit = UW_EGYPT[i]; break; }
+    }
+    if(!hit) hit = UW_EGYPT[0];
+    var main = hit.name + "（" + hit.en + "）";
+    var sub = hit.role + " ・ シンボル：" + hit.animal;
+    var rows = [
+      ["守護神", hit.name + "（" + hit.en + "）"],
+      ["神の 役割", hit.role],
+      ["シンボル動物", hit.animal],
+      ["キーワード", hit.key],
+      ["担当する期間", uwRangesText(hit.periods)]
+    ];
+    var more = "※ エジプト占いは 1つの 神が 年のうち いくつかの 期間を 持つ 形（デカン暦を もとにした 現代の 再構成）。古代エジプトに そのまま あった 誕生占いでは ありません。";
+    return uwR(main, sub, rows, hit.text, more);
+  }
+
+  /* --- 14. ギリシャ・オリュンポス12神 --- */
+  function uwCalcGreek(b){
+    var s = uwSunSign(b.m, b.d);
+    var g = null, i;
+    for(i = 0; i < UW_GREEK.length; i++){ if(UW_GREEK[i].sign === s.name){ g = UW_GREEK[i]; break; } }
+    if(!g) g = UW_GREEK[0];
+    var main = g.god;
+    var sub = "守護する 星座：" + g.sign + " ・ ローマ名 " + g.roman;
+    var rows = [
+      ["守護神", g.god],
+      ["ローマ名", g.roman],
+      ["司るもの", g.domain],
+      ["守護する 星座", g.sign + "（" + s.en + "）"]
+    ];
+    var more = "※ 紀元1世紀の ローマの 詩人 マニリウス『アストロノミカ』が 伝える 「十二宮の 守護神」の 対応。ギリシャ・ローマ神話を 参考にした ガイドで、古代ギリシャの 誕生日占いとして そのまま 伝わっていた ものでは ありません。";
+    return uwR(main, sub, rows, g.text, more);
+  }
+
+  /* --- 15. アラビア数秘（アブジャド風） --- */
+  function uwAbjadLetter(v){
+    for(var i = 0; i < UW_ABJAD.length; i++){ if(UW_ABJAD[i].v === v) return UW_ABJAD[i]; }
+    return UW_ABJAD[0];
+  }
+  function uwCalcArabian(b){
+    var str = String(b.y) + uwPad2(b.m) + uwPad2(b.d);
+    var chars = [], total = 0, i, dg;
+    for(i = 0; i < str.length; i++){
+      dg = Number(str.charAt(i));
+      if(dg > 0){ chars.push(UW_ABJAD_DIGIT[dg]); total += dg; }
+    }
+    var v = total;
+    while(v > 10){ v = uwDigitSum(v); }
+    var L = uwAbjadLetter(v);
+    var main = L.ch + " " + L.name + "（アブジャド数 " + L.v + "）";
+    var sub = "元素：" + L.elem + " ・ " + L.key;
+    var rows = [
+      ["生年月日の 数字", str.split("").join("・") + "（0は ふせく）"],
+      ["数字→文字", chars.join(" ")],
+      ["合計（数値）", String(total)],
+      ["還元→文字", v + " → " + L.ch + "（" + L.name + "）"],
+      ["元素", L.elem],
+      ["キーワード", L.key]
+    ];
+    var text = "還元して 出た文字は 「" + L.name + "」。キーワードは 「" + L.key + "」。";
+    var more = "※ 本物の アブジャド数秘（حساب الجُمَّل）は 名前の アラビア語の 綴り と 文字の 数値から 読みます。これは 生年月日の 数字を アブジャドの 数値表に なぞらえた「アブジャド風」の 参考ガイド。文字の 元素（火・風・水・土）は 伝統的な アラビア文字の 四元素区分を 使っています。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 16. マヤ暦（ドリームスペル） --- */
+  function uwMayaKin(y, m, d){
+    return uwMod(33 + uwNoLeapOrd(y, m, d) - uwNoLeapOrd(1987, 7, 26), 260) + 1;
+  }
+  function uwMayaKinWith(sealIdx, tone){
+    for(var k = 1; k <= 260; k++){
+      if(((k - 1) % 20) === sealIdx && (((k - 1) % 13) + 1) === tone) return k;
+    }
+    return 0;
+  }
+  function uwCalcMaya(b){
+    var kin = uwMayaKin(b.y, b.m, b.d);
+    var sealIdx = (kin - 1) % 20;
+    var tone = ((kin - 1) % 13) + 1;
+    var wsKin = Math.floor((kin - 1) / 13) * 13 + 1;
+    var wsIdx = (wsKin - 1) % 20;
+    var seal = UW_MAYA_SEALS[sealIdx];
+    var wsSeal = UW_MAYA_SEALS[wsIdx];
+    /* ガイド：音で 決まる（音1・6・11→同じ、2・7・12→+12、3・8・13→+4、4・9→+16、5・10→+8） */
+    var shiftMap = { 1:0, 2:12, 3:4, 4:16, 0:8 };
+    var shift = shiftMap[tone % 5];
+    var guideIdx = (sealIdx + shift) % 20;
+    var guideKin = uwMayaKinWith(guideIdx, tone);
+    /* 類似：太陽を0と かぞえた 番号で 19に なる 紋章 */
+    var n0 = (sealIdx === 19) ? 0 : (sealIdx + 1);
+    var a0 = (19 - n0 + 20) % 20;
+    var analogIdx = (a0 === 0) ? 19 : (a0 - 1);
+    var analogKin = uwMayaKinWith(analogIdx, tone);
+    /* 反対：10だけ はなれた 紋章 */
+    var antiIdx = (sealIdx + 10) % 20;
+    var antiKin = uwMayaKinWith(antiIdx, tone);
+    /* 神秘：足すと 261 */
+    var occultKin = 261 - kin;
+    var occultIdx = (occultKin - 1) % 20;
+    var main = "KIN " + kin + " " + seal.name + "・音" + tone;
+    var sub = "潜在（ウェイブスペル）：" + wsSeal.name + " ・ ガイド：" + UW_MAYA_SEALS[guideIdx].name;
+    var rows = [
+      ["KIN", kin + " ／ 260"],
+      ["太陽の紋章", seal.name + "（" + seal.key + "）"],
+      ["銀河の音", "音" + tone + "：" + UW_MAYA_TONES[tone]],
+      ["潜在（ウェイブスペル）", wsSeal.name + "（KIN " + wsKin + " はじまりの 13日）"],
+      ["ガイドKIN", "KIN " + guideKin + " " + UW_MAYA_SEALS[guideIdx].name],
+      ["類似KIN", "KIN " + analogKin + " " + UW_MAYA_SEALS[analogIdx].name],
+      ["反対KIN", "KIN " + antiKin + " " + UW_MAYA_SEALS[antiIdx].name],
+      ["神秘KIN", "KIN " + occultKin + " " + UW_MAYA_SEALS[occultIdx].name]
+    ];
+    var text = seal.text + " 音" + tone + "「" + UW_MAYA_TONES[tone].split("（")[0] + "」の リズムで 力を 発揮するよ。";
+    var more = "※ ドリームスペル（13の月の暦）は 1990年 ホゼ・アグエイアスが 古代マヤの ツォルキン（260日暦）を もとに 作った 現代の 暦。2月29日は 数えない 日として、2月28日と 同じ KIN に なります。古代マヤの 碑文の 暦とは 数え方が 別です。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 17. アステカ暦（トナルポワリ） --- */
+  function uwCalcAztec(b){
+    var n = uwJDN(b.y, b.m, b.d) - uwJDN(1521, 8, 23); /* 1521-08-23（グレゴリオ暦・先発）＝ 1 Coatl */
+    var num = uwMod(n, 13) + 1;
+    var si = uwMod(4 + n, 20);
+    var sign = UW_AZTEC[si];
+    var trecenaIdx = uwMod(si - (num - 1), 20);
+    var tz = UW_AZTEC[trecenaIdx];
+    var pos = uwMod(n, 260) + 1;
+    var main = num + " " + sign.n + "（" + sign.jp + "）";
+    var sub = "守護神 " + sign.god + " ・ 方角 " + sign.dir + " ・ トレセナ 1 " + tz.n;
+    var rows = [
+      ["日名", num + " " + sign.n + "（" + sign.jp + "）"],
+      ["守護神", sign.god],
+      ["方角", sign.dir],
+      ["トレセナ", "「1 " + tz.n + "（" + tz.jp + "）」から はじまる 13日"],
+      ["260日中", pos + " ／ 260"]
+    ];
+    var text = sign.text;
+    var more = "※ アステカ（メシカ）の トナルポワリ 260日の 日読み暦。1521年8月13日（ユリウス暦＝テノチティトラン陥落）＝「1 コアトル（蛇）」とする カソ相関で 数えています。現代の『アステカ星座占い』の 月日表は 近代の 創作なので、ここでは 本物の 日数の 数え方（260日周期）を 使っています。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* --- 18. ネイティブアメリカン・トーテムアニマル --- */
+  function uwCalcNative(b){
+    var t = uwPickRange(UW_NATIVE, b.m, b.d);
+    var main = t.name + "（" + t.en + "）";
+    var sub = t.moon + " ・ " + t.elem + "の 一族 ・ " + uwYM(t.from[0], t.from[1]) + "〜" + uwYM(t.to[0], t.to[1]);
+    var rows = [
+      ["トーテム", t.name + "（" + t.en + "）"],
+      ["月の名", t.moon],
+      ["エレメント", t.elem],
+      ["植物", t.plant],
+      ["鉱物", t.stone],
+      ["一族", t.clan],
+      ["色", t.color],
+      ["誕生日の 期間", uwYM(t.from[0], t.from[1]) + "〜" + uwYM(t.to[0], t.to[1])]
+    ];
+    var more = "※ 『薬の輪（メディスン・ホイール）』は 1980年 サン・ベア＆ワブン『The Medicine Wheel: Earth Astrology』による 現代の 教え。特定の 部族に 古くから 伝わる 誕生日占いでは ありません（本の 序文で 著者自身が そう書いています）。";
+    return uwR(main, sub, rows, t.text, more);
+  }
+
+  /* --- 19. ハワイ（アウマクア風ガイド） --- */
+  function uwCalcHawaii(b){
+    var h = UW_HAWAII[b.m - 1];
+    var main = h.name + "（" + h.jp + "）";
+    var sub = "キーワード：" + h.key;
+    var rows = [
+      ["生まれ月", b.m + "月"],
+      ["自然の霊（モチーフ）", h.name + "（" + h.jp + "）"],
+      ["キーワード", h.key]
+    ];
+    var more = "※ ハワイの『アウマクア（ʻaumākua）』は 家族や 祖先から 受けつがれる 守りの霊で、占いで 決めるものでは ありません。ここでは ハワイの 自然や 生きものへの 敬意を こめて、生まれた月に ちなんだ 12の 自然の霊を まとめた 創作ガイド。伝統的な ハワイの 占いとして 紹介するものでは ありません。";
+    return uwR(main, sub, rows, h.text, more);
+  }
+
+  /* --- 20. 西アフリカ・イファ（ヨルバの知恵風ガイド） --- */
+  function uwCalcAfrica(b){
+    var idx = uwMod(uwDayNum(b.y, b.m, b.d), 16);
+    var o = UW_IFA[idx];
+    var main = o.name;
+    var sub = "テーマ：" + o.theme + " ・ 16の 主オドゥの " + (idx + 1) + "番目";
+    var rows = [
+      ["オドゥ", o.name],
+      ["テーマ", o.theme],
+      ["ヨルバのことわざ", o.yoruba],
+      ["日本語訳", o.jp]
+    ];
+    var text = o.msg;
+    var more = "※ イファ（Ifá）は 西アフリカ・ヨルバの 伝統的な 占いで、訓練を 受けた ババラウォ（司祭）が 儀礼の なかで 256の オドゥ（神託詩）を 読み解きます。ここでは その 16の 主オドゥに 誕生日を なぞらえた『イファ風』の 知恵ガイド。本物の 占いの 代わりには なりません。ことわざは 英語文献で 広く 紹介されるものを 日本語に 訳しました。";
+    return uwR(main, sub, rows, text, more);
+  }
+
+  /* =========================================================
+     🌍 世界のうらない 20種 定義（地域タブ順）
+     ========================================================= */
+  var UW_ITEMS = [
+    /* 🇯🇵 日本・アジア 8種 */
+    { id:"animal", reg:"jp", emoji:"🐾", name:"動物占い（六十干支60タイプ）", kind:"生まれた日の 干支から 60キャラ", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcAnimal },
+    { id:"hanakomon", reg:"jp", emoji:"🌸", name:"花個紋（誕生花の紋章風）", kind:"366日の 誕生花から", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcHana },
+    { id:"zerogaku", reg:"jp", emoji:"🌠", name:"0学（ゼロがく）の 支配星", kind:"12の 支配星と 0学星座", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcZerogaku },
+    { id:"fengshui", reg:"jp", emoji:"🧭", name:"風水・本命卦（きっぽう）", kind:"吉方4つと ラッキーカラー", need:"📅 生年月日＋性別（任意）", time:"🕐 立春で 年を 切りかえ", calc:uwCalcFengshui },
+    { id:"indian", reg:"jp", emoji:"🪔", name:"インド占星術（ナクシャトラ）", kind:"月の 27宿（月の位置）", need:"📅 生年月日", time:"🕐 出生時刻があると より正確", calc:uwCalcIndian },
+    { id:"thai", reg:"jp", emoji:"🇹🇭", name:"タイの 曜日占い", kind:"曜日の色と 守護仏", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcThai },
+    { id:"tibet", reg:"jp", emoji:"🏔️", name:"チベット占星術（メワ）", kind:"9つの メワと 五行・方位", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcTibet },
+    { id:"bali", reg:"jp", emoji:"🌴", name:"バリ暦（ウク／パウコン暦）", kind:"210日の 暦・30の ウク", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcBali },
+    /* 🌍 欧米・古代 7種 */
+    { id:"western", reg:"west", emoji:"☀️", name:"西洋占星術（太陽星座）", kind:"12星座・エレメント・クオリティ", need:"📅 生年月日", time:"🕐 出生時刻は不要（太陽星座）", calc:uwCalcWestern },
+    { id:"numerology", reg:"west", emoji:"🔢", name:"数秘術（ライフパスナンバー）", kind:"1〜9・マスターナンバー", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcNumerology },
+    { id:"celtic", reg:"west", emoji:"🌳", name:"ケルト樹木占い", kind:"13の 守護の木（オガム）", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcCeltic },
+    { id:"rune", reg:"west", emoji:"ᚠ", name:"北欧・誕生ルーン", kind:"エルダー・フサルク 24文字", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcRune },
+    { id:"egypt", reg:"west", emoji:"🏺", name:"エジプト神占い", kind:"12の 神さま", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcEgypt },
+    { id:"greek", reg:"west", emoji:"🏛️", name:"ギリシャ・オリュンポス12神", kind:"十二宮の 守護神", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcGreek },
+    { id:"arabian", reg:"west", emoji:"🌙", name:"アラビア数秘（アブジャド風）", kind:"28文字の 数値表から", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcArabian },
+    /* 🌺 中南米・海と森 5種 */
+    { id:"maya", reg:"america", emoji:"🗿", name:"マヤ暦（ドリームスペル）", kind:"KIN・紋章・銀河の音・潜在", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcMaya },
+    { id:"aztec", reg:"america", emoji:"🦅", name:"アステカ暦（トナルポワリ）", kind:"13の数と 20の日名", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcAztec },
+    { id:"native", reg:"america", emoji:"🪶", name:"ネイティブアメリカン・トーテムアニマル", kind:"薬の輪 12の 動物", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcNative },
+    { id:"hawaii", reg:"america", emoji:"🐢", name:"ハワイ（アウマクア風ガイド）", kind:"生まれた月の 自然の霊", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcHawaii },
+    { id:"africa", reg:"america", emoji:"🪘", name:"西アフリカ・イファ（ヨルバの知恵風）", kind:"16の 主オドゥと ことわざ", need:"📅 生年月日", time:"🕐 出生時刻は不要", calc:uwCalcAfrica }
+  ];
+  function uwFindItem(id){
+    for(var i = 0; i < UW_ITEMS.length; i++){ if(UW_ITEMS[i].id === id) return UW_ITEMS[i]; }
+    return null;
+  }
+  function uwRegionItems(reg){
+    var out = [];
+    for(var i = 0; i < UW_ITEMS.length; i++){ if(UW_ITEMS[i].reg === reg) out.push(UW_ITEMS[i]); }
+    return out;
+  }
+  function uwComputeAll(b){
+    var out = {}, i, it, r;
+    for(i = 0; i < UW_ITEMS.length; i++){
+      it = UW_ITEMS[i];
+      try{ r = it.calc(b); }catch(e){ r = uwR("計算できませんでした", "", [], "", ""); r.error = String(e); }
+      out[it.id] = r;
+    }
+    return out;
+  }
+  function uwDateLabel(b){
+    return b.y + "年" + b.m + "月" + b.d + "日" + ((b.hh !== "" && b.hh !== null && b.hh !== undefined) ? (" " + uwPad2(Number(b.hh)) + ":00") : "");
+  }
+  function uwResultText(it, r, b){
+    var lines = [];
+    lines.push("【" + it.emoji + " " + it.name + "】");
+    lines.push("生年月日：" + uwDateLabel(b) + (b.gender === "f" ? "（女性）" : (b.gender === "m" ? "（男性）" : "")));
+    lines.push(r.main + (r.sub ? "　" + r.sub : ""));
+    for(var i = 0; i < r.rows.length; i++){ lines.push("・" + r.rows[i][0] + "：" + r.rows[i][1]); }
+    if(r.text) lines.push(r.text);
+    if(r.more) lines.push(r.more);
+    lines.push("🔮 うらないの館・世界のうらない（このページの中で計算）");
+    return lines.join("\n");
+  }
+
+  /* =========================================================
+     🌍 世界のうらない：画面（タブ・生年月日フォーム・カード）
+     ========================================================= */
+  var uwState = { y:null, m:null, d:null, hh:"", gender:"", tab:"classic", seen:{ jp:false, west:false, america:false } };
+  var uwResults = null;
+  var uwBound = false;
+  var uwDomTab = null;
+
+  function uwHasBirth(){
+    return (uwState.y !== null && uwState.m !== null && uwState.d !== null && uwValidDate(uwState.y, uwState.m, uwState.d));
+  }
+  function uwBirthObj(){
+    return { y:uwState.y, m:uwState.m, d:uwState.d, hh:uwState.hh, gender:uwState.gender };
+  }
+  function uwLoad(){
+    try{
+      var raw = lsGet(UW_KEY);
+      if(raw){
+        var j = JSON.parse(raw);
+        if(j && typeof j === "object"){
+          var y = Number(j.y), m = Number(j.m), d = Number(j.d);
+          if(isFinite(y) && isFinite(m) && isFinite(d) && uwValidDate(y, m, d)){ uwState.y = y; uwState.m = m; uwState.d = d; }
+          uwState.hh = (j.hh === 0 || (typeof j.hh === "string" && j.hh !== "")) ? String(j.hh) : ((typeof j.hh === "number") ? String(j.hh) : "");
+          uwState.gender = (j.gender === "f" || j.gender === "m") ? j.gender : "";
+          if(j.tab === "classic" || j.tab === "jp" || j.tab === "west" || j.tab === "america") uwState.tab = j.tab;
+          if(j.seen && typeof j.seen === "object"){
+            uwState.seen = { jp:!!j.seen.jp, west:!!j.seen.west, america:!!j.seen.america };
+          }
+        }
+      }
+    }catch(e){}
+  }
+  function uwSave(){
+    try{
+      if(!uwHasBirth()){
+        localStorage.removeItem(UW_KEY);
+        return;
+      }
+      localStorage.setItem(UW_KEY, JSON.stringify({
+        v:1, y:uwState.y, m:uwState.m, d:uwState.d, hh:uwState.hh, gender:uwState.gender,
+        tab:uwState.tab, seen:{ jp:!!uwState.seen.jp, west:!!uwState.seen.west, america:!!uwState.seen.america }
+      }));
+    }catch(e){}
+  }
+  function uwRecompute(){
+    if(!uwHasBirth()){ uwResults = null; return; }
+    uwResults = uwComputeAll(uwBirthObj());
+  }
+  function uwItemsIn(reg){
+    var out = [], i;
+    for(i = 0; i < UW_ITEMS.length; i++){ if(UW_ITEMS[i].reg === reg) out.push(UW_ITEMS[i]); }
+    return out;
+  }
+  function uwWorldTotal(){ return UW_ITEMS.length; }
+  function uwAllSeen(){ return !!(uwResults && uwState.seen.jp && uwState.seen.west && uwState.seen.america); }
+
+  function uwSetTab(tab, silent){
+    if(["classic","jp","west","america"].indexOf(tab) === -1) tab = "classic";
+    uwState.tab = tab;
+    uwDomTab = tab;
+    var list = document.getElementById("uranaiList");
+    var world = document.getElementById("uwWorld");
+    var tabs = document.getElementById("uwTabs");
+    if(list) list.hidden = (tab !== "classic");
+    if(world) world.hidden = (tab === "classic");
+    if(tabs){
+      var btns = tabs.querySelectorAll(".uw-tab");
+      for(var i = 0; i < btns.length; i++){
+        var on = btns[i].getAttribute("data-uw-tab") === tab;
+        btns[i].classList.toggle("on", on);
+        btns[i].setAttribute("aria-selected", on ? "true" : "false");
+        btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    if(tab !== "classic" && uwResults && uwState.seen && !uwState.seen[tab]){ uwState.seen[tab] = true; }
+    if(!silent) uwSave();
+    uwRenderStatus();
+    uwRenderTabs();
+    uwRenderCards();
+  }
+
+  function uwTabCountsText(reg){
+    var n = uwItemsIn(reg).length;
+    if(!uwResults) return n + "種";
+    var seen = !!uwState.seen[reg];
+    return n + "/" + n + (seen ? "" : " 🆕");
+  }
+  function uwRenderTabs(){
+    var tabs = document.getElementById("uwTabs");
+    if(!tabs) return;
+    var spans = tabs.querySelectorAll("[data-uw-n]");
+    for(var i = 0; i < spans.length; i++){
+      var k = spans[i].getAttribute("data-uw-n");
+      if(k === "classic"){ spans[i].textContent = "7種"; continue; }
+      spans[i].textContent = uwTabCountsText(k);
+      spans[i].classList.toggle("uw-new", !!(uwResults && !uwState.seen[k]));
+    }
+  }
+  function uwRenderStatus(){
+    var st = document.getElementById("uwStatus");
+    if(!st) return;
+    if(!uwResults){
+      st.textContent = "🌏 世界のうらない 0 / " + uwWorldTotal() + "（生年月日を いれると 20種 いっきに 出るよ）";
+      st.classList.remove("done");
+      return;
+    }
+    var region = (uwState.tab === "classic") ? null : uwState.tab;
+    st.textContent = "🌏 世界のうらない " + uwWorldTotal() + " / " + uwWorldTotal() + " 計算ずみ（" + uwDateLabel(uwBirthObj()) + "）" + (uwAllSeen() ? " 👑 ぜんぶ ひらいた！" : "");
+    st.classList.add("done");
+  }
+  function uwEsc(s){ return esc(String(s === null || s === undefined ? "" : s)); }
+  function uwCardHtml(it){
+    var r = uwResults ? uwResults[it.id] : null;
+    if(!r) return "";
+    var h = "";
+    h += '<article class="uw-card" data-uw-card="' + it.id + '">';
+    h += '<div class="uw-card-hd"><span class="uw-card-e" aria-hidden="true">' + it.emoji + '</span><div class="uw-card-tt"><h4 class="uw-card-name">' + uwEsc(it.name) + '</h4><p class="uw-card-kind">' + uwEsc(it.kind) + '</p></div></div>';
+    h += '<p class="uw-card-main">' + uwEsc(r.main) + '</p>';
+    if(r.sub) h += '<p class="uw-card-sub">' + uwEsc(r.sub) + '</p>';
+    if(r.rows && r.rows.length){
+      h += '<dl class="uw-rows">';
+      for(var i = 0; i < r.rows.length; i++){
+        h += '<div class="uw-row"><dt>' + uwEsc(r.rows[i][0]) + '</dt><dd>' + uwEsc(r.rows[i][1]) + '</dd></div>';
+      }
+      h += '</dl>';
+    }
+    if(r.text) h += '<p class="uw-card-text">' + uwEsc(r.text) + '</p>';
+    if(r.more) h += '<p class="uw-card-more">' + uwEsc(r.more) + '</p>';
+    h += '<p class="uw-card-tags"><span class="ura-tag need">' + uwEsc(it.need) + '</span><span class="ura-tag time">' + uwEsc(it.time) + '</span></p>';
+    h += '<button type="button" class="btn paper sm uw-copy" data-uw-copy="' + it.id + '">📋 この結果をコピー</button>';
+    h += '</article>';
+    return h;
+  }
+  function uwRenderCards(){
+    var host = document.getElementById("uwCards");
+    if(!host) return;
+    var reg = uwState.tab;
+    host.setAttribute("data-reg", reg);
+    if(reg === "classic"){ host.innerHTML = ""; return; }
+    var items = uwItemsIn(reg);
+    if(!uwResults){
+      host.innerHTML = '<div class="uw-empty">🎂 上の 生年月日を いれると、「' + uwEsc((reg === "jp") ? "日本・アジア" : (reg === "west" ? "欧米・古代" : "中南米・海と森")) + '」の占い ' + items.length + '種が ここに 出るよ。</div>';
+      return;
+    }
+    var h = "";
+    for(var i = 0; i < items.length; i++) h += uwCardHtml(items[i]);
+    host.innerHTML = h;
+  }
+  function uwFillSelect(el, arr, firstLabel){
+    if(!el) return;
+    var cur = el.value;
+    var h = '<option value="">' + firstLabel + '</option>';
+    for(var i = 0; i < arr.length; i++){ var v = arr[i]; h += '<option value="' + v + '">' + v + '</option>'; }
+    el.innerHTML = h;
+    el.value = cur;
+  }
+  function uwSyncFormFromState(){
+    var y = document.getElementById("uwY"), m = document.getElementById("uwM"), d = document.getElementById("uwD"),
+        hh = document.getElementById("uwHh"), g = document.getElementById("uwGender");
+    if(y) y.value = (uwState.y !== null) ? String(uwState.y) : "";
+    if(m) m.value = (uwState.m !== null) ? String(uwState.m) : "";
+    if(d) d.value = (uwState.d !== null) ? String(uwState.d) : "";
+    if(hh) hh.value = uwState.hh === "" ? "" : String(uwState.hh);
+    if(g) g.value = uwState.gender || "";
+    uwSyncDayOptions();
+  }
+  function uwSyncDayOptions(){
+    var m = document.getElementById("uwM"), d = document.getElementById("uwD");
+    if(!d) return;
+    var yv = document.getElementById("uwY") ? String(document.getElementById("uwY").value).replace(/[^0-9]/g, "") : "";
+    var yy = (yv.length === 4) ? parseInt(yv, 10) : 2000;
+    var mm = m && m.value ? parseInt(m.value, 10) : 1;
+    if(!(yy >= 1900 && yy <= 2100)) yy = 2000;
+    if(!(mm >= 1 && mm <= 12)) mm = 1;
+    uwFillSelect(d, (function(){ var a = []; for(var i = 1; i <= uwMonthDays(yy, mm); i++) a.push(String(i)); return a; })(), "日");
+  }
+  function uwShowErr(msg){
+    var e = document.getElementById("uwErr");
+    if(!e) return;
+    if(msg){ e.textContent = "⚠️ " + msg; e.hidden = false; } else { e.textContent = ""; e.hidden = true; }
+  }
+  function uwReadForm(fromButton){
+    var yEl = document.getElementById("uwY"), mEl = document.getElementById("uwM"), dEl = document.getElementById("uwD"),
+        hhEl = document.getElementById("uwHh"), gEl = document.getElementById("uwGender");
+    var ys = yEl ? String(yEl.value).replace(/[^0-9]/g, "") : "";
+    var ms = mEl ? String(mEl.value) : "", ds = dEl ? String(dEl.value) : "";
+    var hh = hhEl ? String(hhEl.value) : "";
+    var gd = gEl ? String(gEl.value) : "";
+    var y = (ys.length === 4) ? parseInt(ys, 10) : NaN;
+    var m = ms ? parseInt(ms, 10) : NaN;
+    var d = ds ? parseInt(ds, 10) : NaN;
+    var complete = (ys.length === 4) && ms !== "" && ds !== "";
+    if(!complete){
+      if(fromButton || ys !== "" || ms !== "" || ds !== ""){
+        uwShowErr("生まれた年（西暦4けた）・月・日 を ぜんぶ えらんでね。");
+      }
+      return { ok:false };
+    }
+    if(!uwValidDate(y, m, d)){
+      uwShowErr("その日付は カレンダーに ありません（西暦1900〜2100年）。もういちど たしかめてね。");
+      return { ok:false };
+    }
+    uwShowErr("");
+    var changed = (uwState.y !== y || uwState.m !== m || uwState.d !== d || uwState.hh !== hh || uwState.gender !== gd);
+    uwState.y = y; uwState.m = m; uwState.d = d; uwState.hh = hh; uwState.gender = gd;
+    uwSyncDayOptions();
+    uwRecompute();
+    if(uwState.tab !== "classic"){ uwState.seen[uwState.tab] = true; }
+    uwSave();
+    uwRenderStatus(); uwRenderTabs(); uwRenderCards();
+    if(fromButton){
+      sfx("clear");
+      toast("🌏 世界のうらない 20種 を 計算したよ！");
+    } else if(changed){
+      sfx("tap");
+    }
+    return { ok:true };
+  }
+  function uwOnFormInput(){
+    /* 数字をうっている途中でも、日付がそろったら すぐ 計算する */
+    var yEl = document.getElementById("uwY"), mEl = document.getElementById("uwM"), dEl = document.getElementById("uwD");
+    var ys = yEl ? String(yEl.value).replace(/[^0-9]/g, "") : "";
+    uwSyncDayOptions();
+    if(ys.length === 4 && mEl && mEl.value && dEl && dEl.value){ uwReadForm(false); }
+  }
+  function uwClear(){
+    uwState.y = null; uwState.m = null; uwState.d = null; uwState.hh = ""; uwState.gender = "";
+    uwState.seen = { jp:false, west:false, america:false };
+    uwResults = null;
+    var y = document.getElementById("uwY"); if(y) y.value = "";
+    var m = document.getElementById("uwM"); if(m) m.value = "";
+    var d = document.getElementById("uwD"); if(d) d.value = "";
+    var hh = document.getElementById("uwHh"); if(hh) hh.value = "";
+    var g = document.getElementById("uwGender"); if(g) g.value = "";
+    uwShowErr("");
+    uwSyncDayOptions();
+    uwSave();
+    uwRenderStatus(); uwRenderTabs(); uwRenderCards();
+    sfx("tap");
+    toast("🧹 生年月日を 消したよ（どこにも 残っていないよ）");
+  }
+  function uwCopyById(id){
+    var it = uwFindItem(id);
+    if(!it || !uwResults || !uwResults[id]) return;
+    try{ copyText(uwResultText(it, uwResults[id], uwBirthObj()), "📋「" + it.name + "」を コピーしたよ！"); }
+    catch(e){ toast("コピーできなかった…。ごめんね"); }
+  }
+  function uwRefresh(){
+    /* ほかのタブ・外部からの 変更を 反映（編集中の入力欄は さわらない） */
+    if(!uwDomTab) return;
+    uwLoad();
+    uwRecompute();
+    var active = document.activeElement;
+    var inForm = active && (active.id === "uwY" || active.id === "uwM" || active.id === "uwD" || active.id === "uwHh" || active.id === "uwGender");
+    if(!inForm) uwSyncFormFromState();
+    if(uwDomTab !== uwState.tab){ uwSetTab(uwState.tab, true); return; }
+    uwRenderStatus(); uwRenderTabs(); uwRenderCards();
+  }
+  function uwInitDom(){
+    var mEl = document.getElementById("uwM"), dEl = document.getElementById("uwD"), hhEl = document.getElementById("uwHh");
+    uwFillSelect(mEl, (function(){ var a = []; for(var i = 1; i <= 12; i++) a.push(String(i)); return a; })(), "月");
+    uwFillSelect(dEl, (function(){ var a = []; for(var i = 1; i <= 31; i++) a.push(String(i)); return a; })(), "日");
+    uwFillSelect(hhEl, (function(){ var a = []; for(var i = 0; i <= 23; i++) a.push(String(i)); return a; })(), "わからない");
+    if(hhEl){
+      for(var i = 0; i < hhEl.options.length; i++){
+        var o = hhEl.options[i];
+        if(o.value !== "") o.textContent = uwPad2(Number(o.value)) + "時";
+      }
+      uwFillSelect(hhEl, (function(){ var a = []; for(var j = 0; j <= 23; j++) a.push(String(j)); return a; })(), "わからない");
+      for(var k = 0; k < hhEl.options.length; k++){
+        var op = hhEl.options[k];
+        if(op.value !== "") op.textContent = uwPad2(Number(op.value)) + "時";
+      }
+    }
+    uwLoad();
+    uwSyncFormFromState();
+    uwRecompute();
+    if(uwState.tab !== "classic" && uwState.tab !== "jp" && uwState.tab !== "west" && uwState.tab !== "america") uwState.tab = "classic";
+    uwSetTab(uwState.tab, true);
+    uwBindDomEvents();
+  }
+  function uwBindDomEvents(){
+    if(uwBound) return;
+    uwBound = true;
+    var tabs = document.getElementById("uwTabs");
+    if(tabs){
+      tabs.addEventListener("click", function(ev){
+        var el = ev.target;
+        while(el && el !== tabs){
+          if(el.getAttribute && el.getAttribute("data-uw-tab")){
+            sfx("tap");
+            uwSetTab(el.getAttribute("data-uw-tab"));
+            if(uwState.tab !== "classic" && uwResults){
+              /* はじめて ひらいた 地域の 🆕 を 消す */
+              uwSave(); uwRenderTabs(); uwRenderCards(); uwRenderStatus();
+            }
+            return;
+          }
+          el = el.parentNode;
+        }
+      });
+    }
+    var cards = document.getElementById("uwCards");
+    if(cards){
+      cards.addEventListener("click", function(ev){
+        var el = ev.target;
+        while(el && el !== cards){
+          if(el.getAttribute && el.getAttribute("data-uw-copy")){
+            sfx("copy");
+            uwCopyById(el.getAttribute("data-uw-copy"));
+            return;
+          }
+          el = el.parentNode;
+        }
+      });
+    }
+    var calcBtn = document.getElementById("uwCalcBtn");
+    if(calcBtn) calcBtn.addEventListener("click", function(){ uwReadForm(true); });
+    var clearBtn = document.getElementById("uwClearBtn");
+    if(clearBtn) clearBtn.addEventListener("click", function(){ uwClear(); });
+    ["uwY","uwM","uwD","uwHh","uwGender"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el) return;
+      el.addEventListener("change", function(){ if(id === "uwY" || id === "uwM") uwSyncDayOptions(); uwOnFormInput(); });
+      if(id === "uwY") el.addEventListener("input", function(){ uwOnFormInput(); });
+    });
+  }
+
+  /* __UW_WORLD_END__ */
 
   /* =========================================================
      👑 コンプ王冠 ＆ 🆕 新着バッジ（しんりの島／うらないの館／聖地おまいり）
@@ -6710,6 +8227,7 @@
     renderSeichi();
     renderOmikuji();
     renderBadges();
+    if(typeof uwRefresh === "function" && uwBound) uwRefresh();
     if(activeShrineId) updateModalAuto(activeShrineId);
     var leveled = false, completed = false;
     if(prev === null){
@@ -7199,6 +8717,7 @@
     buildRestoreTargets();
     buildMap();
     buildUranai();
+    uwInitDom();
     bindEvents();
     renderSeichi();
     applySky();
@@ -7220,7 +8739,7 @@
     window.addEventListener("focus", externalRefresh);
     window.addEventListener("pageshow", function(){ externalRefresh(); });
     window.addEventListener("storage", function(ev){
-      if(ev && ev.key !== null && ev.key !== STORE_KEY && ev.key !== SFX_KEY && ev.key !== BGM_KEY && ev.key !== BGM_VOL_KEY && ev.key !== URANAI_KEY && ev.key !== STATUS_BACKUP_KEY && ev.key !== BGM_MODE_KEY && ev.key !== SEICHI_KEY && ev.key !== OMK_BIRTH_KEY && ev.key !== SEEN_KEY && !isAutoKey(ev.key)) return;
+      if(ev && ev.key !== null && ev.key !== STORE_KEY && ev.key !== SFX_KEY && ev.key !== BGM_KEY && ev.key !== BGM_VOL_KEY && ev.key !== URANAI_KEY && ev.key !== STATUS_BACKUP_KEY && ev.key !== BGM_MODE_KEY && ev.key !== SEICHI_KEY && ev.key !== OMK_BIRTH_KEY && ev.key !== SEEN_KEY && ev.key !== UW_KEY && !isAutoKey(ev.key)) return;
       externalRefresh();
     });
 
@@ -7303,7 +8822,13 @@
     aishouBirth: function(y, m, d){ return aishBirthInfo(y, m, d); },
     aishouSukuyo: aishSukuyoInfo,
     aishouEto: aishEtoInfo,
-    aishouGogyo: aishGogyoInfo
+    aishouGogyo: aishGogyoInfo,
+    world: function(){ return { state: uwState, ready: !!uwResults, total: uwWorldTotal(), ids: UW_ITEMS.map(function(x){ return x.id; }), regions: UW_REGIONS.map(function(r){ return r.id; }) }; },
+    worldCalc: function(y, m, d, opts){ opts = opts || {}; var b = { y:y, m:m, d:d, hh:(opts.hh === undefined ? "" : opts.hh), gender:(opts.gender || "") }; return uwComputeAll(b); },
+    worldSetTab: function(t){ uwSetTab(t); return uwState.tab; },
+    worldClear: function(){ uwClear(); },
+    worldCopy: function(id){ uwCopyById(id); return true; },
+    worldItems: function(){ return UW_ITEMS.map(function(x){ return { id:x.id, reg:x.reg, name:x.name, emoji:x.emoji }; }); }
   };
 
   if(document.readyState === "loading"){
