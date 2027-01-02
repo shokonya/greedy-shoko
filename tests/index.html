@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3ecff">
+<meta name="format-detection" content="telephone=no">
+<title>自己理解テスト 全16診断ポータル</title>
+<style>
+  :root{
+    color-scheme: light;
+    --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    --bg1:#f3ecff;
+    --bg2:#fff8ec;
+    --ink:#4a4059;
+    --ink-soft:#756a88;
+    --ink-faint:#9387a6;
+    --card:#ffffffeb;
+    --card-soft:#fbf7ff;
+    --line:#e4d8f5;
+    --line-soft:#efe7fa;
+    --lav:#8e7cc3;
+    --lav-deep:#5f4d9a;
+    --lav-soft:#efe8ff;
+    --peach:#e0996a;
+    --peach-soft:#fff0df;
+    --rose:#c97b9e;
+    --mint-soft:#e0f2ee;
+    --shadow:0 8px 22px rgba(120,100,160,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    line-height:1.65;
+    background:
+      radial-gradient(circle at 12% 0%, #e6dbff 0%, transparent 42%),
+      radial-gradient(circle at 92% 12%, #ffeccf 0%, transparent 38%),
+      linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 42%, #fffaf2 100%);
+    background-attachment:fixed;
+    padding-bottom:calc(48px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:0 14px;}
+
+  /* ---------- ヘッダー ---------- */
+  header{text-align:center;padding:26px 4px 14px;}
+  .head-emoji{font-size:30px;line-height:1;}
+  h1{
+    font-size:clamp(20px,5.6vw,26px);
+    margin:8px 0 6px;
+    letter-spacing:.02em;
+    font-weight:800;
+    color:#54477a;
+  }
+  .sub{margin:0 auto;font-size:13.5px;color:var(--ink-soft);max-width:560px;text-wrap:balance;}
+
+  /* ---------- 進捗カード ---------- */
+  .progress-card{
+    position:relative;
+    background:linear-gradient(160deg,#ffffff 0%, #f8f2ff 55%, #fff7ec 100%);
+    border:1.5px solid var(--line);
+    border-radius:22px;
+    padding:16px 16px 14px;
+    box-shadow:var(--shadow);
+    margin:4px 0 14px;
+  }
+  .progress-card.complete{border-color:#d9b8e8;box-shadow:0 10px 28px rgba(180,130,200,.24);}
+  .progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  .progress-title{margin:0;font-size:12.5px;font-weight:700;color:var(--lav-deep);letter-spacing:.04em;}
+  .progress-count{margin:0;display:flex;align-items:baseline;gap:8px;}
+  .progress-count strong{font-size:22px;font-weight:800;color:#4c3d72;letter-spacing:.01em;}
+  .pct{font-size:13px;font-weight:800;color:#fff;background:var(--lav);border-radius:999px;padding:1px 9px;}
+  .bar{height:14px;border-radius:999px;background:#ece3f8;overflow:hidden;margin:10px 0 8px;box-shadow:inset 0 1px 2px rgba(90,70,130,.08);}
+  .bar-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#b6a2ea,#dfa2c6 55%,#f1c08f);transition:width .45s cubic-bezier(.22,.8,.3,1);}
+  .progress-msg{margin:0;font-size:13px;font-weight:700;color:#7a5b98;}
+  .progress-card.complete .progress-msg{color:#a34e77;}
+
+  .name-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;}
+  .name-label{font-size:12px;font-weight:700;color:var(--ink-soft);}
+  .name-input{
+    flex:1 1 140px;min-width:0;height:42px;padding:0 12px;
+    border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+    font-family:inherit;font-size:16px;
+  }
+  .name-input::placeholder,.memo-input::placeholder{color:#a99fbb;}
+  .name-input:focus,.memo-input:focus{outline:none;border-color:var(--lav);box-shadow:0 0 0 3px rgba(142,124,195,.16);}
+  .name-hint{font-size:11px;color:var(--ink-faint);flex-basis:100%;margin-top:-2px;}
+
+  .actions{margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+  .btn{
+    font-family:inherit;font-weight:700;border-radius:14px;border:1.5px solid transparent;
+    cursor:pointer;min-height:48px;padding:10px 14px;font-size:15px;line-height:1.3;
+    transition:transform .08s ease, box-shadow .15s ease, background .15s ease;
+    touch-action:manipulation;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn:focus-visible,.pill:focus-visible,.linkbtn:focus-visible,.chk:focus-visible,.go-btn:focus-visible{
+    outline:3px solid rgba(142,124,195,.45);outline-offset:2px;
+  }
+  .btn.primary{
+    background:linear-gradient(135deg,#9a83d4,#c58bb6 60%,#e2a47f);
+    color:#fff;box-shadow:0 6px 16px rgba(150,115,200,.32);font-size:15.5px;letter-spacing:.01em;
+  }
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--lav-deep);min-height:44px;font-size:12.5px;padding:8px 6px;white-space:nowrap;letter-spacing:0;}
+  .actions-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .actions-mini{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .linkbtn{
+    background:none;border:none;font-family:inherit;font-size:12.5px;color:var(--ink-soft);
+    text-decoration:underline;text-underline-offset:3px;padding:8px 6px;min-height:40px;cursor:pointer;
+  }
+  .linkbtn.danger{color:#b0647f;}
+
+  /* ---------- 絞り込み（画面上部に追従） ---------- */
+  .sticky-filters{
+    position:sticky;top:0;z-index:50;
+    margin:0 -14px 8px;padding:8px 14px;
+    background:rgba(253,249,255,.88);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(228,216,245,.65);
+  }
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .pill{
+    flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+    font-family:inherit;font-size:13px;font-weight:700;border-radius:999px;
+    padding:8px 13px;min-height:40px;cursor:pointer;white-space:nowrap;touch-action:manipulation;
+  }
+  .pill.active{background:var(--lav);border-color:var(--lav);color:#fff;box-shadow:0 4px 12px rgba(142,124,195,.28);}
+
+  .autonote{
+    margin:2px 2px 6px;font-size:12px;line-height:1.7;color:#7b6e90;
+    background:#ffffffb8;border:1px dashed var(--line);border-radius:14px;padding:10px 12px;
+  }
+  .autonote strong{color:var(--lav-deep);}
+
+  /* ---------- グループ・カード ---------- */
+  .group-title{
+    display:flex;align-items:center;gap:8px;
+    font-size:15.5px;margin:18px 4px 10px;color:#584a78;font-weight:800;letter-spacing:.01em;
+  }
+  .group-title .gdot{width:8px;height:8px;border-radius:50%;background:var(--lav);display:inline-block;flex:0 0 auto;}
+  .cards{display:flex;flex-direction:column;gap:10px;}
+
+  .test-card{
+    position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 10px;
+    align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+    padding:12px 12px 12px 10px;box-shadow:0 5px 16px rgba(120,100,160,.08);
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .test-card.checked{background:#f5f0fb;border-color:#dcd0f0;}
+  .test-card.checked .test-title{color:#7a6f8e;}
+  .test-card.checked .test-title-text{text-decoration:line-through;text-decoration-color:rgba(117,106,136,.55);text-decoration-thickness:1.5px;}
+  .chk-col{padding-top:2px;}
+  .chk{
+    width:48px;height:48px;border-radius:16px;border:2px solid #cdbdea;background:#fff;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+    transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;
+    box-shadow:inset 0 0 0 3px #f7f2ff, 0 2px 6px rgba(120,100,160,.10);touch-action:manipulation;
+  }
+  .chk svg{
+    width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;
+    opacity:0;transform:scale(.6);transition:opacity .16s ease,transform .18s cubic-bezier(.3,1.5,.5,1);
+  }
+  .test-card.checked .chk{background:linear-gradient(135deg,#8e7cc3,#b27fb0 60%,#d99d7e);border-color:transparent;box-shadow:0 4px 12px rgba(142,124,195,.36);}
+  .test-card.checked .chk svg{opacity:1;transform:scale(1);}
+
+  .card-body{min-width:0;}
+  .card-top{margin:0;}
+  .num{
+    display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;color:#8a76b5;
+    background:var(--lav-soft);border-radius:8px;padding:1px 6px;vertical-align:2px;margin-right:4px;
+  }
+  .emoji{font-size:16px;margin-right:2px;}
+  .test-title{margin:0 0 4px;font-size:15.5px;line-height:1.45;font-weight:800;color:#4f4268;overflow-wrap:anywhere;}
+  .badge{
+    display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;
+    padding:2px 8px;vertical-align:middle;margin-left:4px;white-space:nowrap;line-height:1.5;
+  }
+  .badge.ext{background:var(--peach-soft);color:#96602f;border:1px solid #f2d3b4;}
+  .badge.done{background:var(--mint-soft);color:#2f7a63;border:1px solid #bfe3d4;}
+  .test-desc{margin:0 0 6px;font-size:12.5px;color:var(--ink-soft);line-height:1.55;}
+
+  .auto-result{
+    margin:7px 0 6px;padding:8px 10px;
+    background:linear-gradient(135deg,#f3edff,#fff6ec);border:1px solid #e2d7f4;border-radius:12px;
+  }
+  .auto-line{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;}
+  .pill-auto{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;color:#5d4a94;background:#e5dbff;
+    border-radius:999px;padding:2px 8px;letter-spacing:.02em;white-space:nowrap;line-height:1.6;
+  }
+  .auto-summary{font-size:12.5px;font-weight:700;color:#4a3d63;line-height:1.55;overflow-wrap:anywhere;flex:1 1 160px;min-width:0;}
+  .auto-detail{margin-top:2px;}
+  .auto-detail summary{
+    font-size:11.5px;font-weight:700;color:var(--lav-deep);cursor:pointer;list-style:none;
+    display:inline-flex;align-items:center;gap:3px;padding:3px 0;
+  }
+  .auto-detail summary::-webkit-details-marker{display:none;}
+  .auto-detail summary::before{content:"▸";font-size:11px;display:inline-block;transition:transform .15s ease;}
+  .auto-detail[open] summary::before{transform:rotate(90deg);}
+  .detail-text{
+    margin:4px 0 0;padding:8px 10px;background:#fff;border:1px dashed var(--line);border-radius:10px;
+    font-family:inherit;font-size:11.5px;line-height:1.6;color:var(--ink-soft);
+    white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow-y:auto;
+  }
+
+  .memo-row{display:flex;flex-direction:column;gap:3px;margin:6px 0 0;}
+  .memo-label{font-size:11px;font-weight:700;color:#8a7ea0;letter-spacing:.02em;}
+  .memo-input{
+    width:100%;min-width:0;height:42px;padding:0 12px;
+    border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+    font-family:inherit;font-size:16px;
+  }
+  .ext-note{margin:5px 0 0;font-size:11.5px;line-height:1.6;color:#8a6238;background:#fff6e8;border-radius:10px;padding:6px 9px;}
+
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;}
+  .meta{font-size:12px;color:var(--ink-faint);font-weight:600;}
+  .go-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:104px;
+    padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#efe8ff,#fdebf3);
+    border:1.5px solid #d5c7f0;color:#5a459a;font-weight:800;font-size:14px;text-decoration:none;
+    white-space:nowrap;box-shadow:0 3px 8px rgba(120,100,160,.10);touch-action:manipulation;
+  }
+  .go-btn:active{transform:scale(.97);}
+
+  .empty{
+    margin:18px auto;text-align:center;font-size:13.5px;color:var(--ink-soft);
+    background:#ffffffa8;border:1px dashed var(--line);border-radius:16px;padding:22px 14px;
+  }
+
+  footer{text-align:center;margin-top:26px;padding:16px 6px 8px;font-size:12px;color:var(--ink-faint);}
+  footer p{margin:0;}
+  footer .footnote{font-size:11px;line-height:1.7;margin:4px auto 0;max-width:430px;}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    background:#4a3d63;color:#fff;font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:999px;
+    box-shadow:0 8px 24px rgba(60,45,90,.30);opacity:0;pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease;z-index:100;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  .copyfallback{
+    position:fixed;inset:0;background:rgba(60,45,90,.42);z-index:110;
+    display:flex;align-items:flex-end;justify-content:center;padding:12px;
+  }
+  .copyfallback-inner{
+    width:100%;max-width:620px;background:#fffdf8;border-radius:20px;padding:14px;
+    box-shadow:0 -8px 30px rgba(60,45,90,.25);display:flex;flex-direction:column;gap:8px;
+  }
+  .copyfallback-title{margin:0;font-size:13.5px;font-weight:800;color:var(--lav-deep);text-align:center;}
+  .copyfallback-text{
+    width:100%;min-height:170px;max-height:46vh;border:1.5px solid var(--line);border-radius:12px;
+    padding:10px;font-family:inherit;font-size:13px;line-height:1.6;color:var(--ink);background:#fff;resize:vertical;
+  }
+  .copyfallback .btn{width:100%;}
+
+  @media (max-width:359px){
+    .pill{padding:8px 10px;font-size:12.5px;}
+    .test-card{grid-template-columns:48px minmax(0,1fr);column-gap:8px;padding:10px 10px 10px 8px;}
+    .chk{width:44px;height:44px;border-radius:14px;}
+    .actions-sub{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="head-emoji" aria-hidden="true">🧠✨</div>
+    <h1>自己理解テスト 全16診断ポータル</h1>
+    <p class="sub">受け終わったものに✅チェック！このスマホに自動保存されます。お友だちにもそのまま送れるリンク一覧です。</p>
+  </header>
+
+  <!-- ============ 進捗カード ============ -->
+  <section class="progress-card" id="progressCard" aria-label="あなたの進捗">
+    <div class="progress-top">
+      <p class="progress-title" id="progressTitle">あなたの進捗</p>
+      <p class="progress-count"><strong id="progressCount">0 / 16 完了</strong><span class="pct" id="progressPct">0%</span></p>
+    </div>
+    <div class="bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-valuetext="0 / 16 完了" aria-label="診断の完了数">
+      <div class="bar-fill" id="barFill"></div>
+    </div>
+    <p class="progress-msg" id="progressMsg">気になるものから1つ、はじめてみよう🌱</p>
+
+    <div class="name-row">
+      <label for="nameInput" class="name-label">お名前（任意）</label>
+      <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="例：しょこ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+      <span class="name-hint">入力すると、まとめコピーの見出しに入ります（このスマホだけに保存）</span>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="copySummaryBtn">📋 全結果まとめてコピー</button>
+      <div class="actions-sub">
+        <button type="button" class="btn ghost" id="copyStatusBtn">チェック状況をコピー</button>
+        <button type="button" class="btn ghost" id="copyLinkBtn">リンクをコピー</button>
+      </div>
+      <div class="actions-mini">
+        <button type="button" class="linkbtn" id="refreshBtn">🔄 結果を再読み込み</button>
+        <button type="button" class="linkbtn danger" id="resetBtn">🗑 リセット</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 絞り込み ============ -->
+  <div class="sticky-filters" id="stickyFilters">
+    <div class="filters" role="group" aria-label="絞り込み">
+      <button type="button" class="pill active" data-filter="all" aria-pressed="true">すべて (16)</button>
+      <button type="button" class="pill" data-filter="todo" aria-pressed="false">未完了 (16)</button>
+      <button type="button" class="pill" data-filter="done" aria-pressed="false">完了済み (0)</button>
+    </div>
+  </div>
+
+  <p class="autonote">🔎 <strong>結果は自動でも読み込みます。</strong>このサイト内の15本のテストは、同じスマホ・同じブラウザで受けると、結果を自動で読み取って✅と1行まとめを表示します（テストから戻ってくると自動で更新）。<strong>16Personalitiesだけは外部サイト</strong>なので自動取得はされません——その場合は入力欄にタイプをメモするか、チェックだけでもOK。別のスマホで受けたときも、メモ欄に書いておくとまとめに載ります。うまく拾えないときは、チェックを手でタップしてください。</p>
+
+  <main id="list" aria-label="診断一覧"></main>
+
+  <footer>
+    <p>自己理解テスト 全16診断ポータル</p>
+    <p class="footnote">このページのチェック・メモ・お名前は、このスマホ（ブラウザ）の中だけに保存されます。どこにも送信されません。</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="copyfallback" id="copyFallback" hidden>
+  <div class="copyfallback-inner" role="dialog" aria-modal="true" aria-labelledby="fallbackTitle">
+    <p class="copyfallback-title" id="fallbackTitle">下の文章を長押しして「コピー」してね</p>
+    <textarea id="fallbackText" class="copyfallback-text" readonly rows="10" aria-label="コピー用の文章"></textarea>
+    <button type="button" class="btn primary" id="fallbackClose">とじる</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PORTAL_URL = "https://shokonya.github.io/greedy-shoko/tests/";
+  var STORE_KEY = "greedy_shoko_tests_portal_v1";
+
+  /* =========================================================
+     16の診断マスタ（並び順・URLは固定）
+     ========================================================= */
+  var TESTS = [
+    { id:"check", n:1, group:1, emoji:"🌙✨",
+      title:"はすすはすぴ診断（HSS型HSP・全30問）",
+      desc:"繊細さ×好奇心の4タイプチェック",
+      meta:"全30問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/check/",
+      placeholder:"結果をメモ（例: 外向的HSS型HSP）" },
+    { id:"p16", n:2, group:1, emoji:"🧩",
+      title:"公式 16タイプ性格診断（16Personalities・全60問）",
+      desc:"世界でいちばん有名な16タイプ診断",
+      meta:"全60問・約8分",
+      url:"https://www.16personalities.com/ja",
+      external:true,
+      placeholder:"例: ISFP-T 冒険家（内向81・現実60・感情65・探索82・激動70）",
+      note:"※ 外部サイトなので自動取得はされません。手入力しなくても、「タイプ名（例：冒険家／建築家）＋5つの％グラフ」のスクショを送るだけでもOKです！" },
+    { id:"bigfive", n:3, group:1, emoji:"🌌",
+      title:"ビッグファイブ性格診断（全50問）",
+      desc:"5つの性格の星で自分を読む",
+      meta:"全50問・約5分",
+      url:"https://shokonya.github.io/greedy-shoko/bigfive/",
+      placeholder:"結果をメモ（例: 開放性78%）" },
+    { id:"strengths", n:4, group:1, emoji:"💎",
+      title:"24の強み診断（全48問）",
+      desc:"あなたの中に輝く24の才能を見つける",
+      meta:"全48問・約5分",
+      url:"https://shokonya.github.io/greedy-shoko/strengths/",
+      placeholder:"結果をメモ（例: 1位 創造性）" },
+    { id:"enneagram", n:5, group:1, emoji:"🌹",
+      title:"エニアグラム診断（全45問）",
+      desc:"9つのタイプとウイングで本質を知る",
+      meta:"全45問・約5分",
+      url:"https://shokonya.github.io/greedy-shoko/enneagram/",
+      placeholder:"結果をメモ（例: タイプ4w5）" },
+    { id:"egogram", n:6, group:2, emoji:"⚖️",
+      title:"エゴグラム診断（全50問）",
+      desc:"5つの心のバランスをチェック",
+      meta:"全50問・約5分",
+      url:"https://shokonya.github.io/greedy-shoko/egogram/",
+      placeholder:"結果をメモ（例: こころの形）" },
+    { id:"attachment", n:7, group:2, emoji:"🧸",
+      title:"愛着スタイル診断（全36問）",
+      desc:"人との距離のとり方・愛着のかたち",
+      meta:"全36問・約4分",
+      url:"https://shokonya.github.io/greedy-shoko/attachment/",
+      placeholder:"結果をメモ（例: 安定型）" },
+    { id:"disc", n:8, group:2, emoji:"🧭",
+      title:"DISC行動スタイル診断（全32問）",
+      desc:"行動スタイルを4タイプで見る",
+      meta:"全32問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/disc/",
+      placeholder:"結果をメモ（例: I×Sタイプ）" },
+    { id:"tki", n:9, group:2, emoji:"🤝",
+      title:"対立スタイル(TKI)診断（全25問）",
+      desc:"ぶつかったときの対処スタイル",
+      meta:"全25問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/tki/",
+      placeholder:"結果をメモ（例: 協調型）" },
+    { id:"decision", n:10, group:2, emoji:"🛒",
+      title:"決断スタイル診断（全18問）",
+      desc:"選ぶときのクセ・決め方のタイプ",
+      meta:"全18問・約2分",
+      url:"https://shokonya.github.io/greedy-shoko/decision/",
+      placeholder:"結果をメモ（例: マキシマイザー）" },
+    { id:"coping", n:11, group:2, emoji:"🍵",
+      title:"ストレスコーピング診断（全25問）",
+      desc:"ストレスとの付き合い方を見つける",
+      meta:"全25問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/coping/",
+      placeholder:"結果をメモ（例: メイン回復タイプ）" },
+    { id:"vak", n:12, group:2, emoji:"👀",
+      title:"VAK感覚タイプ診断（全24問）",
+      desc:"目・耳・体、どの感覚で世界をとらえる？",
+      meta:"全24問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/vak/",
+      placeholder:"結果をメモ（例: 視覚型）" },
+    { id:"resilience", n:13, group:2, emoji:"🌱",
+      title:"レジリエンス診断（全25問）",
+      desc:"心の回復力・立ち直り方を知る",
+      meta:"全25問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/resilience/",
+      placeholder:"結果をメモ（例: 総合スコア）" },
+    { id:"selfesteem", n:14, group:2, emoji:"✨",
+      title:"自己肯定感×効力感バランス診断（全20問）",
+      desc:"「自分は大丈夫」と思える心のバランス",
+      meta:"全20問・約2分",
+      url:"https://shokonya.github.io/greedy-shoko/self-esteem/",
+      placeholder:"結果をメモ（例: 判定タイプ）" },
+    { id:"eq", n:15, group:2, emoji:"💗",
+      title:"EQ（感情知能）診断（全24問）",
+      desc:"感情を理解して上手に使う力",
+      meta:"全24問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/eq/",
+      placeholder:"結果をメモ（例: いちばん輝く力）" },
+    { id:"motivation", n:16, group:2, emoji:"🔥",
+      title:"モチベーション診断（全24問）",
+      desc:"何にワクワクして動くタイプ？",
+      meta:"全24問・約3分",
+      url:"https://shokonya.github.io/greedy-shoko/motivation/",
+      placeholder:"結果をメモ（例: メインの燃料）" }
+  ];
+
+  var GROUP_TITLES = {
+    1: "基本の5診断（まずはここから！）",
+    2: "心理テスト11本（もっと深掘り！）"
+  };
+
+  /* 16本のうち自動取得できるのは、このサイト内の15本（16Personalities以外） */
+  var AUTO_KEY_PREFIXES = [
+    "hsshsp_hse_check30_", "bf5_v1_", "sc.", "enn:v1:", "ego_v1_", "attach_v1_",
+    "disc_v1_", "tki_v1_", "decision_v1_", "coping_v1_", "vak_v1_", "resilience_v1_",
+    "self_esteem_v1_", "eq_v1_", "motivation_v1_"
+  ];
+
+  /* =========================================================
+     ポータル自身の保存（チェック・メモ・名前）
+     ========================================================= */
+  var state = { name:"", state:{}, memo:{} };
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var j = JSON.parse(raw);
+      if(!j || typeof j !== "object") return;
+      state.name = (typeof j.name === "string") ? j.name : "";
+      if(j.state && typeof j.state === "object"){ state.state = j.state; }
+      if(j.memo && typeof j.memo === "object"){ state.memo = j.memo; }
+    }catch(e){}
+  }
+  function saveState(){
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v:1, name:state.name, state:state.state, memo:state.memo }));
+    }catch(e){}
+  }
+  var saveTimer = null;
+  function saveStateSoon(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveState, 250);
+  }
+
+  /* =========================================================
+     自動取得：各テストが保存した結果をやさしく読み取る
+     ========================================================= */
+  function lsGet(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+
+  function linesOf(text){
+    return String(text).replace(/\r/g, "").split("\n")
+      .map(function(l){ return l.replace(/^\s+/, "").replace(/\s+$/, ""); })
+      .filter(function(l){ return l.length > 0; });
+  }
+  function fieldOf(lines, label){
+    for(var i = 0; i < lines.length; i++){
+      var l = lines[i];
+      if(l.indexOf(label + ": ") === 0) return l.slice(label.length + 2);
+      if(l.indexOf(label + "：") === 0) return l.slice(label.length + 1).trim();
+    }
+    return "";
+  }
+  /* 「80%・かなり高め」→「80%」 */
+  function stripBand(v){
+    return String(v || "").replace(/(\d+(?:\.\d+)?%)・[^・（）／\s]+/g, "$1");
+  }
+  function cleanDetail(lines){
+    var arr = [];
+    for(var i = 0; i < lines.length; i++){
+      var l = lines[i];
+      if(!l || l.indexOf("※") === 0) continue;
+      if(l.length > 110) continue;
+      arr.push(l);
+      if(arr.length >= 14) break;
+    }
+    return arr.join("\n");
+  }
+  function fallbackSummary(lines){
+    for(var i = 0; i < lines.length; i++){
+      var l = lines[i];
+      if(l.indexOf("【") === 0) continue;
+      if(/^(名前|受検日)[:：]/.test(l)) continue;
+      if(l.indexOf("※") === 0) continue;
+      return l.length > 90 ? l.slice(0, 90) + "…" : l;
+    }
+    return "";
+  }
+  function fromText(key, parser){
+    try{
+      var t = lsGet(key);
+      if(!t || typeof t !== "string" || !t.replace(/\s/g, "")) return null;
+      var r = parser(t);
+      if(!r || !r.summary) return null;
+      return r;
+    }catch(e){ return null; }
+  }
+
+  /* --- 1. はすすはすぴ診断（check）: 回答キーから判定を再計算 --- */
+  var CHECK_NAMES = {
+    hse_hss:"外向的HSS型HSP（HSS型HSE）",
+    intro_hss:"内向的HSS型HSP（HSS型HSP）",
+    social_hsp:"外向型HSP（HSE・社交的HSP）",
+    pure_hsp:"内向型HSP（HSP）",
+    pure_hss:"非HSP・HSS型（刺激追求型）",
+    balance:"穏やかバランス型（非HSP・非HSS）"
+  };
+  function readCheck(){
+    try{
+      var P = "hsshsp_hse_check30_";
+      if(lsGet(P + "done") !== "1") return null;
+      var s = { hsp:0, hss:0, hse:0, contra:0 }, total = 0;
+      for(var i = 1; i <= 30; i++){
+        if(lsGet(P + "a" + i) === "1"){
+          total++;
+          if(i <= 10) s.hsp++;
+          else if(i <= 20) s.hss++;
+          else if(i <= 25) s.hse++;
+          else s.contra++;
+        }
+      }
+      if(total < 1) return null;
+      var isHsp = s.hsp >= 5 || (s.hsp >= 4 && s.contra >= 2);
+      var isHss = s.hss >= 5;
+      var key, full = false;
+      if(isHsp && isHss){
+        if(s.hse >= 5 || (s.hse >= 4 && s.hss >= 6)){ key = "hse_hss"; full = total >= 27; }
+        else key = "intro_hss";
+      } else if(isHsp){
+        key = (s.hse >= 4) ? "social_hsp" : "pure_hsp";
+      } else if(!isHsp && isHss){
+        key = "pure_hss";
+      } else {
+        key = "balance";
+      }
+      var name = (full && key === "hse_hss") ? ("特濃フルスペック・" + CHECK_NAMES[key]) : CHECK_NAMES[key];
+      var summary = name + "｜HSP " + s.hsp + "/10・HSS " + s.hss + "/10・HSE " + s.hse + "/5";
+      var detail = [
+        "タイプ: " + name,
+        "HSP " + s.hsp + "/10 ・ HSS " + s.hss + "/10 ・ HSE " + s.hse + "/5 ・ 矛盾 " + s.contra + "/5",
+        "合計 " + total + "/30 問"
+      ].join("\n");
+      return { summary: summary, detail: detail };
+    }catch(e){ return null; }
+  }
+
+  function parseBigfive(t){
+    var lines = linesOf(t);
+    var order = [["外向性","外向性"],["協調性","協調性"],["誠実性","誠実性"],["神経症傾向（感受性）","感受性"],["開放性","開放性"]];
+    var parts = [];
+    order.forEach(function(p){
+      var v = fieldOf(lines, p[0]);
+      var m = v.match(/^(\d+)\/(\d+)点（(\d+)%/);
+      if(m) parts.push(p[1] + m[3] + "%");
+    });
+    var star = fieldOf(lines, "いちばん輝いている星");
+    var summary = parts.join("・");
+    if(star) summary += (summary ? "｜" : "") + "いちばん輝く星: " + star;
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function readStrengths(){
+    try{
+      var raw = lsGet("sc.latest");
+      if(!raw) return null;
+      var j = JSON.parse(raw);
+      if(!j || !j.ranking || !j.ranking.length) return null;
+      var VN = { wisdom:"知恵", courage:"勇気", humanity:"人間性", justice:"正義", temperance:"節制", transcendence:"超越性" };
+      var top = j.ranking.slice(0, 3).map(function(r, i){ return (i + 1) + "位 " + r.name + " " + r.score + "/10"; }).join("・");
+      var tv = "", tvv = -1;
+      if(j.virtues && typeof j.virtues === "object"){
+        Object.keys(j.virtues).forEach(function(k){
+          if(typeof j.virtues[k] === "number" && j.virtues[k] > tvv){ tvv = j.virtues[k]; tv = (VN[k] || k); }
+        });
+      }
+      var summary = top + (tv !== "" ? "｜美徳トップ: " + tv + " " + tvv + "%" : "");
+      var dl = j.ranking.slice(0, 8).map(function(r, i){ return (i + 1) + "位 " + r.name + " " + r.score + "/10"; });
+      if(j.virtues && typeof j.virtues === "object"){
+        dl.push("美徳: " + Object.keys(j.virtues).map(function(k){ return (VN[k] || k) + " " + j.virtues[k] + "%"; }).join("・"));
+      }
+      return { summary: summary, detail: dl.join("\n") };
+    }catch(e){ return null; }
+  }
+
+  function readEnneagram(){
+    try{
+      var raw = lsGet("enn:v1:latestSummary");
+      if(!raw) return null;
+      var j = JSON.parse(raw);
+      if(!j || !j.typeLabel) return null;
+      var summary = j.typeLabel + (j.tritype ? "｜トライタイプ " + j.tritype : "");
+      var dl = ["タイプ: " + j.typeLabel + (j.tritype ? "（トライタイプ " + j.tritype + "）" : "")];
+      if(j.scores && j.scores.length === 9){
+        dl.push("9タイプのスコア(/25): " + j.scores.map(function(v, i){ return (i + 1) + ":" + v; }).join(" "));
+      }
+      if(j.growthTo) dl.push("成長の矢印: タイプ" + j.growthTo + (j.stressTo ? " ／ ストレス時: タイプ" + j.stressTo : ""));
+      return { summary: summary, detail: dl.join("\n") };
+    }catch(e){ return null; }
+  }
+
+  function parseEgogram(t){
+    var lines = linesOf(t);
+    var shape = fieldOf(lines, "こころの形");
+    var strong = "", low = "";
+    for(var i = 0; i < lines.length; i++){
+      var m = lines[i].match(/^いちばん強い心: (\S+) ／ 控えめな心: (\S+)/);
+      if(m){ strong = m[1]; low = m[2]; break; }
+    }
+    var summary = shape ? ("こころの形: " + shape) : "";
+    if(strong) summary += (summary ? "｜" : "") + "いちばん強い心: " + strong + "・控えめ: " + low;
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseAttachment(t){
+    var lines = linesOf(t);
+    var type = fieldOf(lines, "判定タイプ");
+    var pos = fieldOf(lines, "位置");
+    var summary = type + (pos ? "｜" + pos : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseDisc(t){
+    var lines = linesOf(t);
+    var main = fieldOf(lines, "メインタイプ");
+    var sub = fieldOf(lines, "サブタイプ");
+    var summary = main + (sub ? "｜サブ: " + sub : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseTki(t){
+    var lines = linesOf(t);
+    var main = stripBand(fieldOf(lines, "主役スタイル"));
+    var sub = stripBand(fieldOf(lines, "サブスタイル"));
+    var summary = main ? ("主役: " + main + (sub ? "｜サブ: " + sub : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseDecision(t){
+    var lines = linesOf(t);
+    var type = fieldOf(lines, "判定タイプ");
+    var tot = fieldOf(lines, "総合").match(/^(\d+)\/100/);
+    var summary = type + (tot ? "｜総合 " + tot[1] + "/100" : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseCoping(t){
+    var lines = linesOf(t);
+    var main = stripBand(fieldOf(lines, "メイン回復タイプ"));
+    var sub = stripBand(fieldOf(lines, "サブ回復タイプ"));
+    var summary = main ? ("メイン: " + main + (sub ? "｜サブ: " + sub : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseVak(t){
+    var lines = linesOf(t);
+    var mainRaw = fieldOf(lines, "メイン感覚タイプ");
+    var main = stripBand(mainRaw.split("／ キャッチ")[0].split(" ／ キャッチ")[0].split(" ／")[0].trim());
+    var sub = stripBand(fieldOf(lines, "サブ感覚タイプ"));
+    var summary = main ? ("メイン: " + main + (sub ? "｜サブ: " + sub : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseResilience(t){
+    var lines = linesOf(t);
+    var total = fieldOf(lines, "総合スコア");
+    var main = stripBand(fieldOf(lines, "メイン回復タイプ"));
+    var summary = total ? ("総合 " + total + (main ? "｜メイン: " + main : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseSelfEsteem(t){
+    var lines = linesOf(t);
+    var type = fieldOf(lines, "判定タイプ");
+    var pos = fieldOf(lines, "位置");
+    var summary = type + (pos ? "｜" + pos : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseEq(t){
+    var lines = linesOf(t);
+    var mainRaw = fieldOf(lines, "いちばん輝く力");
+    var main = stripBand(mainRaw.split("／ キャッチ")[0].split(" ／ キャッチ")[0].split(" ／")[0].trim());
+    var second = stripBand(fieldOf(lines, "2番手"));
+    var bal = fieldOf(lines, "総合バランス").match(/^(\d+)%/);
+    var summary = main ? ("いちばん輝く力: " + main + (second ? "｜2番手: " + second : "") + (bal ? "｜総合バランス " + bal[1] + "%" : "")) : "";
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  function parseMotivation(t){
+    var lines = linesOf(t);
+    var fuel = fieldOf(lines, "メインの燃料");
+    var intr = fieldOf(lines, "内発度").match(/^(\d+)\/100/);
+    var summary = fuel + (intr ? "｜内発度 " + intr[1] + "/100" : "");
+    if(!summary) summary = fallbackSummary(lines);
+    return { summary: summary, detail: cleanDetail(lines) };
+  }
+
+  var AUTO_READERS = {
+    check: readCheck,
+    bigfive: function(){ return fromText("bf5_v1_latest", parseBigfive); },
+    strengths: readStrengths,
+    enneagram: readEnneagram,
+    egogram: function(){ return fromText("ego_v1_latest", parseEgogram); },
+    attachment: function(){ return fromText("attach_v1_latest", parseAttachment); },
+    disc: function(){ return fromText("disc_v1_latest", parseDisc); },
+    tki: function(){ return fromText("tki_v1_latest", parseTki); },
+    decision: function(){ return fromText("decision_v1_latest", parseDecision); },
+    coping: function(){ return fromText("coping_v1_latest", parseCoping); },
+    vak: function(){ return fromText("vak_v1_latest", parseVak); },
+    resilience: function(){ return fromText("resilience_v1_latest", parseResilience); },
+    selfesteem: function(){ return fromText("self_esteem_v1_latest", parseSelfEsteem); },
+    eq: function(){ return fromText("eq_v1_latest", parseEq); },
+    motivation: function(){ return fromText("motivation_v1_latest", parseMotivation); }
+  };
+
+  var autoResults = {};
+
+  function readAllAuto(){
+    var out = {};
+    TESTS.forEach(function(t){
+      if(t.id === "p16"){ out[t.id] = null; return; }
+      try{ out[t.id] = AUTO_READERS[t.id] ? AUTO_READERS[t.id]() : null; }
+      catch(e){ out[t.id] = null; }
+    });
+    return out;
+  }
+
+  function isAutoKey(key){
+    if(!key) return false;
+    for(var i = 0; i < AUTO_KEY_PREFIXES.length; i++){
+      if(key.indexOf(AUTO_KEY_PREFIXES[i]) === 0) return true;
+    }
+    return false;
+  }
+
+  /* =========================================================
+     状態
+     ========================================================= */
+  function isChecked(t){
+    var m = state.state[t.id];
+    if(m === true) return true;
+    if(m === false) return false;
+    return !!autoResults[t.id];
+  }
+  function doneCount(){
+    var n = 0;
+    TESTS.forEach(function(t){ if(isChecked(t)) n++; });
+    return n;
+  }
+  function memoOf(t){
+    return (typeof state.memo[t.id] === "string") ? state.memo[t.id] : "";
+  }
+  function progressMessage(n){
+    if(n >= 16) return "全16診断コンプリート！🎉 おつかれさまでした！";
+    if(n === 0) return "気になるものから1つ、はじめてみよう🌱";
+    if(n <= 4) return "いい調子！マイペースでいこう☕️";
+    if(n <= 9) return "その調子、半分が見えてきたよ✨";
+    if(n <= 12) return "10個超え！すごい🎈";
+    return "あと" + (16 - n) + "個！ラストスパート🌠";
+  }
+
+  /* =========================================================
+     DOM 構築
+     ========================================================= */
+  var listEl = document.getElementById("list");
+  var progressCard = document.getElementById("progressCard");
+  var progressTitle = document.getElementById("progressTitle");
+  var progressCount = document.getElementById("progressCount");
+  var progressPct = document.getElementById("progressPct");
+  var barFill = document.getElementById("barFill");
+  var progressBar = document.getElementById("progressBar");
+  var progressMsg = document.getElementById("progressMsg");
+  var nameInput = document.getElementById("nameInput");
+  var toastEl = document.getElementById("toast");
+
+  var cardRefs = {};
+  var groupEls = {};
+  var emptyEl = null;
+  var filterBtns = {};
+  var currentFilter = "all";
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function buildCard(t){
+    var card = el("article", "test-card");
+    card.setAttribute("data-id", t.id);
+
+    var chkCol = el("div", "chk-col");
+    var chk = el("button", "chk");
+    chk.type = "button";
+    chk.setAttribute("role", "checkbox");
+    chk.setAttribute("aria-checked", "false");
+    chk.setAttribute("aria-label", t.title + " の完了チェック");
+    chk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="4.5 12.5 10 18 19.5 6.5"/></svg>';
+    chk.addEventListener("click", function(){ toggleTest(t); });
+    chkCol.appendChild(chk);
+    card.appendChild(chkCol);
+
+    var body = el("div", "card-body");
+
+    var top = el("div", "card-top");
+    var num = el("span", "num", (t.n < 10 ? "0" : "") + t.n);
+    var emoji = el("span", "emoji", t.emoji);
+    emoji.setAttribute("aria-hidden", "true");
+    var title = el("h3", "test-title");
+    var titleText = el("span", "test-title-text", t.title);
+    title.appendChild(num);
+    title.appendChild(emoji);
+    title.appendChild(titleText);
+    if(t.external){
+      title.appendChild(document.createTextNode(" "));
+      title.appendChild(el("span", "badge ext", "外部サイト"));
+    }
+    title.appendChild(document.createTextNode(" "));
+    var doneBadge = el("span", "badge done", "完了");
+    doneBadge.hidden = true;
+    title.appendChild(doneBadge);
+    top.appendChild(title);
+    body.appendChild(top);
+
+    body.appendChild(el("p", "test-desc", t.desc));
+
+    /* 自動取得の結果ブロック */
+    var autoBox = el("div", "auto-result");
+    autoBox.hidden = true;
+    var autoLine = el("div", "auto-line");
+    autoLine.appendChild(el("span", "pill-auto", "自動取得"));
+    var autoSummary = el("span", "auto-summary");
+    autoLine.appendChild(autoSummary);
+    autoBox.appendChild(autoLine);
+    var autoDetails = el("details", "auto-detail");
+    autoDetails.hidden = true;
+    autoDetails.appendChild(el("summary", "", "くわしく見る"));
+    var detailText = el("pre", "detail-text");
+    autoDetails.appendChild(detailText);
+    autoBox.appendChild(autoDetails);
+    body.appendChild(autoBox);
+
+    /* 結果メモ */
+    var memoRow = el("div", "memo-row");
+    var memoId = "memo-" + t.id;
+    var memoLabel = el("label", "memo-label", t.id === "p16" ? "結果メモ（タイプ名や5つの％をメモ）" : "結果メモ");
+    memoLabel.setAttribute("for", memoId);
+    var memo = el("input", "memo-input");
+    memo.id = memoId;
+    memo.type = "text";
+    memo.maxLength = 300;
+    memo.setAttribute("autocomplete", "off");
+    memo.setAttribute("autocapitalize", "off");
+    memo.setAttribute("spellcheck", "false");
+    memo.placeholder = t.placeholder || "結果をメモ（例: ENFP-T）";
+    memo.value = memoOf(t);
+    memo.addEventListener("input", function(){
+      state.memo[t.id] = memo.value;
+      saveStateSoon();
+      if(memo.value.replace(/\s/g, "") !== "" && !isChecked(t)){
+        state.state[t.id] = true;
+        saveState();
+        renderCard(t);
+        renderProgress();
+        renderVisibility();
+      }
+    });
+    memo.addEventListener("change", function(){ state.memo[t.id] = memo.value; saveState(); });
+    memoRow.appendChild(memoLabel);
+    memoRow.appendChild(memo);
+    body.appendChild(memoRow);
+
+    if(t.note){ body.appendChild(el("p", "ext-note", t.note)); }
+
+    var foot = el("div", "card-foot");
+    foot.appendChild(el("span", "meta", t.meta));
+    var go = el("a", "go-btn", "うける →");
+    go.href = t.url;
+    go.target = "_blank";
+    go.rel = "noopener";
+    go.setAttribute("aria-label", t.title + " をうける（新しいタブで開く）");
+    foot.appendChild(go);
+    body.appendChild(foot);
+
+    card.appendChild(body);
+
+    cardRefs[t.id] = {
+      card: card, chk: chk, doneBadge: doneBadge,
+      autoBox: autoBox, autoSummary: autoSummary,
+      autoDetails: autoDetails, detailText: detailText,
+      memo: memo
+    };
+    return card;
+  }
+
+  function buildList(){
+    [1, 2].forEach(function(g){
+      var section = el("section", "group");
+      section.setAttribute("data-group", String(g));
+      var h2 = el("h2", "group-title");
+      h2.appendChild(el("span", "gdot"));
+      h2.appendChild(document.createTextNode(GROUP_TITLES[g]));
+      section.appendChild(h2);
+      var cards = el("div", "cards");
+      TESTS.filter(function(t){ return t.group === g; }).forEach(function(t){
+        cards.appendChild(buildCard(t));
+      });
+      section.appendChild(cards);
+      listEl.appendChild(section);
+      groupEls[g] = section;
+    });
+    emptyEl = el("p", "empty", "この条件の診断はありません。");
+    emptyEl.hidden = true;
+    listEl.appendChild(emptyEl);
+  }
+
+  /* =========================================================
+     描画更新
+     ========================================================= */
+  function renderCard(t){
+    var ref = cardRefs[t.id];
+    if(!ref) return;
+    var checked = isChecked(t);
+    ref.card.classList.toggle("checked", checked);
+    ref.chk.setAttribute("aria-checked", checked ? "true" : "false");
+    ref.chk.setAttribute("aria-label", t.title + (checked ? " を未完了にする" : " を完了にする"));
+    ref.doneBadge.hidden = !checked;
+
+    var a = autoResults[t.id];
+    if(a && a.summary){
+      ref.autoBox.hidden = false;
+      ref.autoSummary.textContent = a.summary;
+      if(a.detail){
+        ref.autoDetails.hidden = false;
+        ref.detailText.textContent = a.detail;
+      } else {
+        ref.autoDetails.hidden = true;
+        ref.detailText.textContent = "";
+      }
+    } else {
+      ref.autoBox.hidden = true;
+    }
+  }
+
+  function renderProgress(){
+    var n = doneCount();
+    var pct = Math.round((n / 16) * 100);
+    progressCount.textContent = n + " / 16 完了";
+    progressPct.textContent = pct + "%";
+    barFill.style.width = pct + "%";
+    progressBar.setAttribute("aria-valuenow", String(n));
+    progressBar.setAttribute("aria-valuetext", n + " / 16 完了");
+    progressMsg.textContent = progressMessage(n);
+    progressCard.classList.toggle("complete", n >= 16);
+    var nm = state.name.trim();
+    progressTitle.textContent = nm ? (nm + "さんの進捗") : "あなたの進捗";
+  }
+
+  function renderVisibility(){
+    var todo = 0, done = 0, visibleTotal = 0;
+    TESTS.forEach(function(t){
+      var checked = isChecked(t);
+      if(checked) done++; else todo++;
+      var ref = cardRefs[t.id];
+      var show = currentFilter === "all"
+        || (currentFilter === "todo" && !checked)
+        || (currentFilter === "done" && checked);
+      ref.card.hidden = !show;
+      if(show) visibleTotal++;
+    });
+    [1, 2].forEach(function(g){
+      var sec = groupEls[g];
+      var any = false;
+      var cards = sec.querySelectorAll(".test-card");
+      for(var i = 0; i < cards.length; i++){
+        if(!cards[i].hidden){ any = true; break; }
+      }
+      sec.hidden = !any;
+    });
+    emptyEl.hidden = visibleTotal !== 0;
+    filterBtns.all.textContent = "すべて (16)";
+    filterBtns.todo.textContent = "未完了 (" + todo + ")";
+    filterBtns.done.textContent = "完了済み (" + done + ")";
+  }
+
+  function refreshAll(){
+    autoResults = readAllAuto();
+    TESTS.forEach(renderCard);
+    renderProgress();
+    renderVisibility();
+  }
+
+  function toggleTest(t){
+    var checked = isChecked(t);
+    state.state[t.id] = checked ? false : true;
+    saveState();
+    renderCard(t);
+    renderProgress();
+    renderVisibility();
+  }
+
+  /* =========================================================
+     コピー用の文章づくり
+     ========================================================= */
+  function summaryForCopy(t){
+    var auto = autoResults[t.id];
+    var memo = memoOf(t).replace(/\s*\n\s*/g, " ").trim();
+    if(t.id === "p16"){
+      if(memo) return memo;
+      return isChecked(t) ? "16Personalities：スクショで送ります（または未受検）" : "";
+    }
+    var s = (auto && auto.summary) ? auto.summary : "";
+    if(memo) s += (s ? " ／ メモ: " : "") + memo;
+    return s;
+  }
+
+  function buildStatusText(){
+    var nm = state.name.trim();
+    var lines = ["【" + (nm ? nm + "さんの" : "") + "自己理解テスト チェック状況】"];
+    TESTS.forEach(function(t){
+      lines.push((isChecked(t) ? "✅" : "⬜") + " " + t.n + ". " + t.title);
+    });
+    lines.push("（" + doneCount() + " / 16 完了）");
+    lines.push("▶ " + PORTAL_URL);
+    return lines.join("\n");
+  }
+
+  function buildSummaryText(){
+    var nm = state.name.trim();
+    var done = doneCount();
+    var lines = [];
+    lines.push("【" + (nm ? nm + "さんの" : "") + "自己理解テスト 全16診断まとめ】");
+    lines.push(done + " / 16 完了" + (done >= 16 ? "　全16診断コンプリート！🎉" : ""));
+
+    var noResult = [], unfinished = [];
+    [1, 2].forEach(function(g){
+      var gl = [];
+      TESTS.filter(function(t){ return t.group === g; }).forEach(function(t){
+        var sum = summaryForCopy(t);
+        if(sum){
+          gl.push(t.n + ". " + t.title + ": " + sum);
+        } else if(isChecked(t)){
+          noResult.push(t.n + ". " + t.title);
+        } else {
+          unfinished.push(t.n + ". " + t.title);
+        }
+      });
+      if(gl.length){
+        lines.push("");
+        lines.push(g === 1 ? "▼ 基本の5診断（まずはここから！）" : "▼ 心理テスト11本（もっと深掘り！）");
+        gl.forEach(function(l){ lines.push(l); });
+      }
+    });
+
+    if(noResult.length){
+      lines.push("");
+      lines.push("▽ 受検済み（結果メモなし）: " + noResult.join("、"));
+    }
+    if(unfinished.length){
+      lines.push("");
+      lines.push("▽ まだのもの（" + unfinished.length + "件）: " + unfinished.join("、"));
+    }
+    lines.push("");
+    lines.push("▶ みんなもここから: " + PORTAL_URL);
+    return lines.join("\n");
+  }
+
+  /* =========================================================
+     トースト・コピー
+     ========================================================= */
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2800);
+  }
+
+  var fallbackBox = document.getElementById("copyFallback");
+  var fallbackText = document.getElementById("fallbackText");
+  function showFallback(text){
+    fallbackText.value = text;
+    fallbackBox.hidden = false;
+    setTimeout(function(){
+      try{ fallbackText.focus(); fallbackText.select(); fallbackText.setSelectionRange(0, text.length); }catch(e){}
+    }, 60);
+  }
+
+  function legacyCopy(text){
+    var ok = false;
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, okMsg){
+    okMsg = okMsg || "コピーしました！";
+    function done(ok){
+      if(ok){ toast(okMsg); }
+      else { showFallback(text); toast("下の文章を長押しでコピーしてね"); }
+    }
+    try{
+      if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        navigator.clipboard.writeText(text).then(
+          function(){ done(true); },
+          function(){ done(legacyCopy(text)); }
+        );
+      } else {
+        done(legacyCopy(text));
+      }
+    }catch(e){
+      done(legacyCopy(text));
+    }
+  }
+
+  /* =========================================================
+     イベント
+     ========================================================= */
+  function init(){
+    loadState();
+    buildList();
+
+    nameInput.value = state.name;
+    var nameTimer = null;
+    nameInput.addEventListener("input", function(){
+      state.name = nameInput.value;
+      clearTimeout(nameTimer);
+      nameTimer = setTimeout(saveState, 250);
+      renderProgress();
+    });
+    nameInput.addEventListener("change", function(){ state.name = nameInput.value; saveState(); });
+
+    var pills = document.querySelectorAll(".filters .pill");
+    for(var i = 0; i < pills.length; i++){
+      (function(btn){
+        var f = btn.getAttribute("data-filter");
+        filterBtns[f] = btn;
+        btn.addEventListener("click", function(){
+          currentFilter = f;
+          for(var k = 0; k < pills.length; k++){
+            var on = pills[k].getAttribute("data-filter") === f;
+            pills[k].classList.toggle("active", on);
+            pills[k].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          renderVisibility();
+        });
+      })(pills[i]);
+    }
+
+    document.getElementById("copySummaryBtn").addEventListener("click", function(){
+      copyText(buildSummaryText(), "全結果をコピーしました！");
+    });
+    document.getElementById("copyStatusBtn").addEventListener("click", function(){
+      copyText(buildStatusText(), "チェック状況をコピーしました！");
+    });
+    document.getElementById("copyLinkBtn").addEventListener("click", function(){
+      copyText(PORTAL_URL, "リンクをコピーしました！");
+    });
+    document.getElementById("refreshBtn").addEventListener("click", function(){
+      refreshAll();
+      toast("結果を再読み込みしました");
+    });
+    document.getElementById("resetBtn").addEventListener("click", function(){
+      if(!confirm("チェック・メモ・お名前をすべて消します。よろしいですか？\n（テスト本体に保存された結果はそのままなので、自動取得のチェックは残ります）")) return;
+      state = { name:"", state:{}, memo:{} };
+      try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+      nameInput.value = "";
+      TESTS.forEach(function(t){
+        if(cardRefs[t.id]) cardRefs[t.id].memo.value = "";
+      });
+      saveState();
+      refreshAll();
+      toast("リセットしました");
+    });
+
+    document.getElementById("fallbackClose").addEventListener("click", function(){
+      fallbackBox.hidden = true;
+    });
+    fallbackBox.addEventListener("click", function(ev){
+      if(ev.target === fallbackBox) fallbackBox.hidden = true;
+    });
+
+    /* テストから戻ってきたら自動で読み直す */
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState === "visible") refreshAll();
+    });
+    window.addEventListener("focus", function(){ refreshAll(); });
+    window.addEventListener("storage", function(ev){
+      if(ev.key === null || isAutoKey(ev.key)) refreshAll();
+    });
+    window.addEventListener("pageshow", function(){ refreshAll(); });
+
+    refreshAll();
+  }
+
+  /* テスト用に、読み取りロジックを外から確認できるようにしておく（画面には影響しない） */
+  window.__portalDebug = {
+    parse: function(id, rawText){
+      var map = {
+        bigfive: parseBigfive, egogram: parseEgogram, attachment: parseAttachment,
+        disc: parseDisc, tki: parseTki, decision: parseDecision, coping: parseCoping,
+        vak: parseVak, resilience: parseResilience, selfesteem: parseSelfEsteem,
+        eq: parseEq, motivation: parseMotivation
+      };
+      if(!map[id]) return null;
+      try{ return map[id](rawText); }catch(e){ return { error: String(e) }; }
+    },
+    summaryText: buildSummaryText,
+    statusText: buildStatusText
+  };
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
